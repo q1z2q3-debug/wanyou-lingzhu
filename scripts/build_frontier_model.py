@@ -30,7 +30,7 @@ A={
  "lid_clearance":0.8,"draft_deg":1.5,"draft_enabled":True,
  "shrink_ratio":None,"shrink_enabled":False,
  "clay_body":"UNSET","firing_curve":"UNSET","tolerance_grade":"UNSET",
- "mc_grid":{"xy":[-96.0,136.0],"z":[-16.0,200.0],"Nxy":160,"Nz":192},
+ "mc_grid":{"xy":[-96.0,136.0],"z":[-16.0,220.0],"Nxy":160,"Nz":210},
  "unit":"concept mm (design assumptions)",
 }
 with open(f"{OUT}/assumptions.json","w",encoding="utf-8") as f: json.dump(A,f,ensure_ascii=False,indent=2)
@@ -115,12 +115,18 @@ def lid_field(X,Y,Z):
 def handle_field(X,Y,Z):
     """拱形提梁 + 挂耳环 + 藤编握段 + 铭牌：均为隐式场，作为独立连通分件并入"""
     HSPAN,HZ,RISE=50.0,104.0,86.0
-    rr=np.sqrt(X*X+(Z-HZ)**2)
+    # 椭圆拱度量：管心位于 rr=HSPAN，水平跨 ±HSPAN，拱顶 z=HZ+RISE=190
+    # （R27：此前 RISE 声明却未使用，几何为半径 50 半圆 → 拱顶仅 154+管径，
+    #   与 dna.json handle_rise=86 的文字层矛盾；按 R26 原则修几何层，不改文字迁就）
+    rr=np.sqrt(X*X+((Z-HZ)*HSPAN/RISE)**2)
     # 上半圆环管，半径沿弧角调制出藤编握段与环纹
     th=np.arctan2(Z-HZ,X)
     u=np.clip((th-0.35*math.pi)/(0.30*math.pi),0,1)
     grip=(th>0.35*math.pi)&(th<0.65*math.pi)&(Z>HZ)
-    rad=np.where(grip,7.0+0.75*np.cos(2*math.pi*22*u),5.0)
+    # R27 采样定理修正：原 22 圈 / 振幅 0.75 在 dxy≈1.47、dz≈1.13 下欠采样，
+    # 藤编弧顶段每圈仅约 2 格 → MC 折叠出 cnt=4 的非流形边。
+    # 降为 8 圈 / 振幅 0.50（每圈约 5~6 格，满足 Nyquist），视觉保留环纹、拓扑恢复流形。
+    rad=np.where(grip,7.0+0.50*np.cos(2*math.pi*8*u),5.0)
     tube=np.sqrt((rr-HSPAN)**2+Y*Y)-rad
     tube=np.maximum(tube,HZ-Z)                       # 仅上半
     # 两侧挂耳环（轴沿 Y）

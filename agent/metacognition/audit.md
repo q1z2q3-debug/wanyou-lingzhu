@@ -20,6 +20,12 @@
 
 **任一项未勾 → 不得交付。**
 
+## SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）
+进入「SDF / 隐式场 / 前沿介质 / 端到端」语义时：`runs/sdf_reverse_check.json` 存在且 `all_pass: true`；
+A 投影场与 B MC 网格的三视跨度差在离散容差内；零水平集残差 p95 ≤ 1.2·max(dxy,dz)；
+watertight 与 `analysis.json`、`glb extras` 三方一致；文字层常量（handle_rise/grip_rings）在几何里真的生效。
+不过 → 退回场定义修几何层，**不得改文字层或放宽判据让它过**（R26/R27）。
+
 ## 可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）
 进入「新器物 / 通用通道 / 三视图」语义时：`runs/reverse_check.json` 存在且 `all_pass: true`；
 四份 spec 的 `width_rule` 与网格反算包围盒逐项对齐；三视等高与左右/前后对齐过；

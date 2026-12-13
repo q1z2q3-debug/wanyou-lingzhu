@@ -42,7 +42,7 @@
   "grip_tube_r": 7.0,
   "grip_arc_t0": 0.35,
   "grip_arc_t1": 0.65,
-  "grip_rings": 22,
+  "grip_rings": 8,
   "lug_ring_r": 9.0,
   "lug_tube_r": 2.5,
   "plaque_center": [

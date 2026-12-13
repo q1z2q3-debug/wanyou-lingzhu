@@ -1,0 +1,189 @@
+{
+  "version": "v2.3.0",
+  "method": "A 场→投影场→零水平集 / B 场→MC→顶点投影 / C 文字层数值预期，三路交叉",
+  "grid": {
+    "Nxy": 160,
+    "Nz": 210,
+    "dxy": 1.4591194968553458,
+    "dz": 1.1291866028708133,
+    "domain_xy": [
+      -96.0,
+      136.0
+    ],
+    "domain_z": [
+      -16.0,
+      220.0
+    ],
+    "tol": 2.3345911949685534
+  },
+  "A_projection_field": {
+    "top": {
+      "a0": [
+        -62.615699817576186,
+        102.12632193499871
+      ],
+      "a1": [
+        -62.615699817576186,
+        62.61569817676772
+      ],
+      "contours": 1,
+      "points": 399
+    },
+    "front": {
+      "a0": [
+        -62.615699817576186,
+        102.03033177981763
+      ],
+      "a1": [
+        4.546116372239339e-09,
+        202.87679089837542
+      ],
+      "contours": 6,
+      "points": 954
+    },
+    "side": {
+      "a0": [
+        -62.615699817576186,
+        62.61569817676772
+      ],
+      "a1": [
+        4.546116372239339e-09,
+        202.87679089837542
+      ],
+      "contours": 1,
+      "points": 545
+    }
+  },
+  "B_marching_cubes": {
+    "x": [
+      -62.615699768066406,
+      102.03033447265625
+    ],
+    "y": [
+      -62.615699768066406,
+      62.61570739746094
+    ],
+    "z": [
+      0.0,
+      202.8767852783203
+    ],
+    "V": 101004,
+    "F": 202044
+  },
+  "zero_levelset_residual": {
+    "mean_abs": 0.007408898494969787,
+    "p95_abs": 0.02889261245727534,
+    "max_abs": 2.460848808288574
+  },
+  "mesh_topology": {
+    "nonmanifold": 0,
+    "boundary": 0
+  },
+  "checks": {
+    "A_top_x_vs_B_x": {
+      "pass": true,
+      "A": 164.74202175257489,
+      "B": 164.64603424072266,
+      "diff": 0.09598751185222909
+    },
+    "A_top_y_vs_B_y": {
+      "pass": true,
+      "A": 125.23139799434391,
+      "B": 125.23140716552734,
+      "diff": 9.171183435796593e-06
+    },
+    "A_front_z_vs_B_z": {
+      "pass": true,
+      "A": 202.8767908938293,
+      "B": 202.8767852783203,
+      "diff": 5.615508996470453e-06
+    },
+    "A_side_z_vs_B_z": {
+      "pass": true,
+      "A": 202.8767908938293,
+      "B": 202.8767852783203,
+      "diff": 5.615508996470453e-06
+    },
+    "front_side_equal_height": {
+      "pass": true,
+      "front": 202.8767908938293,
+      "side": 202.8767908938293
+    },
+    "front_top_x_aligned": {
+      "pass": true
+    },
+    "side_top_y_aligned": {
+      "pass": true
+    },
+    "zero_levelset_fidelity": {
+      "pass": true,
+      "mean_abs": 0.007408898494969787,
+      "p95_abs": 0.02889261245727534,
+      "max_abs": 2.460848808288574,
+      "tol": 1.750943396226415,
+      "note": "MC 顶点处场值应≈0（离散插值残差）"
+    },
+    "watertight_matches_analysis": {
+      "pass": true,
+      "nonmanifold": 0,
+      "boundary": 0,
+      "analysis": true
+    },
+    "glb_extras_topo_consistent": {
+      "pass": true,
+      "glb": {
+        "V": 100914,
+        "E": 302796,
+        "F": 201864,
+        "chi": -18,
+        "components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0
+      }
+    },
+    "text_handle_top_z": {
+      "pass": true,
+      "actual": 202.8767852783203,
+      "expected_centerline": 190.0,
+      "note": "椭圆拱管心顶 = handle_base_z + handle_rise = 190；外表面再加管半径（椭圆度量下 z 向放大 RISE/HSPAN≈1.72），故 z_max 落在 [190,205]；文字层声明的是管心拱高"
+    },
+    "text_body_height": {
+      "pass": true,
+      "actual_bottom_z": 0.0,
+      "expected_body_height": 108.0,
+      "note": "壳底 z≈0，壶身高度 108；提梁使总高上探到 190"
+    },
+    "text_body_half_w": {
+      "pass": true,
+      "x_span_half": 82.32301712036133,
+      "body_half_w": 60.0,
+      "spout_reach": 37.31411623088274,
+      "note": "+X 楔嘴使 x 跨度大于壶身半宽；手性：嘴在 +X"
+    },
+    "text_handedness_plusX": {
+      "pass": true,
+      "x_max": 102.03033447265625,
+      "x_min": -62.615699768066406,
+      "note": "+X 楔嘴外伸，质心/包围盒应偏 +X"
+    },
+    "text_three_state_plane": {
+      "pass": true,
+      "y_half_span": 62.61570358276367,
+      "handle_span_half": 50.0,
+      "note": "提梁在 Y=0 平面，挂耳环使 y 略超出 ±50"
+    },
+    "honesty_UNSET_unfilled": {
+      "pass": true,
+      "unset_count": 3,
+      "shrink_ratio": null
+    },
+    "draft_applied": {
+      "pass": true,
+      "deg": 1.5
+    }
+  },
+  "passed": 17,
+  "total": 17,
+  "all_pass": true,
+  "honesty": "概念级网格；工艺常数 UNSET 未填；非经工艺确认的生产模型；低分辨率复跑用于校验而非替换终版网格"
+}

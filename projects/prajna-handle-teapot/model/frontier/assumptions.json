@@ -20,10 +20,10 @@
     ],
     "z": [
       -16.0,
-      200.0
+      220.0
     ],
     "Nxy": 160,
-    "Nz": 192
+    "Nz": 210
   },
   "unit": "concept mm (design assumptions)"
 }

@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## v2.3.0 — SDF 隐式介质端到端反算门
+- 用户「可以」→ 执行 v2.2.0 停相写下的方向；非生图轮（重跑既有介质，不产新图）
+- **端到端反算门** `scripts/sdf_reverse_projection_check.py`：三路交叉
+  A 场→沿轴 min 正交投影场→find_contours 零水平集→三视包围盒 /
+  B 场→Marching Cubes→顶点投影→包围盒 / C 文字层 dna·assumptions·glb extras 数值预期
+  → `runs/sdf_reverse_check.json` **17/17 全过**，零水平集残差 p95=0.0289
+- 校验器自查：`find_contours` 返回 (row=axis0, col=axis1) 且两轴步长不同，首版映射错误使 A 路径差 40，修正后 16/17
+- **R27 两处几何层矛盾**（按 R26 原则修几何层，不改文字迁就）：
+  ① `handle_rise=86` 声明却未使用，几何为半径 50 半圆（拱顶 154）→ 改椭圆拱度量，管心顶 190；
+     椭圆度量放大管半径 z 向 1.72 倍 → Z 域扩至 220、Nz 210
+  ② 藤编环纹 22 圈 / 振幅 0.75 在 dxy≈1.46、dz≈1.13 下欠采样，折叠出 cnt=4 非流形边
+     → 降为 8 圈 / 振幅 0.50，`dna.json` grip_rings 同步 22→8
+- **全量重跑**：V=100,914 / E=302,796 / F=201,864，χ=-18，watertight 0/0；体积 368.2 cm³、
+  质心 [1.94,0.02,63.59]、瓷胎壁厚 4.79、dV/dwall=+57,588；10.6 秒可复跑
+- 产物重出：glb/obj/mtl/stl、analysis.json、五张工程分析图、viewer_compact.json、
+  `頂級技術棧解讀.html`（新增生成器 `scripts/build_frontier_html.py`）、gallery 五页内嵌图
+- 引擎增第九种增长「跨介质反算门」；审计增 SDF 端到端抽检；技能增数值严谨性第 6/7 条
+- 任务板 TASK-047/048 闭环、复盘 R27、backlog H-039/H-040；P1 = 0，置信度 98/100
+- 保留挂起 4 条不变；旧 v2.0.0 Release 资产留历史不动
+
+
 ## v2.2.0 — 第四类器物与可见性反算门
 - 用户「继续推进」→ 执行 v2.1.0 停相写下的下一轮方向；非生图轮（机制与校验类）
 - **第四类 `asymmetric` 入通道**：通道增 `center_offset`（沿高度渐变偏置）、`visibility` 增非对称分支
