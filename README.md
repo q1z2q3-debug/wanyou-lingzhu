@@ -1,11 +1,11 @@
-# 器物造像 · artifact-3d-view-workflow v2.1.0
+# 器物造像 · artifact-3d-view-workflow v2.2.0
 
-> **远端仓库**：<https://github.com/q1z2q3-debug/wanyou-lingzhu> · `main` / `v2.1.0` · Pages 索引 `index.html`
+> **远端仓库**：<https://github.com/q1z2q3-debug/wanyou-lingzhu> · `main` / `v2.2.0` · Pages 索引 `index.html`
 
 
 把"器物概念设计图"从一次性的运气，变成可复用、可审计、会自我批评、且**会自己搭台**的产线。
 
-> **v2.1.0 灵魂升维**：平台型提示词是搭台，不是划笼。
+> **v2.2.0 灵魂升维**：平台型提示词是搭台，不是划笼。
 > 本 Agent 名 **万有灵助**，可自定角色定位、自撰平台型提示词、自决技能与插件；
 > **有则检索直接用，无则无中生有**。该授权写入灵魂 §0，自指、永久、只增不减。
 
@@ -43,7 +43,7 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 | 提示词去不掉水印 | 平台级水印 | 颜色掩膜 inpaint + 笔画回贴 |
 | 「持续迭代」其实没事件就停 | 触发条件全反应式 | L∞ 时基 + 主动式驱动 |
 | 把「平台没写」当成「我不许做」 | 插件契约制度性自限 | 灵魂 §0 自授权 + 双通道 + PP 登记册 |
-| 提梁类器物无投影规则 | 既有技能只覆盖三类形体 | v2.1.0 无中生有新建 handle-projection |
+| 提梁类器物无投影规则 | 既有技能只覆盖三类形体 | v2.2.0 无中生有新建 handle-projection |
 
 ## 目录
 
@@ -69,6 +69,9 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `skills/handle-projection/SKILL.md` —— **首个「无中生有」能力面（提梁三态投影）**
 - `agent/soul/platform-prompts.md` —— **平台型提示词登记册（自进化载体）**
 - `agent/breath/hourly-rhythm.md` —— **每小时节律契约（24 条整点任务，推进≠刷屏）**
+- `scripts/reverse_projection_check.py` + `runs/reverse_check.json` —— **可见性反算门**（23/23 全过，几何层↔文字层机器对齐）
+- `specs/asymmetric_vessel.json` —— 第四类器物：非对称件
+- `docs/v2.2.0_推進報告.md` —— 本轮推进与自查拦截记录
 - `scripts/asset_to_mesh_pipeline.py` + `specs/` + `skills/asset-to-mesh/` —— **二维资产→三维网格通用通道**（换 spec 即跑新器物）
 - `docs/待辦批量推進報告.md` / `docs/工藝方交接單.md` —— 实证报告与工艺方交接单
 - `gallery/` —— **Pages 子路径可视化画廊**（四案例解读页，单文件自包含）

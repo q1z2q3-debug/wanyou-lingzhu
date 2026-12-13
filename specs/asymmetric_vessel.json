@@ -1,0 +1,10 @@
+{
+ "name": "偏置單鋬水瓶（第四類：非對稱件）",
+ "symmetry": "asymmetric",
+ "sections": [[0,52,52],[6,56,56],[24,60,60],[72,58,58],[94,50,50],[106,40,40]],
+ "chamfer": 14.0, "corner_round": 3.0,
+ "edge_steps": 9, "corner_steps": 4, "wall": 4.0, "wall_bottom": 5.0,
+ "center_offset": [[0,0,0],[24,4,2],[72,11,5],[94,16,8],[106,18,9]],
+ "bias_direction": "+X 偏鋬 / +Y 微偏",
+ "single_side_part": "單側鋬僅在 +X 正視可見，-X 側視須消失，不可鏡像複製"
+}

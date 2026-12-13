@@ -1,0 +1,214 @@
+{
+  "version": "v2.2.0",
+  "method": "从三角网格反算正交投影包围盒 → 与 manifest.width_rule 数值对照",
+  "honesty": "概念级网格；非工程图纸；工艺常数 UNSET 不填",
+  "cases": {
+    "washer_rotational": {
+      "spec": "washer_rotational",
+      "symmetry": "rotational",
+      "triangles": 1024,
+      "metrics": {
+        "front_width_x": 120.00000000000001,
+        "front_height_z": 108.0,
+        "side_width_y": 120.00000000000001,
+        "side_height_z": 108.0,
+        "top_width_x": 120.00000000000001,
+        "top_depth_y": 120.00000000000001,
+        "x_min": -60.00000000000001,
+        "x_max": 60.00000000000001,
+        "y_min": -60.00000000000001,
+        "y_max": 60.00000000000001,
+        "centroid_xy": [
+          0.0,
+          0.0
+        ]
+      },
+      "declared_width_rule": "正视宽 = 侧视宽 = 2·max(radius)（回转体等宽）",
+      "declared_handedness": "N/A（回转体无左右手性；须显式标注 N/A，不可留空）",
+      "checks": {
+        "three_view_equal_height": {
+          "pass": true,
+          "front": 108.0,
+          "side": 108.0
+        },
+        "front_top_x_aligned": {
+          "pass": true
+        },
+        "side_top_y_aligned": {
+          "pass": true
+        },
+        "front_eq_side": {
+          "pass": true,
+          "rel_diff": 0.0
+        },
+        "handedness_NA_explicit": {
+          "pass": true
+        }
+      },
+      "all_pass": true,
+      "passed": 5,
+      "total": 5
+    },
+    "prajna_spout_handle": {
+      "spec": "prajna_spout_handle",
+      "symmetry": "spout_handle",
+      "triangles": 3328,
+      "metrics": {
+        "front_width_x": 120.0,
+        "front_height_z": 108.0,
+        "side_width_y": 120.0,
+        "side_height_z": 108.0,
+        "top_width_x": 120.0,
+        "top_depth_y": 120.0,
+        "x_min": -60.0,
+        "x_max": 60.0,
+        "y_min": -60.0,
+        "y_max": 60.0,
+        "centroid_xy": [
+          0.0,
+          0.0
+        ]
+      },
+      "declared_width_rule": "正视：嘴把分居两端共轴；侧视：沿轴前后重合；俯视：二者均可见",
+      "declared_handedness": "必须写明嘴在哪侧（把左嘴右 / 嘴左把右）；共轴 ≠ 重叠",
+      "checks": {
+        "three_view_equal_height": {
+          "pass": true,
+          "front": 108.0,
+          "side": 108.0
+        },
+        "front_top_x_aligned": {
+          "pass": true
+        },
+        "side_top_y_aligned": {
+          "pass": true
+        },
+        "handedness_declared": {
+          "pass": true
+        },
+        "cross_view_three_states": {
+          "pass": true
+        }
+      },
+      "all_pass": true,
+      "passed": 5,
+      "total": 5
+    },
+    "hex_prism": {
+      "spec": "hex_prism",
+      "symmetry": "prism",
+      "triangles": 432,
+      "metrics": {
+        "front_width_x": 118.88888888888891,
+        "front_height_z": 108.0,
+        "side_width_y": 103.92304845413264,
+        "side_height_z": 108.0,
+        "top_width_x": 118.88888888888891,
+        "top_depth_y": 103.92304845413264,
+        "x_min": -59.44444444444446,
+        "x_max": 59.44444444444446,
+        "y_min": -51.96152422706631,
+        "y_max": 51.96152422706632,
+        "centroid_xy": [
+          -5.26327952414889e-16,
+          3.50885301609926e-15
+        ]
+      },
+      "declared_width_rule": "正六棱柱：正视(平面朝前) 2a=120.0，侧视(竖棱朝前) √3·a=103.9，不等宽",
+      "declared_handedness": "按棱面朝向声明；镜像版需显式标废",
+      "checks": {
+        "three_view_equal_height": {
+          "pass": true,
+          "front": 108.0,
+          "side": 108.0
+        },
+        "front_top_x_aligned": {
+          "pass": true
+        },
+        "side_top_y_aligned": {
+          "pass": true
+        },
+        "prism_ratio_2_over_sqrt3": {
+          "pass": true,
+          "actual": 1.144008866727592,
+          "expected": 1.1547005383792517,
+          "front": 118.88888888888891,
+          "side": 103.92304845413264
+        },
+        "unequal_declared": {
+          "pass": true
+        }
+      },
+      "all_pass": true,
+      "passed": 5,
+      "total": 5
+    },
+    "asymmetric_vessel": {
+      "spec": "asymmetric_vessel",
+      "symmetry": "asymmetric",
+      "triangles": 2496,
+      "metrics": {
+        "front_width_x": 125.0,
+        "front_height_z": 106.0,
+        "side_width_y": 121.0,
+        "side_height_z": 106.0,
+        "top_width_x": 125.0,
+        "top_depth_y": 121.0,
+        "x_min": -56.0,
+        "x_max": 69.0,
+        "y_min": -58.0,
+        "y_max": 63.0,
+        "centroid_xy": [
+          8.333333333333334,
+          4.083333333333333
+        ]
+      },
+      "declared_width_rule": "非对称件：无对称轴；正视/侧视/俯视宽度由包围盒实算，禁止假设等宽或镜像复用",
+      "declared_handedness": "必须声明偏置方向（+X/-X、+Y/-Y）；镜像版是另一器物，不可当同一壶型复用",
+      "checks": {
+        "three_view_equal_height": {
+          "pass": true,
+          "front": 106.0,
+          "side": 106.0
+        },
+        "front_top_x_aligned": {
+          "pass": true
+        },
+        "side_top_y_aligned": {
+          "pass": true
+        },
+        "no_mirror_symmetry": {
+          "pass": true,
+          "mean_dist": 7.689519558199695
+        },
+        "centroid_off_axis": {
+          "pass": true,
+          "centroid_xy": [
+            8.333333333333334,
+            4.083333333333333
+          ]
+        },
+        "bias_direction_declared": {
+          "pass": true
+        },
+        "no_mirror_reuse_flag": {
+          "pass": true
+        },
+        "disappearance_declared": {
+          "pass": true
+        }
+      },
+      "mirror": {
+        "mean_nearest_dist": 7.689519558199695,
+        "max_nearest_dist": 33.7721958566185,
+        "symmetric": false
+      },
+      "all_pass": true,
+      "passed": 8,
+      "total": 8
+    }
+  },
+  "all_pass": true,
+  "total_checks": 23,
+  "passed_checks": 23
+}

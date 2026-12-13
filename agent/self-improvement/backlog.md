@@ -10,6 +10,8 @@
 | H-005 | 俯视三要素可修正方向错误 | ✅ 固化 v0.6.1 |
 | H-006 | 图片内嵌可修复 HTML 空白 | ✅ 固化 audit 第 9 项 |
 | H-007 | 元认知层可降低"用户先发现错误"比例 | 🔄 本版本验证中 |
+| H-037 | 通道只覆盖三类对称器物，非对称件无规则 | ✅ v2.2.0 asymmetric + center_offset |
+| H-038 | 文字 width_rule 与几何层无数值对照，可静默矛盾 | ✅ v2.2.0 反算门 23/23、真六棱柱轮廓修正 |
 | H-034 | 换器物需改代码，能力未通道化 | ✅ v2.1.0 asset-to-mesh 通道 + 3 spec |
 | H-035 | 可见性规则只在文字技能里，机器不可读 | ✅ v2.1.0 manifest.width_rule / handedness |
 | H-036 | 待办闭环靠文档勾选，无实证证据 | ✅ v2.1.0 run_backlog_verification.py + JSON |
@@ -28,6 +30,8 @@
 | H-022 | HTML 相对路径事故只有事后处置、无预防规则 | ✅ v0.9.4 内嵌 + external refs 自查 |
 | H-021 | 自决被窄化为「多产」，未包含「复用已审资产、不生图」 | ✅ v0.9.3 PP-005 扩权 + 对照板实证 |
 | H-020 | 产线只有位图介质，缺可编辑矢量通道 | ✅ v0.9.2 vector-drafting + PP-008 |
+| H-037 | 通道只覆盖三类对称器物，非对称件无规则 | ✅ v2.2.0 asymmetric + center_offset |
+| H-038 | 文字 width_rule 与几何层无数值对照，可静默矛盾 | ✅ v2.2.0 反算门 23/23、真六棱柱轮廓修正 |
 | H-034 | 换器物需改代码，能力未通道化 | ✅ v2.1.0 asset-to-mesh 通道 + 3 spec |
 | H-035 | 可见性规则只在文字技能里，机器不可读 | ✅ v2.1.0 manifest.width_rule / handedness |
 | H-036 | 待办闭环靠文档勾选，无实证证据 | ✅ v2.1.0 run_backlog_verification.py + JSON |
@@ -45,6 +49,8 @@
 | H-011 | glTF 导出可行性待验证 | ✅ v0.9.5 已实跑（710KB glb，13 primitives） |
 | H-022 | HTML 相对路径事故只有事后处置、无预防规则 | ✅ v0.9.4 内嵌 + external refs 自查 |
 | H-021 | 俯视外轮廓与正视宽度需由参数自动校验，不靠肉眼 | ✅ 参数化 `body()` + R14 自查拦截 |
+| H-037 | 通道只覆盖三类对称器物，非对称件无规则 | ✅ v2.2.0 asymmetric + center_offset |
+| H-038 | 文字 width_rule 与几何层无数值对照，可静默矛盾 | ✅ v2.2.0 反算门 23/23、真六棱柱轮廓修正 |
 | H-034 | 换器物需改代码，能力未通道化 | ✅ v2.1.0 asset-to-mesh 通道 + 3 spec |
 | H-035 | 可见性规则只在文字技能里，机器不可读 | ✅ v2.1.0 manifest.width_rule / handedness |
 | H-036 | 待办闭环靠文档勾选，无实证证据 | ✅ v2.1.0 run_backlog_verification.py + JSON |

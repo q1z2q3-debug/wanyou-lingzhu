@@ -1,7 +1,7 @@
 {
   "spec": "六棱分格容器（棱柱泛化验证）",
   "parts": 4,
-  "triangles": 576,
+  "triangles": 432,
   "formats": [
     "glb",
     "obj",

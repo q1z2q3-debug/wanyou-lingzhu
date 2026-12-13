@@ -27,19 +27,48 @@ def chamfer_profile(a,b,ch,rc,es,cs):
             s=k/es; pts.append(tuple(np.array(Q)+d2*(t2+(1-t2)*s))); grp.append(("F",i))
     return pts,grp
 
+def hex_profile(a,es,cs,rc):
+    """正六棱柱：顶点在 ±a，x 跨度 2a、y 跨度 √3·a —— 与 visibility.width_rule 严格对齐"""
+    V=[(a*math.cos(math.pi*k/3),a*math.sin(math.pi*k/3)) for k in range(6)]
+    pts=[];grp=[]
+    def bez(A,Q,B,s): return ((1-s)**2*A[0]+2*(1-s)*s*Q[0]+s*s*B[0],
+                              (1-s)**2*A[1]+2*(1-s)*s*Q[1]+s*s*B[1])
+    for i in range(6):
+        P,Q,R=V[i-1],V[i],V[(i+1)%6]
+        d1=np.array(Q)-np.array(P); t1=min(.30,rc/max(np.linalg.norm(d1),1e-9)); Ap=tuple(np.array(Q)-d1*t1)
+        d2=np.array(R)-np.array(Q); t2=min(.30,rc/max(np.linalg.norm(d2),1e-9)); Bp=tuple(np.array(Q)+d2*t2)
+        for k in range(cs+1): pts.append(bez(Ap,Q,Bp,k/cs)); grp.append(("C",i))
+        for k in range(1,es):
+            s=k/es; pts.append(tuple(np.array(Q)+d2*(t2+(1-t2)*s))); grp.append(("F",i))
+    return pts,grp
+
+def center_offset(spec,z):
+    """非对称件：沿高度渐变的中心偏置（平移不改变跨度，但改变质心与镜像对称性）"""
+    CO=spec.get("center_offset",[])
+    if not CO: return 0.0,0.0
+    zs=[c[0] for c in CO]
+    return float(np.interp(z,zs,[c[1] for c in CO])),float(np.interp(z,zs,[c[2] for c in CO]))
+
 def build(spec):
     """spec: {name,sections:[[z,a,b],...],chamfer,corner_round,edge_steps,corner_steps,wall,...}"""
     S=spec["sections"]
     rings=[];inner=[];grp=None
+    is_hex=(spec.get("symmetry")=="prism" and spec.get("sides")==6)
     for z,a,b in S:
-        p,g=chamfer_profile(a,b,spec["chamfer"]*min(a,b)/60,spec["corner_round"]*min(a,b)/60,
-                            spec["edge_steps"],spec["corner_steps"])
-        grp=g; rings.append([(x,y,z) for x,y in p])
+        ox,oy=center_offset(spec,z)
+        if is_hex:
+            p,g=hex_profile(a,spec["edge_steps"],spec["corner_steps"],spec.get("corner_round",2.0))
+        else:
+            p,g=chamfer_profile(a,b,spec["chamfer"]*min(a,b)/60,spec["corner_round"]*min(a,b)/60,
+                                spec["edge_steps"],spec["corner_steps"])
+        grp=g; rings.append([(x+ox,y+oy,z) for x,y in p])
         w=spec.get("wall",4.0)
         ai,bi=a-w,b-w
-        pi,_=chamfer_profile(ai,bi,spec["chamfer"]*min(ai,bi)/60*.85,spec["corner_round"]*min(ai,bi)/60*.9,
-                             spec["edge_steps"],spec["corner_steps"])
-        inner.append([(x,y,z if z>spec.get("wall_bottom",5.0) else spec.get("wall_bottom",5.0)) for x,y in pi])
+        if is_hex: pi,_=hex_profile(ai,spec["edge_steps"],spec["corner_steps"],spec.get("corner_round",2.0)*.9)
+        else:
+            pi,_=chamfer_profile(ai,bi,spec["chamfer"]*min(ai,bi)/60*.85,spec["corner_round"]*min(ai,bi)/60*.9,
+                                 spec["edge_steps"],spec["corner_steps"])
+        inner.append([(x+ox,y+oy,z if z>spec.get("wall_bottom",5.0) else spec.get("wall_bottom",5.0)) for x,y in pi])
     M=len(rings[0]); tris=[];names=[]
     def quad(a,b,c,d): return [(a,b,c),(a,c,d)]
     outer=[];inn=[]
@@ -94,6 +123,15 @@ def visibility(spec):
         out["handedness"]="必须写明嘴在哪侧（把左嘴右 / 嘴左把右）；共轴 ≠ 重叠"
         out["front"]=["嘴与把分居两端"];out["side"]=["方口 + 把孔重合"]
         out["top"]=["嘴口与把孔 180° 对穿"]
+    elif cls=="asymmetric":
+        out["width_rule"]="非对称件：无对称轴；正视/侧视/俯视宽度由包围盒实算，禁止假设等宽或镜像复用"
+        out["handedness"]="必须声明偏置方向（+X/-X、+Y/-Y）；镜像版是另一器物，不可当同一壶型复用"
+        out["front"]=["偏置轮廓","单侧部件只在对应视图出现"]
+        out["side"]=["与正视不等高的侧投影需单独实算","单侧部件可能重合或消失"]
+        out["top"]=["非居中俯视轮廓","偏置质心可见"]
+        out["no_mirror_reuse"]=True
+        out["disappearance"]="单侧部件在其背面视图必须消失，不可镜像复制"
+        out["offset_spec"]=spec.get("center_offset",[])
     if spec.get("cross_view_part"):
         cv=spec["cross_view_part"]
         out["cross_view_part"]={"name":cv.get("name"),
