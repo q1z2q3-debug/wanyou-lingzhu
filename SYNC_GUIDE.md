@@ -40,7 +40,7 @@ git push -u origin main && git push origin v2.0.0
 - Release 打在 `v2.0.0`，附三个成果包
 
 ## Release 与 Pages
-- Release `v2.0.0` 挂 **7 个 asset**：四个案例包（case-01~04）+ 三个成果包，合计 54.1 MB，全部 `uploaded`
+- Release `v2.0.0` 挂 **8 个 asset**：四个案例包（case-01~04）+ 四个成果包，合计 54.4 MB，全部 `uploaded`
 - 四个案例包各自内附 `案例清單.md`；索引见 `docs/案例與Release索引.md`
 - Pages 源为 `main` 根目录，入口 `index.html`；**子路径画廊** `/gallery/`（四案例解读页，见 `docs/畫廊與Pages.md`）
 
