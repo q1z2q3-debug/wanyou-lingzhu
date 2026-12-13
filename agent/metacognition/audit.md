@@ -20,6 +20,13 @@
 
 **任一项未勾 → 不得交付。**
 
+## 判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）
+`runs/rigor_scan.json` 11/11 且 `runs/maturity_999.json` 口径自洽（cap 合计 1000、current = 各维之和）；
+每个抽检章节须绑定 `.py` 或 `.json` 证据；增长形态总表 1..10 连续；
+UNSET 未填、无凭证落盘、HTML 零外链资源；findings 如实列出而非清空。
+四问（可证伪 / 可复跑 / 可辨 / 可教）各须指向至少一条可执行检验（详见 `skills/expert-panel/SKILL.md`）。
+**不过 → 修判据或修机制，不改公式、不放宽、不刷分。**
+
 ## SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）
 进入「SDF / 隐式场 / 前沿介质 / 端到端」语义时：`runs/sdf_reverse_check.json` 存在且 `all_pass: true`；
 A 投影场与 B MC 网格的三视跨度差在离散容差内；零水平集残差 p95 ≤ 1.2·max(dxy,dz)；
@@ -41,6 +48,9 @@ watertight 与 `analysis.json`、`glb extras` 三方一致；文字层常量（h
 - 不过 → 退回上一介质，不得以「顶级」名义交付
 
 ## 壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）
+> 判据自审（v3.0.0 TASK-050）补证据绑定：`projects/prajna-handle-teapot/model/engineering/工程化剖切預覽.png`、
+> `projects/prajna-handle-teapot/engineering/般若自在烧壶_分件工程详图.svg`、
+> `projects/prajna-handle-teapot/model/frontier/analysis.json`（watertight 0/0）。
 进入工程视角时：内外壁与封口闭合 / 开口有洞壁 / 流道与洞口参数对齐 /
 三格式可解析 / **UNSET 项一个都未被填写** / 「非生产模型」声明仍在。
 抽检不过 → 退回概念层，不得以工程名义交付。
@@ -60,6 +70,8 @@ watertight 与 `analysis.json`、`glb extras` 三方一致；文字层常量（h
 抽检：`dna.json` 的 `profile_type` 与 `element-sheet` 的形体描述是否一致、`chamfer` 是否非零。
 
 ## 标签抽检（v0.9.4 · TASK-022，附属于第 5 项）
+> 判据自审（v3.0.0 TASK-050）补证据绑定：`projects/prajna-handle-teapot/vector/般若自在烧壶_三视图_矢量定稿.svg`、
+> `runs/backlog/矢量定稿_中文转曲版.svg`（15 组 text→路径、缺字 0，由 `scripts/run_backlog_verification.py` 产出）。
 三栏标签逐字核对 `docs/label-whitelist.md`：`正視圖 / 側視圖 / 俯視圖`，一律繁体。
 不一致 → 记入扣分项；**未触及结构时不重出终版图**，改提示词与模板即可。
 

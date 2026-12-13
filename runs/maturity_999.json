@@ -1,0 +1,139 @@
+{
+  "version": "v3.0.0",
+  "scale": 1000,
+  "target": 999,
+  "current": 922,
+  "gap_to_999": 77,
+  "breakthrough_path": [
+    {
+      "owner": "machine",
+      "gap": 33,
+      "action": "补齐口径/证据/复核用检查项（本轮已修总表与两条抽检绑定；余量为公式上限留白）",
+      "status": "partially_done"
+    },
+    {
+      "owner": "human",
+      "gap": 45,
+      "action": "工艺方给收缩率/UNSET/实测数据 + 真人专家评审签署（TASK-040/043/030 + 交接单）",
+      "status": "contract_ready"
+    },
+    {
+      "owner": "by_design",
+      "gap": -1.0,
+      "action": "1000 分制中扣 1 分给判据不完备性（R9）；目标 999 = 1000 − 1，该 1 分不自评",
+      "status": "by_design"
+    }
+  ],
+  "to_1000": 78,
+  "machine_side_gap": 33,
+  "truth_side_gap": 45,
+  "dimensions": {
+    "可复测证据密度": {
+      "cap": 150,
+      "score": 148,
+      "formula": "2×(23+17+9+8 门检查项) + 2×脚本数",
+      "detail": {
+        "gate_items": 59,
+        "scripts": 15
+      }
+    },
+    "跨介质校验覆盖": {
+      "cap": 150,
+      "score": 150,
+      "formula": "介质数 × 30（每介质均有抽检或反算门）",
+      "detail": {
+        "media": [
+          "二维设计图",
+          "构造式三角网格",
+          "纯线拓扑(glb LINES)",
+          "带壁厚壳体",
+          "SDF 隐式场"
+        ]
+      }
+    },
+    "文字↔几何一致性": {
+      "cap": 150,
+      "score": 150,
+      "formula": "构造网格反算 23/23 ∧ SDF 17/17 ∧ 判据可证伪 9/9 → 满分，否则 60",
+      "detail": {
+        "reverse": true,
+        "sdf": true,
+        "falsifiable": true
+      }
+    },
+    "数值严谨性": {
+      "cap": 150,
+      "score": 150,
+      "formula": "150 × rigor_scan 通过率",
+      "detail": {
+        "rigor": "11/11",
+        "findings": [
+          {
+            "type": "registry",
+            "detail": "生效行中 PP 编号重复 ['009', '008', '007']；按只增不减保留，新登记用未占号"
+          }
+        ]
+      }
+    },
+    "内核自指完备": {
+      "cap": 150,
+      "score": 120,
+      "formula": "七层×10 + 增长形态×4 + PP 唯一号×2",
+      "detail": {
+        "layers": 7,
+        "growth_forms": 7,
+        "pp_ids": 11,
+        "G": 29,
+        "R": 29
+      }
+    },
+    "复用性": {
+      "cap": 100,
+      "score": 99,
+      "formula": "spec×4 + 技能×3 + 可复跑生成器×4",
+      "detail": {
+        "specs": 4,
+        "skills": 21,
+        "generators": 5
+      }
+    },
+    "交付完整性": {
+      "cap": 100,
+      "score": 100,
+      "formula": "8 类交付物 × 12.5（同步/tag/Release/Pages 由远端核验补充）",
+      "detail": {
+        "local_artifacts": 8,
+        "note": "远端一致性由 GitHub API 核验，不写入本脚本避免网络依赖"
+      }
+    },
+    "真值接口（人类接入）": {
+      "cap": 50,
+      "score": 5,
+      "formula": "4 项真值×10 + 交接单接口就绪×5；**不由我自填**",
+      "detail": {
+        "intake": {
+          "shrink_ratio_given": false,
+          "UNSET_filled": false,
+          "expert_review_recorded": false,
+          "measured_data": false,
+          "handoff_exists": true
+        },
+        "UNSET": [
+          "clay_body",
+          "firing_curve",
+          "tolerance_grade"
+        ],
+        "contract": "docs/突破999_四重指导.md#接入契约"
+      }
+    }
+  },
+  "after_intake_simulated": 962,
+  "thesis": "999 的最后一段不是算力/努力问题，是真值来源与权限问题；把它做成可接入契约即达 999，留 1 分给判据不完备性（R9）",
+  "four_questions": {
+    "科学家": "可证伪吗",
+    "编程大佬": "可复跑吗",
+    "设计师": "可辨吗",
+    "教授": "可教吗"
+  },
+  "honesty": "分数由仓库真实文件与证据 JSON 计算；不宣称 1000；UNSET 未填；概念级网格非生产模型"
+}

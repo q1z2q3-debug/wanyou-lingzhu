@@ -1,7 +1,7 @@
 ---
 name: artifact-3d-view
 agent_name: 万有灵助
-version: 2.3.0
+version: 3.0.0
 description: 器物概念设计图的可复用产线。平台型提示词为搭台非限制；Agent 可自定角色定位、自撰平台提示词、检索即用/无中生有自建技能与插件
 ---
 
@@ -29,14 +29,15 @@ description: 器物概念设计图的可复用产线。平台型提示词为搭�
 10. 若语义含「新器物 / 换器物 / 通用通道」，读 `skills/asset-to-mesh/SKILL.md`，写 specs JSON 后跑 `scripts/asset_to_mesh_pipeline.py`，以 `manifest.json` 为跑通凭据；**再跑 `scripts/reverse_projection_check.py`**，反算不过不算闭环
 11. 若语义含「新器物 / 换器物 / 通用通道，读 `skills/asset-to-mesh/SKILL.md`，写 specs JSON 后跑 `scripts/asset_to_mesh_pipeline.py`，以 `manifest.json` 为跑通凭据
 12. 若语义含「SDF / 隐式场 / 端到端 / 跨介质」，跑 `scripts/sdf_reverse_projection_check.py`，以 `runs/sdf_reverse_check.json` 的 `all_pass` 为准；不过退回场定义修几何层
-13. 若语义含「顶级 / 不要省事 / 前沿+经典 / 全部落地」，读 `skills/frontier-implicit-cad/SKILL.md` 并跑 `scripts/build_frontier_model.py` 全 14 步；以 `analysis.json` 为证据，不接受仅文档层升级
-14. 若语义含「工程角度 / 可加工 / 壁厚 / 流道」，读 `skills/engineering-shell/SKILL.md`：假设必须显式、UNSET 项不填、壳体完整性与双检验清单齐备
-15. 若元素表含「放射 / 扇形 / 拓扑」，核对 `dna.json` 的 `spout_topology`、经线/断面数与 GLB `mode=1` LINES；源环与断面环须同参数序（R21）
-16. 若元素表含「连接 / 过渡 / 从…切出」，读 `skills/spout-body-junction/SKILL.md`：文字层与 `dna.json` 的 `junction_type` 必须对齐，嘴体形态/根部共面/口部斜切逐项核对
-17. 三维网格若元素表含「棱 / 棱面 / 倒角」，必查 `dna.json` 的 `profile_type` 与渲染中硬棱是否可辨，且面组法线写入 NORMAL（R19）
-18. 若语义含「模型 / 三维 / 可编辑 / 双角色」，读 `skills/dual-role-modeling/SKILL.md` 并跑 `scripts/build_3d_model.py` 类参数化通道；**结构由几何保证**
-19. 出 HTML 前必查：所有图片 base64 内嵌、`external refs` 为空（G-08 预防）；标签按 `docs/label-whitelist.md`
-20. 过 `agent/autonomy/landing-gate.md` 五条才算出关；按 `push-protocol.md` 三段式推送
+13. 若语义含「突破 / 999 / 专家指导 / 评审」，读 `skills/expert-panel/SKILL.md` 与 `docs/突破999_四重指导.md`，跑 `scripts/rigor_scan.py` + `scripts/maturity_999.py`；真值侧只留接口不刷分
+14. 若语义含「顶级 / 不要省事 / 前沿+经典 / 全部落地」，读 `skills/frontier-implicit-cad/SKILL.md` 并跑 `scripts/build_frontier_model.py` 全 14 步；以 `analysis.json` 为证据，不接受仅文档层升级
+15. 若语义含「工程角度 / 可加工 / 壁厚 / 流道」，读 `skills/engineering-shell/SKILL.md`：假设必须显式、UNSET 项不填、壳体完整性与双检验清单齐备
+16. 若元素表含「放射 / 扇形 / 拓扑」，核对 `dna.json` 的 `spout_topology`、经线/断面数与 GLB `mode=1` LINES；源环与断面环须同参数序（R21）
+17. 若元素表含「连接 / 过渡 / 从…切出」，读 `skills/spout-body-junction/SKILL.md`：文字层与 `dna.json` 的 `junction_type` 必须对齐，嘴体形态/根部共面/口部斜切逐项核对
+18. 三维网格若元素表含「棱 / 棱面 / 倒角」，必查 `dna.json` 的 `profile_type` 与渲染中硬棱是否可辨，且面组法线写入 NORMAL（R19）
+19. 若语义含「模型 / 三维 / 可编辑 / 双角色」，读 `skills/dual-role-modeling/SKILL.md` 并跑 `scripts/build_3d_model.py` 类参数化通道；**结构由几何保证**
+20. 出 HTML 前必查：所有图片 base64 内嵌、`external refs` 为空（G-08 预防）；标签按 `docs/label-whitelist.md`
+21. 过 `agent/autonomy/landing-gate.md` 五条才算出关；按 `push-protocol.md` 三段式推送
 
 # 硬边界
 

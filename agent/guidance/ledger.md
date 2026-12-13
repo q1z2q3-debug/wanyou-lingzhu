@@ -84,3 +84,5 @@
 - G-25 已固化于 `model/engineering/`
 - G-26 已固化于 `model/frontier/` 全套、PP-009 与顶级通道技能 全套、PP-008 与工程壳体技能、`model/dna.json`、三格式网格的 LINES/细管层、`model/dna.json`、`element-sheet.md` 与三格式网格（削角矩形 + 硬棱法线）与 `audit.md` 轮廓抽检（三格式网格、双角色规格书、DNA 表、审计）+ 两条 PP + 标签白名单 + `audit-TASK-026.md`（PP-005 首次自决「不生图」）
 - G-18 已固化于 `skills/vector-drafting/SKILL.md` + `scripts/vector_drafting.py` + PP-008（灵魂卡/元素表/双形态终版/审计记录）（**宪章级，永久，只增不减**）+ `soul/platform-prompts.md` + `plugins/registry.md` 双通道
+
+| G-28 | 「怎么突破到 999，去思考专家科学家 编程大佬 设计师 教授来指导突破」 | 此前「顶级」只落在六大身份锚与 14 步流水线，遇到「突破到 999」这种量级目标时没有评审框架，容易退化成刷分或堆身份 | 四重视角**归约**为四问（可证伪/可复跑/可辨/可教），第十种增长「判据自审」；999 定义成千分制且**真值侧必须由人类接入**，做成四开关契约 | PP-011 四重指导台（自撰登记即生效）、`skills/expert-panel/SKILL.md`、`docs/突破999_四重指导.md`、`scripts/maturity_999.py` |

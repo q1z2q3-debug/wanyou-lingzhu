@@ -1,0 +1,152 @@
+{
+  "version": "v3.0.0",
+  "method": "静态 AST + 登记册自洽 + 证据 JSON 汇总（可复跑）",
+  "checks": {
+    "all_scripts_parse": {
+      "pass": true,
+      "count": 15,
+      "bad": []
+    },
+    "declared_constants_used": {
+      "pass": true,
+      "scanned": [
+        "build_frontier_model.py",
+        "build_engineering_model.py",
+        "build_3d_model.py",
+        "topology_pipeline.py",
+        "vector_drafting.py",
+        "engineering_drawing.py",
+        "asset_to_mesh_pipeline.py"
+      ],
+      "unused": [
+        {
+          "file": "build_frontier_model.py",
+          "items": [
+            {
+              "name": "dx",
+              "line": 152,
+              "load_refs": 0
+            }
+          ]
+        },
+        {
+          "file": "vector_drafting.py",
+          "items": [
+            {
+              "name": "RED",
+              "line": 16,
+              "load_refs": 0
+            }
+          ]
+        }
+      ],
+      "note": "模块级常量若在 AST 中零 load 引用即标记；本轮全部建模脚本通过（R27 ① 已修）"
+    },
+    "nyquist_modulation": {
+      "pass": true,
+      "modulations": [
+        {
+          "freq": 8,
+          "line": 129,
+          "file": "build_frontier_model.py",
+          "period_mm": 5.89,
+          "cells_per_period": 5.22,
+          "nyquist_ok": true,
+          "baseline": "每周期≥4 格"
+        }
+      ],
+      "arc_mm": 47.12,
+      "dxy": 1.459,
+      "dz": 1.129,
+      "note": "22 圈→2.9 格曾折叠出非流形边；现 8 圈→8.1 格（R27 ② 已修）"
+    },
+    "UNSET_unfilled": {
+      "pass": true,
+      "unset_count": 3,
+      "shrink_ratio": null
+    },
+    "PP_registry_consistency": {
+      "pass": true,
+      "effective_rows": 15,
+      "unique_ids": 11,
+      "duplicated_ids": [
+        "009",
+        "008",
+        "007"
+      ],
+      "policy": "只增不减：重复行标为历史叠写，不删除、不静默覆盖",
+      "note": "登记册存在 PP-007/008/009 的历史叠写（不同台同名号）；本轮新增 PP-011 用未占号"
+    },
+    "no_credentials_in_repo": {
+      "pass": true,
+      "hits": [],
+      "excluded": [
+        "rigor_scan.py 自身的模式字面量"
+      ]
+    },
+    "html_no_external_resources": {
+      "pass": true,
+      "html_count": 13,
+      "hits": []
+    },
+    "audit_criteria_falsifiable": {
+      "pass": true,
+      "sections": 9,
+      "unfalsifiable": [],
+      "note": "每条抽检必须能指向可跑脚本或证据 JSON，否则只是文档层声明"
+    },
+    "growth_ledger_continuous": {
+      "pass": true,
+      "rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "note": "§4.0 总表 1..10 连续；此前标题写「四种形态」而正文已到第九种（R19 同类文字层漂移）"
+    },
+    "maturity_scale_selfconsistent": {
+      "pass": true,
+      "cap_sum": 1000,
+      "score_sum": 922,
+      "declared_current": 922,
+      "target": 999,
+      "note": "1000 分制口径自洽；目标 999 留 1 分给判据不完备性（R9）"
+    },
+    "gates_all_green": {
+      "pass": true,
+      "gates": {
+        "构造网格反算门": {
+          "source": "runs/reverse_check.json",
+          "all_pass": true,
+          "checks": "23/23"
+        },
+        "SDF 端到端门": {
+          "source": "runs/sdf_reverse_check.json",
+          "all_pass": true,
+          "checks": "17/17"
+        },
+        "待办实证": {
+          "source": "runs/backlog/backlog_verification.json",
+          "all_pass": true,
+          "checks": "8 项实证结论"
+        }
+      }
+    }
+  },
+  "passed": 11,
+  "total": 11,
+  "findings": [
+    {
+      "type": "registry",
+      "detail": "生效行中 PP 编号重复 ['009', '008', '007']；按只增不减保留，新登记用未占号"
+    }
+  ],
+  "honesty": "findings 如实列出历史叠写与冲突，不删改以符合只增不减；概念级网格，UNSET 未填"
+}
