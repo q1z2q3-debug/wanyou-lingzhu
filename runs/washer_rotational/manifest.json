@@ -1,0 +1,29 @@
+{
+  "spec": "舍利子空相水洗（回转体泛化验证）",
+  "parts": 4,
+  "triangles": 1024,
+  "formats": [
+    "glb",
+    "obj",
+    "mtl",
+    "stl"
+  ],
+  "visibility": {
+    "symmetry": "rotational",
+    "front": [
+      "外轮廓",
+      "口沿两条水平线"
+    ],
+    "side": [
+      "与正视等宽且同形"
+    ],
+    "top": [
+      "同心外圆",
+      "口沿厚度",
+      "内腔/中心结构"
+    ],
+    "width_rule": "正视宽 = 侧视宽 = 2·max(radius)（回转体等宽）",
+    "handedness": "N/A（回转体无左右手性；须显式标注 N/A，不可留空）"
+  },
+  "honesty": "概念级网格；工艺常数 UNSET 不填；非经工艺确认的生产模型"
+}

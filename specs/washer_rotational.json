@@ -1,0 +1,7 @@
+{
+ "name": "舍利子空相水洗（回转体泛化验证）",
+ "symmetry": "rotational",
+ "sections": [[0,54,54],[3,57,57],[10,60,60],[70,60,60],[88,59,59],[96,56,56],[104,48,48],[108,44,44]],
+ "chamfer": 0.0, "corner_round": 0.01,
+ "edge_steps": 1, "corner_steps": 3, "wall": 4.0, "wall_bottom": 5.0
+}

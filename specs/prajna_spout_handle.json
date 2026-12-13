@@ -1,0 +1,8 @@
+{
+ "name": "般若自在烧壶（嘴把轴 + 跨视部件泛化验证）",
+ "symmetry": "spout_handle",
+ "sections": [[0,54,54],[3,57,57],[10,60,60],[70,60,60],[88,59,59],[96,56,56],[104,48,48],[108,44,44]],
+ "chamfer": 16.0, "corner_round": 3.2,
+ "edge_steps": 9, "corner_steps": 4, "wall": 4.0, "wall_bottom": 5.0,
+ "cross_view_part": {"name":"拱形提梁","front":"拱环（握段在弧顶）","side":"竖杆（沿中轴重合）","top":"横带（过盖面微弧）"}
+}

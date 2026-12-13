@@ -1,0 +1,7 @@
+{
+ "name": "六棱分格容器（棱柱泛化验证）",
+ "symmetry": "prism", "sides": 6, "prism_a": 60.0,
+ "sections": [[0,60,60],[108,60,60]],
+ "chamfer": 16.0, "corner_round": 2.0,
+ "edge_steps": 6, "corner_steps": 3, "wall": 4.0, "wall_bottom": 5.0
+}

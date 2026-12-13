@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## v2.1.0 — 待办批量闭环与通道化
+- 用户「继续完成待办事项」→ **非生图轮**（PP-005 自决不产图）；一个实证脚本 `scripts/run_backlog_verification.py` 跑出全部证据
+- **闭环 10 条**：006/013 回转体投影与手性泛化（正/侧视宽度相对差 **0.0**）；008/014 壶型 DNA **15/15** 机器校验；
+  007/027 可编辑 glTF 最小样例（2 节点 + extras 约束表）；025 fontTools 中文转曲（15 组 text → 15 路径，缺字 0）；
+  015 节律实跑（97/100，静默不推送）；032 通用通道；035 工艺方交接单
+- **通道化（引擎第七种增长）**：`scripts/asset_to_mesh_pipeline.py` + `skills/asset-to-mesh/SKILL.md` + 3 份 `specs/*.json`；
+  三份 spec 实跑 1024 / 3328 / 576 面，输出 glb/obj/mtl/stl + `manifest.json`（`width_rule` / `handedness` 机器可读）
+- 新增 `docs/待辦批量推進報告.md`、`docs/工藝方交接單.md`、`runs/backlog/backlog_verification.json`
+- 数值严谨性修补：零长度边除零、SVG 无 font-size 容错（未交付前拦下）
+- 复盘 R25：待办闭环从「文档勾选」变成「实证证据」，能力从「一次性脚本」变成「通道」
+- **保留挂起 4 条**：TASK-012 待用户点名、TASK-040/043 待工艺方给值、TASK-030 待实测数据
+- 置信度 97/100（无生图轮不虚高）；P1 = 0
+
+
 ## v2.0.0 — 世界顶级技术栈全落地（技术密度跃迁）
 - 用户「不要省事儿，用世界顶级的状态/身份/应用/工具，最先进+最经典，全部细化落地」→ P0 方向性轮
 - **PP-009 顶级技术栈台生效**；新增 `skills/frontier-implicit-cad/SKILL.md`、插件登记、审计「顶级通道抽检」
