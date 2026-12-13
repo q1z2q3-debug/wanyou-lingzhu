@@ -19,7 +19,8 @@ imgs=[(emb(E/n,900),cap) for n,cap in [
  ("02_曲率偽彩.png","離散曲率偽彩 · 曲面質量"),
  ("03_壁厚熱圖.png","射線壁厚熱圖 · 計量檢測"),
  ("04_斑馬線.png","斑馬線 · 曲面連續性"),
- ("05_SDF切片.png","SDF 零水平集切片 · 根部開口與流道貫通")]]
+ ("05_SDF切片.png","SDF 零水平集切片 · 根部開口與流道貫通"),
+ ("06_專家指導_材質分區.png","專家指導 D-03 · 材質分區（瓷胎 / 蓋 / 黑鐵提梁 / 藤編銘牌）")]]
 gallery="".join(f'<figure><img src="{u}" alt="{c}"><figcaption>{c}</figcaption></figure>' for u,c in imgs)
 vm=json.loads((E/"viewer_compact.json").read_text(encoding="utf-8"))
 mesh=json.dumps(vm,separators=(",",":"))
@@ -60,7 +61,7 @@ footer{{text-align:center;color:var(--dim);font-size:11px;margin-top:30px;border
 <div class="sec"><h2>交互線框查看器（拖曳旋轉，純自寫無外鏈）</h2>
 <canvas id="cv"></canvas><div class="hint">拖曳旋轉 · 資料為降採樣線框（{len(vm['f'])} 面）</div></div>
 
-<div class="sec"><h2>五張工程分析圖</h2>{gallery}</div>
+<div class="sec"><h2>六張工程分析圖</h2>{gallery}</div>
 
 <div class="sec"><h2>六大身份錨 × 可執行檢驗</h2>
 <div class="note" style="margin-bottom:8px">身份是<b>方法學錨點</b>，不是真人專家署名、不代表機構背書或工坊接單。

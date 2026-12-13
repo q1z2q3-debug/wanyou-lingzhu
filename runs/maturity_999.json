@@ -2,12 +2,12 @@
   "version": "v3.0.0",
   "scale": 1000,
   "target": 999,
-  "current": 922,
-  "gap_to_999": 77,
+  "current": 933,
+  "gap_to_999": 66,
   "breakthrough_path": [
     {
       "owner": "machine",
-      "gap": 33,
+      "gap": 22,
       "action": "补齐口径/证据/复核用检查项（本轮已修总表与两条抽检绑定；余量为公式上限留白）",
       "status": "partially_done"
     },
@@ -24,17 +24,17 @@
       "status": "by_design"
     }
   ],
-  "to_1000": 78,
-  "machine_side_gap": 33,
+  "to_1000": 67,
+  "machine_side_gap": 22,
   "truth_side_gap": 45,
   "dimensions": {
     "可复测证据密度": {
       "cap": 150,
-      "score": 148,
+      "score": 150,
       "formula": "2×(23+17+9+8 门检查项) + 2×脚本数",
       "detail": {
         "gate_items": 59,
-        "scripts": 15
+        "scripts": 16
       }
     },
     "跨介质校验覆盖": {
@@ -77,23 +77,23 @@
     },
     "内核自指完备": {
       "cap": 150,
-      "score": 120,
+      "score": 128,
       "formula": "七层×10 + 增长形态×4 + PP 唯一号×2",
       "detail": {
         "layers": 7,
-        "growth_forms": 7,
-        "pp_ids": 11,
-        "G": 29,
-        "R": 29
+        "growth_forms": 8,
+        "pp_ids": 13,
+        "G": 30,
+        "R": 30
       }
     },
     "复用性": {
       "cap": 100,
-      "score": 99,
+      "score": 100,
       "formula": "spec×4 + 技能×3 + 可复跑生成器×4",
       "detail": {
         "specs": 4,
-        "skills": 21,
+        "skills": 22,
         "generators": 5
       }
     },
@@ -127,7 +127,7 @@
       }
     }
   },
-  "after_intake_simulated": 962,
+  "after_intake_simulated": 973,
   "thesis": "999 的最后一段不是算力/努力问题，是真值来源与权限问题；把它做成可接入契约即达 999，留 1 分给判据不完备性（R9）",
   "four_questions": {
     "科学家": "可证伪吗",

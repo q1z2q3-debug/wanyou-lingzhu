@@ -1,0 +1,97 @@
+{
+  "version": "v2.0.0",
+  "pipeline": [
+    "SDF隐式场",
+    "平滑布尔并集smin",
+    "差集抽壳",
+    "Marching Cubes等值面",
+    "顶点焊接",
+    "SDF梯度法线",
+    "winding统一",
+    "碎片清理",
+    "连通分量自动分件",
+    "流形/Euler校验",
+    "符号体积分质量属性",
+    "射线壁厚",
+    "离散曲率",
+    "有限差分敏感性"
+  ],
+  "topology": {
+    "V": 100914,
+    "E": 302796,
+    "F": 201864,
+    "euler_chi": -18,
+    "connected_components": 1,
+    "nonmanifold_edges": 0,
+    "boundary_edges": 0,
+    "watertight": true
+  },
+  "mass_properties": {
+    "volume_mm3": 368240.5287068849,
+    "centroid_mm": [
+      1.9430533670007386,
+      0.024696671924946043,
+      63.5875788902639
+    ],
+    "inertia_trace": 1978157899.2466502,
+    "note": "点质量近似惯性张量"
+  },
+  "thickness_raycast": {
+    "samples": 2901,
+    "mean": 5.294242411458631,
+    "p5": 3.392024647165851,
+    "p95": 10.264951552732324,
+    "min": 0.8724260719873548,
+    "max": 15.853137079928452,
+    "nominal_body": 4.0,
+    "nominal_spout": 3.2,
+    "ceramic_only": {
+      "samples": 2143,
+      "mean": 4.7850265664094715,
+      "p5": 3.419176393932398,
+      "p95": 5.619373089551659,
+      "note": "排除实心提梁/挂耳/藤编/铭牌后的瓷胎壁厚；全域热图含后装件故显示更厚"
+    }
+  },
+  "curvature": {
+    "mean": 0.007580057123566052,
+    "std": 0.05561771871422947,
+    "min": -0.25,
+    "max": 0.25
+  },
+  "sensitivity": {
+    "dVolume_dWallBody_lowres": 57587.6953125,
+    "delta": 0.4
+  },
+  "assumptions": {
+    "_status": "DESIGN ASSUMPTIONS — NOT PRODUCTION DATA",
+    "wall_body": 4.0,
+    "wall_spout": 3.2,
+    "wall_bottom": 5.0,
+    "root_fillet_R": 3.0,
+    "root_inner_blend_k": 1.5,
+    "lid_clearance": 0.8,
+    "draft_deg": 1.5,
+    "draft_enabled": true,
+    "shrink_ratio": null,
+    "shrink_enabled": false,
+    "clay_body": "UNSET",
+    "firing_curve": "UNSET",
+    "tolerance_grade": "UNSET",
+    "mc_grid": {
+      "xy": [
+        -96.0,
+        136.0
+      ],
+      "z": [
+        -16.0,
+        220.0
+      ],
+      "Nxy": 160,
+      "Nz": 210
+    },
+    "unit": "concept mm (design assumptions)"
+  },
+  "honesty": "工艺常数为显式设计假设；UNSET 项未填；非经工艺确认的生产模型",
+  "elapsed_sec": 10.6
+}

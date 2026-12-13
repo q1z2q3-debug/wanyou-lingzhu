@@ -4,7 +4,7 @@
   "checks": {
     "all_scripts_parse": {
       "pass": true,
-      "count": 15,
+      "count": 16,
       "bad": []
     },
     "declared_constants_used": {
@@ -24,7 +24,12 @@
           "items": [
             {
               "name": "dx",
-              "line": 152,
+              "line": 158,
+              "load_refs": 0
+            },
+            {
+              "name": "flab",
+              "line": 223,
               "load_refs": 0
             }
           ]
@@ -47,7 +52,7 @@
       "modulations": [
         {
           "freq": 8,
-          "line": 129,
+          "line": 135,
           "file": "build_frontier_model.py",
           "period_mm": 5.89,
           "cells_per_period": 5.22,
@@ -67,8 +72,8 @@
     },
     "PP_registry_consistency": {
       "pass": true,
-      "effective_rows": 15,
-      "unique_ids": 11,
+      "effective_rows": 17,
+      "unique_ids": 13,
       "duplicated_ids": [
         "009",
         "008",
@@ -86,12 +91,12 @@
     },
     "html_no_external_resources": {
       "pass": true,
-      "html_count": 13,
+      "html_count": 14,
       "hits": []
     },
     "audit_criteria_falsifiable": {
       "pass": true,
-      "sections": 9,
+      "sections": 11,
       "unfalsifiable": [],
       "note": "每条抽检必须能指向可跑脚本或证据 JSON，否则只是文档层声明"
     },
@@ -107,15 +112,16 @@
         7,
         8,
         9,
-        10
+        10,
+        11
       ],
-      "note": "§4.0 总表 1..10 连续；此前标题写「四种形态」而正文已到第九种（R19 同类文字层漂移）"
+      "note": "§4.0 总表 1..11 连续（v3.1.0 增第 11 种：指令驱动设计）；此前标题写「四种形态」而正文已到第九种（R19 同类文字层漂移）"
     },
     "maturity_scale_selfconsistent": {
       "pass": true,
       "cap_sum": 1000,
-      "score_sum": 922,
-      "declared_current": 922,
+      "score_sum": 933,
+      "declared_current": 933,
       "target": 999,
       "note": "1000 分制口径自洽；目标 999 留 1 分给判据不完备性（R9）"
     },

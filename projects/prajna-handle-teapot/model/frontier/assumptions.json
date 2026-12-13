@@ -3,6 +3,29 @@
   "wall_body": 4.0,
   "wall_spout": 3.2,
   "wall_bottom": 5.0,
+  "wall_profile": [
+    [
+      0,
+      5.0
+    ],
+    [
+      10,
+      4.6
+    ],
+    [
+      70,
+      4.0
+    ],
+    [
+      96,
+      3.8
+    ],
+    [
+      108,
+      3.6
+    ]
+  ],
+  "wall_gradient_scale": 1.0,
   "root_fillet_R": 3.0,
   "root_inner_blend_k": 1.5,
   "lid_clearance": 0.8,

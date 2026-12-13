@@ -20,6 +20,13 @@
 
 **任一项未勾 → 不得交付。**
 
+## 专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）
+进入「专家指导 / 指令设计 / 新版本设计」语义时：四条指令须各有祈使句、落点、验收；
+`analysis.json.expert_directives.material_primitives == 4` 且 `glb` 实际 primitives 数一致；
+form-lock 九项与手性未变（对照 `dna.json`）；厚度 p5/p95 落在验收线内；
+`runs/expert_directive/` 有前后对照证据；新增产物须过三道门。
+**指令未落地 = 只是文档层，不算设计轮。**
+
 ## 判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）
 `runs/rigor_scan.json` 11/11 且 `runs/maturity_999.json` 口径自洽（cap 合计 1000、current = 各维之和）；
 每个抽检章节须绑定 `.py` 或 `.json` 证据；增长形态总表 1..10 连续；
