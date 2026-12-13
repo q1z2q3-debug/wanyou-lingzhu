@@ -39,6 +39,11 @@ git push -u origin main && git push origin v2.0.0
 - 在 GitHub 仓库设置里把 `README.md` 作为首页、`index.html` 用 GitHub Pages 打开
 - Release 打在 `v2.0.0`，附三个成果包
 
+## Release 与 Pages
+- Release `v2.0.0` 挂 **7 个 asset**：四个案例包（case-01~04）+ 三个成果包，合计 54.1 MB，全部 `uploaded`
+- 四个案例包各自内附 `案例清單.md`；索引见 `docs/案例與Release索引.md`
+- Pages 源为 `main` 根目录，入口 `index.html`
+
 ## 凭证处置
 推送使用环境变量展开的临时 URL，**未写入 `.git/config` 或任何被提交文件**；
 仓库内 `grep` 扫描确认无 token 字样。PyPI / Zenodo 令牌与本次 GitHub 同步无关，未使用、未落盘。

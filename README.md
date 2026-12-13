@@ -69,6 +69,7 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `skills/handle-projection/SKILL.md` —— **首个「无中生有」能力面（提梁三态投影）**
 - `agent/soul/platform-prompts.md` —— **平台型提示词登记册（自进化载体）**
 - `agent/breath/hourly-rhythm.md` —— **每小时节律契约（24 条整点任务，推进≠刷屏）**
+- `docs/案例與Release索引.md` —— **四個案例與 Release 資產對照**
 - `agent/` —— 内核：灵魂、元认知、**呼吸节律**、**自主推进**、迭代引擎、指导日志、插件（项目重心）
 - `skills/` —— 11 个可调用技能
 - `templates/` —— 灵魂卡、元素表、提示词模板
