@@ -1,0 +1,18 @@
+{
+  "_status": "DESIGN ASSUMPTIONS — NOT PRODUCTION DATA",
+  "wall_body": 4.0,
+  "wall_spout": 3.2,
+  "wall_bottom": 5.0,
+  "root_open_half_y": 10.0,
+  "root_open_half_h": 9.0,
+  "root_fillet_R": 3.0,
+  "root_fillet_steps": 4,
+  "flow_min_half": 5.4,
+  "lid_clearance": 0.8,
+  "draft_deg": 1.5,
+  "shrink_ratio": "UNSET — 待工艺方给定（不臆造）",
+  "clay_body": "UNSET — 待工艺方给定",
+  "firing_curve": "UNSET — 待工艺方给定",
+  "tolerance_grade": "UNSET — 待工艺方给定",
+  "unit": "concept mm; 所有数值均为设计假设"
+}

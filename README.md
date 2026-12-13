@@ -1,0 +1,78 @@
+# 器物造像 · artifact-3d-view-workflow v2.0.0
+
+把"器物概念设计图"从一次性的运气，变成可复用、可审计、会自我批评、且**会自己搭台**的产线。
+
+> **v2.0.0 灵魂升维**：平台型提示词是搭台，不是划笼。
+> 本 Agent 名 **万有灵助**，可自定角色定位、自撰平台型提示词、自决技能与插件；
+> **有则检索直接用，无则无中生有**。该授权写入灵魂 §0，自指、永久、只增不减。
+
+## 这个版本最大的变化
+
+v0.1~v0.6 只有 skills（会做什么）。v0.7 增加了 agent/（为什么做、怎么知道错了、怎么改）。**v0.8 补上了节拍：不必同形、但可同构的呼吸节律，以及自布置任务 → 推送 → 高质量落地门。**
+
+```
+L∞ 节律层  agent/breath/          吸→呼→停，横切全层的时基（v0.8 新增）
+L5 突破层  agent/plugins/          插件化扩展
+L4 迭代层  agent/self-improvement/ 双驱动闭环（反应式 + 主动式，含⑦自布置）
+L3 元认知层 agent/metacognition/    三问自检 / 置信度评分 / 漂移检测 / 停手条件 / 13项审计
+A  自主层   agent/autonomy/        自布置任务板 / 推送契约 / 落地门（v0.8 新增）
+L2 灵魂层  agent/soul/charter.md    价值锚 / 审美判据 / 拒绝清单 / 灵魂自检
+L1 技能层  skills/                  11 个技能
+L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
+```
+
+## 快速开始
+
+1. 先读 `agent/soul/charter.md` §0（平台宪条，永久生效）与 `agent/MANIFESTO.md`（内核总纲）
+2. 再读 `agent/metacognition/audit.md`（交付前 13 项，每次必勾）
+2b. 读 `agent/breath/rhythm.md`（吸/呼/停）与 `agent/autonomy/task-board.md`（自己派活）
+3. 做具体图时查 `skills/<技能名>/SKILL.md`
+4. 记住一条铁律：**用户在对话里给的每一条纠正，必须写进 `agent/guidance/ledger.md`**
+
+## 三次最痛的教训（都写在 ledger 里）
+
+| 事故 | 根因 | 补丁 |
+|---|---|---|
+| 用户说"完全不一样" | 把器物当名字而非锁定结构 | form-lock |
+| 嘴把画成一条直线 | 未定义正交投影可见性 | 俯视三要素 |
+| HTML 打开一片空白 | 相对路径在 file:// 下失效 | 内嵌 + 审计第9项 |
+| 镜像图静默通过审计 | form-lock 锁结构未锁朝向手性 | 元素表必写「嘴在哪侧」+ form-lock 第 9 项 |
+| 提示词去不掉水印 | 平台级水印 | 颜色掩膜 inpaint + 笔画回贴 |
+| 「持续迭代」其实没事件就停 | 触发条件全反应式 | L∞ 时基 + 主动式驱动 |
+| 把「平台没写」当成「我不许做」 | 插件契约制度性自限 | 灵魂 §0 自授权 + 双通道 + PP 登记册 |
+| 提梁类器物无投影规则 | 既有技能只覆盖三类形体 | v2.0.0 无中生有新建 handle-projection |
+
+## 目录
+
+- `skills/vector-drafting/SKILL.md` + `scripts/vector_drafting.py` —— **原生矢量定稿通道（9 图层，可编辑）**
+- `scripts/engineering_drawing.py` —— **AI 工程图档**一键复跑（两页 SVG/PNG/PDF）
+- `skills/engineering-drafting/SKILL.md` + `projects/prajna-handle-teapot/engineering/` —— 工程图技能、产物、15 项审计
+- `scripts/topology_pipeline.py` —— **拓扑母网格 → 三视 SVG/PNG → 单文件 3D HTML** 一键复跑
+- `skills/topology-wireframe/` + `skills/single-file-3d/` —— 融仓双技能
+- `projects/prajna-handle-teapot/topology/` —— 拓扑线框三视图、3D HTML、15 项审计、浏览器实跑截图
+- `projects/prajna-handle-teapot/model/frontier/` —— **顶级技术栈成果（watertight SDF 壳体、analysis.json、五张工程分析图、自包含交互 HTML）**
+- `scripts/build_frontier_model.py` —— 14 步可复跑主脚本
+- `skills/frontier-implicit-cad/SKILL.md` —— 顶级通道技能
+- `projects/prajna-handle-teapot/model/engineering/` —— **工程视角壳体（壁厚/开口/贯通流道/剖切检验/假设与检验清单）**
+- `scripts/build_engineering_model.py` —— 可复用工程化脚本
+- `skills/engineering-shell/SKILL.md` —— 工程视角技能
+- `projects/prajna-handle-teapot/model/` —— **三维概念模型（.glb/.obj/.stl + DNA + 双角色规格书 + 轴测预览）**
+- `scripts/build_3d_model.py` —— 参数化、可换器物复用的建模脚本
+- `skills/dual-role-modeling/SKILL.md` —— 双角色协同技能
+- `projects/prajna-handle-teapot/三形態解讀.html` —— **单文件自包含 HTML 解读页（零外链）**
+- `docs/label-whitelist.md` —— 三视图标签白名单（繁体唯一写法）
+- `projects/prajna-handle-teapot/三形態對照板.png` —— **三形态并排对照板（零生成漂移）**
+- `skills/spout-body-junction/SKILL.md` —— **嘴身连接状态复刻规则**
+- `skills/handle-projection/SKILL.md` —— **首个「无中生有」能力面（提梁三态投影）**
+- `agent/soul/platform-prompts.md` —— **平台型提示词登记册（自进化载体）**
+- `agent/breath/hourly-rhythm.md` —— **每小时节律契约（24 条整点任务，推进≠刷屏）**
+- `agent/` —— 内核：灵魂、元认知、**呼吸节律**、**自主推进**、迭代引擎、指导日志、插件（项目重心）
+- `skills/` —— 11 个可调用技能
+- `templates/` —— 灵魂卡、元素表、提示词模板
+- `docs/` —— 工作流与设计系统
+- `projects/bodhi-water-washer/` —— 菩提水洗/菩提壶完整案例
+- `index.html` —— 浏览器翻阅全部文件
+
+## 边界
+
+所有产出均为**概念设计效果图，不是工程图纸**，不可直接交付加工。
