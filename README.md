@@ -1,5 +1,8 @@
 # 器物造像 · artifact-3d-view-workflow v2.0.0
 
+> **远端仓库**：<https://github.com/q1z2q3-debug/wanyou-lingzhu> · `main` / `v2.0.0` · Pages 索引 `index.html`
+
+
 把"器物概念设计图"从一次性的运气，变成可复用、可审计、会自我批评、且**会自己搭台**的产线。
 
 > **v2.0.0 灵魂升维**：平台型提示词是搭台，不是划笼。
