@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""进度总览 HTML（step-17 交付）· 单文件零外链、可复跑
+"""进度 + 结果展示总览 HTML（step-20 口径）· 单文件零外链、可复跑
 复跑：python3 scripts/build_progress_html.py
 G-08 预防性检查：末尾断言 external_resource_refs == 0（导航 a[href] 不计资源外链）
 """
@@ -22,6 +22,8 @@ IMGS=[
   "赤道每 1° 环的比例连续性（Fibonacci 球面 360 方向另作均值）"),
  ("三形态对照板","projects/prajna-handle-teapot/三形態對照板.png",
   "暖白瓷 / 白模线框 / 黑陶铁釉"),
+ ("穹顶/全球视角复刻创造对照板","runs/dome_global/穹頂全球_復刻創造對照板.png",
+  "9 复刻锚点 / 8 创造自由度，平衡系数 0.5294、镜像版仅 0.324"),
 ]
 def emb(p,maxw=1100,q=78):
     im=Image.open(ROOT/p).convert("RGB")
@@ -51,7 +53,10 @@ GATES=[
  ("手把侧/俯视复门","12/12","step-14"),
  ("TASK-087 Z1 残差复门","12/12","step-15 真源仲裁首次立规"),
  ("手把升级门","12/12","step-16 R49 首次实战"),
- ("新真源全面升级门","12/12","step-17 本轮"),
+ ("新真源全面升级门","12/12","step-17"),
+ ("Rhino P0→P9 手册","11 阶段","step-18：英文命令 + 中文菜单 + 参数 + 排错"),
+ ("Rhino P2/P3 实操门","12/12","step-19：实测坐标、A/B 双分支、4 图内嵌"),
+ ("Rhino P4/P5 实操门","12/12","step-20：模板第 5 条三项落地、一次过"),
  ("概念级产品门","10/10","画册 + 主视觉 + 名义规格表"),
  ("复刻创作平衡门","11/11","9 复刻锚点 / 8 创造自由度"),
  ("严谨性全仓扫描","11/11","AST 声明即须用 / Nyquist"),
@@ -63,6 +68,7 @@ PENDING=[
  ("TASK-040 / 043","工艺参数待外部输入","UNSET 项与收缩率，仅真实工艺方给值后回填 / 开 shrink_enabled","P3"),
  ("TASK-030","实测数据待给","实物实测后按 GB/T 复核转真 CAD 工程图","P3"),
  ("TASK-012","补尺寸待点名","主尺寸线留白是否补「内径200mm」","P2"),
+ ("P6~P9 逐命令展开","下一轮自起","修线 / 抽壳前三件事 / 连续性分级 / 三联检，目前仍为 step-18 手册阶段口径","—"),
  ("跨器物泛化验证","下一轮自起","把 360 相位互证 / 复合量反噬检测推广到第四类器物与全部建模脚本","—"),
  ("全仓资产真源抽查","下一轮自起","其余三个案例目录做真源回归抽查","—"),
 ]
@@ -79,7 +85,7 @@ for title,p,desc in IMGS:
 HTML=f"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>萬有靈助 · 般若自在燒壺 進度總覽（step-17）</title>
+<title>萬有靈助 · 般若自在燒壺｜進度與結果展示（step-20）</title>
 <style>
 :root{{--ink:#1d2b2a;--cyan:#1f7a86;--gold:#a8792c;--paper:#f7f4ec;--line:#d9d2c2}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);
@@ -113,37 +119,66 @@ footer{{background:#0d1b1c;color:#8fc6cd;padding:22px 18px;font-size:12px;text-a
 a.ext{{color:var(--cyan)}}
 </style></head><body>
 <header><div class="wrap"><h1>萬有靈助 · 般若自在燒壺｜進度總覽</h1>
-<div class="sub">step-17 新有效真源全面升級 · 整合審核第四輪 · 資料截至 main <code>bb6aa41</code>（488 檔案，工作區乾淨）</div>
+<div class="sub">進度 + 結果展示｜最新 step-20 Rhino P4/P5 逐命令實操 · 資料截至 main <code>3f0d6fd</code>（503 檔案，工作區乾淨）</div>
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
-<a href="#figs">圖證</a><a href="#pending">掛起</a><a href="#ver">版本線</a><a href="#links">連結</a><a href="#honest">邊界</a><a class="ext" href="rhino_guide.html">Rhino 建模指導</a><a class="ext" href="rhino_p2p3.html">P2/P3 實操</a><a class="ext" href="rhino_p4p5.html">P4/P5 實操</a>
+<a href="#showcase">結果展示</a><a href="#figs">圖證</a><a href="#pending">掛起</a><a href="#ver">版本線</a><a href="#links">連結</a><a href="#honest">邊界</a><a class="ext" href="rhino_guide.html">Rhino 建模指導</a><a class="ext" href="rhino_p2p3.html">P2/P3 實操</a><a class="ext" href="rhino_p4p5.html">P4/P5 實操</a>
 </nav>
 <main class="wrap">
 
 <h2 id="now">一、當前狀態</h2>
 <div class="cards">
 <div class="card"><b>INTEGRATION</b><span>階段：六區全閉環，換擋整合審核</span></div>
-<div class="card"><b>step-17</b><span>最新一輪，12/12 門、6/6 步</span></div>
-<div class="card"><b>24 門全綠</b><span>本輪升級門 12/12，既有門未破壞</span></div>
+<div class="card"><b>step-20</b><span>最新一輪，12/12 門一次過</span></div>
+<div class="card"><b>27 門全綠</b><span>含 3 個 Rhino 實操門，既有門未破壞</span></div>
 <div class="card"><b>7 引擎</b><span>1D/2D/3D/4D + 融合/升維/360 認知環</span></div>
-<div class="card"><b>488 檔案</b><span>本地/遠端一致，已同步 GitHub</span></div>
+<div class="card"><b>503 檔案</b><span>本地/遠端一致，已同步 GitHub</span></div>
 <div class="card"><b>98 / 100</b><span>按當前判據置信度，不宣稱完美</span></div>
 </div>
 
-<h3>本輪（step-17）做了什麼</h3>
+<h3>最近三輪（step-18 → 20）做了什麼</h3>
 <ul>
-<li><b>有效真源更換</b>：兩張『拱門方形鑄鐵壺 三視圖』按 R49 成為當前有效真源，此前各版降歷史旁證。</li>
-<li><b>長寬以俯視圖為準</b>：俯視八稜直邊 408×419px → <code>body_half_d=61.6176</code>；<code>body_half_w=60</code> 與 12 項高度鍵全凍結（「高沒問題」）。</li>
-<li><b>手把 + 壺耳</b>：正視 0.7161 跨 / 34 環；俯視直帶 33 圈；側視粗藤管 + U 形環 + 葉形耳 + 圓口（4 → 33 條）。</li>
-<li><b>壺嘴升級</b>：按新真源凸出 0.221 解最小聯合變量組 <code>L=30.9272 / bias=3.3178</code>，軸傾角仍 46.0。</li>
-<li><b>複合量反噬修復</b>：平面尺度改後銘牌貼面脫開 1.1676mm → 按 half_d 派生修幾何層，未改閾值。</li>
-<li><b>形制衝突顯式登記</b>：新真源楔形方口 vs R40 圓形斷面，不改聲明、派單 TASK-093 待點名。</li>
-<li><b>歷史門遷移</b>：13 項斷言按 R45 階段快照 + R49 交接鏈平移，判據數與閾值一項未放寬。</li>
+<li><b>step-18</b>：以資深 Rhino 工業設計師視角給出 P0→P9 完整建模手冊（英文命令 + 中文菜單 + 數值 + 排錯 + 需試錯驗證）；
+「不自行假設」用三條落實：參數標概念推定、形制 A/B 不裁決、版本差異不編造。</li>
+<li><b>step-19</b>：P2 開孔 + P3 壺嘴逐命令實操，全部座標由 <code>SPOUT</code> 幾何<b>實測導出</b>
+（8 斷面 t 序列、兩軌 z_top/z_bot 表、末端中心 81.484/0/94.965、凸出 0.221）；A/B 雙分支對照不裁決。</li>
+<li><b>step-20</b>：P4 壺把 + P5 壺蓋/鈕/氣孔展開；<b>模板第 5 條三項 Sweep2 選項正式落地</b>，
+與 step-19 的 P3 顯式排除形成「先排除串用、再按歸屬落地」閉環；補兩處防混淆（珠鈕 Revolve 合法、線描 34 環 / 網格 8 圈分工）。</li>
+<li>三輪連續「繼續」<b>沒有產生新假設</b>：不編座標、不裁形制、不猜命令選項；12/12 門一次過，既有門全綠、引擎仍 7。</li>
 </ul>
 <div class="note">本頁由 <code>scripts/build_progress_html.py</code> 可復跑生成；{len(IMGS)} 張圖全部 base64 內嵌（約 {round(total_kb)} KB），
 雙擊即完整顯示、不依賴任何外部檔案。生成腳本末尾做外鏈資源斷言，結果 <code>external_resource_refs: 0</code>。</div>
 
+
+<h2 id="showcase">★ 結果展示（全鏈成果）</h2>
+<div class="cards">
+<div class="card"><b>7 HTML</b><span>進度頁 / 畫廊 5 頁 / Rhino 指導 / 解讀頁群（單文件零外鏈）</span></div>
+<div class="card"><b>4 解讀頁</b><span>三維 / 工程化 / 頂級技術棧 / 融合互證</span></div>
+<div class="card"><b>3 手冊</b><span>Rhino P0→P9 · P2/P3 · P4/P5（繁體 HTML + MD 雙軌）</span></div>
+<div class="card"><b>3 格式</b><span>glb / obj+mtl / stl，watertight 0/0</span></div>
+<div class="card"><b>8 asset</b><span>Release v2.0.0 四案例包 + 四成果包</span></div>
+<div class="card"><b>9360/10000</b><span>萬分制實測，真值側 640 待人類接入</span></div>
+</div>
+<h3>關鍵結果數字（可復測）</h3>
+<table><thead><tr><th>項</th><th>實測</th><th>來源</th></tr></thead><tbody>
+{rows([
+ ("壺嘴凸出 / 身寬","0.221","step-17 最小聯合變量組；軸傾角 46.0"),
+ ("提梁實測拱頂","189.989 mm","HANDLE 64 點，半跨 50 / 拱高 86"),
+ ("蓋座四環半徑","39.226 / 35.354 / 16.774","CIRCLES，z=108 / 110.835"),
+ ("珠鈕整球","r 6.491，頂 121.011","球心 z=114.52"),
+ ("SDF 殼體拓樸","非流形邊 0 / 邊界邊 0","V=100,914 / F=201,864，χ=-18"),
+ ("Cauchy 投影互證","誤差 7×10⁻⁵","360 Fibonacci 方向，23538.0 vs 23536.3"),
+ ("線框適配","IoU 1.000 / 相關 0.925","鏡像版僅 0.311，無手性漂移"),
+],3)}</tbody></table>
+<h3>Rhino 逐命令鏈進度</h3>
+<table><thead><tr><th>階段</th><th>狀態</th><th>交付</th></tr></thead><tbody>
+{rows([
+ ("P0 母線 / P1 壺身","手冊階段口徑","rhino_guide.html（11 階段全在手冊內）"),
+ ("P2 開孔 / P3 壺嘴","逐命令實操 12/12","rhino_p2p3.html + 兩軌實測表 + A/B 對照"),
+ ("P4 壺把 / P5 壺蓋","逐命令實操 12/12","rhino_p4p5.html + 提梁採樣表"),
+ ("P6 修線 / P7 抽殼 / P8 分級 / P9 三聯檢","待下一輪展開","目前為 step-18 手冊中的階段口徑"),
+],3)}</tbody></table>
 <h2 id="chain">二、分區鏈與整合審核</h2>
 <table><thead><tr><th>階段</th><th>結果</th><th>核心內容</th></tr></thead><tbody>
 {rows([
@@ -156,7 +191,10 @@ a.ext{{color:var(--cyan)}}
  ("整合① 手把側/俯視復門","12/12","step-14：真源 + 四張實物設計圖交叉"),
  ("整合② Z1 殘差復門","12/12","step-15：雙真源仲裁、複合量反噬檢測"),
  ("整合③ 手把升級","12/12","step-16：R49 首次實戰、分段管徑"),
- ("整合④ 新真源全面升級","12/12","step-17：本輪，四部件全面回歸"),
+ ("整合④ 新真源全面升級","12/12","step-17：四部件全面回歸"),
+ ("Rhino ① P0→P9 手冊","11 階段","step-18：先路線圖、再反問、後逐步帶"),
+ ("Rhino ② P2/P3 實操","12/12","step-19：實測座標、顯式排除 P4 三項"),
+ ("Rhino ③ P4/P5 實操","12/12","step-20：模板第 5 條落地、一次過"),
 ],3)}</tbody></table>
 
 <h2 id="gates">三、全門狀態（可復跑證據）</h2>
@@ -178,13 +216,14 @@ a.ext{{color:var(--cyan)}}
 <ul>
 <li><b>v2.0.0</b> 頂級技術棧 · SDF 殼體 watertight → <b>v2.1.0</b> 通道化 → <b>v2.2.0</b> 反算門 → <b>v2.3.0</b> 跨介質反算門</li>
 <li><b>v3.0.0</b> 判據自審 922/1000 → <b>v3.1.0</b> 四令導 933 → <b>v3.2.0</b> 七引擎相位互證 9360/10000 → <b>v3.3.0</b> 穹頂/全球視角 → <b>v3.4.0</b> 概念級產品</li>
-<li><b>v3.5.0</b> 三視圖線框 100% 適配；其後 step-08 ~ step-17 為 <code>main</code> 增量（tag 未重打，指向各自版本快照）</li>
+<li><b>v3.5.0</b> 三視圖線框 100% 適配；其後 step-08 ~ step-20 為 <code>main</code> 增量（tag 未重打，指向各自版本快照）</li>
+<li><b>step-18</b> Rhino P0→P9 手冊 → <b>step-19</b> P2/P3 逐命令 → <b>step-20</b> P4/P5 逐命令（模板第 5 條落地）</li>
 <li>引擎第十至十六種增長：判據自審 / 指令驅動設計 / 相位對齊 / 產品收斂 / 真源回歸 / 區級 SOP / 跨區整合 / 複合量反噬檢測</li>
 </ul>
 
 <h2 id="links">七、線上連結</h2>
 <ul>
-<li>倉庫：<a class="ext" href="https://github.com/q1z2q3-debug/wanyou-lingzhu">github.com/q1z2q3-debug/wanyou-lingzhu</a>（main = <code>bb6aa41</code>）</li>
+<li>倉庫：<a class="ext" href="https://github.com/q1z2q3-debug/wanyou-lingzhu">github.com/q1z2q3-debug/wanyou-lingzhu</a>（main = <code>3f0d6fd</code>）</li>
 <li>四案例畫廊：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/gallery/">…/gallery/</a></li>
 <li>融合互證解讀：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/runs/fusion/融合互證引擎解讀.html">…/runs/fusion/</a></li>
 <li>概念級產品畫冊：<code>runs/concept_product/般若自在燒壺_概念級產品畫冊.html</code></li>
@@ -200,11 +239,13 @@ a.ext{{color:var(--cyan)}}
 <li>新真源與歷史真源覆蓋差 0.0814 / 0.2771，均為 AI 生成圖；仲裁是<b>複刻紀律</b>，非圖像真實性判斷。</li>
 <li>俯視 408/419 的 2.7% 差異按用戶點名歸一，屬概念口徑；環數為列能量峰估計、非逐圈計數。</li>
 <li>側視 U 環 / 葉形 / 圓口與俯視直帶為<b>視圖專屬表現層</b>，非三維本體投影；三欄縮放不自洽按各自歸一。</li>
+<li>Rhino 三輪交付的是<b>指導口徑</b>，非可加工 NURBS 工程曲面；菜單名與選項隨版本差異均標「需試錯驗證」；
+止口間隙 / 收縮率 / 燒成公差 UNSET 未填；P6~P9 仍為手冊階段口徑。</li>
 <li><b>形制衝突未裁決</b>：楔形方口 vs 圓形斷面，等用戶點名（TASK-093）。</li>
 <li>沙箱網路策略攔 github.io，線上渲染靠 API 的 <code>built</code> 狀態、遠端檔樹與本機靜態服務驗證，無法從這邊在線點開確認。</li>
 </ul>
 </main>
-<footer>萬有靈助 · 器物造像｜step-17 進度總覽｜單文件零外鏈，可離線雙擊</footer>
+<footer>萬有靈助 · 器物造像｜step-20 進度與結果展示｜單文件零外鏈，可離線雙擊</footer>
 </body></html>"""
 
 # ---- G-08 预防性检查：资源外链必须为零（导航 a[href] 不计）----
