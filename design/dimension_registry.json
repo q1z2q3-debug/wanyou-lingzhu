@@ -1,0 +1,127 @@
+{
+  "version": "step-23",
+  "name": "量纲/语义登记与同名异物机检",
+  "kinds": {
+    "projection_px_ratio": "二维投影像素跨度/宽度比（含画法、笔触、斜切口）",
+    "body_half_axis_ratio": "三维本体半轴比（ry_tip/ry_root 等）",
+    "protrude_ratio": "正视凸出/身宽（无量纲，归一到 B）",
+    "angle_deg": "角度，单位 °",
+    "length_mm": "三维长度，概念 mm",
+    "dimensionless": "纯无量纲系数（比例/覆盖率/t 参数）",
+    "count": "计数（环数、经线数、断面数、px 整数）"
+  },
+  "declarations": [
+    {
+      "id": "T1",
+      "value": 0.221,
+      "symbol": "0.221",
+      "kind": "projection_px_ratio",
+      "source": "runs/vector_sop/z1_aspects_measurement.json",
+      "field": "aspects.A3_整體拓樸走向.converge_ratio",
+      "measure": "95→21 px 俯视墨线跨度",
+      "role": "真源"
+    },
+    {
+      "id": "T2",
+      "value": 0.221,
+      "symbol": "0.221",
+      "kind": "protrude_ratio",
+      "source": "runs/integration/step17_new_truth_measurement.json",
+      "field": "aspects.T5_精修升級輸入.spout_protrude_over_body",
+      "measure": "103/466 px 正视凸出",
+      "role": "真源（数值巧合）"
+    },
+    {
+      "id": "T3",
+      "value": 0.221,
+      "symbol": "0.221",
+      "kind": "projection_px_ratio",
+      "source": "runs/vector_sop/z1_3d_cognition_measurement.json",
+      "field": "aspects.C3_三視同源投影.top_view_converge_ratio",
+      "measure": "直接抄 T1",
+      "role": "抄写（曾被误当圆断面收敛目标）"
+    },
+    {
+      "id": "T4",
+      "value": 0.6000150003750093,
+      "symbol": "0.600",
+      "kind": "body_half_axis_ratio",
+      "source": "projects/prajna-handle-teapot/model/dna.json",
+      "field": "spout_tip_half_y / spout_root_half_y",
+      "measure": "8.0/13.333",
+      "role": "本体读数（A 分支）"
+    },
+    {
+      "id": "T5",
+      "value": 0.221,
+      "symbol": "0.221",
+      "kind": "body_half_axis_ratio",
+      "source": "design/perfect_design.json",
+      "field": "forms.B.top_view_converge",
+      "measure": "ry1=0.221·ry0=2.9466",
+      "role": "B 楔形分支设计值（已标注量纲）"
+    },
+    {
+      "id": "T6",
+      "value": 46,
+      "symbol": "46",
+      "kind": "angle_deg",
+      "source": "projects/prajna-handle-teapot/model/dna.json",
+      "field": "spout_elev_deg",
+      "measure": "嘴轴倾角",
+      "role": "安装参数"
+    },
+    {
+      "id": "T7",
+      "value": 30.9272,
+      "symbol": "30.9272",
+      "kind": "length_mm",
+      "source": "projects/prajna-handle-teapot/model/dna.json",
+      "field": "spout_len",
+      "measure": "嘴轴长",
+      "role": "安装参数"
+    },
+    {
+      "id": "T8",
+      "value": 13.333,
+      "symbol": "13.333",
+      "kind": "length_mm",
+      "source": "projects/prajna-handle-teapot/model/dna.json",
+      "field": "spout_root_half_y",
+      "measure": "根部椭圆 Y 半轴",
+      "role": "本体读数"
+    }
+  ],
+  "checks": {
+    "collision": [
+      {
+        "value": 0.221,
+        "kinds": [
+          "body_half_axis_ratio",
+          "projection_px_ratio",
+          "protrude_ratio"
+        ],
+        "is_collision": true
+      }
+    ],
+    "alias": {
+      "projection_px_ratio": [
+        "T1",
+        "T3"
+      ],
+      "body_half_axis_ratio": [
+        "T4",
+        "T5"
+      ],
+      "length_mm": [
+        "T7",
+        "T8"
+      ]
+    },
+    "scan_files_with_0221": 41,
+    "untagged_files": []
+  },
+  "finding": "0.221 至少承载 3 种量纲（投影像素比 / 凸出比 / 本体半轴比），T3 抄写链把它带进 C3 后被当成圆断面收敛目标 → R55 假冲突的机检形态",
+  "rule": "任何数值声明必须带 kind + source + measure 三元组；同名异物为 collision，必须逐条标注，禁止静默混用或取平均；异名同量 alias 须登记抄写链",
+  "honesty": "本登记覆盖已识别的关键声明，非穷尽全库字面；UNSET 未填；机检只防『同名异物』类盲区，不替代外部真值验证"
+}

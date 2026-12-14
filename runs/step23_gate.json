@@ -1,0 +1,78 @@
+{
+  "version": "step-23",
+  "name": "差项迭代门",
+  "checks": {
+    "I-1 量綱登錄含 collision 機檢": {
+      "pass": true,
+      "kinds": 7
+    },
+    "I-2 三來源可追": {
+      "pass": true,
+      "sources": 3
+    },
+    "I-3 全庫掃描未標註歸零": {
+      "pass": true,
+      "files": 41,
+      "untagged": 0
+    },
+    "I-4 抄寫鏈 alias 已登記": {
+      "pass": true,
+      "alias": "T1/T3"
+    },
+    "I-5 量綱規則寫死": {
+      "pass": true,
+      "note": "機檢只防同名異物，不替代外部真值"
+    },
+    "I-6 歷史文檔僅補標籤不改數": {
+      "pass": true,
+      "note": "R45 不改写历史数值，仅补量纲"
+    },
+    "I-7 B 網格 watertight": {
+      "pass": true,
+      "V": 32,
+      "E": 90,
+      "F": 60
+    },
+    "I-8 三格式齊全": {
+      "pass": true,
+      "formats": [
+        "B_wedge_spout.obj",
+        "B_wedge_spout.stl",
+        "B_wedge_spout.glb"
+      ]
+    },
+    "I-9 獨立路徑不調生成函數": {
+      "pass": true,
+      "path": "独立路径：curve_points_B.csv → 网格顶点 → 数值反算；未调",
+      "note": "判据收紧：排除 docstring 说明文字，只查主体代码无几何生成函数调用；只读导出 CSV"
+    },
+    "I-10 獨立複算逐位吻合": {
+      "pass": true,
+      "top": 31.843,
+      "bot": 60.38,
+      "conv": 0.221
+    },
+    "I-11 凸出口徑未冒充": {
+      "pass": true,
+      "note": "protrude_approx 0.2285 仅形状量级参照"
+    },
+    "I-12 真出圖 + 部件投影標註": {
+      "pass": true,
+      "windows": 7
+    },
+    "I-13 假衝突仍撤銷 · UNSET 未填": {
+      "pass": true,
+      "note": "优秀项保持，不回滚"
+    },
+    "I-14 既有門全綠 · 引擎仍 7": {
+      "pass": true,
+      "phase": "INTEGRATION",
+      "engine_count": 7
+    }
+  },
+  "passed": 14,
+  "total": 14,
+  "all_pass": true,
+  "engine_count": 7,
+  "honesty": "本轮补自审盲区（量纲机检）、B 点列→封闭网格、独立复算；仍无 NURBS/SDF 重跑/实测/真人评审，UNSET 未填；独立路径弱化同源自证但不等于外部验证；A/B 不裁决"
+}

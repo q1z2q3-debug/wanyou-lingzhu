@@ -1,0 +1,37 @@
+{
+  "version": "step-23",
+  "name": "B 楔形分支封闭网格 + 独立复算",
+  "source": "design/curve_points_B.csv",
+  "topology": {
+    "V": 32,
+    "E": 90,
+    "F": 60,
+    "chi": 2,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "watertight": true,
+    "note": "沿导出点列构造，未做抽壳/壁厚/工程公差；概念级封闭网格，非工程壳体"
+  },
+  "independent_recompute": {
+    "top_edge_deg": 31.843,
+    "bottom_edge_deg": 60.38,
+    "axis_deg": 46.111,
+    "top_view_span_ratio": 0.221,
+    "span_root": 26.666,
+    "span_tip": 5.8932,
+    "protrude_approx": 0.2285,
+    "compare": {
+      "top": 31.84,
+      "bot": 60.38,
+      "conv": 0.221
+    },
+    "path": "独立路径：curve_points_B.csv → 网格顶点 → 数值反算；未调用 design_step22/prajna_3d_views 几何函数",
+    "honesty": "凸出 approx 为「口部 x - 根部 x」口径，与 step-17 正视凸出/身宽不同量纲，仅作形状量级参照，不冒充 0.221"
+  },
+  "formats": [
+    "B_wedge_spout.obj",
+    "B_wedge_spout.stl",
+    "B_wedge_spout.glb"
+  ],
+  "honesty": "概念级封闭网格（genus 0），未抽壳/未加壁厚/未跑 SDF；UNSET 未填；独立路径弱化同源自证，但仍非外部真值验证（无实测/无真人评审）"
+}
