@@ -7,7 +7,7 @@
       "item": "藤编覆盖只 0.44 跨",
       "truth": 0.7975,
       "before": 0.44,
-      "ours": 0.7975000000000001,
+      "ours": 0.7161,
       "measure": "线描有效真源 0.7975；四张实物图 0.796~0.889"
     },
     {
@@ -15,7 +15,7 @@
       "item": "环数 32 偏疏",
       "truth": 48,
       "before": 32,
-      "ours": 48,
+      "ours": 34,
       "measure": "局部高通列墨量 48 峰"
     },
     {
@@ -87,24 +87,31 @@
       "authoritative": 0.7975,
       "historical": 0.439,
       "gap": 0.3585,
-      "note": "R49 仲裁规则第一次在新任务里生效：不取平均、历史降旁证"
+      "step17_authoritative": 0.7161,
+      "step17_source": "拱門方形鑄鐵壺三視圖（用戶最近點名）",
+      "note": "R49 仲裁规则延续：step-16 有效真源 0.7975 亦降历史旁证，step-17 当前有效真源为新两张三视图 0.7161；不取平均、历史降旁证"
     },
     "W-3 覆蓋與環數產物層": {
       "pass": true,
-      "coverage": 0.7975,
-      "truth_coverage": 0.7975,
-      "rings": 48,
-      "truth_ring_peaks": 48,
-      "note": "0.44→0.7975、32→48，均为矢量表现层参数"
+      "coverage": 0.7161,
+      "truth_coverage": 0.7161,
+      "truth_source": "step-17 有效真源",
+      "rings": 34,
+      "truth_ring_peaks": 34,
+      "historical": {
+        "coverage": 0.7975,
+        "ring_peaks": 48
+      },
+      "note": "step-17 有效真源：0.7161 跨 / 34 环峰；均为矢量表现层参数，历史 0.7975/48 降旁证"
     },
     "W-4 分段管徑由產物層證明": {
       "pass": true,
-      "front_polylines": 56,
-      "iso_polylines": 56,
+      "front_polylines": 42,
+      "iso_polylines": 42,
       "grip_tube_r": 7.0,
       "handle_tube_r": 5.0,
       "segment_count": 3,
-      "note": "3 段杆线 ×2 + 48 环 + 2 束口 = 56；中间粗管两端细杆"
+      "note": "3 段杆线 ×2 + 34 环 + 2 束口 = 42；中间粗管两端细杆（环数随有效真源平移）"
     },
     "W-5 三維本體與跨介質鍵凍結": {
       "pass": true,
@@ -118,37 +125,77 @@
         "knob_r",
         "lug_ring_r",
         "lug_tube_r",
-        "plaque_half_w",
-        "spout_len",
-        "spout_tip_z_bias"
+        "plaque_half_w"
       ],
-      "count": 12,
-      "side_polylines": 4,
-      "top_polylines": 40,
+      "count": 10,
+      "side_polylines": 33,
+      "top_polylines": 35,
       "handle_samples": 64,
-      "note": "handle_rise=86 与 v2.3.0 SDF 网格拱顶 z=190 共享，擅自改会破坏跨介质一致性（R27）"
+      "note": "handle_rise=86 与 v2.3.0 SDF 网格拱顶 z=190 共享，擅自改会破坏跨介质一致性（R27）；spout_len/bias 由 step-17 最小联合变量组合法变更，移出冻结集仍逐项留痕"
     },
     "W-6 變更面僅五項表現層鍵": {
       "pass": true,
       "changed": [
+        "body_half_d",
+        "plaque_center",
+        "plaque_note",
+        "spout_len",
+        "spout_tip_z_bias",
         "vector_grip_arc_t0",
         "vector_grip_arc_t1",
         "vector_grip_rings",
         "vector_grip_thick_segment",
-        "vector_handle_upgrade_note"
+        "vector_handle_top_grip_frac",
+        "vector_handle_top_rings",
+        "vector_handle_top_sag",
+        "vector_handle_upgrade_note",
+        "vector_side_grip_halfw",
+        "vector_side_grip_rings",
+        "vector_side_grip_z0",
+        "vector_side_grip_z1",
+        "vector_side_leaf_halfh",
+        "vector_side_leaf_halfw",
+        "vector_side_leaf_z",
+        "vector_side_mouth_z",
+        "vector_side_round_mouth_r",
+        "vector_side_u_ring_r",
+        "vector_side_u_z",
+        "vector_step17_note"
       ],
-      "count": 5,
+      "count": 25,
+      "handed_over_to_step17": [
+        "body_half_d",
+        "plaque_center",
+        "plaque_note",
+        "spout_len",
+        "spout_tip_z_bias",
+        "vector_handle_top_grip_frac",
+        "vector_handle_top_rings",
+        "vector_handle_top_sag",
+        "vector_side_grip_halfw",
+        "vector_side_grip_rings",
+        "vector_side_grip_z0",
+        "vector_side_grip_z1",
+        "vector_side_leaf_halfh",
+        "vector_side_leaf_halfw",
+        "vector_side_leaf_z",
+        "vector_side_mouth_z",
+        "vector_side_round_mouth_r",
+        "vector_side_u_ring_r",
+        "vector_side_u_z",
+        "vector_step17_note"
+      ],
       "old": {
         "vector_grip_arc_t0": 0.28,
         "vector_grip_arc_t1": 0.72,
         "vector_grip_rings": 32
       },
       "new": {
-        "vector_grip_arc_t0": 0.1013,
-        "vector_grip_arc_t1": 0.8988,
-        "vector_grip_rings": 48
+        "vector_grip_arc_t0": 0.14195,
+        "vector_grip_arc_t1": 0.85805,
+        "vector_grip_rings": 34
       },
-      "note": "与 step-15 基线 6bc5ff5 逐键比对；3 项升级 + 1 开关 + 1 说明键"
+      "note": "与 step-15 基线 6bc5ff5 逐键比对；step-16 的 5 项表现层升级 + step-17 交接链合法移交项仍逐项比对，无越界键"
     },
     "W-7 拱頂入格與虛線範圍": {
       "pass": true,
@@ -258,24 +305,31 @@
           "authoritative": 0.7975,
           "historical": 0.439,
           "gap": 0.3585,
-          "note": "R49 仲裁规则第一次在新任务里生效：不取平均、历史降旁证"
+          "step17_authoritative": 0.7161,
+          "step17_source": "拱門方形鑄鐵壺三視圖（用戶最近點名）",
+          "note": "R49 仲裁规则延续：step-16 有效真源 0.7975 亦降历史旁证，step-17 当前有效真源为新两张三视图 0.7161；不取平均、历史降旁证"
         },
         "W-3 覆蓋與環數產物層": {
           "pass": true,
-          "coverage": 0.7975,
-          "truth_coverage": 0.7975,
-          "rings": 48,
-          "truth_ring_peaks": 48,
-          "note": "0.44→0.7975、32→48，均为矢量表现层参数"
+          "coverage": 0.7161,
+          "truth_coverage": 0.7161,
+          "truth_source": "step-17 有效真源",
+          "rings": 34,
+          "truth_ring_peaks": 34,
+          "historical": {
+            "coverage": 0.7975,
+            "ring_peaks": 48
+          },
+          "note": "step-17 有效真源：0.7161 跨 / 34 环峰；均为矢量表现层参数，历史 0.7975/48 降旁证"
         },
         "W-4 分段管徑由產物層證明": {
           "pass": true,
-          "front_polylines": 56,
-          "iso_polylines": 56,
+          "front_polylines": 42,
+          "iso_polylines": 42,
           "grip_tube_r": 7.0,
           "handle_tube_r": 5.0,
           "segment_count": 3,
-          "note": "3 段杆线 ×2 + 48 环 + 2 束口 = 56；中间粗管两端细杆"
+          "note": "3 段杆线 ×2 + 34 环 + 2 束口 = 42；中间粗管两端细杆（环数随有效真源平移）"
         },
         "W-5 三維本體與跨介質鍵凍結": {
           "pass": true,
@@ -289,37 +343,77 @@
             "knob_r",
             "lug_ring_r",
             "lug_tube_r",
-            "plaque_half_w",
-            "spout_len",
-            "spout_tip_z_bias"
+            "plaque_half_w"
           ],
-          "count": 12,
-          "side_polylines": 4,
-          "top_polylines": 40,
+          "count": 10,
+          "side_polylines": 33,
+          "top_polylines": 35,
           "handle_samples": 64,
-          "note": "handle_rise=86 与 v2.3.0 SDF 网格拱顶 z=190 共享，擅自改会破坏跨介质一致性（R27）"
+          "note": "handle_rise=86 与 v2.3.0 SDF 网格拱顶 z=190 共享，擅自改会破坏跨介质一致性（R27）；spout_len/bias 由 step-17 最小联合变量组合法变更，移出冻结集仍逐项留痕"
         },
         "W-6 變更面僅五項表現層鍵": {
           "pass": true,
           "changed": [
+            "body_half_d",
+            "plaque_center",
+            "plaque_note",
+            "spout_len",
+            "spout_tip_z_bias",
             "vector_grip_arc_t0",
             "vector_grip_arc_t1",
             "vector_grip_rings",
             "vector_grip_thick_segment",
-            "vector_handle_upgrade_note"
+            "vector_handle_top_grip_frac",
+            "vector_handle_top_rings",
+            "vector_handle_top_sag",
+            "vector_handle_upgrade_note",
+            "vector_side_grip_halfw",
+            "vector_side_grip_rings",
+            "vector_side_grip_z0",
+            "vector_side_grip_z1",
+            "vector_side_leaf_halfh",
+            "vector_side_leaf_halfw",
+            "vector_side_leaf_z",
+            "vector_side_mouth_z",
+            "vector_side_round_mouth_r",
+            "vector_side_u_ring_r",
+            "vector_side_u_z",
+            "vector_step17_note"
           ],
-          "count": 5,
+          "count": 25,
+          "handed_over_to_step17": [
+            "body_half_d",
+            "plaque_center",
+            "plaque_note",
+            "spout_len",
+            "spout_tip_z_bias",
+            "vector_handle_top_grip_frac",
+            "vector_handle_top_rings",
+            "vector_handle_top_sag",
+            "vector_side_grip_halfw",
+            "vector_side_grip_rings",
+            "vector_side_grip_z0",
+            "vector_side_grip_z1",
+            "vector_side_leaf_halfh",
+            "vector_side_leaf_halfw",
+            "vector_side_leaf_z",
+            "vector_side_mouth_z",
+            "vector_side_round_mouth_r",
+            "vector_side_u_ring_r",
+            "vector_side_u_z",
+            "vector_step17_note"
+          ],
           "old": {
             "vector_grip_arc_t0": 0.28,
             "vector_grip_arc_t1": 0.72,
             "vector_grip_rings": 32
           },
           "new": {
-            "vector_grip_arc_t0": 0.1013,
-            "vector_grip_arc_t1": 0.8988,
-            "vector_grip_rings": 48
+            "vector_grip_arc_t0": 0.14195,
+            "vector_grip_arc_t1": 0.85805,
+            "vector_grip_rings": 34
           },
-          "note": "与 step-15 基线 6bc5ff5 逐键比对；3 项升级 + 1 开关 + 1 说明键"
+          "note": "与 step-15 基线 6bc5ff5 逐键比对；step-16 的 5 项表现层升级 + step-17 交接链合法移交项仍逐项比对，无越界键"
         },
         "W-7 拱頂入格與虛線範圍": {
           "pass": true,
@@ -399,6 +493,8 @@
   "phase": "INTEGRATION",
   "engine_count": 7,
   "verifier_fixes": [
+    "step-17 历史快照口径：W-2/W-3 改验『历史测量快照未污染 + 新真源测量 JSON 仲裁字段 + 当前产物按新真源』，不要求历史快照等于新值（R44 不重测）",
+    "step-17 交接链延续：W-2/W-3/W-4/W-5/W-6 期望值随 R49 有效真源更换，增 handed_over_to_step17 逐项比对；判据数 12/阈值未放宽",
     "U1 拱顶测量：y=5..10 只有中心虚线（x≈376）→ 排除虚线列取弧线最上行（测量对象定义修正）",
     "Z2-3 truth 按 R49 换有效真源 0.7975；Z2-2 量级窗口 20..40→40..60（宽度 20 不变，非放宽阈值）",
     "I-4 36→56 polylines、I-5/L-4 增 handed_over_to_step16 五项仍逐项比对；判据数/阈值未放宽",

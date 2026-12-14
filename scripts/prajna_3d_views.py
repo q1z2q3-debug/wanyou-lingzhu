@@ -271,23 +271,50 @@ def ring_yz(y0,z0,r,n=32):
     th=np.linspace(0,2*math.pi,n+1)
     return np.column_stack([np.full(n+1,0.),y0+r*np.cos(th),z0+r*np.sin(th)])
 def handle_side_overlay(C,scale,off,flip=FLIP):
-    """step-14 S3 · H1 侧视（真源 + 四张实物图一致）：
-    一根豎直圓桿（雙線為管徑）+ 桿上一個圓盤束口 + 桿腳圓形座；
-    **無**掛耳圓環、**無**藤編疊環、**無**葉形掛耳。
-    偽三維點仍走 proj（YZ 投影面），不改 HANDLE 本體。
+    """step-17 S3 · 侧视（新有效真源：拱門方形鑄鐵壺三視圖 + 标注版耳厚）：
+    豎桿雙線 + **頂部粗藤管密環** + 中段 **U 形環（提梁穿孔）**
+    + 下方 **葉形耳** + 葉頂 **圓口**；杆脚圆盘束口保留。
+    全部为视图专属表现层（YZ 伪三维点走 proj），**不改 HANDLE 三维本体**；
+    侧视挂耳由本函数承载，lug_lines(side) 仍返回空以免重复绘制。
     """
     rh=D["vector_side_rod_halfw"];rc=D["vector_side_collar_r"];rs=D["vector_side_seat_r"]
     z0=D["lid_top_z"];zc=z0+D["vector_side_collar_above_lid"]
     zs=z0-D["vector_side_seat_below_lid"];zt=zc+D["vector_side_rod_above_collar"]
+    gw=D["vector_side_grip_halfw"];NR=D["vector_side_grip_rings"]
+    UR=D["vector_side_u_ring_r"];LW=D["vector_side_leaf_halfw"];LH=D["vector_side_leaf_halfh"]
+    MR=D["vector_side_round_mouth_r"]
+    GZ0=z0+D["vector_side_grip_z0"];GZ1=z0+D["vector_side_grip_z1"]
+    UZ=z0+D["vector_side_u_z"];LZ=z0+D["vector_side_leaf_z"];MZ=z0+D["vector_side_mouth_z"]
     b=[]
+    # 竖杆双线（下半细杆）
     for sgn in (-1,1):
         b.append(poly(proj(np.array([[0.,sgn*rh,zs],[0.,sgn*rh,zt]]),C,scale,off,flip),INK,1.5))
+    # 顶部粗藤管：双线外廓 + 密环截面线
+    gz0,gz1=GZ0,GZ1
+    for sgn in (-1,1):
+        b.append(poly(proj(np.array([[0.,sgn*gw,gz0],[0.,sgn*gw,gz1]]),C,scale,off,flip),INK,1.3))
+    for i in range(NR):
+        z=gz0+(gz1-gz0)*i/(NR-1)
+        b.append(poly(proj(np.array([[0.,-gw,z],[0.,gw,z]]),C,scale,off,flip),GOLD,0.5))
+    # 杆上圆盘束口 + 杆脚圆座
     b.append(poly(proj(ring_yz(0,zc,rc),C,scale,off,flip),INK,1.2))
     b.append(poly(proj(ring_yz(0,zs,rs),C,scale,off,flip),INK,1.2))
+    # U 形环（提梁穿挂耳）：两侧竖边 + 顶部半圆，位于盖面之上
+    uz=UZ
+    th=np.linspace(0,math.pi,20)
+    b.append(poly(proj(np.column_stack([np.zeros(20),UR*np.cos(th),uz+UR*np.sin(th)*0.55]),C,scale,off,flip),INK,1.2))
+    for sgn in (-1,1):
+        b.append(poly(proj(np.array([[0.,sgn*UR,uz],[0.,sgn*UR,uz-UR*1.5]]),C,scale,off,flip),INK,1.2))
+    # 叶形耳（下方水滴/椭圆叶）+ 顶部圆口
+    lz=LZ
+    th2=np.linspace(0,2*math.pi,40)
+    b.append(poly(proj(np.column_stack([np.zeros(40),LW*np.cos(th2),lz+LH*np.sin(th2)]),C,scale,off,flip),INK,1.1))
+    b.append(poly(proj(np.column_stack([np.zeros(25),MR*np.cos(np.linspace(0,2*math.pi,25)),
+        MZ+MR*np.sin(np.linspace(0,2*math.pi,25))]),C,scale,off,flip),CYAN,0.9))
     return b
 def handle_top_overlay(C,scale,off,flip=FLIP):
-    """step-14 S3 · H2 俯视（真源 + 四张实物图一致）：
-    **弧形**藤編帶（中點上凸）+ 38 圈密集環紋覆蓋中段 0.57 跨 + 兩端渦卷掛耳。
+    """step-14 S3 · H2 俯视（step-17 按新有效真源升级）：
+    **直帶**（sag=0，重心变化 <14px）+ 33 圈密集環紋覆蓋 0.96 跨 + 兩端渦卷掛耳。
     屏幕坐標繪製（同 Z6 版式層先例）；帶與藤編為各視真源語言，非三維本體投影。
     """
     q0=proj(np.array([[0.,0.,0.]]),C,scale,off,flip)[0]
@@ -445,8 +472,8 @@ def lug_lines(C,scale,off,flip=FLIP,view=None):
     R=D["lug_ring_r"];tube=D["lug_tube_r"];hb=D["handle_base_z"]
     leaf_h=2*R*D["vector_lug_leaf_ratio"]
     if view=="side":
-        # step-14 复门：真源/实物侧视**无挂耳圆环**；杆脚圆形座由
-        # handle_side_overlay 绘制（此前把圆座误认成挂耳半圆，属判据定义错）
+        # step-17：新有效真源侧视有 U 形环 + 叶形耳 + 圆口，
+        # 由 handle_side_overlay 统一承载（视图专属表现层）；此处仍返回空避免重复绘制。
         return []
     for s in (-1,1):
         cx=s*D["handle_span_half"]

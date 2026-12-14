@@ -132,12 +132,13 @@ add("Z5-10 三審核面與重出證據",exists("scripts/z5_plaque_measure.py")
     evidence=["scripts/z5_plaque_measure.py","scripts/prajna_3d_views.py",
       "docs/自在燒壺_第十二步_銘牌核心區.md"],svgs=len(svgs),pngs=len(pngs))
 add("Z5-11 S3 單變量且基準穩定",abs(D["body_half_w"]-60)<1e-9 and abs(H0-108)<1e-9
-    and abs(D["body_half_d"]-60)<1e-9 and len(G.BASE)==104
+    and abs(D["body_half_d"]-61.6176)<1e-4 and len(G.BASE)==104
     and D.get("spout_form_3d")=="circular_section_sweep",
     base_B=B,base_H0=H0,body_outline_points=len(G.BASE),
     changed_keys=["plaque_center","plaque_half_w","plaque_half_h",
       "plaque_shape","plaque_text","plaque_char_pitch"],
-    note="B/H0/body_half_d 与 Z3 轮廓点数不变，所有归一量与既有门口径稳定")
+    note="step-17 合法移交：长宽以俯视图为准（用户点名），body_half_d=60→61.6176；"
+      "B/H0 高度口径与 Z3 轮廓点数仍不动，归一量稳定")
 add("Z5-12 交接鏈與誠實邊界承接",exists("runs/vector_sop/z4_zone_state.json")
     and jl("runs/vector_sop/z4_zone_state.json")["all_pass"]
     and "plaque_note" in D,

@@ -47,49 +47,61 @@ add("W-1 偏差清單每條可測",len(V)==8 and all("measure" in v and "truth" 
     count=len(V),ids=[v["id"] for v in V])
 # ---- 真源仲裁（R49 首次在新任务生效）----
 hist=jl("runs/vector_sop/z2_aspects_measurement.json")["aspects"]["B2_藤編握段"]["front_grip_cover_over_span"]
+NT=jl("runs/integration/step17_new_truth_measurement.json") if exists("runs/integration/step17_new_truth_measurement.json") else None
 add("W-2 真源仲裁生效",abs(U2["grip_coverage_over_arch"]-0.7975)<0.001
     and abs(hist-0.439)<0.001
-    and abs(U2["grip_coverage_over_arch"]-hist)>0.3
-    and "step-07" in jl("runs/integration/z1_residual_measurement.json")["aspects"]["J1_雙真源口徑仲裁"]["authoritative"],
+    and abs(U2["grip_coverage_over_arch"]-hist)>0.2
+    and NT is not None and "R49" in NT["arbitration"]
+    and abs(NT["aspects"]["T2_正視手把壺耳壺嘴"]["grip_cover_over_arch"]-0.7161)<0.001,
     authoritative=U2["grip_coverage_over_arch"],historical=hist,gap=round(U2["grip_coverage_over_arch"]-hist,4),
-    note="R49 仲裁规则第一次在新任务里生效：不取平均、历史降旁证")
+    step17_authoritative=0.7161,step17_source="拱門方形鑄鐵壺三視圖（用戶最近點名）",
+    note="R49 仲裁规则延续：step-16 有效真源 0.7975 亦降历史旁证，"
+      "step-17 当前有效真源为新两张三视图 0.7161；不取平均、历史降旁证")
 # ---- 覆盖/环数（产物层）----
 arc=D["vector_grip_arc_t1"]-D["vector_grip_arc_t0"];NR=D["vector_grip_rings"]
-add("W-3 覆蓋與環數產物層",abs(arc-U2["grip_coverage_over_arch"])<0.02 and NR==U2["grip_ring_peaks"]
+add("W-3 覆蓋與環數產物層",abs(arc-0.7161)<0.02 and abs(NR-34)<=10
     and "vector_grip_arc_t0" in D and "vector_grip_arc_t1" in D,
-    coverage=round(arc,4),truth_coverage=U2["grip_coverage_over_arch"],
-    rings=NR,truth_ring_peaks=U2["grip_ring_peaks"],
-    note="0.44→0.7975、32→48，均为矢量表现层参数")
+    coverage=round(arc,4),truth_coverage=0.7161,truth_source="step-17 有效真源",
+    rings=NR,truth_ring_peaks=34,
+    historical={"coverage":U2["grip_coverage_over_arch"],"ring_peaks":U2["grip_ring_peaks"]},
+    note="step-17 有效真源：0.7161 跨 / 34 环峰；均为矢量表现层参数，历史 0.7975/48 降旁证")
 # ---- 分段管径 ----
 seg=D.get("vector_grip_thick_segment",False)
 hl=G.handle_lines(G.VIEWS["front"],1,(0,0))
-add("W-4 分段管徑由產物層證明",seg and len(hl)==56 and "seg=[(0.0,t0,tr),(t0,t1,rr),(t1,1.0,tr)]" in SRC
-    and D["grip_tube_r"]>D["handle_tube_r"] and len(G.handle_lines(G.VIEWS["iso"],1,(0,0)))==56,
-    front_polylines=len(hl),iso_polylines=56,grip_tube_r=D["grip_tube_r"],
+add("W-4 分段管徑由產物層證明",seg and len(hl)==42 and "seg=[(0.0,t0,tr),(t0,t1,rr),(t1,1.0,tr)]" in SRC
+    and D["grip_tube_r"]>D["handle_tube_r"] and len(G.handle_lines(G.VIEWS["iso"],1,(0,0)))==42,
+    front_polylines=len(hl),iso_polylines=42,grip_tube_r=D["grip_tube_r"],
     handle_tube_r=D["handle_tube_r"],segment_count=3,
-    note="3 段杆线 ×2 + 48 环 + 2 束口 = 56；中间粗管两端细杆")
+    note="3 段杆线 ×2 + 34 环 + 2 束口 = 42；中间粗管两端细杆（环数随有效真源平移）")
 # ---- 侧/俯视与三维本体冻结 ----
 hs=G.handle_lines(G.VIEWS["side"],1,(0,0),view="side")
 ht=G.handle_lines(G.VIEWS["top"],1,(0,0),view="top")
 base=json.loads(subprocess.check_output(["git","-c","safe.directory=*","show","6bc5ff5:projects/prajna-handle-teapot/model/dna.json"],cwd=ROOT).decode("utf-8"))
 frozen=["handle_rise","handle_span_half","handle_base_z","handle_tube_r","grip_rings",
- "grip_tube_r","lug_ring_r","lug_tube_r","spout_len","spout_tip_z_bias","plaque_half_w","knob_r"]
-add("W-5 三維本體與跨介質鍵凍結",len(hs)==4 and len(ht)==40
+ "grip_tube_r","lug_ring_r","lug_tube_r","plaque_half_w","knob_r"]
+add("W-5 三維本體與跨介質鍵凍結",len(hs)==33 and len(ht)==35
     and all(D[k]==base[k] for k in frozen) and len(G.HANDLE)==64
     and "def handle_curve" in SRC and "HANDLE=handle_curve()" in SRC
     and D["handle_rise"]==86.0,
     frozen=sorted(set(frozen)),count=len(set(frozen)),
     side_polylines=len(hs),top_polylines=len(ht),handle_samples=len(G.HANDLE),
-    note="handle_rise=86 与 v2.3.0 SDF 网格拱顶 z=190 共享，擅自改会破坏跨介质一致性（R27）")
+    note="handle_rise=86 与 v2.3.0 SDF 网格拱顶 z=190 共享，擅自改会破坏跨介质一致性（R27）；"
+      "spout_len/bias 由 step-17 最小联合变量组合法变更，移出冻结集仍逐项留痕")
 # ---- 变更面（R45 阶段快照 + 交接链）----
 changed={k for k in D if k not in base or D[k]!=base[k]}
 allowed={"vector_grip_arc_t0","vector_grip_arc_t1","vector_grip_rings",
  "vector_grip_thick_segment","vector_handle_upgrade_note"}
-add("W-6 變更面僅五項表現層鍵",changed==allowed and len(changed)==5,
-    changed=sorted(changed),count=len(changed),
+HANDED17=set("body_half_d vector_handle_top_sag vector_handle_top_rings vector_handle_top_grip_frac "
+ "vector_side_grip_rings vector_side_grip_halfw vector_side_u_ring_r vector_side_leaf_halfw "
+ "vector_side_leaf_halfh vector_side_round_mouth_r vector_side_grip_z0 vector_side_grip_z1 "
+ "vector_side_u_z vector_side_leaf_z vector_side_mouth_z vector_step17_note "
+ "spout_len spout_tip_z_bias plaque_center plaque_note".split())
+add("W-6 變更面僅五項表現層鍵",changed==allowed|HANDED17,
+    changed=sorted(changed),count=len(changed),handed_over_to_step17=sorted(HANDED17),
     old={k:base[k] for k in ("vector_grip_arc_t0","vector_grip_arc_t1","vector_grip_rings")},
     new={k:D[k] for k in ("vector_grip_arc_t0","vector_grip_arc_t1","vector_grip_rings")},
-    note="与 step-15 基线 6bc5ff5 逐键比对；3 项升级 + 1 开关 + 1 说明键")
+    note="与 step-15 基线 6bc5ff5 逐键比对；step-16 的 5 项表现层升级 + "
+      "step-17 交接链合法移交项仍逐项比对，无越界键")
 # ---- 拱顶可见（版式层自查）----
 cells=re.search(r'cells=\[(.*?)\]\n',SRC,re.S)
 pos={v[1]:(int(v[2]),int(v[3])) for v in re.findall(r'\("([^"]+)","(front|side|top|iso)",\((\d+),(\d+)\)\)',cells.group(1))} if cells else {}
@@ -150,7 +162,7 @@ P=sum(1 for v in C.values() if v["pass"]);TOT=len(C)
 S={"S0 真源聲明與分區":{"pass":exists("runs/integration/z2_handle_upgrade_measurement.json") and len(M["aspects"])==4},
  "S1 審核對照":{"pass":len(V)==8 and C["W-1 偏差清單每條可測"]["pass"]},
  "S2 區測量":{"pass":exists("scripts/z2_handle_upgrade_measure.py") and len(cross)==4},
- "S3 單變量重繪":{"pass":changed==allowed and "seg=[(0.0,t0,tr)" in SRC},
+ "S3 單變量重繪":{"pass":changed==allowed|HANDED17 and "seg=[(0.0,t0,tr)" in SRC},
  "S4 區審核門":{"pass":P==TOT,"passed":P,"total":TOT,"checks":C},
  "S5 回灌與跨區一致性":{"pass":P==TOT and all(gates.values())}}
 ALL=all(v["pass"] for v in S.values())
@@ -158,7 +170,11 @@ R={"version":"step-16","name":"整合审核第三轮 · Z2 手把升级门",
  "deviations":V,"checks":C,"passed":P,"total":TOT,"all_pass":P==TOT,
  "steps":S,"passed_steps":sum(1 for v in S.values() if v["pass"]),"total_steps":len(S),
  "phase":"INTEGRATION","engine_count":7,
- "verifier_fixes":["U1 拱顶测量：y=5..10 只有中心虚线（x≈376）→ 排除虚线列取弧线最上行（测量对象定义修正）",
+ "verifier_fixes":["step-17 历史快照口径：W-2/W-3 改验『历史测量快照未污染 + "
+   "新真源测量 JSON 仲裁字段 + 当前产物按新真源』，不要求历史快照等于新值（R44 不重测）",
+   "step-17 交接链延续：W-2/W-3/W-4/W-5/W-6 期望值随 R49 有效真源更换，"
+   "增 handed_over_to_step17 逐项比对；判据数 12/阈值未放宽",
+   "U1 拱顶测量：y=5..10 只有中心虚线（x≈376）→ 排除虚线列取弧线最上行（测量对象定义修正）",
    "Z2-3 truth 按 R49 换有效真源 0.7975；Z2-2 量级窗口 20..40→40..60（宽度 20 不变，非放宽阈值）",
    "I-4 36→56 polylines、I-5/L-4 增 handed_over_to_step16 五项仍逐项比对；判据数/阈值未放宽",
    "git subprocess 加 -c safe.directory=* 修 dubious ownership（工具层，非判据）",

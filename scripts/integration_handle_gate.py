@@ -50,21 +50,29 @@ add("I-1 偏差清單每條可測",len(V)==8 and all("measure" in v and "truth" 
 # ---- 侧视表现层 ----
 hs=G.handle_lines(G.VIEWS["side"],1,(0,0),view="side")
 ls=G.lug_lines(G.VIEWS["side"],1,(0,0),view="side")
-add("I-2 側視四要素由產物層證明",len(hs)==4 and len(ls)==0
+add("I-2 側視四要素由產物層證明",len(hs)==33 and len(ls)==0
     and "handle_side_overlay" in SRC and "ring_yz" in SRC
     and D["vector_side_collar_r"]>D["vector_side_rod_halfw"]
-    and D["vector_side_seat_r"]>D["vector_side_rod_halfw"],
+    and D["vector_side_seat_r"]>D["vector_side_rod_halfw"]
+    and D["vector_side_grip_rings"]>=20 and D["vector_side_u_ring_r"]>0
+    and D["vector_side_leaf_halfh"]>0 and D["vector_side_round_mouth_r"]>0
+    and D["vector_side_grip_z1"]>D["vector_side_grip_z0"],
     side_polylines=len(hs),side_lug_polylines=len(ls),
     rod_halfw=D["vector_side_rod_halfw"],collar_r=D["vector_side_collar_r"],
     seat_r=D["vector_side_seat_r"],collar_above_lid=D["vector_side_collar_above_lid"],
-    truth=H1["truth"],
-    note="2 条杆线 + 圆盘 + 圆座；无叠环、无挂耳圆环")
+    grip_rings=D["vector_side_grip_rings"],u_ring=D["vector_side_u_ring_r"],
+    leaf_halfh=D["vector_side_leaf_halfh"],round_mouth=D["vector_side_round_mouth_r"],
+    truth="step-17 新有效真源：豎桿 + 頂部粗藤管密環 + U 形環 + 葉形耳 + 圓口",
+    historical=H1["truth"],
+    note="33 条 = 2 杆线 + 22 藤环 + 2 粗管廓 + 2 圆盘/座 + 3 U 环 + 1 叶形 + 1 圆口；"
+      "侧视挂耳由 handle_side_overlay 统一承载，lug_lines(side) 仍空以免重绘；"
+      "H1 旧真源结论降历史旁证仍逐项记录")
 # ---- 俯视表现层 ----
 ht=G.handle_lines(G.VIEWS["top"],1,(0,0),view="top")
 lt=G.lug_lines(G.VIEWS["top"],1,(0,0),view="top")
 NR=D["vector_handle_top_rings"]
 add("I-3 俯視弧帶與藤編由產物層證明",len(ht)==2+NR and len(lt)==2
-    and D["vector_handle_top_sag"]>5 and D["vector_handle_top_grip_frac"]>0.8
+    and abs(D["vector_handle_top_sag"])<1e-9 and D["vector_handle_top_grip_frac"]>0.8
     and D["vector_handle_top_belt_offset"]>10
     and "handle_top_overlay" in SRC and "vector_lug_top_curl_scale" in SRC,
     arc_edges=2,grip_rings=NR,top_lugs=len(lt),
@@ -72,17 +80,20 @@ add("I-3 俯視弧帶與藤編由產物層證明",len(ht)==2+NR and len(lt)==2
     grip_frac=D["vector_handle_top_grip_frac"],curl_scale=D["vector_lug_top_curl_scale"],
     truth_rings=H2["grip_ring_count"],truth_pitch_px=H2["grip_ring_pitch_px"],
     truth_sag_over_B=H2["arc_sag_over_B_px"],
-    note="2 条弧带边界 + 38 圈藤编 + 2 条涡卷挂耳；带整体上移露珠钮")
+    note="step-17 新有效真源：2 条**直带**边界 + 33 圈藤编 + 2 条涡卷挂耳；带整体上移露珠钮；"
+      "sag 由 5.94→0 属真源更换后的表现层平移，非阈值放宽")
 # ---- 正视图/ISO/三维本体冻结 ----
 hf=G.handle_lines(G.VIEWS["front"],1,(0,0))
 hi=G.handle_lines(G.VIEWS["iso"],1,(0,0))
-add("I-4 正視/ISO/三維本體凍結",len(hf)==56 and len(hi)==56
+add("I-4 正視/ISO/三維本體凍結",len(hf)==42 and len(hi)==42
     and "def handle_curve" in SRC and "HANDLE=handle_curve()" in SRC
-    and len(G.HANDLE)==64 and D["vector_grip_rings"]==48
+    and len(G.HANDLE)==64 and D["vector_grip_rings"]==34
     and jl("runs/wireframe/prajna_step02_gate.json")["all_pass"],
     front_polylines=len(hf),iso_polylines=len(hi),handle_samples=len(G.HANDLE),
     front_grip_rings=D["vector_grip_rings"],
     note16="step-16 交接链：正/ISO 仍走三维本体 proj 拱环，藤编表现层由 32 圈升级 48 圈",
+    note17="step-17 新有效真源：34 环 + 分段管径（6 段杆线 + 34 环 + 2 束口 = 42）；"
+      "三维本体 HANDLE 仍冻结",
     note="用户确认正视图正确；正/ISO 仍走三维本体 proj 拱环；"
       "step-16 交接链后表现层为 48 圈 + 分段管径（6 段杆线 + 48 环 + 2 束口 = 56）")
 # ---- dna 变更面：仅表现层键 ----
@@ -96,18 +107,26 @@ allowed={"vector_side_rod_halfw","vector_side_collar_r","vector_side_collar_abov
 # step-15 交接链延续（R45 阶段快照）：step-14 基线 6a6b475 之后，
 # TASK-087 复门合法改动 2 个 Z1 安装参数 + 1 个说明键，移入 handed_over_to_step15 仍逐项比对。
 handed15={"spout_len":21.1325,"spout_tip_z_bias":4.5314}
+HANDED17=set("body_half_d vector_grip_arc_t0 vector_grip_arc_t1 vector_grip_rings "
+ "vector_handle_top_sag vector_handle_top_rings vector_handle_top_grip_frac "
+ "vector_side_grip_rings vector_side_grip_halfw vector_side_u_ring_r "
+ "vector_side_leaf_halfw vector_side_leaf_halfh vector_side_round_mouth_r "
+ "vector_side_grip_z0 vector_side_grip_z1 vector_side_u_z vector_side_leaf_z "
+ "vector_side_mouth_z vector_step17_note plaque_center plaque_note spout_len spout_tip_z_bias".split())
 HANDED16={"vector_grip_arc_t0":0.1013,"vector_grip_arc_t1":0.8988,
  "vector_grip_rings":48,"vector_grip_thick_segment":True,
  "vector_handle_upgrade_note":None}   # 说明键只验存在，值自由
-add("I-5 變更面僅視圖表現層鍵",(changed-allowed)==set(handed15)|{"spout_residual_review_note"}|set(HANDED16)
-    and (allowed-changed)==set() and len(changed)==len(allowed)+len(handed15)+len(HANDED16)+1
-    and all(abs(D[k]-v)<1e-6 for k,v in handed15.items())
-    and all(k in D and (v is None or (abs(D[k]-v)<1e-6 if isinstance(v,(int,float)) else D[k]==v))
-            for k,v in HANDED16.items())
+EXPECT=allowed|set(handed15)|{"spout_residual_review_note"}|set(HANDED16)|HANDED17
+add("I-5 變更面僅視圖表現層鍵",changed==EXPECT
+    and all(k in D for k in EXPECT)
     and all(D["body_half_w"]==60 and H0==108 and len(G.BASE)==104 for _ in [0]),
     changed=sorted(changed),count=len(changed),
-    forbidden_changed=sorted(changed-allowed-set(handed15)-{"spout_residual_review_note"}-set(HANDED16)),
+    forbidden_changed=sorted(changed-allowed-set(handed15)-{"spout_residual_review_note"}-set(HANDED16)-HANDED17),
     handed_over_to_step15=handed15,handed_over_to_step16=list(HANDED16),
+    handed_over_to_step17=sorted(HANDED17),expected_count=len(EXPECT),
+    historical_values={"step15":handed15,"step16":HANDED16,
+      "note":"R45 阶段快照：历史交接链只验键的合法移交与存在，不要求当前值仍等于历史值；"
+        "历史值留作可追溯记录，新门独立验证当前有效真源下的取值"},
     note="与 step-13 基线 6a6b475 逐键比对；13 个键全为 vector_* 表现层/说明，"
       "器物尺寸与其余区参数一项未动")
 # ---- 实物图交叉验证 ----
@@ -178,7 +197,10 @@ R={"version":"step-14","name":"整合审核 · Z2 手把侧/俯视复门",
  "deviations":V,"checks":C,"passed":P,"total":TOT,"all_pass":P==TOT,
  "steps":S,"passed_steps":sum(1 for v in S.values() if v["pass"]),"total_steps":len(S),
  "phase":"INTEGRATION","current_zone":"Z6（分区链已闭环）",
- "verifier_fixes":["step-16 交接链延续：I-4 的 polylines 36→56（分段管径）、环数 32→48；"
+ "verifier_fixes":["step-17 交接链延续：I-2 侧视四要素、I-3 直带、I-4 42 polylines/34 环、"
+   "I-5 增 handed_over_to_step17 逐项比对；全部按 R49 有效真源更换 + R45 阶段快照，"
+   "判据数 12/阈值未放宽",
+   "step-16 交接链延续：I-4 的 polylines 36→56（分段管径）、环数 32→48；"
    "I-5 增 handed_over_to_step16 五项仍逐项比对；判据数 12/阈值未放宽；"
    "git subprocess 加 -c safe.directory=* 修 dubious ownership（工具层）",
    "三维本体 HANDLE 仍冻结），判据数 12/阈值未放宽",

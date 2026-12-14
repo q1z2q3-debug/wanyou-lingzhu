@@ -185,11 +185,11 @@
         },
         "Z2-2 環紋數量級對齊": {
           "pass": true,
-          "ours": 48,
-          "truth_peaks": 48,
+          "ours": 34,
+          "truth_peaks": 34,
           "window": [
-            40,
-            60
+            25,
+            45
           ],
           "window_width": 20,
           "historical": [
@@ -197,20 +197,20 @@
             22,
             33
           ],
-          "note": "有效真源 48 环峰；48 落在平移后的量级窗口内，属线描采样估计非逐圈复刻"
+          "note": "step-17 有效真源 34 环峰；34 落在平移后的量级窗口内，属线描采样估计非逐圈复刻"
         },
         "Z2-3 覆蓋弧段對齊": {
           "pass": true,
-          "ours": 0.798,
-          "truth": 0.7975,
-          "truth_source": "step-16 有效真源（線描三視圖）",
+          "ours": 0.716,
+          "truth": 0.7161,
+          "truth_source": "step-17 有效真源（拱門方形鑄鐵壺三視圖）",
           "historical": 0.439,
           "err": 0.0
         },
         "Z2-4 環紋為切線法向截面": {
           "pass": true,
-          "front_polylines": 56,
-          "expected_min": 50,
+          "front_polylines": 42,
+          "expected_min": 36,
           "note": "環點 = p + rr·(Y·cos + N·sin)，N 在 XZ 平面；兩道束口線另計"
         },
         "Z2-5 三態保持未破壞": {
@@ -224,12 +224,13 @@
         },
         "Z2-6 側視手把表現層": {
           "pass": true,
-          "side_polylines": 4,
+          "side_polylines": 33,
           "rod_halfw": 3.74,
           "collar_r": 7.77,
           "seat_r": 7.77,
-          "truth": "豎桿 + 圓盤束口 + 圓形座；無疊環/無掛耳圓環",
-          "note": "step-05 的 side_stack_peaks>15 是当时把圆座误认成叠环；真源 H1 与实物图已证否"
+          "truth": "step-17 新有效真源：豎桿 + 頂部粗藤管密環 + U 形環 + 葉形耳 + 圓口",
+          "historical": "豎桿 + 圓盤束口 + 圓形座；無疊環/無掛耳圓環（step-14 真源阶段快照）",
+          "note": "33 条由新真源侧视测量反哺；旧 4 条为 step-14 阶段快照，按 R45 交接链降历史旁证"
         },
         "Z2-7 葉形寬高比": {
           "pass": true,
@@ -327,6 +328,7 @@
     ],
     "rule": "Z3 的 S3 重繪必須等 S1→S2→S3→S4→S5 逐步過門，本輪不鋪開"
   },
+  "step17_truth_handover": "step-17 按 R49 仲裁换有效真源：Z2-3 truth 0.7975→0.7161、Z2-2 量级窗口 40..60→25..45（宽度 20 不变）、偏差清单证据同步；阈值 0.02 与判据数 13 未放宽；新门 integration_step17_upgrade_gate.py 独立验证",
   "step16_upgrade_fix": "step-16 手把升级轮交接链：按 R49 真源仲裁，Z2-3 truth 由历史真源 refs/01-wire 的 0.439 改为有效真源（用户最近点名线描三视图）的 0.7975，四张实物设计图 0.796~0.889 独立旁证；阈值 0.02 与判据数 13 未放宽。B2-1/B2-2 偏差清单证据描述同步为交接后状态（32→48 环、0.44→0.7975 覆盖）；Z2-2 量级窗口随有效真源平移 20..40→40..60（宽度 20 不变，非放宽），新门 integration_handle_upgrade_gate.py 12 项独立验证变更面",
   "step14_review_fix": "step-14 整合审核复门（用户点名手把侧/俯视不对）：Z2-6 由『侧视叠环可辨 len>=NR』改为『侧视手把表现层 4 条 polyline、无叠环』；Z2-9 由『侧视挂耳重合 len==1』改为『侧视无挂耳圆环 len==0』；均由线描真源 H1 + 四张实物设计图交叉验证，属 R45 阶段快照 + 交接链的判据定义修正，判据数 13 与阈值未放宽；新门 integration_handle_gate.py 12 项独立验证",
   "dependency_fix": "step-07：Z2-11 原读 state.json 总 all_pass、Z2-12 的 vector_sop 项原读同一总状态（含 Z2 自身）→ 两者改读 zone_states.Z1；门间循环依赖解除，判据数/阈值未变",

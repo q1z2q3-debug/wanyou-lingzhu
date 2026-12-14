@@ -173,8 +173,8 @@
     },
     "Z5-7 貼 -Y 直邊面": {
       "pass": true,
-      "plaque_y": -60.45,
-      "front_plane": -60.0,
+      "plaque_y": -62.067600000000006,
+      "front_plane": -61.6176,
       "note": "贴面深度由 -Y 直边面派生，未单独新增器物尺寸"
     },
     "Z5-8 Z1/Z2/Z3/Z4 凍結": {
@@ -229,7 +229,7 @@
         "plaque_text",
         "plaque_char_pitch"
       ],
-      "note": "B/H0/body_half_d 与 Z3 轮廓点数不变，所有归一量与既有门口径稳定"
+      "note": "step-17 合法移交：长宽以俯视图为准（用户点名），body_half_d=60→61.6176；B/H0 高度口径与 Z3 轮廓点数仍不动，归一量稳定"
     },
     "Z5-12 交接鏈與誠實邊界承接": {
       "pass": true,
@@ -356,8 +356,8 @@
         },
         "Z5-7 貼 -Y 直邊面": {
           "pass": true,
-          "plaque_y": -60.45,
-          "front_plane": -60.0,
+          "plaque_y": -62.067600000000006,
+          "front_plane": -61.6176,
           "note": "贴面深度由 -Y 直边面派生，未单独新增器物尺寸"
         },
         "Z5-8 Z1/Z2/Z3/Z4 凍結": {
@@ -412,7 +412,7 @@
             "plaque_text",
             "plaque_char_pitch"
           ],
-          "note": "B/H0/body_half_d 与 Z3 轮廓点数不变，所有归一量与既有门口径稳定"
+          "note": "step-17 合法移交：长宽以俯视图为准（用户点名），body_half_d=60→61.6176；B/H0 高度口径与 Z3 轮廓点数仍不动，归一量稳定"
         },
         "Z5-12 交接鏈與誠實邊界承接": {
           "pass": true,

@@ -74,7 +74,7 @@
     "half_h": 25.512,
     "center": [
       -32.772,
-      -60.45,
+      -62.067600000000006,
       44.787
     ],
     "visibility": {
@@ -103,7 +103,7 @@
       ],
       "gradient_to_circle": true
     },
-    "z2_vector_grip_rings": 48,
+    "z2_vector_grip_rings": 34,
     "z2_lug_leaf": true
   }
 }

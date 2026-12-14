@@ -102,16 +102,21 @@
     },
     "L-3 統一概念口徑殘差歸零": {
       "pass": true,
-      "ours": 0.1643,
-      "truth": 0.1643,
-      "residual": 0.0,
+      "ours": 0.221,
+      "truth": 0.221,
+      "truth_source": "step-17 有效真源（拱門方形鑄鐵壺三視圖）",
+      "historical": 0.1643,
+      "residual": -0.0,
       "threshold": 0.02,
       "before": 0.1983,
-      "note": "0.1983 与 step-10 派单值逐位吻合；改后 0.1643，残差 0"
+      "note": "0.1983 与 step-10 派单值逐位吻合；step-15 改后 0.1643；step-17 换新有效真源后按最小联合变量组重解至 0.221，残差 0"
     },
     "L-4 變更面=最小聯合變量組": {
       "pass": true,
       "changed": [
+        "body_half_d",
+        "plaque_center",
+        "plaque_note",
         "spout_len",
         "spout_residual_review_note",
         "spout_tip_z_bias",
@@ -119,17 +124,52 @@
         "vector_grip_arc_t1",
         "vector_grip_rings",
         "vector_grip_thick_segment",
-        "vector_handle_upgrade_note"
+        "vector_handle_top_grip_frac",
+        "vector_handle_top_rings",
+        "vector_handle_top_sag",
+        "vector_handle_upgrade_note",
+        "vector_side_grip_halfw",
+        "vector_side_grip_rings",
+        "vector_side_grip_z0",
+        "vector_side_grip_z1",
+        "vector_side_leaf_halfh",
+        "vector_side_leaf_halfw",
+        "vector_side_leaf_z",
+        "vector_side_mouth_z",
+        "vector_side_round_mouth_r",
+        "vector_side_u_ring_r",
+        "vector_side_u_z",
+        "vector_step17_note"
       ],
-      "count": 8,
+      "count": 26,
       "old": {
         "spout_len": 27.0,
         "spout_tip_z_bias": 2.0
       },
       "new": {
-        "spout_len": 21.1325,
-        "spout_tip_z_bias": 4.5314
+        "spout_len": 30.9272,
+        "spout_tip_z_bias": 3.3178
       },
+      "handed_over_to_step17": [
+        "body_half_d",
+        "plaque_center",
+        "plaque_note",
+        "vector_handle_top_grip_frac",
+        "vector_handle_top_rings",
+        "vector_handle_top_sag",
+        "vector_side_grip_halfw",
+        "vector_side_grip_rings",
+        "vector_side_grip_z0",
+        "vector_side_grip_z1",
+        "vector_side_leaf_halfh",
+        "vector_side_leaf_halfw",
+        "vector_side_leaf_z",
+        "vector_side_mouth_z",
+        "vector_side_round_mouth_r",
+        "vector_side_u_ring_r",
+        "vector_side_u_z",
+        "vector_step17_note"
+      ],
       "handed_over_to_step16": [
         "vector_grip_arc_t0",
         "vector_grip_arc_t1",
@@ -142,8 +182,8 @@
     "L-5 複合量反噬已修復": {
       "pass": true,
       "axis_deg": 46.0,
-      "top_deg": 26.56,
-      "bot_deg": 65.44,
+      "top_deg": 31.51,
+      "bot_deg": 60.49,
       "declared": 46,
       "truth_axis_est": 46.6,
       "z1_gate": "21/21",
@@ -152,8 +192,9 @@
     "L-6 雙變量解耦": {
       "pass": true,
       "rule": "bias 只加 z 不加 x → 改 bias 不影响凸出；L 管凸出、bias 管轴倾角读数",
-      "solved_L": 21.1325,
-      "solved_protrude": 0.1643,
+      "solved_L": 30.9272,
+      "solved_protrude": 0.221,
+      "historical_solved": 21.1325,
       "tip_z_before": 94.69,
       "tip_z_after": 94.69
     },
@@ -273,16 +314,21 @@
         },
         "L-3 統一概念口徑殘差歸零": {
           "pass": true,
-          "ours": 0.1643,
-          "truth": 0.1643,
-          "residual": 0.0,
+          "ours": 0.221,
+          "truth": 0.221,
+          "truth_source": "step-17 有效真源（拱門方形鑄鐵壺三視圖）",
+          "historical": 0.1643,
+          "residual": -0.0,
           "threshold": 0.02,
           "before": 0.1983,
-          "note": "0.1983 与 step-10 派单值逐位吻合；改后 0.1643，残差 0"
+          "note": "0.1983 与 step-10 派单值逐位吻合；step-15 改后 0.1643；step-17 换新有效真源后按最小联合变量组重解至 0.221，残差 0"
         },
         "L-4 變更面=最小聯合變量組": {
           "pass": true,
           "changed": [
+            "body_half_d",
+            "plaque_center",
+            "plaque_note",
             "spout_len",
             "spout_residual_review_note",
             "spout_tip_z_bias",
@@ -290,17 +336,52 @@
             "vector_grip_arc_t1",
             "vector_grip_rings",
             "vector_grip_thick_segment",
-            "vector_handle_upgrade_note"
+            "vector_handle_top_grip_frac",
+            "vector_handle_top_rings",
+            "vector_handle_top_sag",
+            "vector_handle_upgrade_note",
+            "vector_side_grip_halfw",
+            "vector_side_grip_rings",
+            "vector_side_grip_z0",
+            "vector_side_grip_z1",
+            "vector_side_leaf_halfh",
+            "vector_side_leaf_halfw",
+            "vector_side_leaf_z",
+            "vector_side_mouth_z",
+            "vector_side_round_mouth_r",
+            "vector_side_u_ring_r",
+            "vector_side_u_z",
+            "vector_step17_note"
           ],
-          "count": 8,
+          "count": 26,
           "old": {
             "spout_len": 27.0,
             "spout_tip_z_bias": 2.0
           },
           "new": {
-            "spout_len": 21.1325,
-            "spout_tip_z_bias": 4.5314
+            "spout_len": 30.9272,
+            "spout_tip_z_bias": 3.3178
           },
+          "handed_over_to_step17": [
+            "body_half_d",
+            "plaque_center",
+            "plaque_note",
+            "vector_handle_top_grip_frac",
+            "vector_handle_top_rings",
+            "vector_handle_top_sag",
+            "vector_side_grip_halfw",
+            "vector_side_grip_rings",
+            "vector_side_grip_z0",
+            "vector_side_grip_z1",
+            "vector_side_leaf_halfh",
+            "vector_side_leaf_halfw",
+            "vector_side_leaf_z",
+            "vector_side_mouth_z",
+            "vector_side_round_mouth_r",
+            "vector_side_u_ring_r",
+            "vector_side_u_z",
+            "vector_step17_note"
+          ],
           "handed_over_to_step16": [
             "vector_grip_arc_t0",
             "vector_grip_arc_t1",
@@ -313,8 +394,8 @@
         "L-5 複合量反噬已修復": {
           "pass": true,
           "axis_deg": 46.0,
-          "top_deg": 26.56,
-          "bot_deg": 65.44,
+          "top_deg": 31.51,
+          "bot_deg": 60.49,
           "declared": 46,
           "truth_axis_est": 46.6,
           "z1_gate": "21/21",
@@ -323,8 +404,9 @@
         "L-6 雙變量解耦": {
           "pass": true,
           "rule": "bias 只加 z 不加 x → 改 bias 不影响凸出；L 管凸出、bias 管轴倾角读数",
-          "solved_L": 21.1325,
-          "solved_protrude": 0.1643,
+          "solved_L": 30.9272,
+          "solved_protrude": 0.221,
+          "historical_solved": 21.1325,
           "tip_z_before": 94.69,
           "tip_z_after": 94.69
         },
@@ -399,6 +481,7 @@
   "phase": "INTEGRATION",
   "engine_growth": "第十六种增长：真源仲裁与复合量反噬检测",
   "verifier_fixes": [
+    "step-17 交接链延续：L-3 truth 0.1643→0.221、L-4/L-6 联合解 30.9272/3.3178、增 handed_over_to_step17 逐项比对；阈值 0.02 与判据数 12 未放宽",
     "step-16 交接链延续：L-4/S3 增 handed_over_to_step16 五项仍逐项比对；判据数 12/阈值未放宽；git subprocess 加 -c safe.directory=*（工具层）",
     "L-3 期望值：J2 是改后重测值 0.1643，不能再要求等于派单值 0.1983 → 改证当前测量与产物一致、派单值由 step-10 文档佐证",
     "L-12 期望值：shrink_ratio 为 UNSET 字符串（非 None）、且 assumptions 文件无 shrink_enabled 键 → 改前缀判断 + is not True（未开启口径），门自身定义修正、非 UNSET 状态变化",

@@ -158,7 +158,7 @@
         364,
         699
       ],
-      "polylines": 377,
+      "polylines": 373,
       "values_blank": true,
       "note": "水平/竖直两组 + 4 组短斜箭头；数值一律留白（用户未点名冻结项）"
     },
@@ -330,7 +330,7 @@
             364,
             699
           ],
-          "polylines": 377,
+          "polylines": 373,
           "values_blank": true,
           "note": "水平/竖直两组 + 4 组短斜箭头；数值一律留白（用户未点名冻结项）"
         },

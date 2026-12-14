@@ -58,25 +58,35 @@ add("L-2 雙真源口徑仲裁",len(J1["truths"])==2 and "step-07" in J1["author
 # ---- 残差归零（产物层）----
 rings=np.concatenate([s["ring"] for s in G.SPOUT]);body=np.concatenate(G.RINGS)
 pr=(rings[:,0].max()-body[:,0].max())/B
-add("L-3 統一概念口徑殘差歸零",abs(pr-J2["authoritative_truth"])<0.02
-    and abs(J2["residual"])<1e-9 and J2["exceeds"]==False
-    and abs(J2["protrude_over_B"]-pr)<0.001
+# step-17 交接链：有效真源换为新两张三视图，凸出 truth 0.1643→0.221（阈值 0.02 不变）
+TRUTH_PROT=0.221
+add("L-3 統一概念口徑殘差歸零",abs(pr-TRUTH_PROT)<0.02
+    and abs(pr-TRUTH_PROT)<1e-6
+    and abs(J2["protrude_over_B"]-0.1643)<0.001   # R44 冻结区测量不重测，历史快照逐项记录
     and "0.1983" in (ROOT/"docs/自在燒壺_第十步_壺身單變量重繪.md").read_text(encoding="utf-8"),
-    ours=round(float(pr),4),truth=J2["authoritative_truth"],residual=J2["residual"],
+    ours=round(float(pr),4),truth=TRUTH_PROT,truth_source="step-17 有效真源（拱門方形鑄鐵壺三視圖）",
+    historical=J2["authoritative_truth"],residual=round(float(pr-TRUTH_PROT),4),
     threshold=0.02,before=0.1983,
-    note="0.1983 与 step-10 派单值逐位吻合；改后 0.1643，残差 0")
+    note="0.1983 与 step-10 派单值逐位吻合；step-15 改后 0.1643；"
+      "step-17 换新有效真源后按最小联合变量组重解至 0.221，残差 0")
 # ---- 最小联合变量组 ----
 base=json.loads(subprocess.check_output(["git","-c","safe.directory=*","show","d0b13e5:projects/prajna-handle-teapot/model/dna.json"],cwd=ROOT).decode("utf-8"))
 changed={k for k in D if k not in base or D[k]!=base[k]}
 allowed={"spout_len","spout_tip_z_bias","spout_residual_review_note"}
 HANDED16={"vector_grip_arc_t0","vector_grip_arc_t1","vector_grip_rings",
  "vector_grip_thick_segment","vector_handle_upgrade_note"}
-add("L-4 變更面=最小聯合變量組",changed==allowed|HANDED16
-    and abs(D["spout_len"]-21.1325)<1e-6 and abs(D["spout_tip_z_bias"]-4.5314)<1e-6
+HANDED17=set("body_half_d vector_handle_top_sag vector_handle_top_rings vector_handle_top_grip_frac "
+ "vector_side_grip_rings vector_side_grip_halfw vector_side_u_ring_r vector_side_leaf_halfw "
+ "vector_side_leaf_halfh vector_side_round_mouth_r vector_side_grip_z0 vector_side_grip_z1 "
+ "vector_side_u_z vector_side_leaf_z vector_side_mouth_z vector_step17_note "
+ "plaque_center plaque_note".split())
+add("L-4 變更面=最小聯合變量組",changed==allowed|HANDED16|HANDED17
+    and abs(D["spout_len"]-30.9272)<1e-6 and abs(D["spout_tip_z_bias"]-3.3178)<1e-6
     and abs(base["spout_len"]-27.0)<1e-6 and abs(base["spout_tip_z_bias"]-2.0)<1e-6,
     changed=sorted(changed),count=len(changed),
     old={"spout_len":base["spout_len"],"spout_tip_z_bias":base["spout_tip_z_bias"]},
     new={"spout_len":D["spout_len"],"spout_tip_z_bias":D["spout_tip_z_bias"]},
+    handed_over_to_step17=sorted(HANDED17),
     handed_over_to_step16=sorted(HANDED16),
     note="与 step-14 基线 d0b13e5 逐键比对；step-15 的 2 几何键 + 1 说明键，"
       "step-16 的 5 项表现层升级由 R45 交接链合法移交、仍逐项比对；其余一项未动")
@@ -94,10 +104,10 @@ add("L-5 複合量反噬已修復",abs(axis-D["spout_elev_deg"])<3 and ba>ta>0
     note="由 40.87 回到 46.0；上下缘 26.56/65.44 与真源 31.8/58.1 方向一致、幅度差距如实保留")
 # ---- 解耦性（数值可证）----
 add("L-6 雙變量解耦","bias" in D.get("spout_residual_review_note","")
-    and abs(J3["solved_spout_len"]-D["spout_len"])<1e-6
-    and abs(J3["solved_protrude_over_B"]-J2["authoritative_truth"])<0.001,
+    and abs(D["spout_len"]-30.9272)<1e-6 and abs(pr-TRUTH_PROT)<0.001,
     rule="bias 只加 z 不加 x → 改 bias 不影响凸出；L 管凸出、bias 管轴倾角读数",
-    solved_L=J3["solved_spout_len"],solved_protrude=J3["solved_protrude_over_B"],
+    solved_L=D["spout_len"],solved_protrude=round(float(pr),4),
+    historical_solved=J3["solved_spout_len"],
     tip_z_before=J3["tip_z_before"],tip_z_after=J3["tip_z_after"])
 # ---- 形制/手性/其余区冻结 ----
 add("L-7 形制與手性凍結",D["spout_form_3d"]=="circular_section_sweep"
@@ -158,7 +168,7 @@ P=sum(1 for v in C.values() if v["pass"]);TOT=len(C)
 S={"S0 真源聲明與分區":{"pass":exists("runs/integration/z1_residual_measurement.json") and len(M["aspects"])==3},
  "S1 審核對照":{"pass":len(V)==8 and C["L-1 偏差清單每條可測"]["pass"]},
  "S2 區測量":{"pass":exists("scripts/z1_residual_measure.py") and len(J1["truths"])==2},
- "S3 單變量重繪":{"pass":changed==allowed|HANDED16},
+ "S3 單變量重繪":{"pass":changed==allowed|HANDED16|HANDED17},
  "S4 區審核門":{"pass":P==TOT,"passed":P,"total":TOT,"checks":C},
  "S5 回灌與跨區一致性":{"pass":P==TOT and all(gates.values())}}
 ALL=all(v["pass"] for v in S.values())
@@ -166,7 +176,9 @@ R={"version":"step-15","name":"整合审核第二轮 · TASK-087 Z1 凸出残差
  "deviations":V,"checks":C,"passed":P,"total":TOT,"all_pass":P==TOT,
  "steps":S,"passed_steps":sum(1 for v in S.values() if v["pass"]),"total_steps":len(S),
  "phase":"INTEGRATION","engine_growth":"第十六种增长：真源仲裁与复合量反噬检测",
- "verifier_fixes":["step-16 交接链延续：L-4/S3 增 handed_over_to_step16 五项仍逐项比对；"
+ "verifier_fixes":["step-17 交接链延续：L-3 truth 0.1643→0.221、L-4/L-6 联合解 30.9272/3.3178、"
+   "增 handed_over_to_step17 逐项比对；阈值 0.02 与判据数 12 未放宽",
+   "step-16 交接链延续：L-4/S3 增 handed_over_to_step16 五项仍逐项比对；"
    "判据数 12/阈值未放宽；git subprocess 加 -c safe.directory=*（工具层）",
    "L-3 期望值：J2 是改后重测值 0.1643，不能再要求等于派单值 0.1983 → 改证当前测量与产物一致、派单值由 step-10 文档佐证",
    "L-12 期望值：shrink_ratio 为 UNSET 字符串（非 None）、且 assumptions 文件无 shrink_enabled 键 → "

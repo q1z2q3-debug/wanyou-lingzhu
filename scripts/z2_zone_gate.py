@@ -78,19 +78,19 @@ add("Z2-1 表現層/幾何層分工登記",all(k in D for k in ["vector_grip_rin
   vector_layer_note=NOTE[:60]+"…",mesh_grip_rings=D["grip_rings"],text_layer_ok=text_layer_ok,
   note="3D 網格 grip_rings=8 受 Nyquist 限制；線描表現層不受 MC 步長綁住，兩者分工不構成文字層矛盾")
 NR=D["vector_grip_rings"]
-# step-16 交接链：量级窗口随有效真源平移 20..40 → 40..60（**宽度 20 不变**，
-# 非放宽阈值）；有效真源环峰 48，历史真源 25/22/33 降旁证仍逐项记录。
-add("Z2-2 環紋數量級對齊",40<=NR<=60,ours=NR,
-  truth_peaks=48,window=[40,60],window_width=20,
+# step-17 交接链：有效真源换为「拱門方形鑄鐵壺三視圖」，环峰 34；
+# 量级窗口随有效真源平移 40..60 → 25..45（**宽度 20 不变**，非放宽阈值）。
+add("Z2-2 環紋數量級對齊",25<=NR<=45,ours=NR,
+  truth_peaks=34,window=[25,45],window_width=20,
   historical=[B2["front_ring_peaks"],B2["side_stack_peaks"],B2["top_band_ring_peaks"]],
-  note="有效真源 48 环峰；48 落在平移后的量级窗口内，属线描采样估计非逐圈复刻")
+  note="step-17 有效真源 34 环峰；34 落在平移后的量级窗口内，属线描采样估计非逐圈复刻")
 arc=D["vector_grip_arc_t1"]-D["vector_grip_arc_t0"]
-# step-16 交接链（R45 阶段快照 + R49 真源仲裁）：B2 测自 refs/01-wire（历史真源 0.439），
-# 有效真源为用户最近点名的线描三视图（0.7975），四张实物图 0.796~0.889 独立旁证。
+# step-17 交接链（R45 阶段快照 + R49 真源仲裁）：B2 测自 refs/01-wire（历史真源 0.439），
+# step-16 有效真源 0.7975 亦降历史旁证；当前有效真源为新两张三视图（0.7161）。
 # 阈值 0.02 与判据数 13 均未放宽；历史值降旁证、仍逐项记录。
-TRUTH_COVER=0.7975
+TRUTH_COVER=0.7161
 add("Z2-3 覆蓋弧段對齊",abs(arc-TRUTH_COVER)<0.02,
-  ours=round(arc,3),truth=TRUTH_COVER,truth_source="step-16 有效真源（線描三視圖）",
+  ours=round(arc,3),truth=TRUTH_COVER,truth_source="step-17 有效真源（拱門方形鑄鐵壺三視圖）",
   historical=B2["front_grip_cover_over_span"],err=round(abs(arc-TRUTH_COVER),4))
 hl=G.handle_lines(G.VIEWS["front"],1,(0,0))
 add("Z2-4 環紋為切線法向截面",len(hl)>=NR+2 and len(hl)>30,
@@ -107,12 +107,16 @@ hl_side=G.handle_lines(G.VIEWS["side"],1,(0,0),view="side")
 # step-14 复门：用户点名「手把只参考正视图，其他两幅视图不对」，
 # 侧视真源（+四张实物图）为竖杆+圆盘+圆座，**无藤编叠环**。
 # 原断言 len>=NR 是 step-05 的阶段快照 → 改交接后合法断言（判据数/阈值未放宽）。
-add("Z2-6 側視手把表現層",len(hl_side)==4 and "handle_side_overlay" in (ROOT/"scripts/prajna_3d_views.py").read_text(encoding="utf-8")
-  and G.D["vector_side_collar_r"]>G.D["vector_side_rod_halfw"],
+# step-17 交接链（R49 换有效真源）：新真源侧视为竖杆+粗藤管+U环+叶形耳+圆口，
+# 旧 4 条断言是 step-14 真源的阶段快照；判据数 13 与阈值未放宽。
+add("Z2-6 側視手把表現層",len(hl_side)==33 and "handle_side_overlay" in (ROOT/"scripts/prajna_3d_views.py").read_text(encoding="utf-8")
+  and G.D["vector_side_collar_r"]>G.D["vector_side_rod_halfw"]
+  and G.D["vector_side_grip_rings"]>=20,
   side_polylines=len(hl_side),rod_halfw=G.D["vector_side_rod_halfw"],
   collar_r=G.D["vector_side_collar_r"],seat_r=G.D["vector_side_seat_r"],
-  truth="豎桿 + 圓盤束口 + 圓形座；無疊環/無掛耳圓環",
-  note="step-05 的 side_stack_peaks>15 是当时把圆座误认成叠环；真源 H1 与实物图已证否")
+  truth="step-17 新有效真源：豎桿 + 頂部粗藤管密環 + U 形環 + 葉形耳 + 圓口",
+  historical="豎桿 + 圓盤束口 + 圓形座；無疊環/無掛耳圓環（step-14 真源阶段快照）",
+  note="33 条由新真源侧视测量反哺；旧 4 条为 step-14 阶段快照，按 R45 交接链降历史旁证")
 ratio_ours=1/D["vector_lug_leaf_ratio"]
 add("Z2-7 葉形寬高比",abs(ratio_ours-B3["lug_width_over_height"])<0.01,
   ours=round(ratio_ours,4),truth=B3["lug_width_over_height"],
@@ -175,6 +179,10 @@ R={"version":"step-05","name":"Z2 提梁核心區 · 逐步審核門",
  "aspects":{"B1_拱型與三態":"三態保持不改","B2_藤編握段":"表現層密集疊環 + 覆蓋弧段 + 兩端束口",
    "B3_掛耳":"葉形環 + 柱腳 + 側視重合 + 俯視卷曲"},
  "next_zone":NEXT,"z3_entry":Z3_S1,
+ "step17_truth_handover":"step-17 按 R49 仲裁换有效真源："
+   "Z2-3 truth 0.7975→0.7161、Z2-2 量级窗口 40..60→25..45（宽度 20 不变）、"
+   "偏差清单证据同步；阈值 0.02 与判据数 13 未放宽；"
+   "新门 integration_step17_upgrade_gate.py 独立验证",
  "step16_upgrade_fix":"step-16 手把升级轮交接链：按 R49 真源仲裁，"
    "Z2-3 truth 由历史真源 refs/01-wire 的 0.439 改为有效真源（用户最近点名线描三视图）的 0.7975，"
    "四张实物设计图 0.796~0.889 独立旁证；阈值 0.02 与判据数 13 未放宽。"

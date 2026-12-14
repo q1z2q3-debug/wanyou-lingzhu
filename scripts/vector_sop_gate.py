@@ -205,6 +205,7 @@ Z6Z=jl("runs/vector_sop/z6_zone_state.json") if exists("runs/vector_sop/z6_zone_
 IH=jl("runs/integration/integration_handle_state.json") if exists("runs/integration/integration_handle_state.json") else None
 IZ=jl("runs/integration/integration_z1_residual_state.json") if exists("runs/integration/integration_z1_residual_state.json") else None
 HU=jl("runs/integration/integration_handle_upgrade_state.json") if exists("runs/integration/integration_handle_upgrade_state.json") else None
+S17=jl("runs/integration/integration_step17_upgrade_state.json") if exists("runs/integration/integration_step17_upgrade_state.json") else None
 D=jl("projects/prajna-handle-teapot/model/dna.json")
 Z2OK=bool(Z2 and Z2["all_pass"])
 ALL=Z1_ALL and Z2OK
@@ -257,7 +258,8 @@ R={"version":"step-05","name":"矢量圖製作全流程 · 多區逐步審核門
    "evidence":"runs/integration/integration_handle_state.json",
    "z1_residual_review":(f"{IZ['passed']}/{IZ['total']}" if IZ else None),
    "handle_upgrade":(f"{HU['passed']}/{HU['total']}" if HU else None),
-   "all_pass":bool(IH and IH["all_pass"] and IZ and IZ["all_pass"] and HU and HU["all_pass"]),
+   "step17_upgrade":(f"{S17['passed']}/{S17['total']}" if S17 else None),
+   "all_pass":bool(IH and IH["all_pass"] and IZ and IZ["all_pass"] and HU and HU["all_pass"] and S17 and S17["all_pass"]),
    "engine_growth":"第十六种增长：真源仲裁与复合量反噬检测（step-16 首次实战落地）"},
  "z6_layout":{"layout":"上兩下一 + ISO 互證收口格","center_dash":True,
    "dimension_lines":"留白無數值","figure_number":None},

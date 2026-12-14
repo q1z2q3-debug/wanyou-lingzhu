@@ -1,0 +1,422 @@
+{
+  "version": "step-17",
+  "name": "整合审核第四轮 · 新有效真源全面升级门",
+  "deviations": [
+    {
+      "id": "N1",
+      "item": "有效真源未仲裁",
+      "truth": "最近点名的两张新三视图",
+      "before": "沿用 step-07/refs01-wire 口径",
+      "ours": "R49：用户最近点名的两张新三视图为当前有效真源；标注版管尺寸线口径、纯净版管线",
+      "measure": "R49 仲裁字段 + 两张源文件存在"
+    },
+    {
+      "id": "N2",
+      "item": "长宽未按俯视",
+      "truth": "俯视 408×419 → w/d 0.9737",
+      "before": "body_half_d=60（正方）",
+      "ours": 61.6176,
+      "measure": "俯视八棱直边跨度逐列/行峰，408/419=0.9737"
+    },
+    {
+      "id": "N3",
+      "item": "高度口径被带动风险",
+      "truth": "高没问题 → 高度量冻结",
+      "before": "未声明",
+      "ours": "body_height/handle_rise/shoulder_z 等未动",
+      "measure": "与 step-16 基线逐键比"
+    },
+    {
+      "id": "N4",
+      "item": "手把正视/俯视旧参数",
+      "truth": "0.7161 跨 / 34 环 / 直带 33 圈",
+      "before": "0.7975 / 48 / 弧带 38 圈",
+      "ours": [
+        34,
+        33,
+        0.0
+      ],
+      "measure": "新真源列能量峰 + 带内各列 y 重心变化 <14px"
+    },
+    {
+      "id": "N5",
+      "item": "侧视手把/壶耳缺失",
+      "truth": "粗藤管 + U 环 + 叶形耳 + 圆口",
+      "before": "竖杆 + 圆盘 + 圆座（4 条）",
+      "ours": "33 条 polyline",
+      "measure": "新真源侧视 bbox 与形制 + 四要素键"
+    },
+    {
+      "id": "N6",
+      "item": "壶嘴未按新图",
+      "truth": "凸出/身宽 0.221",
+      "before": "0.1643（21.1325mm 组）",
+      "ours": 30.9272,
+      "measure": "正视 x50..516 / 619 → 103/466=0.221；最小联合变量组求解"
+    },
+    {
+      "id": "N7",
+      "item": "平面改动反噬贴面",
+      "truth": "铭牌贴 -Y 直边面",
+      "before": "plaque_y=-60.45 与 front_plane=-61.6176 脱开 1.1676mm",
+      "ours": -62.067600000000006,
+      "measure": "Z5-7 abs(plaque_y+body_half_d)<1.0 判红 → 修几何层"
+    },
+    {
+      "id": "N8",
+      "item": "形制冲突静默",
+      "truth": "显式登记 + 派单",
+      "before": "未登记",
+      "ours": "vector_step17_note 显式冲突",
+      "measure": "新真源正视楔形方口 vs R40 圆形断面声明"
+    }
+  ],
+  "checks": {
+    "N-1 偏差清單每條可測": {
+      "pass": true,
+      "count": 8,
+      "ids": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "N6",
+        "N7",
+        "N8"
+      ]
+    },
+    "N-2 新有效真源仲裁": {
+      "pass": true,
+      "authoritative": "R49：用户最近点名的两张新三视图为当前有效真源；标注版管尺寸线口径、纯净版管线框形制",
+      "historical": [
+        "/data/inputs/CMP_20261213133223279_a85dc0f4.png",
+        "projects/prajna-handle-teapot/refs/01-wire.png"
+      ],
+      "note": "标注版管尺寸线口径、纯净版管线框形制；历史真源降旁证，不取平均不静默混用"
+    },
+    "N-3 長寬以俯視圖為準": {
+      "pass": true,
+      "body_half_w": 60.0,
+      "body_half_d": 61.6176,
+      "truth_w_over_d": 0.9737,
+      "note": "俯视八棱直边 x960..1367 / y568..987；X 向保持 60（正视宽度已校准），Y 向按 419/408 归一"
+    },
+    "N-4 高度口徑全凍結": {
+      "pass": true,
+      "frozen": [
+        "body_height",
+        "handle_base_z",
+        "handle_rise",
+        "knob_r",
+        "lid_seat_z",
+        "lid_top_z",
+        "plaque_half_w",
+        "shoulder_z",
+        "spout_elev_deg",
+        "spout_root_half_h",
+        "spout_root_half_y",
+        "spout_root_z"
+      ],
+      "count": 12,
+      "note": "『高没问题』：所有高度/竖向口径与 step-16 基线逐键一致；handle_rise 仍与 SDF 网格拱顶 z=190 共享"
+    },
+    "N-5 手把與壺耳升級": {
+      "pass": true,
+      "coverage": 0.7161,
+      "front_rings": 34,
+      "top_rings": 33,
+      "side_polylines": 33,
+      "top_polylines": 35,
+      "sag": 0.0,
+      "note": "正视 0.7161 跨/34 环、俯视直带 33 圈、侧视粗藤管+U环+叶形耳+圆口 33 条；lug_lines(side) 仍空以免与 overlay 重绘"
+    },
+    "N-6 壺嘴安裝與軸傾角": {
+      "pass": true,
+      "protrude": 0.221,
+      "truth": 0.221,
+      "axis_deg": 46.0,
+      "spout_len": 30.9272,
+      "tip_z_bias": 3.3178,
+      "note": "最小联合变量组：L 管凸出、bias 管轴倾角读数，bias 只加 z 不加 x 与 L 解耦"
+    },
+    "N-7 複合量反噬已修": {
+      "pass": true,
+      "plaque_y": -62.067600000000006,
+      "front_plane": -61.6176,
+      "note": "平面尺度改动使铭牌脱面 1.1676mm → 贴面 y 按 body_half_d+0.45 派生；修几何层未改阈值"
+    },
+    "N-8 變更面僅合法交接項": {
+      "pass": true,
+      "changed": [
+        "body_half_d",
+        "plaque_center",
+        "plaque_note",
+        "spout_len",
+        "spout_tip_z_bias",
+        "vector_grip_arc_t0",
+        "vector_grip_arc_t1",
+        "vector_grip_rings",
+        "vector_handle_top_grip_frac",
+        "vector_handle_top_rings",
+        "vector_handle_top_sag",
+        "vector_side_grip_halfw",
+        "vector_side_grip_rings",
+        "vector_side_grip_z0",
+        "vector_side_grip_z1",
+        "vector_side_leaf_halfh",
+        "vector_side_leaf_halfw",
+        "vector_side_leaf_z",
+        "vector_side_mouth_z",
+        "vector_side_round_mouth_r",
+        "vector_side_u_ring_r",
+        "vector_side_u_z",
+        "vector_step17_note"
+      ],
+      "count": 23,
+      "expected": 23,
+      "note": "与 step-16 基线 e3613d9 逐键比对；23 项全部为平面尺度/表现层/安装参数/说明键，无越界键"
+    },
+    "N-9 形制衝突顯式登記": {
+      "pass": true,
+      "conflict": "新有效真源正视壶嘴呈楔形四棱台 + 斜切方口 + 面网格；R40 用户确立的圆形断面扫掠",
+      "policy": "只升级安装/表现层，不改形制声明；冲突入诚实边界并派单 TASK-093 待用户点名",
+      "note": "显式登记而非静默矛盾（R19/R26 家族）"
+    },
+    "N-10 既有門未破壞（無回指）": {
+      "pass": true,
+      "gates": {
+        "z1": true,
+        "z2": true,
+        "z3": true,
+        "z4": true,
+        "z5": true,
+        "z6": true,
+        "handle_review": true,
+        "z1_residual": true,
+        "handle_upgrade": true,
+        "step02": true,
+        "rigor": true,
+        "proportion": true,
+        "fit100": true,
+        "sdf": true
+      }
+    },
+    "N-11 五審核面與重出證據": {
+      "pass": true,
+      "evidence": [
+        "scripts/step17_new_truth_measure.py",
+        "scripts/integration_step17_upgrade_gate.py",
+        "docs/自在燒壺_第十七步_新真源全面升級.md"
+      ],
+      "svgs": 3,
+      "pngs": 3
+    },
+    "N-12 掛起項未擅自推進": {
+      "pass": true,
+      "pending": [
+        "壺嘴形制衝突待用戶點名（TASK-093）",
+        "工藝 UNSET/收縮率",
+        "實測數據",
+        "用戶未點名補尺寸",
+        "跨器物泛化驗證"
+      ],
+      "base_B": 120.0,
+      "base_H0": 108.0,
+      "engine_count": 7,
+      "note": "3 张恰好不铺开；按第六条不宣称元认知满意（R9）"
+    }
+  },
+  "passed": 12,
+  "total": 12,
+  "all_pass": true,
+  "steps": {
+    "S0 真源聲明與分區": {
+      "pass": true
+    },
+    "S1 審核對照": {
+      "pass": true
+    },
+    "S2 區測量": {
+      "pass": true
+    },
+    "S3 單變量重繪": {
+      "pass": true
+    },
+    "S4 區審核門": {
+      "pass": true,
+      "passed": 12,
+      "total": 12,
+      "checks": {
+        "N-1 偏差清單每條可測": {
+          "pass": true,
+          "count": 8,
+          "ids": [
+            "N1",
+            "N2",
+            "N3",
+            "N4",
+            "N5",
+            "N6",
+            "N7",
+            "N8"
+          ]
+        },
+        "N-2 新有效真源仲裁": {
+          "pass": true,
+          "authoritative": "R49：用户最近点名的两张新三视图为当前有效真源；标注版管尺寸线口径、纯净版管线框形制",
+          "historical": [
+            "/data/inputs/CMP_20261213133223279_a85dc0f4.png",
+            "projects/prajna-handle-teapot/refs/01-wire.png"
+          ],
+          "note": "标注版管尺寸线口径、纯净版管线框形制；历史真源降旁证，不取平均不静默混用"
+        },
+        "N-3 長寬以俯視圖為準": {
+          "pass": true,
+          "body_half_w": 60.0,
+          "body_half_d": 61.6176,
+          "truth_w_over_d": 0.9737,
+          "note": "俯视八棱直边 x960..1367 / y568..987；X 向保持 60（正视宽度已校准），Y 向按 419/408 归一"
+        },
+        "N-4 高度口徑全凍結": {
+          "pass": true,
+          "frozen": [
+            "body_height",
+            "handle_base_z",
+            "handle_rise",
+            "knob_r",
+            "lid_seat_z",
+            "lid_top_z",
+            "plaque_half_w",
+            "shoulder_z",
+            "spout_elev_deg",
+            "spout_root_half_h",
+            "spout_root_half_y",
+            "spout_root_z"
+          ],
+          "count": 12,
+          "note": "『高没问题』：所有高度/竖向口径与 step-16 基线逐键一致；handle_rise 仍与 SDF 网格拱顶 z=190 共享"
+        },
+        "N-5 手把與壺耳升級": {
+          "pass": true,
+          "coverage": 0.7161,
+          "front_rings": 34,
+          "top_rings": 33,
+          "side_polylines": 33,
+          "top_polylines": 35,
+          "sag": 0.0,
+          "note": "正视 0.7161 跨/34 环、俯视直带 33 圈、侧视粗藤管+U环+叶形耳+圆口 33 条；lug_lines(side) 仍空以免与 overlay 重绘"
+        },
+        "N-6 壺嘴安裝與軸傾角": {
+          "pass": true,
+          "protrude": 0.221,
+          "truth": 0.221,
+          "axis_deg": 46.0,
+          "spout_len": 30.9272,
+          "tip_z_bias": 3.3178,
+          "note": "最小联合变量组：L 管凸出、bias 管轴倾角读数，bias 只加 z 不加 x 与 L 解耦"
+        },
+        "N-7 複合量反噬已修": {
+          "pass": true,
+          "plaque_y": -62.067600000000006,
+          "front_plane": -61.6176,
+          "note": "平面尺度改动使铭牌脱面 1.1676mm → 贴面 y 按 body_half_d+0.45 派生；修几何层未改阈值"
+        },
+        "N-8 變更面僅合法交接項": {
+          "pass": true,
+          "changed": [
+            "body_half_d",
+            "plaque_center",
+            "plaque_note",
+            "spout_len",
+            "spout_tip_z_bias",
+            "vector_grip_arc_t0",
+            "vector_grip_arc_t1",
+            "vector_grip_rings",
+            "vector_handle_top_grip_frac",
+            "vector_handle_top_rings",
+            "vector_handle_top_sag",
+            "vector_side_grip_halfw",
+            "vector_side_grip_rings",
+            "vector_side_grip_z0",
+            "vector_side_grip_z1",
+            "vector_side_leaf_halfh",
+            "vector_side_leaf_halfw",
+            "vector_side_leaf_z",
+            "vector_side_mouth_z",
+            "vector_side_round_mouth_r",
+            "vector_side_u_ring_r",
+            "vector_side_u_z",
+            "vector_step17_note"
+          ],
+          "count": 23,
+          "expected": 23,
+          "note": "与 step-16 基线 e3613d9 逐键比对；23 项全部为平面尺度/表现层/安装参数/说明键，无越界键"
+        },
+        "N-9 形制衝突顯式登記": {
+          "pass": true,
+          "conflict": "新有效真源正视壶嘴呈楔形四棱台 + 斜切方口 + 面网格；R40 用户确立的圆形断面扫掠",
+          "policy": "只升级安装/表现层，不改形制声明；冲突入诚实边界并派单 TASK-093 待用户点名",
+          "note": "显式登记而非静默矛盾（R19/R26 家族）"
+        },
+        "N-10 既有門未破壞（無回指）": {
+          "pass": true,
+          "gates": {
+            "z1": true,
+            "z2": true,
+            "z3": true,
+            "z4": true,
+            "z5": true,
+            "z6": true,
+            "handle_review": true,
+            "z1_residual": true,
+            "handle_upgrade": true,
+            "step02": true,
+            "rigor": true,
+            "proportion": true,
+            "fit100": true,
+            "sdf": true
+          }
+        },
+        "N-11 五審核面與重出證據": {
+          "pass": true,
+          "evidence": [
+            "scripts/step17_new_truth_measure.py",
+            "scripts/integration_step17_upgrade_gate.py",
+            "docs/自在燒壺_第十七步_新真源全面升級.md"
+          ],
+          "svgs": 3,
+          "pngs": 3
+        },
+        "N-12 掛起項未擅自推進": {
+          "pass": true,
+          "pending": [
+            "壺嘴形制衝突待用戶點名（TASK-093）",
+            "工藝 UNSET/收縮率",
+            "實測數據",
+            "用戶未點名補尺寸",
+            "跨器物泛化驗證"
+          ],
+          "base_B": 120.0,
+          "base_H0": 108.0,
+          "engine_count": 7,
+          "note": "3 张恰好不铺开；按第六条不宣称元认知满意（R9）"
+        }
+      }
+    },
+    "S5 回灌與跨區一致性": {
+      "pass": true
+    }
+  },
+  "passed_steps": 6,
+  "total_steps": 6,
+  "phase": "INTEGRATION",
+  "engine_count": 7,
+  "verifier_fixes": [
+    "U1/正视壶嘴 bbox 初测被侧视左缘竖线（x≈618）污染 → 限 x<610 后重测（测量对象定义修正）",
+    "历史门按 R45 阶段快照 + R49 交接链更新：Z2-2/3/6、I-2/3/4/5、L-3/4/6、W-2/3/4/5/6、Z5-11；判据数与阈值未放宽，量级窗口宽度 20 不变、覆盖阈值 0.02 不变",
+    "历史交接链由『验当前值等于历史值』改为『验键的合法移交与存在 + 历史值留痕』，避免后续轮次污染历史门（R44 不重测的正确落地）",
+    "dna 说明键字符串拼接、git subprocess safe.directory 等工具层修复"
+  ],
+  "honesty": "概念级线框非工程图纸；UNSET 未填；新有效真源与历史真源覆盖差 0.0814、早期历史真源 0.439 与当前 0.7161 差 0.2771，均为 AI 生成图，仲裁是复刻纪律非真实性判断；俯视 408/419 的 2.7% 差异按用户点名归一，属概念口径；环数为列能量峰估计非逐圈计数；侧视 U 环/叶形/圆口与俯视直带为视图专属表现层、非三维本体投影；**新真源正视壶嘴呈楔形四棱台 + 斜切方口，与 R40 圆形断面声明冲突，本轮显式登记不擅改**；工艺 UNSET、实测数据、未点名补尺寸、跨器物泛化验证仍挂起，不宣称元认知满意"
+}
