@@ -1,0 +1,30 @@
+{
+  "version": "v3.5.0",
+  "method": "原图墨线骨架 + 高通经纬细线逐像素提取 + 纸面重绘 + 水印邻域延续",
+  "layers": [
+    "深墨轮廓/文字",
+    "高通浅经纬线",
+    "红色辅助几何",
+    "白字铭文",
+    "重绘纸面细网格"
+  ],
+  "source": "projects/bodhi-teapot-reference/refs/用戶原圖_菩提無礙壺_AI三視圖.png",
+  "output": "projects/bodhi-teapot-reference/master/菩提無礙壺_三視圖線框_適配100.png",
+  "size": [
+    2048,
+    1152
+  ],
+  "pixels": {
+    "ink_strong": 27859,
+    "ink_soft": 35622,
+    "thin_mesh": 39890,
+    "red": 8277,
+    "white_text": 2474
+  },
+  "watermark_excluded": [
+    1875,
+    1050,
+    2048,
+    1152
+  ]
+}

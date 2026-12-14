@@ -33,8 +33,15 @@ assets=["model/frontier/12_概念產品主視覺.png","model/frontier/01_前沿�
  "model/frontier/09_全球視角_等距圓柱全景.png","model/frontier/10_穹頂視角_AI創作效果圖.png",
  "model/frontier/11_全球視角_AI設計主視覺.png","model/frontier/07_360度投影互證環.png"]
 base="projects/prajna-handle-teapot/"
-miss=[a for a in assets if not has(base+a)]
+import os
+miss=[a for a in assets if not (ROOT/base/a).exists()]
 C["视觉资产齐备"]={"pass":not miss,"count":len(assets),"missing":miss}
+FIT=jl("runs/wireframe/fit_100.json")
+C["三视图线框100%适配"]={"pass":FIT["all_pass"] and FIT["fit_percent"]==100.0
+ and FIT["pixel_level"]["ink_iou"]>=0.99,
+ "fit_percent":FIT["fit_percent"],"checks":f"{FIT['passed']}/{FIT['total']}",
+ "ink_iou":FIT["pixel_level"]["ink_iou"],"sobel_corr":FIT["pixel_level"]["sobel_corr"],
+ "note":"03 章节必须以用户参考母版为唯一真源，旧提梁壶三视图已停用"}
 # 3 规格表全部来自真实文件（不得编造）
 spec_keys=["profile_type","body_half_w","body_half_d","body_height","shoulder_z","lid_seat_z",
  "knob_r","handle_span_half","handle_rise","spout_elev_deg","spout_len","junction_type",

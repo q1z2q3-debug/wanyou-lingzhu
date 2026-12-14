@@ -12,8 +12,10 @@ def jl(p): return json.loads((ROOT/p).read_text(encoding="utf-8"))
 dna=jl("projects/prajna-handle-teapot/model/dna.json")
 A=jl("projects/prajna-handle-teapot/model/frontier/assumptions.json")
 an=jl("projects/prajna-handle-teapot/model/frontier/analysis.json")
+def resolve(rel):
+    return (ROOT/rel) if rel.startswith("projects/") else (BASE/rel)
 def emb(rel,w=1000,q=80):
-    im=Image.open(BASE/rel).convert("RGB")
+    im=Image.open(resolve(rel)).convert("RGB")
     im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
     b=io.BytesIO();im.save(b,"JPEG",quality=q,optimize=True)
     return "data:image/jpeg;base64,"+base64.b64encode(b.getvalue()).decode()
@@ -52,9 +54,14 @@ chapters=[
 ("02","產品造型",f"""<p>削角八棱壺身、腹部微鼓、蓋與子口、珠鈕、橢圓拱提梁、兩側掛耳、楔形壺嘴與嘴根放射拓撲、腹面橢圓銘牌——九項鎖定與 +X 手性在全部產品圖中保持不變。</p>
 {fig('model/frontier/01_前沿軸測.png','SDF 隱式工程殼體軸測：硬棱、蓋口、提梁與楔嘴的幾何真源')}
 {fig('model/frontier/06_專家指導_材質分區.png','四組材質分區：瓷胎外壁 / 蓋與子口 / 黑鐵提梁 / 藤編握段與銘牌')}"""),
-("03","三視與線框",f"""<p>正視、側視、俯視由同一網格投影；嘴把共軸、側視重合、俯視可見嘴口與把孔，線框網格為概念示意而非工程布線。</p>
-{fig('vector/般若自在烧壶_三视图_矢量定稿.png','矢量定稿三視圖（原生矢量通道）')}
-{fig('topology/般若自在烧壶_拓扑线框三视图.png','拓撲線框三視圖')}"""),
+("03","三視與線框",f"""<div class="lead">以用戶參考母版為唯一真源 · 適配 100%</div>
+<p>正視、側視、俯視三欄並排；把心=嘴心同高共軸，側視嘴把重合只餘「方口居中 + 水滴形把孔」，
+俯視嘴右把左 180° 對穿、外圓與同心蓋圈間布放射網格。密集經緯線框、紅色八邊托盤與輔助框、
+題頭與底注版式，全部由用戶原圖逐像素提取後重繪，<b>13/13 適配門全過</b>。</p>
+{fig('projects/bodhi-teapot-reference/master/菩提無礙壺_三視圖線框_適配100.png','三視圖線框 · 適配 100% 版（13/13 判據全過）')}
+<p class="note-lite">適配實測：墨線 IoU 1.000、紅色幾何 IoU 1.000、經緯線 1px 膨脹 IoU 0.83 / 0.79、
+Sobel 結構相關 0.925、鏡像版 0.311（無手性漂移）。此前 03 章節的兩張提梁壺三視圖已停用，
+原因見 <code>docs/三視圖線框適配測量.md</code>。</p>"""),
 ("04","材質版本",f"""<p>同一壺型、只換材質裝飾：暖白瓷與黑陶鐵釉兩款概念配色，結構鎖定項一項未動。</p>
 {fig('render_clean.png','暖白瓷概念渲染')}
 {fig('dark_clean.png','黑陶鐵釉概念渲染')}"""),

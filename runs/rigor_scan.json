@@ -4,7 +4,7 @@
   "checks": {
     "all_scripts_parse": {
       "pass": true,
-      "count": 25,
+      "count": 29,
       "bad": []
     },
     "declared_constants_used": {
@@ -72,8 +72,8 @@
     },
     "PP_registry_consistency": {
       "pass": true,
-      "effective_rows": 20,
-      "unique_ids": 16,
+      "effective_rows": 21,
+      "unique_ids": 17,
       "duplicated_ids": [
         "009",
         "008",
@@ -96,7 +96,7 @@
     },
     "audit_criteria_falsifiable": {
       "pass": true,
-      "sections": 14,
+      "sections": 15,
       "unfalsifiable": [],
       "note": "每条抽检必须能指向可跑脚本或证据 JSON，否则只是文档层声明"
     },
@@ -116,9 +116,10 @@
         11,
         12,
         13,
-        14
+        14,
+        15
       ],
-      "note": "§4.0 总表 1..14 连续（v3.4.0 增第 14 种：产品收敛）；此前标题写「四种形态」而正文已到第九种（R19 同类文字层漂移）"
+      "note": "§4.0 总表 1..15 连续（v3.5.0 增第 15 种：真源回归与适配度门）；此前标题写「四种形态」而正文已到第九种（R19 同类文字层漂移）"
     },
     "maturity_scale_selfconsistent": {
       "pass": true,

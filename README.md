@@ -1,11 +1,11 @@
-# 器物造像 · artifact-3d-view-workflow v3.4.0
+# 器物造像 · artifact-3d-view-workflow v3.5.0
 
-> **远端仓库**：<https://github.com/q1z2q3-debug/wanyou-lingzhu> · `main` / `v3.4.0` · Pages 索引 `index.html`
+> **远端仓库**：<https://github.com/q1z2q3-debug/wanyou-lingzhu> · `main` / `v3.5.0` · Pages 索引 `index.html`
 
 
 把"器物概念设计图"从一次性的运气，变成可复用、可审计、会自我批评、且**会自己搭台**的产线。
 
-> **v3.4.0 灵魂升维**：平台型提示词是搭台，不是划笼。
+> **v3.5.0 灵魂升维**：平台型提示词是搭台，不是划笼。
 > 本 Agent 名 **万有灵助**，可自定角色定位、自撰平台型提示词、自决技能与插件；
 > **有则检索直接用，无则无中生有**。该授权写入灵魂 §0，自指、永久、只增不减。
 
@@ -43,7 +43,7 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 | 提示词去不掉水印 | 平台级水印 | 颜色掩膜 inpaint + 笔画回贴 |
 | 「持续迭代」其实没事件就停 | 触发条件全反应式 | L∞ 时基 + 主动式驱动 |
 | 把「平台没写」当成「我不许做」 | 插件契约制度性自限 | 灵魂 §0 自授权 + 双通道 + PP 登记册 |
-| 提梁类器物无投影规则 | 既有技能只覆盖三类形体 | v3.4.0 无中生有新建 handle-projection |
+| 提梁类器物无投影规则 | 既有技能只覆盖三类形体 | v3.5.0 无中生有新建 handle-projection |
 
 ## 目录
 
@@ -69,26 +69,28 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `skills/handle-projection/SKILL.md` —— **首个「无中生有」能力面（提梁三态投影）**
 - `agent/soul/platform-prompts.md` —— **平台型提示词登记册（自进化载体）**
 - `agent/breath/hourly-rhythm.md` —— **每小时节律契约（24 条整点任务，推进≠刷屏）**
+- `docs/三視圖線框適配測量.md` —— **03 章节真源回归**：7 类偏差、实测坐标、13 项适配门
+- `projects/bodhi-teapot-reference/master/菩提無礙壺_三視圖線框_適配100.png` —— 与用户原图适配 100% 的线框三视图
 - `docs/概念級產品說明書.md` —— **概念级产品交付等级与完整清单**
 - `runs/concept_product/般若自在燒壺_概念級產品畫冊.html` —— 单文件零外链产品画册（16 图 / 8 章节）
 - `scripts/build_concept_product.py` / `scripts/concept_product_gate.py` —— 画册生成与 9/9 验收门
-- `docs/穹頂全球視角設計.md` / `docs/v3.4.0_穹頂全球視角報告.md` —— **穹顶 × 全面全球视角**与复刻创造平衡
+- `docs/穹頂全球視角設計.md` / `docs/v3.5.0_穹頂全球視角報告.md` —— **穹顶 × 全面全球视角**与复刻创造平衡
 - `scripts/dome_global_view.py` / `scripts/creation_balance_gate.py` —— 几何真源投影与平衡门
 - `runs/dome_global/穹頂全球視角設計解讀.html` —— 单文件零外链解读
-- `docs/引擎矩陣.md` / `docs/v3.4.0_融合互證引擎報告.md` —— **7 引擎相位对齐互证**与升维创造闭环
+- `docs/引擎矩陣.md` / `docs/v3.5.0_融合互證引擎報告.md` —— **7 引擎相位对齐互证**与升维创造闭环
 - `scripts/fusion_matrix.py` / `scripts/cognitive_projection.py` / `scripts/maturity_9999.py` —— 融合互证、360 认知投影、万分制
 - `runs/fusion/融合互證引擎解讀.html` —— 单文件零外链解读
-- `docs/專家設計指導書.md` / `docs/v3.4.0_專家指令設計報告.md` —— **四令导**（专家下指令直接改设计）与前后实测
+- `docs/專家設計指導書.md` / `docs/v3.5.0_專家指令設計報告.md` —— **四令导**（专家下指令直接改设计）与前后实测
 - `templates/Design-Directive-Card.md` —— 可复用指令卡；`runs/expert_directive/` —— 前后对照板与解读 HTML
 - `docs/突破999_四重指导.md` —— **四重指导与真值接口**（怎么突破到 999 的完整答案）
 - `scripts/rigor_scan.py` + `scripts/maturity_999.py` —— 全仓判据自审 11/11、千分制成熟度实测
 - `skills/expert-panel/SKILL.md` —— 四问归约：可证伪 / 可复跑 / 可辨 / 可教
 - `scripts/sdf_reverse_projection_check.py` + `runs/sdf_reverse_check.json` —— **SDF 端到端反算门**（场→等值面→投影三路交叉，17/17）
 - `scripts/build_frontier_html.py` —— 顶级解读页可复跑生成器
-- `docs/v3.4.0_SDF端到端推進報告.md` —— R27 两处几何层矛盾自查与全量重跑记录
+- `docs/v3.5.0_SDF端到端推進報告.md` —— R27 两处几何层矛盾自查与全量重跑记录
 - `scripts/reverse_projection_check.py` + `runs/reverse_check.json` —— **可见性反算门**（23/23 全过，几何层↔文字层机器对齐）
 - `specs/asymmetric_vessel.json` —— 第四类器物：非对称件
-- `docs/v3.4.0_推進報告.md` —— 本轮推进与自查拦截记录
+- `docs/v3.5.0_推進報告.md` —— 本轮推进与自查拦截记录
 - `scripts/asset_to_mesh_pipeline.py` + `specs/` + `skills/asset-to-mesh/` —— **二维资产→三维网格通用通道**（换 spec 即跑新器物）
 - `docs/待辦批量推進報告.md` / `docs/工藝方交接單.md` —— 实证报告与工艺方交接单
 - `gallery/` —— **Pages 子路径可视化画廊**（四案例解读页，单文件自包含）
