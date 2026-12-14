@@ -1,0 +1,84 @@
+{
+  "version": "step-11",
+  "name": "Z4 盖座/珠钮核心区真源测量（S0/S1/S2）",
+  "source": "/data/inputs/CMP_20261213133223279_a85dc0f4.png",
+  "base": {
+    "B_concept_mm": 120.0,
+    "H0_concept_mm": 108.0
+  },
+  "aspects": {
+    "C1_俯視同心圓組": {
+      "radial_peak_groups_px": [
+        38.2,
+        64.0,
+        70.5,
+        79.0
+      ],
+      "excluded_peaks_px": [
+        77.0,
+        131.0,
+        254.0
+      ],
+      "rings_px": {
+        "knob": 25.0,
+        "inner": 65.0,
+        "coarse": 137.0,
+        "rim": 152.0
+      },
+      "rings_mm": {
+        "knob": 6.452,
+        "inner": 16.774,
+        "coarse": 35.355,
+        "rim": 39.226
+      },
+      "inner_over_rim": 0.4276,
+      "coarse_over_rim": 0.9013,
+      "center_px": [
+        729,
+        1154
+      ],
+      "top_B_px": 465,
+      "measurement": "避开 |sinθ|<0.32 的提梁横带后，沿 720 个方向对 r=1..255 做 0.5px 径向采样直方图；四环经放大图逐像素确认，77/131/254px 为 45° 虚线与噪声排除",
+      "note": "俯视定**环半径**（R42 反向用法）；四环为珠钮/盖座内圈/粗圈/外沿"
+    },
+    "C2_正視蓋板與珠鈕": {
+      "lid_edge_y_px": [
+        313,
+        323
+      ],
+      "plate_thickness_px": 10,
+      "plate_thickness_mm": 2.835,
+      "knob_center_px": [
+        377,
+        290
+      ],
+      "knob_r_px": 26.5,
+      "knob_r_mm": 6.53,
+      "knob_center_above_lid_px": 23,
+      "knob_center_above_lid_mm": 6.52,
+      "knob_form": "完整圆（正/侧视均见圆），非半球贴片；中心虚线穿过",
+      "plate_form": "薄双线盖板，两端微翘；盖沿宽 252px = 0.5175·B（第九步 V2 已闭环）",
+      "note": "正视定**盖板厚度/珠钮尺寸与高度**；与俯视珠钮半径 6.452mm 差 0.079mm（两视口径）"
+    },
+    "C3_側視雙孔與三視同源": {
+      "side_center_x_px": 1083,
+      "holes_px": [
+        1047,
+        1119
+      ],
+      "hole_y_px": 355,
+      "hole_r_px": 5,
+      "hole_dx_mm": 10.36,
+      "hole_r_mm": 1.439,
+      "hole_z_from_lid_px": 38,
+      "hole_z_mm": 97.228,
+      "side_plate": "盖板薄双线同正视；提梁竖杆穿过中心、中心有杆座环",
+      "same_3d_source": "三视为同一组 CIRCLES/KNOB/holes 几何的不同投影面（R40/R42）；侧视 (y,z) 见双孔、俯视 (x,y) 见同心环、正视 (x,z) 折叠",
+      "attribution_caveat": "双孔归属存在歧义：可能是盖面透气孔/肩面装饰孔，与俯视挂耳孔 (x≈-44.9mm,y≈0) 不重合；本轮按『侧视可见双孔』登记为概念示意，不强行判定工艺功能",
+      "column_scale_caveat": "正视 B=487 / 侧视 417 / 俯视 465，按各自归一（AI 图栏间误差）"
+    }
+  },
+  "user_guidance": "继续（上一轮放行 Z4，按 SOP 从 S1 重新起步）",
+  "sop_phase": "S0 真源声明与分区 / S1 审核对照（文档）/ S2 真源测量（本脚本）；S3 单变量重绘由 z4_zone_gate 交接",
+  "honesty": "审核用测量值，与 dna.json 设计假定值分开存放；本脚本不写回参数、不重绘；真源为 AI 生成图，三栏像素缩放不自洽，按各自 B/H 归一；径向直方图排除提梁横带；双孔半径/高度为像素估计、归属存疑；UNSET 未填；概念级线框非工程图纸"
+}

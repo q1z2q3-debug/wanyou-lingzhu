@@ -17,7 +17,7 @@
     "Z5": "銘牌與尺寸線（橢圓銘牌 / 留白尺寸 / 箭頭）",
     "Z6": "版式與三視標註（上兩下一 / 中心虛線 / 標籤 / 圖號）"
   },
-  "current_zone": "Z3",
+  "current_zone": "Z2",
   "steps": {
     "S0 真源聲明與分區": {
       "pass": true,
@@ -226,7 +226,7 @@
         "Z1-11 真矢量與配色": {
           "pass": true,
           "svg_count": 3,
-          "polylines": 621,
+          "polylines": 641,
           "palette": [
             "#3f3e3a",
             "#7fa8a8",
@@ -356,21 +356,28 @@
       "evidence": "runs/vector_sop/z2_state.json"
     },
     "Z3": {
-      "phase": "S0..S5 完成",
+      "phase": "S0/S1/S2 完成，S3 pending",
       "structure_gate": "8/8",
-      "zone_gate": "12/12",
-      "all_pass": true,
-      "s3": "done",
+      "zone_gate": "11/12",
+      "all_pass": false,
+      "s3": "pending",
       "evidence": [
         "runs/vector_sop/z3_structure_state.json",
         "runs/vector_sop/z3_zone_state.json"
       ]
+    },
+    "Z4": {
+      "phase": "pending",
+      "zone_gate": "10/12",
+      "all_pass": false,
+      "evidence": "runs/vector_sop/z4_zone_state.json"
     }
   },
   "z3_structure": "8/8",
-  "z3_phase": "done",
-  "z3_zone_gate": "12/12",
-  "next_zone": "Z4",
+  "z3_phase": "S3_handed_over",
+  "z3_zone_gate": "11/12",
+  "z4_zone_gate": "10/12",
+  "next_zone": "Z3",
   "z3_entry": {
     "status": "S1 審核對照已完成（下一步 S2 區測量待下一輪）",
     "deviations": [

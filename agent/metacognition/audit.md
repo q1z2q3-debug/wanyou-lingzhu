@@ -39,6 +39,18 @@
 可跑证据：`scripts/vector_sop_gate.py`、`runs/vector_sop/state.json`、`scripts/prajna_3d_views.py`、
 `runs/wireframe/prajna_fit_100.json`、`runs/wireframe/prajna_step02_gate.json`。
 
+## Z4 盖座抽检（第十一步 · G-45）
+新核心区从 S1 重新起步、不继承上一区通过状态；三审核面各绑可跑证据。
+同心圆组用**径向直方图**且须排除遮挡带（提梁横带）与虚线噪声，逐像素核对环数/半径；
+盖板厚度由正视双线定、珠钮形态由子午线 z 极值是否为球心 ± r 判定（不看注释）；
+环平面方向（如 YZ）与三视可见性须按 view 分支处理，俯视不画子午线/短竖线（R40）；
+**分区归属抽检**：某参数若被别的区反哺过，须在 note 留痕并由本区从 S1 重新审核承接；
+双孔等归属存疑的部件按概念示意登记、不强行判定工艺功能。
+门间依赖守 R41 无回指；冻结区测量快照不重跑（R44 追加）。
+可跑证据：`scripts/z4_lid_measure.py`、`runs/vector_sop/z4_lid_measurement.json`、
+`scripts/z4_zone_gate.py`、`runs/vector_sop/z4_zone_state.json`、
+`docs/自在燒壺_第十一步_蓋座珠鈕核心區.md`。
+
 ## Z3 重绘抽检（第十步 · G-44）
 S3 必须是**单变量**：只改本区参数与几何函数，冻结区参数逐项比对不变、B/H0 基准不动；
 「声明即须使用」须由**产物层**证明（轮廓点数 = 8·(n_edge+n_corner)、圆角中点对角点有偏离量），

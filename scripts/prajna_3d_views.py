@@ -189,19 +189,37 @@ def mouth_grid_lines(n=7):
 MOUTH_GRID=mouth_grid_lines()
 
 
-# 盖圈（两层）与珠钮经纬
+# ---------- Z4 盖座 / 珠钮（step-11 S3）----------
+# 四环：盖板下沿、盖板上沿（薄双线）、粗圈、内圈；半径由俯视同心圆组定（C1）。
+# 珠钮为**整球**经纬，球心 z=knob_z（C2 正视定高出盖沿量）；双孔为 YZ 平面圆环（C3 侧视）。
 def circles(z,r,n=64,cy=0):
     t=np.linspace(0,2*math.pi,n+1)
     return np.column_stack([r*np.cos(t),r*np.sin(t)+cy,np.full(n+1,z)])
-CIRCLES=[circles(D["lid_seat_z"],D["lid_seat_r"]),circles(D["lid_top_z"],D["lid_seat_r"]*D["lid_top_ratio"])]
+CIRCLES=[circles(D["lid_seat_z"],D["lid_seat_r"]),
+         circles(D["lid_top_z"],D["lid_seat_r"]),
+         circles(D["lid_top_z"],D["lid_seat_r"]*D["lid_top_ratio"]),
+         circles(D["lid_top_z"],D["lid_inner_r"])]
+def disc_yz(x,y,z,r,n=24):
+    t=np.linspace(0,2*math.pi,n+1)
+    return np.column_stack([np.full(n+1,x),r*np.cos(t)+y,r*np.sin(t)+z])
+def lid_vent_holes():
+    """C3 侧视双孔：环平面为 YZ，x 由肩面收窄公式派生（不新增器物尺寸）。"""
+    z=D["lid_vent_hole_z"];u=(z-D["shoulder_z"])/(D["body_height"]-D["shoulder_z"])
+    x=D["body_half_w"]*(1-D["shoulder_taper_ratio"]*u)
+    return [disc_yz(x,sg*D["lid_vent_hole_dx"],z,D["lid_vent_hole_r"])
+            for sg in (-1,1)]
+VENT_HOLES=lid_vent_holes()
 def knob_lines(n=12):
-    kr=D["knob_r"];z0=D["lid_top_z"];z1=D["knob_z"]+kr
-    out=[]
+    """整球经纬：n 条子午线 + 3 个纬圈；球心 (0,0,knob_z)、半径 knob_r。
+    正视/侧视投影为完整圆（C2），俯视只取纬圈避免放射线污染。"""
+    kr=D["knob_r"];zc=D["knob_z"];out=[]
     for i in range(n):
         a=2*math.pi*i/n
-        out.append([np.array([kr*math.cos(a)*f,kr*math.sin(a)*f,z0+(z1-z0)*f]) for f in np.linspace(0,1,10)])
-    for f in (0.3,0.6,0.85):
-        out.append(circles(z0+(z1-z0)*f,kr*math.sqrt(1-(2*f-1)**2),32))
+        out.append([np.array([kr*math.sin(ph)*math.cos(a),kr*math.sin(ph)*math.sin(a),
+                              zc+kr*math.cos(ph)]) for ph in np.linspace(0,math.pi,20)])
+    for f in (0.25,0.5,0.75):
+        z=zc+kr*(1-2*f);r=kr*math.sqrt(max(0,1-(1-2*f)**2))
+        out.append(circles(z,r,32))
     return out
 KNOB=knob_lines()
 
@@ -302,14 +320,25 @@ def spout_lines(C,scale,off,flip=FLIP,fan=False,view=None):
     # A1：口面内正交细网格
     add_lines(b,MOUTH_GRID,C,scale,off,CYAN,0.45,flip=flip)
     return b
-def lid_lines(C,scale,off,flip=FLIP,mesh=False):
+def lid_lines(C,scale,off,flip=FLIP,mesh=False,view=None):
     b=[]
-    for c in CIRCLES:b.append(poly(proj(c,C,scale,off,flip),INK,1.3))
-    for i in range(0,64,8):
-        b.append(poly(proj([CIRCLES[0][i],CIRCLES[1][i]],C,scale,off,flip),CYAN,0.7))
-    if mesh:add_lines(b,KNOB,C,scale,off,CYAN,0.5,flip=flip)
+    # 交付前自查（step-11）：真源俯视粗圈为粗线、其余细线；环线粗细分级
+    widths=[1.1,1.1,1.8,1.0]
+    for j,c in enumerate(CIRCLES):b.append(poly(proj(c,C,scale,off,flip),INK,widths[j]))
+    # 盖板薄双线短竖线：俯视两环投影重合，短竖线不可见（R40 可见性）→ 俯视不画
+    if view!="top":
+        for i in range(0,64,8):
+            b.append(poly(proj([CIRCLES[0][i],CIRCLES[1][i]],C,scale,off,flip),CYAN,0.7))
+    meridians=KNOB[:12];latitudes=KNOB[12:]
+    if view=="top":
+        meridians=[]     # 俯视不画子午线（真源珠钮只有圆环）
+    if mesh:
+        add_lines(b,latitudes,C,scale,off,CYAN,0.5,flip=flip)
+        add_lines(b,meridians,C,scale,off,CYAN,0.5,flip=flip)
     else:
-        for L in KNOB[:12:2]:b.append(poly(proj(L,C,scale,off,flip),INK,0.8))
+        for L in meridians[::2]:b.append(poly(proj(L,C,scale,off,flip),INK,0.8))
+        for L in latitudes[::2]:b.append(poly(proj(L,C,scale,off,flip),INK,0.6))
+    for h in VENT_HOLES:b.append(poly(proj(h,C,scale,off,flip),INK,0.9))
     return b
 def plaque_lines(C,scale,off,flip=FLIP,mesh=False):
     c=np.array(D["plaque_center"]);hw,hh=D["plaque_half_w"],D["plaque_half_h"]
@@ -375,7 +404,7 @@ zax=np.array([[0,0,-8],[0,0,205]]);s.append(poly(proj(zax,C,SCALE,OFF,FLIP),CYAN
 notes=[("橢圓拱提梁 · 三態之拱環",HANDLE[len(HANDLE)//2],(80,200)),
        ("+X 圓形斷面壺嘴 · 環形交界 · 斜切橢圓口",SPOUT[-1]["c"],(80,270)),
        ("削角八棱壺身 · 腹部微鼓",np.array([0,-D["body_half_d"],D["body_height"]*0.5]),(80,340)),
-       ("蓋座 / 珠鈕",np.array([0,0,D["knob_z"]]),(80,410)),
+       ("蓋座四環 / 整球珠鈕",np.array([0,0,D["knob_z"]]),(80,410)),
        ("腹面橢圓銘牌",np.array(D["plaque_center"]),(80,480))]
 for t,p,at in notes:
     q=proj([p],C,SCALE,OFF,FLIP)[0]
@@ -407,7 +436,7 @@ for title,key,(ox,oy) in cells:
     for L in body_edges(cv,sc,(ox,oy+40),w=1.0,flip=fl):s.append(L)
     for L in handle_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
     for L in spout_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
-    for L in lid_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
+    for L in lid_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
     for L in plaque_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
     for L in lug_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
     # 关键对应点：珠钮、嘴口、提梁顶、壶底中心
@@ -429,7 +458,8 @@ M={"version":"step-02","name":"自在烧壶 三视图 → 适量三维图",
  "geometry":{"body_outline_points":len(BASE),"body_sections":len(RINGS),"handle_samples":len(HANDLE),
    "spout_sections":len(SPOUT),"spout_fan_lines":len(FAN),"grip_rings":D["grip_rings"]},
  "honesty":"概念级线框，非工程图纸；数值全部读自 dna/assumptions，未新增；UNSET 未填",
- "z1_spout_iteration":"step-08 椭圆接触面（正視定長/俯視定寬/兩視合定位置，沿軸漸變回圓斷面）→ step-06 三维认知：楔形四棱台（二维投影误读）→ 圆形断面扫掠锥台 + 环形根部领圈 + 斜切椭圆口 + 侧视消失；三视同一三维源",
+ "z4_lid":"四環蓋板 + 整球珠鈕 + 側視雙孔（step-11 Z4 S3）",
+   "z1_spout_iteration":"step-08 椭圆接触面（正視定長/俯視定寬/兩視合定位置，沿軸漸變回圓斷面）→ step-06 三维认知：楔形四棱台（二维投影误读）→ 圆形断面扫掠锥台 + 环形根部领圈 + 斜切椭圆口 + 侧视消失；三视同一三维源",
  "z1_aspects":"深化（S1→S5 重跑）：A1 口面内网格 / A2 交界带 V 汇聚与连续弯折 / A3 贯穿式拓扑经线",
  "z2_step05":"提梁核心区：表现层密集藤编叠环 + 叶形挂耳柱脚 + 侧视重合半圆；Z1 冻结",
  "geometry_extra":{"junction_fold_lines":len(JUNCTION_LINES),"mouth_grid_lines":len(MOUTH_GRID),
