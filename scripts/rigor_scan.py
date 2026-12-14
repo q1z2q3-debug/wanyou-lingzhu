@@ -128,8 +128,8 @@ for n,p in [("构造网格反算门","runs/reverse_check.json"),("SDF 端到端�
 eng=(ROOT/"agent/self-improvement/engine.md").read_text(encoding="utf-8")
 tbl=eng.split("## 4.0 增长形态总表")[1].split("## 4.")[0] if "## 4.0" in eng else ""
 nums=[int(x) for x in re.findall(r"^\|\s*(\d+)\s*\|",tbl,re.M)]
-checks["growth_ledger_continuous"]={"pass":nums==list(range(1,13)),"rows":nums,
-  "note":"§4.0 总表 1..12 连续（v3.2.0 增第 12 种：融合互证与升维创造）；此前标题写「四种形态」而正文已到第九种（R19 同类文字层漂移）"}
+checks["growth_ledger_continuous"]={"pass":nums==list(range(1,14)),"rows":nums,
+  "note":"§4.0 总表 1..13 连续（v3.3.0 增第 13 种：复刻创造平衡与球面相位扩展）；此前标题写「四种形态」而正文已到第九种（R19 同类文字层漂移）"}
 # 10 判据自审：成熟度口径自洽（cap 合计 1000、current 等于各维之和）
 mp=ROOT/"runs/maturity_999.json"
 if mp.exists():

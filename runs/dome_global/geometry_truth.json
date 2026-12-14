@@ -1,0 +1,37 @@
+{
+  "version": "v3.3.0",
+  "kind": "几何真源（复刻侧）",
+  "projections": {
+    "dome_master": {
+      "file": "08_穹頂視角_方位等距.png",
+      "formula": "r = θ/(π/2)·R, φ=atan2(dy,dx), 上半球",
+      "grid": "经/纬每 15°",
+      "edges": 7262
+    },
+    "equirect_global": {
+      "file": "09_全球視角_等距圓柱全景.png",
+      "formula": "x=(φ+π)/2π·W, y=θ/π·H",
+      "coverage": "360°×180° 全球面",
+      "area_field": "360 Fibonacci 方向投影面积最近邻插值"
+    },
+    "grid_vertices": 104089,
+    "edges": 7262,
+    "center_mm": [
+      1.846229229787027,
+      0.0029066793499299727,
+      62.199131114961055
+    ]
+  },
+  "form_lock": [
+    "profile_type",
+    "chamfer",
+    "handle_span_half",
+    "handle_rise",
+    "spout_elev_deg",
+    "spout_len",
+    "junction_type",
+    "spout_topology",
+    "handedness"
+  ],
+  "honesty": "由已过五门的网格直接计算；作 AI 图生图的结构参考；非工程图纸；UNSET 未填"
+}
