@@ -117,7 +117,7 @@ a.ext{{color:var(--cyan)}}
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
-<a href="#figs">圖證</a><a href="#pending">掛起</a><a href="#ver">版本線</a><a href="#links">連結</a><a href="#honest">邊界</a><a class="ext" href="rhino_guide.html">Rhino 建模指導</a><a class="ext" href="rhino_p2p3.html">P2/P3 實操</a>
+<a href="#figs">圖證</a><a href="#pending">掛起</a><a href="#ver">版本線</a><a href="#links">連結</a><a href="#honest">邊界</a><a class="ext" href="rhino_guide.html">Rhino 建模指導</a><a class="ext" href="rhino_p2p3.html">P2/P3 實操</a><a class="ext" href="rhino_p4p5.html">P4/P5 實操</a>
 </nav>
 <main class="wrap">
 
@@ -191,6 +191,7 @@ a.ext{{color:var(--cyan)}}
 <li>本頁：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/progress.html">…/progress.html</a></li>
 <li>Rhino 工业级建模指导（P0→P9）：<a class="ext" href="rhino_guide.html">rhino_guide.html</a></li>
 <li>P2 开孔 + P3 壶嘴逐命令实操：<a class="ext" href="rhino_p2p3.html">rhino_p2p3.html</a></li>
+<li>P4 壶把 + P5 壶盖/钮/气孔实操：<a class="ext" href="rhino_p4p5.html">rhino_p4p5.html</a></li>
 </ul>
 
 <h2 id="honest">八、誠實邊界</h2>

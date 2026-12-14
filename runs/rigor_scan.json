@@ -4,7 +4,7 @@
   "checks": {
     "all_scripts_parse": {
       "pass": true,
-      "count": 66,
+      "count": 68,
       "bad": []
     },
     "declared_constants_used": {
@@ -91,7 +91,7 @@
     },
     "html_no_external_resources": {
       "pass": true,
-      "html_count": 21,
+      "html_count": 22,
       "hits": []
     },
     "audit_criteria_falsifiable": {

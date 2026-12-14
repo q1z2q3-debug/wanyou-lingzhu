@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## step-20 — Rhino P4 壶把 + P5 壶盖/钮/气孔逐命令实操口径
+- 按 step-19 承诺展开 P4 + P5；**模板第 5 条三项 Sweep2 选项在 P4 正式落地**
+  （step-19 已在 P3 显式排除串用，两轮不冲突）
+- 数值由 `dna.json` 与 `prajna_3d_views.py` 实测导出（概念推定，非工程尺寸）：
+  提梁半跨 50 / 拱高 86 / 基高 104 / 实测拱顶 189.989；
+  四环 (108,39.226)(110.835,39.226)(110.835,35.354)(110.835,16.774)；
+  珠钮球心 114.52 / r 6.491（实测顶 121.011）；气孔 r 1.439 / dx 10.36
+- P4：`Curve` 两轨（实测 HANDLE 64 点）→ `Ellipse`/`Circle` 椭圆→圆渐变断面 → `Intersect` →
+  `Sweep2` 保持高度=关/精确匹配=开/造型=放松 → `BlendSrf` 挂耳 G2 → `Zebra` 预扫
+- P5：四环 `Circle`+`Loft` → 嵌入式/覆盖式两条并列做法（不裁决）→ `Sphere`/`Revolve` 整球珠钮 →
+  `Cylinder`+`BooleanDifference` 气孔 → `EdgeContinuity` 盖 G1
+- **两处防混淆**：P1 禁的是「壶身纯旋转敷衍」，珠钮本就是回转体，`Revolve` 合法；
+  线描 34 环 vs 网格 8 圈为 Nyquist 分工、非文字层矛盾（step-16 口径延续）
+- 形制不假设：嵌入式/覆盖式给两条做法；止口间隙、收缩率、烧成公差 UNSET 不填
+- 交付 `rhino_p4p5.html`（单文件零外链、4 张内嵌图、external_resource_refs: 0）+
+  `docs/Rhino_P4P5_實操口徑.md` + 生成器 + `rhino_p4p5_gate.py`（12/12 一次过）
+- 引擎仍 7；P0→P9 中 P0/P1/P2/P3/P4/P5 已有逐命令口径，P6~P9 仍为 step-18 手册中的阶段口径
+- 诚实：概念推定非工程尺寸；交付指导口径，非可加工 NURBS 曲面；TASK-093 A/B 形制仍待点名
+
+
 ## step-19 — Rhino P2/P3 逐命令实操口径
 - 按 step-18 承诺展开 P2 开孔 + P3 壶嘴：从命令清单升级为**可照做的操作序列**
 - 全部坐标由 `prajna_3d_views.py` 的 `SPOUT` 几何**实测导出**（概念推定，非工程尺寸）：

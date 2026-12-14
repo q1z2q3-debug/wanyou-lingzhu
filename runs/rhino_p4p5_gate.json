@@ -1,0 +1,103 @@
+{
+  "version": "step-20",
+  "name": "Rhino P4/P5 实操口径门",
+  "checks": {
+    "S-1 單文件零外鏈": {
+      "pass": true,
+      "external_resource_refs": 0,
+      "bytes": 238258
+    },
+    "S-2 內嵌圖逐張解碼": {
+      "pass": true,
+      "images": 4,
+      "decoded": 4
+    },
+    "S-3 數值實測導出": {
+      "pass": true,
+      "checked": [
+        "50.0",
+        "86.0",
+        "104.0",
+        "189.989",
+        "39.226",
+        "35.354",
+        "16.774",
+        "114.52",
+        "6.491",
+        "1.439",
+        "10.36"
+      ],
+      "handle_apex": 189.989
+    },
+    "S-4 模板第5條三項落地": {
+      "pass": true,
+      "options": [
+        "保持高度=关",
+        "精确匹配=开",
+        "造型=放松"
+      ]
+    },
+    "S-5 P3 未串用三項": {
+      "pass": true,
+      "note": "step-19 显式排除与 step-20 正式落地不冲突"
+    },
+    "S-6 P4 命令 10 條齊全": {
+      "pass": true,
+      "commands": [
+        "Curve",
+        "Rebuild",
+        "Ellipse / Circle",
+        "Loft / InterpCrv",
+        "Intersect",
+        "Sweep2",
+        "BlendSrf",
+        "DupEdge",
+        "EdgeContinuity",
+        "Zebra"
+      ]
+    },
+    "S-7 P5 命令 11 條齊全": {
+      "pass": true,
+      "commands": [
+        "Circle",
+        "Loft",
+        "OffsetSrf",
+        "MatchSrf",
+        "Revolve",
+        "Sphere",
+        "Cap",
+        "Cylinder",
+        "BooleanDifference",
+        "FilletEdge",
+        "EdgeContinuity"
+      ]
+    },
+    "S-8 嵌入/覆蓋不裁決": {
+      "pass": true,
+      "note": "给两条并列做法，止口间隙 UNSET 不填"
+    },
+    "S-9 珠鈕 Revolve 合法性說明": {
+      "pass": true,
+      "note": "消除与 P1 禁纯旋转的表面冲突"
+    },
+    "S-10 線描/網格分工登記": {
+      "pass": true,
+      "note": "step-16 口径延续，两层不构成文字层矛盾"
+    },
+    "S-11 版本差異標註完整": {
+      "pass": true,
+      "count": 8,
+      "threshold": 8
+    },
+    "S-12 每節排錯與既有門未動": {
+      "pass": true,
+      "phase": "INTEGRATION",
+      "engine_count": 7
+    }
+  },
+  "passed": 12,
+  "total": 12,
+  "all_pass": true,
+  "engine_count": 7,
+  "honesty": "概念推定非工程尺寸；止口间隙/收缩率/烧成公差 UNSET 未填；嵌入式/覆盖式不裁决；TASK-093 A/B 形制仍待点名；菜单名与选项随 Rhino 版本差异均标需试错验证；本轮交付指导口径，非可加工 NURBS 工程曲面"
+}
