@@ -1,0 +1,24 @@
+{
+  "version": "step-01",
+  "name": "般若自在烧壶 三视图线框 真源适配",
+  "truth": "projects/prajna-handle-teapot/refs/01-wire.png",
+  "output": "projects/prajna-handle-teapot/vector/般若自在烧壶_三視圖線框_適配100.png",
+  "size": [
+    1440,
+    1486
+  ],
+  "layout": "上两下一（正视 / 侧视在上，俯视在下）—— 自在烧壶专属版式，不套用菩提母版三栏横排",
+  "centers": {
+    "front_x": 386,
+    "side_x": 1065,
+    "top_x": 727
+  },
+  "layers": {
+    "ink": 37319,
+    "soft": 27532,
+    "thin": 6098
+  },
+  "watermark": "none（已核实右下角无 AI 水印）",
+  "layers_note": "保留原图线框像素真实灰度（抗锯齿），仅重绘纸面底色；二值化会破坏高通细线响应",
+  "honesty": "逐像素提取 + 纸面重绘；不新增数值、不改结构；概念级线框非工程图纸"
+}
