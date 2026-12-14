@@ -54,9 +54,12 @@
   "honesty": "概念级线框，非工程图纸；数值全部读自 dna/assumptions，未新增；UNSET 未填",
   "z1_spout_iteration": "第三步：椭圆管 → 楔形四棱台 + 根部 V 汇聚 + 斜切椭圆口 + 侧视消失",
   "z1_aspects": "深化（S1→S5 重跑）：A1 口面内网格 / A2 交界带 V 汇聚与连续弯折 / A3 贯穿式拓扑经线",
+  "z2_step05": "提梁核心区：表现层密集藤编叠环 + 叶形挂耳柱脚 + 侧视重合半圆；Z1 冻结",
   "geometry_extra": {
     "junction_fold_lines": 8,
     "mouth_grid_lines": 12,
-    "fan_meridians_through_body": true
+    "fan_meridians_through_body": true,
+    "z2_vector_grip_rings": 32,
+    "z2_lug_leaf": true
   }
 }

@@ -222,20 +222,30 @@ def body_mesh(C,scale,off,flip=FLIP,color=CYAN,w=0.45,lat=9,lon=None):
     for i in np.linspace(0,len(BASE)-1,lon,endpoint=False).astype(int):
         b.append(poly(proj(np.array([[RINGS[k][i][0],RINGS[k][i][1],RINGS[k][i][2]] for k in range(N)]),C,scale,off,flip),color,w))
     return b
-def handle_lines(C,scale,off,flip=FLIP):
+def handle_lines(C,scale,off,flip=FLIP,view=None):
+    """Z2 提梁（step-05 S3）：藤编握段由**表现层参数**驱动，与 3D 网格 grip_rings 分工。
+    真源为密集叠环、覆盖拱顶大段；环平面垂直于提梁切线（法向 N 在 XZ 平面 + Y 前后），
+    正视呈斜向短线、侧视呈横向叠线、俯视呈横向短线 —— 三态同源。"""
     b=[]
     for s in (-1,1):
         b.append(poly(proj(np.column_stack([HANDLE[:,0],np.full(len(HANDLE),s*D["handle_tube_r"]),HANDLE[:,2]]),C,scale,off,flip),INK,1.5))
-    for i in range(0,len(HANDLE),6):
-        p=HANDLE[i];b.append(poly(proj([np.array([p[0],-D["handle_tube_r"],p[2]]),np.array([p[0],D["handle_tube_r"],p[2]])],C,scale,off,flip),CYAN,0.5))
-    # 藤编握段环纹（8 圈）
-    t0,t1=D["grip_arc_t0"],D["grip_arc_t1"]
-    for j in range(D["grip_rings"]):
-        t=t0+(t1-t0)*j/(D["grip_rings"]-1);k=int(t*(len(HANDLE)-1));p=HANDLE[k]
-        rr=D["grip_tube_r"]
-        th=np.linspace(0,2*math.pi,20)
-        ring=np.column_stack([p[0]+rr*np.cos(th)*D["grip_ring_flatten"],np.full(20,0)+rr*np.sin(th),p[2]+rr*np.cos(th)*0.0])
-        b.append(poly(proj(ring,C,scale,off,flip),GOLD,0.5))
+    # 藤编段：垂直切线的环截面线
+    t0,t1=D["vector_grip_arc_t0"],D["vector_grip_arc_t1"]
+    NR=D["vector_grip_rings"];rr=D["grip_tube_r"];th=np.linspace(0,2*math.pi,20)
+    for j in range(NR):
+        t=t0+(t1-t0)*j/(NR-1);k=int(t*(len(HANDLE)-1))
+        p=HANDLE[k];k1=min(k+1,len(HANDLE)-1);k0=max(k-1,0)
+        T=HANDLE[k1]-HANDLE[k0];T/=np.linalg.norm(T)
+        N=np.array([-T[2],0.,T[0]])
+        ring=np.array([p+rr*(np.array([0.,1.,0.])*math.cos(a)+N*math.sin(a)) for a in th])
+        b.append(poly(proj(ring,C,scale,off,flip),GOLD,0.45))
+    # 藤编两端束口线（真源两端有明显收口）
+    for t in (t0,t1):
+        k=int(t*(len(HANDLE)-1));p=HANDLE[k]
+        T=HANDLE[min(k+1,len(HANDLE)-1)]-HANDLE[max(k-1,0)];T/=np.linalg.norm(T)
+        N=np.array([-T[2],0.,T[0]])
+        ring=np.array([p+rr*(np.array([0.,1.,0.])*math.cos(a)+N*math.sin(a)) for a in th])
+        b.append(poly(proj(ring,C,scale,off,flip),INK,0.8))
     return b
 def spout_lines(C,scale,off,flip=FLIP,fan=False,view=None):
     """Z1 可见性纪律：侧视（沿 +X）壶嘴被壶身遮挡 → 必须消失。"""
@@ -285,13 +295,38 @@ def plaque_lines(C,scale,off,flip=FLIP,mesh=False):
             z=c[2]-hh+2*hh*i/9
             b.append(poly(proj([np.array([c[0]-hw,c[1],z]),np.array([c[0]+hw,c[1],z])],C,scale,off,flip),CYAN,0.45))
     return b
-def lug_lines(C,scale,off,flip=FLIP):
+def lug_lines(C,scale,off,flip=FLIP,view=None):
+    """Z2 挂耳（step-05 S3）：真源为水滴/叶形环 + 竖向柱脚；侧视两挂耳重合成半圆。
+    叶形/柱脚尺寸全部由 lug_ring_r / lug_tube_r / handle_tube_r / vector_lug_leaf_ratio 导出。"""
     b=[]
-    for s in (-1,1):
+    R=D["lug_ring_r"];tube=D["lug_tube_r"];hb=D["handle_base_z"]
+    leaf_h=2*R*D["vector_lug_leaf_ratio"]
+    if view=="side":
+        # 侧视：两挂耳前后重合为一个圆环（真源侧视提梁底部半圆），只画一次
         t=np.linspace(0,2*math.pi,24)
-        ring=np.column_stack([s*D["handle_span_half"]+D["lug_ring_r"]*np.cos(t),
-                              np.full(24,0),D["handle_base_z"]+D["lug_ring_r"]*np.sin(t)])
-        b.append(poly(proj(ring,C,scale,off,flip),INK,1.1))
+        b.append(poly(proj(np.column_stack([R*np.cos(t),np.zeros(24),hb+R*np.sin(t)]),C,scale,off,flip),INK,1.1))
+        return b
+    for s in (-1,1):
+        cx=s*D["handle_span_half"]
+        if view=="top":
+            # 俯视：两端卷曲螺旋（真源 top_view_curl_ink_px=1554），平面 XY 内收
+            a=np.linspace(0,2*math.pi*1.4,30)
+            r=R*(1-0.55*a/(2*math.pi*1.4))
+            b.append(poly(proj(np.column_stack([cx+r*np.cos(a),r*np.sin(a),np.full(30,hb)]),C,scale,off,flip),INK,0.9))
+            continue
+        # 叶形：左右两条曲线自底部汇于上方尖点
+        for sg in (-1,1):
+            u=np.linspace(0,1,22)
+            z=hb-R+(leaf_h)*u
+            w=R*(1-u**1.6)
+            b.append(poly(proj(np.column_stack([cx+sg*w,np.full(22,0),z]),C,scale,off,flip),INK,1.1))
+        # 内部环孔（下半圆）
+        a=np.linspace(math.pi,2*math.pi,18)
+        b.append(poly(proj(np.column_stack([cx+tube*np.cos(a),np.zeros(18),hb-R+tube*0.4+tube*np.sin(a)]),C,scale,off,flip),CYAN,0.7))
+        # 竖向柱脚：自叶底向下延伸 handle_tube_r*2
+        for sg in (-1,1):
+            b.append(poly(proj([np.array([cx+sg*tube,0,hb-R]),
+                                np.array([cx+sg*tube,0,hb-R-2*D["handle_tube_r"]])],C,scale,off,flip),INK,1.0))
     return b
 
 def render(name,svg):
@@ -302,7 +337,7 @@ def render(name,svg):
 # ============ 01 三维轴测线描矢量图 ============
 C=VIEWS["iso"]
 s=head("般若自在燒壺 · 三維軸測線描矢量圖","STEP 02 / 01　|　由三視圖線描矢量真源升維　|　同等軸測相機 · 深墨輪廓 + 青灰基準線")
-s+=body_edges(C,SCALE,OFF)+handle_lines(C,SCALE,OFF)+spout_lines(C,SCALE,OFF,view="iso")+lid_lines(C,SCALE,OFF)+plaque_lines(C,SCALE,OFF)+lug_lines(C,SCALE,OFF)
+s+=body_edges(C,SCALE,OFF)+handle_lines(C,SCALE,OFF)+spout_lines(C,SCALE,OFF,view="iso")+lid_lines(C,SCALE,OFF)+plaque_lines(C,SCALE,OFF)+lug_lines(C,SCALE,OFF,view="iso")
 # 基准/尺寸线（沿用二维真源语言）
 axis=np.array([[-90,0,0],[95,0,0]]);s.append(poly(proj(axis,C,SCALE,OFF,FLIP),CYAN,0.7,"6 5"))
 zax=np.array([[0,0,-8],[0,0,205]]);s.append(poly(proj(zax,C,SCALE,OFF,FLIP),CYAN,0.7,"6 5"))
@@ -322,7 +357,7 @@ s+=tail();render("01_三維軸測_線描矢量.svg",s)
 # ============ 02 三维拓扑线框图 ============
 s=head("般若自在燒壺 · 三維拓撲線框圖","STEP 02 / 02　|　由拓撲線框三視圖真源升維　|　經緯網 + 放射拓撲 + 8 圈藤編握段")
 s+=body_edges(C,SCALE,OFF,color=INK,w=1.1)+body_mesh(C,SCALE,OFF)+handle_lines(C,SCALE,OFF)
-s+=spout_lines(C,SCALE,OFF,fan=True,view="iso")+lid_lines(C,SCALE,OFF,mesh=True)+plaque_lines(C,SCALE,OFF,mesh=True)+lug_lines(C,SCALE,OFF)
+s+=spout_lines(C,SCALE,OFF,fan=True,view="iso")+lid_lines(C,SCALE,OFF,mesh=True)+plaque_lines(C,SCALE,OFF,mesh=True)+lug_lines(C,SCALE,OFF,view="iso")
 s.append(label(80,200,f'壺身經緯：{len(BASE)} 輪廓點 × {len(RINGS)} 斷面',14,CYAN))
 s.append(label(80,232,f'嘴部放射拓撲：{D["radial_fan_count"]} 經線 × {len(SPOUT)} 斷面',14,RED))
 s.append(label(80,264,f'藤編握段：{D["grip_rings"]} 圈（Nyquist 過採樣紀律）',14,GOLD))
@@ -340,11 +375,11 @@ for title,key,(ox,oy) in cells:
     s.append(label(ox-286,oy-208,title,18,GOLD))
     fl=True
     for L in body_edges(cv,sc,(ox,oy+40),w=1.0,flip=fl):s.append(L)
-    for L in handle_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
+    for L in handle_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
     for L in spout_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
     for L in lid_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
     for L in plaque_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
-    for L in lug_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
+    for L in lug_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
     # 关键对应点：珠钮、嘴口、提梁顶、壶底中心
     KP=[np.array([0,0,D["knob_z"]]),SPOUT[-1]["c"],HANDLE[len(HANDLE)//2],np.array([0,0,0])]
     for p in KP:
@@ -366,8 +401,11 @@ M={"version":"step-02","name":"自在烧壶 三视图 → 适量三维图",
  "honesty":"概念级线框，非工程图纸；数值全部读自 dna/assumptions，未新增；UNSET 未填",
  "z1_spout_iteration":"第三步：椭圆管 → 楔形四棱台 + 根部 V 汇聚 + 斜切椭圆口 + 侧视消失",
  "z1_aspects":"深化（S1→S5 重跑）：A1 口面内网格 / A2 交界带 V 汇聚与连续弯折 / A3 贯穿式拓扑经线",
+ "z2_step05":"提梁核心区：表现层密集藤编叠环 + 叶形挂耳柱脚 + 侧视重合半圆；Z1 冻结",
  "geometry_extra":{"junction_fold_lines":len(JUNCTION_LINES),"mouth_grid_lines":len(MOUTH_GRID),
-   "fan_meridians_through_body":True}}
+   "fan_meridians_through_body":True,
+   "z2_vector_grip_rings":len([1 for _ in range(D["vector_grip_rings"])]),
+   "z2_lug_leaf":True}}
 (ROOT/"runs/wireframe/prajna_step02.json").write_text(json.dumps(M,ensure_ascii=False,indent=2),encoding="utf-8")
 print(json.dumps({"count":3,"files":[p.name for p in sorted(OUT.glob('*.svg'))],
  "geometry":M["geometry"],"camera":M["camera"]},ensure_ascii=False,indent=1))

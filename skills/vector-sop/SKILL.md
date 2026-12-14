@@ -31,6 +31,13 @@
 发现未登记系数 → 登记进唯一参数源、脚本改读、产物重出（口径统一非新增尺寸）。
 可跑证据：`scripts/proportion_unity_check.py`、`runs/proportion/proportion_unity.json`。
 
+## 多区状态机 / 表现层分工
+`state.json` 存 `current_zone` / 各区 gate / `zone_states` / `next_zone`；每区独立门脚本，
+总门 `all_pass` = 各区全过 + 既有门全绿；下一区从 S1 重新起步，不继承通过状态。
+3D 网格高频细节受 MC 步长与 Nyquist 限制（如 `grip_rings=8`），**矢量线描不受此约束**；
+两类参数分别登记（`vector_*` 表现层键 + 分工说明，标注非器物尺寸），否则表现层会静默矛盾。
+可跑证据：`scripts/z2_aspects_measure.py`、`scripts/z2_zone_gate.py`、`runs/vector_sop/z2_state.json`。
+
 ## 输出
 `runs/vector_sop/state.json`（steps / z1_gate / next_zone / honesty）、
 `runs/vector_sop/z1_aspects_measurement.json`（各 aspect 测量值）、迭代后的 SVG+PNG、

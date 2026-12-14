@@ -1,0 +1,60 @@
+{
+  "version": "step-05",
+  "name": "Z2 提梁三审核面真源测量（S2）",
+  "source": "projects/prajna-handle-teapot/refs/01-wire.png",
+  "base": {
+    "B": 120.0,
+    "H0": 108.0
+  },
+  "aspects": {
+    "B1_拱型與三態": {
+      "front_arch_span_px": 465,
+      "arch_crown_y": 59,
+      "arch_rise_px": 634,
+      "front_span_over_body": 1.0,
+      "side_bar_px": 79,
+      "top_band_px": 547,
+      "three_state_ratio": 0.1699,
+      "note": "正視拱環 / 側視豎桿 / 俯視橫帶；第二步已達 100/10/100，本項僅作基準不重改"
+    },
+    "B2_藤編握段": {
+      "front_ring_peaks": 25,
+      "front_ring_period_px": 9,
+      "front_grip_x_range_px": [
+        286,
+        490
+      ],
+      "front_grip_cover_over_span": 0.439,
+      "side_stack_peaks": 22,
+      "top_band_ring_peaks": 33,
+      "ours_3d_grip_rings": 8,
+      "ours_vector_arc": [
+        0.35,
+        0.65
+      ],
+      "ours_vector_arc_fraction": 0.3,
+      "gap": "真源為密集環紋覆蓋大段拱頂；3D 網格 grip_rings=8 受 Nyquist 採樣限制，矢量線描層不應被網路步長綁住（表現層與幾何層分工）",
+      "note": "正視/側視/俯視三態中藤編均為密集環紋；非 8 圈、非僅中間 30% 弧段"
+    },
+    "B3_掛耳": {
+      "left_lug_bbox": [
+        152,
+        285,
+        219,
+        439
+      ],
+      "lug_width_over_height": 0.435,
+      "leaf_tip_present": true,
+      "vertical_stem_present": true,
+      "stem_vertical_response": 690.9,
+      "top_view_curl_ink_px": 1554,
+      "ours_lug": "圓環 + 無柱腳（lug_lines）",
+      "note": "真源為水滴/葉形環 + 豎向柱腳，正視可見、俯視呈兩端卷曲、側視重合為半圓"
+    }
+  },
+  "verifier_fix": [
+    "B1 拱顶 y 初取 x380:392 区间，把中心虚线（x≈386，自 y=20 起）误判为提梁轮廓 → 改逐列要求 ≥3 连续墨线像素以排除单列虚线",
+    "B3 柱脚初判取整区下半墨线总量 → 改测叶形下部 x165..200 的竖向线响应；均为测量对象定义错误，非图错"
+  ],
+  "honesty": "审核用测量值，与 dna.json 设计假定值分开存放；不写回参数、不新增器物尺寸；真源为 AI 生成线框图，环纹数按列密度峰检测，属估计值；B1 拱顶 y 二次修正：y≈22 为题头横线，改限定拱顶段 x300..480、y≥40 并取中位数"
+}

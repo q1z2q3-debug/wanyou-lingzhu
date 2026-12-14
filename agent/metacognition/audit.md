@@ -39,6 +39,17 @@
 可跑证据：`scripts/vector_sop_gate.py`、`runs/vector_sop/state.json`、`scripts/prajna_3d_views.py`、
 `runs/wireframe/prajna_fit_100.json`、`runs/wireframe/prajna_step02_gate.json`。
 
+## Z2 提梁区抽检（第五步 · G-39）
+提梁须按三审核面走：B1 拱型三态（正視拱環/側視豎桿/俯視橫帶，不改已达标项）、
+B2 藤编握段（密集叠环、覆盖弧段、两端束口、三态同源）、
+B3 挂耳（叶形+柱脚+侧视重合单环+俯视卷曲螺旋）。
+**表现层与几何层须分别登记**：`grip_rings` 属 3D 网格（Nyquist），`vector_*` 属线描表现层
+（真源测量反哺、非器物尺寸），`vector_layer_note` 写明分工，避免文字层矛盾。
+多区状态机：`state.json` 的 `current_zone` / `z1_gate` / `z2_gate` / `zone_states` / `next_zone`；
+下一区从 S1 重新起步，不继承通过状态。
+可跑证据：`scripts/z2_aspects_measure.py`、`runs/vector_sop/z2_aspects_measurement.json`、
+`scripts/z2_zone_gate.py`、`runs/vector_sop/z2_state.json`、`docs/自在燒壺_第五步_提梁核心區審核對照.md`。
+
 ## 跨区整合抽检（第四步 · G-38）
 区级全过后须做整合审核：以 (B,H0) 归一所有部件，跑 360° × 1D/2D/3D/4D 融合互证
 （1D 签名 + AST 查私藏系数 → 2D 三视占比 → 3D 360 球面凸包面积比 + 各部件 Cauchy 自证 →

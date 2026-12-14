@@ -186,22 +186,24 @@ S["S5 回灌與跨區一致性"]={"pass":S["S4 區審核門"]["pass"] and all(ga
  "audit":"agent/metacognition/audit.md 增『矢量圖全流程逐步門』抽檢（已綁可跑證據）",
  "rule":"回灌後須復跑全部既有門；任一門轉紅即回退 S5"}
 
-ALL=all(v["pass"] for v in S.values())
-# S6 门控放行：只有六步全过才写 next_zone
-NEXT="Z2" if ALL else None
-# Z2 只跑 S1 审核对照（流程已启动实证），不做 S3 重绘
-Z2_S1={"status":"S1 審核對照已完成（下一步 S2 區測量待下一輪）" if ALL else "未放行",
- "deviations":[
-  {"item":"提梁拱型","truth":"橢圓拱，拱頂有密集藤編環紋（8 圈以上可辨）","current":"64 點半圓拱 + 8 圈 grip_rings","note":"橢圓度量已在 v2.3.0 R27 修正"},
-  {"item":"兩側掛耳","truth":"水滴形環 + 豎向柱腳，正視/俯視可見、側視重合","current":"lug_ring_r 圓環 + 柱腳未建模","note":"待 S2 測量"},
-  {"item":"三態","truth":"正視拱環 / 側視豎桿 / 俯視橫帶","current":"第二步 14/14 已過（100/10/100）","note":"已達標，不重複改"}],
- "rule":"Z2 的 S3 重繪必須等 S1→S2→S3→S4→S5 逐步過門，本輪不鋪開"}
-R={"version":"step-03","name":"矢量圖製作全流程 · 逐步審核門",
- "workflow":STEPS,"zones":ZONES,"current_zone":"Z1","steps":S,"all_pass":ALL,
+Z1_ALL=all(v["pass"] for v in S.values())
+# 多区总状态：Z1 为历史快照，Z2 由独立门脚本产出；两区都全过才算总门过
+Z2=jl("runs/vector_sop/z2_state.json") if exists("runs/vector_sop/z2_state.json") else None
+Z2OK=bool(Z2 and Z2["all_pass"])
+ALL=Z1_ALL and Z2OK
+# S6 门控放行：只有当前区六步全过才写 next_zone
+NEXT=Z2["next_zone"] if Z2OK else "Z2"
+R={"version":"step-05","name":"矢量圖製作全流程 · 多區逐步審核門",
+ "workflow":STEPS,"zones":ZONES,"current_zone":"Z2" if Z2OK else "Z1",
+ "steps":S,"all_pass":ALL,
  "passed_steps":sum(1 for v in S.values() if v["pass"]),"total_steps":len(S),
  "z1_gate":f"{S['S4 區審核門']['passed']}/{S['S4 區審核門']['total']}",
  "z1_aspects":{"A1_口部":"口面內網格","A2_交界處":"腋窩V匯聚+連續彎折+共面嵌入","A3_整體拓樸走向":"24主經線貫穿+緯線斷面+側視消失"},
- "next_zone":NEXT,"z2_entry":Z2_S1,
+ "z2_gate":Z2["z2_gate"] if Z2 else None,
+ "z2_aspects":Z2["aspects"] if Z2 else None,
+ "zone_states":{"Z1":{"gate":f"{S['S4 區審核門']['passed']}/{S['S4 區審核門']['total']}","all_pass":Z1_ALL},
+   "Z2":{"gate":Z2["z2_gate"] if Z2 else None,"all_pass":Z2OK,"evidence":"runs/vector_sop/z2_state.json"}},
+ "next_zone":NEXT,"z3_entry":Z2["z3_entry"] if Z2 else None,
  "honesty":"概念級線框非工程圖紙；數值全部同源未新增；UNSET 未填；"
    "真源實測下緣角 58.1° 與本版 38.1° 仍有差距，方向對但如實記錄，不冒充完全一致；"
    "軸測下楔體顯得偏薄（hy 10~14），屬視角壓縮非結構錯；"

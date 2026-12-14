@@ -57,5 +57,10 @@
   "shoulder_taper_ratio": 0.1,
   "lid_top_ratio": 0.82,
   "grip_ring_flatten": 0.25,
-  "ratio_registry_note": "step-04 比例口径统一：三项形态比例系数登记入唯一参数源，脚本不得私藏"
+  "ratio_registry_note": "step-04 比例口径统一：三项形态比例系数登记入唯一参数源，脚本不得私藏",
+  "vector_grip_rings": 32,
+  "vector_grip_arc_t0": 0.28,
+  "vector_grip_arc_t1": 0.72,
+  "vector_lug_leaf_ratio": 2.3,
+  "vector_layer_note": "step-05 表现层/几何层分工：grip_rings=8 属 3D 网格（MC 步长 Nyquist 限制）；vector_grip_rings / vector_grip_arc_* / vector_lug_leaf_ratio 属矢量线描表现层，由真源测量反哺，非器物尺寸；两者分工不同，不构成文字层矛盾"
 }
