@@ -1,0 +1,118 @@
+{
+  "version": "step-25",
+  "name": "双实验门（球 × 正方体 · 360 视角 · 1D2D3D4D）",
+  "checks": {
+    "T-1 两体网格与图证齐全": {
+      "pass": true,
+      "sphere_verts": 1024,
+      "cube_verts": 8,
+      "evidence": "design/08_雙實驗_球體與正方體.svg/.png（真出图）"
+    },
+    "T-2 解析真值与网格实测是两条独立路径": {
+      "pass": true,
+      "sphere_surface_err": 0.003036,
+      "cube_field_ratio_sampling_err": 0.026463,
+      "note": "首版把解析同形与网格值混作同一测量对象，2 条边误判红 → 修判据定义，几何与阈值未动"
+    },
+    "T-3 7 条互证边全过": {
+      "pass": true,
+      "edges": "7/7"
+    },
+    "T-4 完整 360 视角": {
+      "pass": true,
+      "sphere_dirs": 360,
+      "azimuths": 360,
+      "dim_phase_slots": 360,
+      "engines": 7
+    },
+    "T-5 1D：S/V 同名异物、等周商才判形制": {
+      "pass": true,
+      "shared": 0.05,
+      "iq_sphere": 0.997838,
+      "iq_cube": 0.523599
+    },
+    "T-6 2D：三视包围盒同形但投影面积分开": {
+      "pass": true,
+      "bbox_analytic": 120.0,
+      "area_sphere": 11274.76,
+      "area_cube": 14400.0
+    },
+    "T-7 3D：Cauchy 各自自证 + 面积场极差": {
+      "pass": true,
+      "cauchy_err": [
+        8e-06,
+        7.4e-05
+      ],
+      "field_ratio_grid": [
+        1.0005,
+        1.6862
+      ],
+      "analytic_field_ratio_cube": 1.732051,
+      "note": "网格 1.6862 vs 解析 √3=1.732051：Fibonacci 360 方向未采到精确体对角，登记为采样误差"
+    },
+    "T-8 4D：尺度扰动形制零漂移 + S/V ∝ 1/λ": {
+      "pass": true,
+      "drift": 6.661338147750939e-15,
+      "lambdas": [
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2
+      ]
+    },
+    "T-9 360 方位起伏分离极性": {
+      "pass": true,
+      "sphere": 0.001624,
+      "cube": 0.292893,
+      "analytic_cube": 0.292893,
+      "note": "与 step-24 旧削角方柱 0.292893 同族（√2−1 谱系）"
+    },
+    "T-10 量纲/语义登记含同名异物": {
+      "pass": true,
+      "collisions": 2,
+      "entries": 4
+    },
+    "T-11 技能深化：投影不变量三元组落地": {
+      "pass": true,
+      "skill": "skills/projection-visibility/SKILL.md",
+      "note": "升级既有技能而非新建：禁令 + 三元组判据 + 双实验实证表"
+    },
+    "T-12 引擎/技能/增长形态不膨胀": {
+      "pass": true,
+      "engines": 7,
+      "skills": 23,
+      "growth_forms": 15
+    },
+    "T-13 既有门全绿": {
+      "pass": true,
+      "note": "含 step-24 反算门 26/26、回转体重建门 12/12"
+    },
+    "T-14 诚实边界": {
+      "pass": true,
+      "note": "球为 1024 点离散凸包；对称群阶为群论结论非网格实算；UNSET 未填"
+    }
+  },
+  "passed": 14,
+  "total": 14,
+  "all_pass": true,
+  "key_numbers": {
+    "azimuth_ripple": [
+      0.001624,
+      0.292893
+    ],
+    "isoperimetric_quotient": [
+      0.997838,
+      0.523599
+    ],
+    "cauchy_rel_error": [
+      8e-06,
+      7.4e-05
+    ],
+    "area_field_ratio_grid": [
+      1.0005,
+      1.6862
+    ]
+  },
+  "honesty": "概念级凸包网格；球为 1024 点离散近似；Fibonacci 360 方向为采样非严格积分；解析真值与网格实测分别判定；对称群阶为经典群论结论；UNSET 未填；只深化既有 projection-visibility 技能，引擎仍 7、技能不增、增长形态仍 15"
+}

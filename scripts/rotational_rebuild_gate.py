@@ -43,13 +43,18 @@ add("R-5 断面圆度 + 方位等角性",A["max_section_spread"]<=A["tolerance"]
     sym_err=A["symmetry_error"],ang=round(A["max_angular_gap_ratio"],6),clusters=A["radius_clusters"])
 add("R-6 适用性闸门 applicable",A["applicable"] is True and M["rotational_invariance"]["applicable"] is True
     and M["profile_type"].startswith("circle_profile"))
-# 旧网格对照（从 HEAD 版本脚本独立执行，不落盘）
-old=subprocess.check_output(["git","-c","safe.directory=*","show","HEAD:scripts/asset_to_mesh_pipeline.py"],text=True)
+# 旧网格对照：从 step-24 提交的父提交取「削角方柱」版脚本独立执行，不落盘。
+# 首版用 HEAD 取旧版 —— step-24 一提交 HEAD 就变成新版，回测静默失效（step-25 自查）。
+GIT=["git","-c","safe.directory=*"]
+step24=subprocess.check_output(GIT+["log","--grep=step-24 只管回转体","--format=%H","-1"],text=True).strip()
+base=step24+"^"
+old=subprocess.check_output(GIT+["show",base+":scripts/asset_to_mesh_pipeline.py"],text=True)
 ns={};exec(compile(old,"old_pipeline","exec"),ns)
 O=rotational_applicability(np.concatenate([g["tris"] for g in ns["build"](s)],0))
 add("R-7 旧削角方柱被同一闸门判红",O["applicable"] is False
     and O["azimuth_ripple"]>0.25 and O["max_angular_gap_ratio"]>3,
-    old_ripple=round(O["azimuth_ripple"],6),old_ang=round(O["max_angular_gap_ratio"],4))
+    old_ripple=round(O["azimuth_ripple"],6),old_ang=round(O["max_angular_gap_ratio"],4),
+    base_commit=base,note="旧版锚点取 step-24 父提交，不随 HEAD 漂移")
 add("R-8 反算门 26/26 且仅 rotational 增 3 项",
     RC["all_pass"] and RC["total_checks"]==26 and RC["passed_checks"]==26
     and RC["cases"]["washer_rotational"]["total"]==8

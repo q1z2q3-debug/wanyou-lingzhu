@@ -73,6 +73,8 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `runs/vector_sop/z1_aspects_measurement.json` —— 三审核面真源测量值
 - `docs/自在燒壺_第十一步_蓋座珠鈕核心區.md` —— **Z4**：四环盖板、整球珠钮、侧视双孔，12/12 门
 - `runs/vector_sop/z4_zone_state.json` —— Z4 区门
+- `runs/two_body_experiments/`、`design/08_雙實驗_球體與正方體.svg/.png`、`two_body_result.html` —— **step-25**：
+  球 × 正方体双实验（360 视角 + 1D/2D/3D/4D 映射）、投影不变量三元组、14/14 门
 - `runs/washer_rotational/`、`design/07_回轉體重建_等寬與對稱.svg/.png` —— **step-24**：
   回转体真圆断面重建（`circle_profile`）+ 5% 适用性闸门，反算门 26/26、重建门 12/12
 - `design/dimension_registry.json`、`design/B_mesh/`、`design/06_迭代成果_量綱與B網格.svg/.png` —— **step-23**：

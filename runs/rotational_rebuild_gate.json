@@ -37,7 +37,9 @@
     "R-7 旧削角方柱被同一闸门判红": {
       "pass": true,
       "old_ripple": 0.292893,
-      "old_ang": 6.9993
+      "old_ang": 6.9993,
+      "base_commit": "b7d3a5de76f3321a42d5ab183d62b6320ef7420f^",
+      "note": "旧版锚点取 step-24 父提交，不随 HEAD 漂移"
     },
     "R-8 反算门 26/26 且仅 rotational 增 3 项": {
       "pass": true,
