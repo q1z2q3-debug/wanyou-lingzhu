@@ -1,0 +1,151 @@
+{
+  "version": "step-12",
+  "name": "Z5 铭牌核心区真源测量（S0/S1/S2）",
+  "source": "/data/inputs/CMP_20261213133223279_a85dc0f4.png",
+  "base": {
+    "B_concept_mm": 120.0,
+    "H0_concept_mm": 108.0
+  },
+  "aspects": {
+    "P1_外框形制": {
+      "shape": "胶囊形（长圆）：两条竖直边 + 上下半圆端，非矩形、非纯椭圆",
+      "left_x": 217.0,
+      "right_x": 270.0,
+      "top_y": 450.0,
+      "bottom_y": 630.0,
+      "width_px": 53.0,
+      "height_px": 180.0,
+      "end_radius_px": 26.5,
+      "aspect_h_over_w": 3.396,
+      "center_x_px": 243.5,
+      "center_y_px": 540.0,
+      "mid_half_width_px": 26.5,
+      "top_half_width_px": 19.33,
+      "bottom_half_width_px": 15.88,
+      "end_narrowing_px": 7.17,
+      "profile_sample": [
+        [
+          456,
+          228,
+          257
+        ],
+        [
+          462,
+          223,
+          263
+        ],
+        [
+          468,
+          220,
+          267
+        ],
+        [
+          474,
+          218,
+          269
+        ],
+        [
+          480,
+          218,
+          270
+        ],
+        [
+          486,
+          218,
+          270
+        ],
+        [
+          600,
+          218,
+          270
+        ],
+        [
+          606,
+          218,
+          269
+        ],
+        [
+          612,
+          220,
+          268
+        ],
+        [
+          618,
+          223,
+          265
+        ],
+        [
+          624,
+          229,
+          260
+        ],
+        [
+          630,
+          243,
+          249
+        ]
+      ],
+      "note": "顶端/底端半宽显著小于中部 → 半圆端；中部两竖边等距 → 胶囊而非椭圆"
+    },
+    "P2_位置與尺度": {
+      "front_body_B_px": 487,
+      "front_body_H_px": 381,
+      "front_center_x_px": 376.5,
+      "plaque_center_x_from_body_center": -0.2731,
+      "center_x_concept_mm": -32.772,
+      "center_z_from_bottom": 0.4147,
+      "center_z_concept_mm": 44.787,
+      "half_width_concept_mm": 6.53,
+      "half_height_concept_mm": 25.512,
+      "width_over_B": 0.1088,
+      "height_over_H": 0.4724,
+      "plane": "-Y 直边面（y≈-body_half_d），正视可见；侧视/俯视应消失（R40）",
+      "note": "正视定 (x,z)；贴面深度由 -Y 直边面派生，不单独拟合"
+    },
+    "P3_豎排六字與可見性": {
+      "text": "般若自在烧壶",
+      "char_count": 6,
+      "vertical": true,
+      "text_x_center_px": 243.5,
+      "char_band_centers_px": [
+        475.0,
+        504.0,
+        529.0,
+        552.5,
+        578.5,
+        606.0
+      ],
+      "char_pitch_px": 26.2,
+      "char_pitch_concept_mm": 7.43,
+      "char_height_concept_mm": 7.56,
+      "valleys_px": [
+        490,
+        518,
+        540,
+        565,
+        592
+      ],
+      "band_edges_px": [
+        460,
+        490,
+        518,
+        540,
+        565,
+        592,
+        620
+      ],
+      "verifier_fix": "竖排字笔画连续、阈值归并使字带合成 1 组 → 改行墨量谷点分段（测量对象定义修正，非图错）",
+      "inner_ink_px": 1053,
+      "visibility": {
+        "front": true,
+        "side": false,
+        "top": false,
+        "iso": true
+      },
+      "note": "六字竖排、字心与外框中心同轴；文字为墨线字形，非外框网格；侧视/俯视铭牌贴在 -Y 面被壶身遮挡应消失"
+    }
+  },
+  "user_guidance": "继续（Z5 铭牌核心区，从 S1 重新起步）",
+  "sop_phase": "S0 真源声明与分区 / S1 审核对照 / S2 真源测量 → S3 单变量重绘",
+  "honesty": "审核用测量值，与 dna.json 设计假定值分开存放；不写回参数；真源为 AI 生成图，三栏像素缩放不自洽，按各自 B/H 归一；字形为墨线渲染，SVG 文字为近似复刻非字形转曲；UNSET 未填"
+}

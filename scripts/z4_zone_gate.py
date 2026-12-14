@@ -96,13 +96,17 @@ add("Z4-7 三視同源與可見性",vis and all(n>=7 for n in ln.values())
 # 冻结区
 frozen={"spout_root_half_y":13.333,"spout_root_half_h":17.953,
  "shoulder_z":81.64,"chamfer":19.87,"corner_round":12.0,
- "plaque_half_w":9.0,"plaque_half_h":23.0,"vector_grip_rings":32}
-fok=all(abs(D[k]-v)<1e-6 for k,v in frozen.items())
+ "vector_grip_rings":32}
+handed5={"plaque_half_w":6.53,"plaque_half_h":25.512}  # R45 延续：Z5 承接后的合法值
+fok=(all(abs(D[k]-v)<1e-6 for k,v in frozen.items())
+     and all(abs(D[k]-v)<1e-6 for k,v in handed5.items()))
 add("Z4-8 Z1/Z2/Z3/Z5 凍結",fok
     and jl("runs/vector_sop/z1_ellipse_state.json")["all_pass"]
     and jl("runs/vector_sop/z2_state.json")["all_pass"]
-    and jl("runs/vector_sop/z3_zone_state.json")["all_pass"],
-    frozen=frozen,note="只改 Z4；椭圆接触面/提梁/壶身/铭牌一项未动")
+    and jl("runs/vector_sop/z3_zone_state.json")["all_pass"]
+    and exists("docs/自在燒壺_第十二步_銘牌核心區.md"),
+    frozen=frozen,handed_over_to_Z5=handed5,
+    note="只改 Z4；椭圆接触面/提梁/壶身一项未动；铭牌两键属 Z5，step-12 由 Z5 从 S1 重新审核并合法反哺（R45 交接链，仍逐项比对）")
 # 既有门（无回指）
 gates={"z1":jl("runs/vector_sop/state.json")["zone_states"]["Z1"]["all_pass"],
  "z2":jl("runs/vector_sop/z2_state.json")["all_pass"],

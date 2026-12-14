@@ -1,0 +1,443 @@
+{
+  "version": "step-12",
+  "name": "Z5 铭牌核心区门 · 从 S1 重新起步",
+  "deviations": [
+    {
+      "id": "U1",
+      "item": "外框形制",
+      "truth": "胶囊形（长圆）：两条竖直边 + 上下半圆端，非矩形、非纯椭圆",
+      "before": "rect（4 角点矩形）",
+      "ours": "capsule",
+      "measure": "中部两竖边等距 + 端部半宽收窄 7.17px → 胶囊非矩形/非椭圆"
+    },
+    {
+      "id": "U2",
+      "item": "半宽",
+      "truth": 6.53,
+      "before": 9.0,
+      "ours": 6.53,
+      "measure": "53px/487·B/2"
+    },
+    {
+      "id": "U3",
+      "item": "半高",
+      "truth": 25.512,
+      "before": 23.0,
+      "ours": 25.512,
+      "measure": "180px/381·H0/2"
+    },
+    {
+      "id": "U4",
+      "item": "中心 x",
+      "truth": -32.772,
+      "before": -28.0,
+      "ours": -32.772,
+      "measure": "(243.5-376.5)/487·B"
+    },
+    {
+      "id": "U5",
+      "item": "中心 z",
+      "truth": 44.787,
+      "before": 48.0,
+      "ours": 44.787,
+      "measure": "(698-540)/381·H0"
+    },
+    {
+      "id": "U6",
+      "item": "竖排六字缺失",
+      "truth": "般若自在烧壶",
+      "before": null,
+      "ours": "般若自在烧壶",
+      "measure": "内部墨量 1053px；六字竖排"
+    },
+    {
+      "id": "U7",
+      "item": "字距",
+      "truth": 7.43,
+      "before": null,
+      "ours": 7.43,
+      "measure": "行墨量谷点 490/518/540/565/592 → 26.2px/381·H0"
+    },
+    {
+      "id": "U8",
+      "item": "三视可见性",
+      "truth": {
+        "front": true,
+        "side": false,
+        "top": false,
+        "iso": true
+      },
+      "before": "四视全画",
+      "ours": {
+        "front": true,
+        "side": false,
+        "top": false,
+        "iso": true
+      },
+      "measure": "贴 -Y 直边面，侧视/俯视被壶身遮挡（R40）"
+    }
+  ],
+  "checks": {
+    "Z5-1 偏差清單每條可測": {
+      "pass": true,
+      "count": 8,
+      "ids": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ]
+    },
+    "Z5-2 膠囊形制由產物層證明": {
+      "pass": true,
+      "end_radius_mm": 6.53,
+      "truth_end_radius_px": 26.5,
+      "outline_points": 30,
+      "arc_points_each": 14,
+      "aspect_h_over_w": 3.907,
+      "truth_aspect": 3.396,
+      "note": "端半径=半宽、上下半圆各 14 点 + 两竖边；真源端窄 7.17px 佐证非椭圆"
+    },
+    "Z5-3 中心與尺度四鍵對齊": {
+      "pass": true,
+      "errs": {
+        "half_w": 0.0,
+        "half_h": 0.0,
+        "cx": 0.0,
+        "cz": 0.0
+      },
+      "ours": {
+        "cx": -32.772,
+        "cz": 44.787,
+        "hw": 6.53,
+        "hh": 25.512
+      },
+      "truth": {
+        "cx": -32.772,
+        "cz": 44.787,
+        "hw": 6.53,
+        "hh": 25.512
+      },
+      "measure": "正视定 (x,z)、归一 B/H0；阈值 0.01mm"
+    },
+    "Z5-4 六字豎排與字距": {
+      "pass": true,
+      "text": "般若自在烧壶",
+      "char_count": 6,
+      "pitch": 7.43,
+      "truth_pitch": 7.43,
+      "centers_px": [
+        475.0,
+        504.0,
+        529.0,
+        552.5,
+        578.5,
+        606.0
+      ],
+      "note": "字心由 center + char_pitch 等距导出，与真源谷点分段同源"
+    },
+    "Z5-5 三視可見性": {
+      "pass": true,
+      "visible": {
+        "front": true,
+        "side": false,
+        "top": false,
+        "iso": true
+      },
+      "iso": true,
+      "truth": {
+        "front": true,
+        "side": false,
+        "top": false,
+        "iso": true
+      },
+      "note": "侧/俯视铭牌与文字同时消失；iso 走默认可见分支（R40）"
+    },
+    "Z5-6 文字與外框同軸且在框內": {
+      "pass": true,
+      "char_z": [
+        63.36,
+        55.93,
+        48.5,
+        41.07,
+        33.64,
+        26.21
+      ],
+      "half_h": 25.512,
+      "margin_mm": 6.937,
+      "note": "六字均在胶囊半高内、上下留白对称"
+    },
+    "Z5-7 貼 -Y 直邊面": {
+      "pass": true,
+      "plaque_y": -60.45,
+      "front_plane": -60.0,
+      "note": "贴面深度由 -Y 直边面派生，未单独新增器物尺寸"
+    },
+    "Z5-8 Z1/Z2/Z3/Z4 凍結": {
+      "pass": true,
+      "frozen": {
+        "spout_root_half_y": 13.333,
+        "spout_root_half_h": 17.953,
+        "shoulder_z": 81.64,
+        "chamfer": 19.87,
+        "corner_round": 12.0,
+        "knob_r": 6.491,
+        "lid_seat_r": 39.226,
+        "vector_grip_rings": 32
+      },
+      "note": "只改 Z5 的 3 个已有键 + 3 个 Z5 结构键；其余区一项未动"
+    },
+    "Z5-9 既有門未破壞（無回指）": {
+      "pass": true,
+      "gates": {
+        "z1": true,
+        "z2": true,
+        "z3": true,
+        "z4": true,
+        "cognition": true,
+        "position": true,
+        "ellipse": true,
+        "structure": true,
+        "proportion": true,
+        "step02": true,
+        "rigor": true
+      }
+    },
+    "Z5-10 三審核面與重出證據": {
+      "pass": true,
+      "evidence": [
+        "scripts/z5_plaque_measure.py",
+        "scripts/prajna_3d_views.py",
+        "docs/自在燒壺_第十二步_銘牌核心區.md"
+      ],
+      "svgs": 3,
+      "pngs": 3
+    },
+    "Z5-11 S3 單變量且基準穩定": {
+      "pass": true,
+      "base_B": 120.0,
+      "base_H0": 108.0,
+      "body_outline_points": 104,
+      "changed_keys": [
+        "plaque_center",
+        "plaque_half_w",
+        "plaque_half_h",
+        "plaque_shape",
+        "plaque_text",
+        "plaque_char_pitch"
+      ],
+      "note": "B/H0/body_half_d 与 Z3 轮廓点数不变，所有归一量与既有门口径稳定"
+    },
+    "Z5-12 交接鏈與誠實邊界承接": {
+      "pass": true,
+      "handed_over_to_Z5": {
+        "plaque_half_w": 6.53,
+        "plaque_half_h": 25.512
+      },
+      "note": "R45 交接链：铭牌两键由 Z3/Z4 历史冻结断言移入 handed_over_to_Z5 仍逐项比对；TASK-087 Z1 凸出残差仍挂起，不在本轮闭环"
+    }
+  },
+  "passed": 12,
+  "total": 12,
+  "all_pass": true,
+  "steps": {
+    "S0 真源聲明與分區": {
+      "pass": true
+    },
+    "S1 審核對照": {
+      "pass": true
+    },
+    "S2 區測量": {
+      "pass": true
+    },
+    "S3 單變量重繪": {
+      "pass": true
+    },
+    "S4 區審核門": {
+      "pass": true,
+      "passed": 12,
+      "total": 12,
+      "checks": {
+        "Z5-1 偏差清單每條可測": {
+          "pass": true,
+          "count": 8,
+          "ids": [
+            "U1",
+            "U2",
+            "U3",
+            "U4",
+            "U5",
+            "U6",
+            "U7",
+            "U8"
+          ]
+        },
+        "Z5-2 膠囊形制由產物層證明": {
+          "pass": true,
+          "end_radius_mm": 6.53,
+          "truth_end_radius_px": 26.5,
+          "outline_points": 30,
+          "arc_points_each": 14,
+          "aspect_h_over_w": 3.907,
+          "truth_aspect": 3.396,
+          "note": "端半径=半宽、上下半圆各 14 点 + 两竖边；真源端窄 7.17px 佐证非椭圆"
+        },
+        "Z5-3 中心與尺度四鍵對齊": {
+          "pass": true,
+          "errs": {
+            "half_w": 0.0,
+            "half_h": 0.0,
+            "cx": 0.0,
+            "cz": 0.0
+          },
+          "ours": {
+            "cx": -32.772,
+            "cz": 44.787,
+            "hw": 6.53,
+            "hh": 25.512
+          },
+          "truth": {
+            "cx": -32.772,
+            "cz": 44.787,
+            "hw": 6.53,
+            "hh": 25.512
+          },
+          "measure": "正视定 (x,z)、归一 B/H0；阈值 0.01mm"
+        },
+        "Z5-4 六字豎排與字距": {
+          "pass": true,
+          "text": "般若自在烧壶",
+          "char_count": 6,
+          "pitch": 7.43,
+          "truth_pitch": 7.43,
+          "centers_px": [
+            475.0,
+            504.0,
+            529.0,
+            552.5,
+            578.5,
+            606.0
+          ],
+          "note": "字心由 center + char_pitch 等距导出，与真源谷点分段同源"
+        },
+        "Z5-5 三視可見性": {
+          "pass": true,
+          "visible": {
+            "front": true,
+            "side": false,
+            "top": false,
+            "iso": true
+          },
+          "iso": true,
+          "truth": {
+            "front": true,
+            "side": false,
+            "top": false,
+            "iso": true
+          },
+          "note": "侧/俯视铭牌与文字同时消失；iso 走默认可见分支（R40）"
+        },
+        "Z5-6 文字與外框同軸且在框內": {
+          "pass": true,
+          "char_z": [
+            63.36,
+            55.93,
+            48.5,
+            41.07,
+            33.64,
+            26.21
+          ],
+          "half_h": 25.512,
+          "margin_mm": 6.937,
+          "note": "六字均在胶囊半高内、上下留白对称"
+        },
+        "Z5-7 貼 -Y 直邊面": {
+          "pass": true,
+          "plaque_y": -60.45,
+          "front_plane": -60.0,
+          "note": "贴面深度由 -Y 直边面派生，未单独新增器物尺寸"
+        },
+        "Z5-8 Z1/Z2/Z3/Z4 凍結": {
+          "pass": true,
+          "frozen": {
+            "spout_root_half_y": 13.333,
+            "spout_root_half_h": 17.953,
+            "shoulder_z": 81.64,
+            "chamfer": 19.87,
+            "corner_round": 12.0,
+            "knob_r": 6.491,
+            "lid_seat_r": 39.226,
+            "vector_grip_rings": 32
+          },
+          "note": "只改 Z5 的 3 个已有键 + 3 个 Z5 结构键；其余区一项未动"
+        },
+        "Z5-9 既有門未破壞（無回指）": {
+          "pass": true,
+          "gates": {
+            "z1": true,
+            "z2": true,
+            "z3": true,
+            "z4": true,
+            "cognition": true,
+            "position": true,
+            "ellipse": true,
+            "structure": true,
+            "proportion": true,
+            "step02": true,
+            "rigor": true
+          }
+        },
+        "Z5-10 三審核面與重出證據": {
+          "pass": true,
+          "evidence": [
+            "scripts/z5_plaque_measure.py",
+            "scripts/prajna_3d_views.py",
+            "docs/自在燒壺_第十二步_銘牌核心區.md"
+          ],
+          "svgs": 3,
+          "pngs": 3
+        },
+        "Z5-11 S3 單變量且基準穩定": {
+          "pass": true,
+          "base_B": 120.0,
+          "base_H0": 108.0,
+          "body_outline_points": 104,
+          "changed_keys": [
+            "plaque_center",
+            "plaque_half_w",
+            "plaque_half_h",
+            "plaque_shape",
+            "plaque_text",
+            "plaque_char_pitch"
+          ],
+          "note": "B/H0/body_half_d 与 Z3 轮廓点数不变，所有归一量与既有门口径稳定"
+        },
+        "Z5-12 交接鏈與誠實邊界承接": {
+          "pass": true,
+          "handed_over_to_Z5": {
+            "plaque_half_w": 6.53,
+            "plaque_half_h": 25.512
+          },
+          "note": "R45 交接链：铭牌两键由 Z3/Z4 历史冻结断言移入 handed_over_to_Z5 仍逐项比对；TASK-087 Z1 凸出残差仍挂起，不在本轮闭环"
+        }
+      }
+    },
+    "S5 回灌與跨區一致性": {
+      "pass": true
+    }
+  },
+  "passed_steps": 6,
+  "total_steps": 6,
+  "current_zone": "Z5",
+  "next_zone": "Z6",
+  "verifier_fixes": [
+    "Z5-8 冻结期望值：lid_seat_r 误用 step-10 快照 37.35 → 改 Z4 交接后合法值 39.226（测量器期望值定义错误，非几何错）",
+    "P3 字带检测：竖排笔画连续、阈值归并使 6 字合成 1 组（541）→ 改行墨量谷点分段，测量对象定义修正、非图错",
+    "Z3-9 / Z4-8 历史冻结断言按 R45 交接链延续：plaque_half_w/h 移入 handed_over_to_Z5 仍逐项比对，判据数/阈值未变"
+  ],
+  "honesty": "概念级线框非工程图纸；UNSET 未填；3 个已有键由真源反哺、3 个 Z5 结构键（shape/text/char_pitch）为由真源测量反哺的概念级设计值，非工程尺寸；文字为 SVG <text> 近似复刻、非字形转曲（TASK-025 转曲能力未用于本区）；iso 斜投影下字形不随面倾斜；胶囊长宽比 3.91 与真源 3.396 有差异（两视口径归一后），如实记录；三栏缩放不自洽按各自归一；Z1 凸出残差 TASK-087 仍挂起、Z1/Z2/Z3/Z4 遗留差距仍在"
+}

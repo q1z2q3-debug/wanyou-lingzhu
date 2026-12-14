@@ -340,20 +340,49 @@ def lid_lines(C,scale,off,flip=FLIP,mesh=False,view=None):
         for L in latitudes[::2]:b.append(poly(proj(L,C,scale,off,flip),INK,0.6))
     for h in VENT_HOLES:b.append(poly(proj(h,C,scale,off,flip),INK,0.9))
     return b
-def plaque_lines(C,scale,off,flip=FLIP,mesh=False):
+def plaque_lines(C,scale,off,flip=FLIP,mesh=False,view=None):
+    """Z5 铭牌（step-12 S3）：**胶囊形**外框 + 竖排六字，贴在 -Y 直边面。
+    真源正视：x217..270 / y450..630，中部两竖边等距、上下端半宽收窄 → 长圆（胶囊），
+    非矩形亦非纯椭圆；端半径 = 半宽。中心 (x,z) 由正视定、归一到 B/H0。
+    可见性：front / iso 可见，side / top 被壶身遮挡消失（R40）。
+    """
+    if view in ("side","top"):return []
     c=np.array(D["plaque_center"]);hw,hh=D["plaque_half_w"],D["plaque_half_h"]
-    pts=[np.array([c[0]-hw,c[1],c[2]-hh]),np.array([c[0]+hw,c[1],c[2]-hh]),
-         np.array([c[0]+hw,c[1],c[2]+hh]),np.array([c[0]-hw,c[1],c[2]+hh]),
-         np.array([c[0]-hw,c[1],c[2]-hh])]
+    zt,zt_b=c[2]+hh-hw,c[2]-hh+hw
+    th=np.linspace(0,math.pi,14)
+    pts=[np.array([c[0]+hw*math.cos(u),c[1],zt+hw*math.sin(u)]) for u in th]
+    pts.append(np.array([c[0]-hw,c[1],zt_b]))
+    pts += [np.array([c[0]+hw*math.cos(u),c[1],zt_b+hw*math.sin(u)]) for u in np.linspace(math.pi,2*math.pi,14)]
+    pts.append(pts[0])
     b=[poly(proj(pts,C,scale,off,flip),INK,1.2)]
     if mesh:
+        # 内部细网格裁剪在胶囊边界内（横竖端点按端圆弧收缩）
         for i in range(1,6):
             x=c[0]-hw+2*hw*i/6
-            b.append(poly(proj([np.array([x,c[1],c[2]-hh]),np.array([x,c[1],c[2]+hh])],C,scale,off,flip),CYAN,0.45))
+            dz=hw*math.sqrt(max(0,1-((x-c[0])/hw)**2))
+            b.append(poly(proj([np.array([x,c[1],zt_b-dz]),np.array([x,c[1],zt+dz])],C,scale,off,flip),CYAN,0.4))
         for i in range(1,9):
             z=c[2]-hh+2*hh*i/9
-            b.append(poly(proj([np.array([c[0]-hw,c[1],z]),np.array([c[0]+hw,c[1],z])],C,scale,off,flip),CYAN,0.45))
+            if z>zt:half=hw*math.sqrt(max(0,1-((z-zt)/hw)**2))
+            elif z<zt_b:half=hw*math.sqrt(max(0,1-((z-zt_b)/hw)**2))
+            else:half=hw
+            b.append(poly(proj([np.array([c[0]-half,c[1],z]),np.array([c[0]+half,c[1],z])],C,scale,off,flip),CYAN,0.4))
     return b
+def plaque_text(C,scale,off,flip=FLIP,view=None):
+    """Z5 六字竖排：字心由 plaque_center + plaque_char_pitch 等距导出（与真源谷点同源）。
+    文字为 SVG <text> 近似复刻，非字形转曲；iso 斜投影下字形不随面倾斜（诚实边界）。"""
+    if view in ("side","top"):return []
+    c=np.array(D["plaque_center"]);pitch=D["plaque_char_pitch"]
+    txt=D["plaque_text"];n=len(txt)
+    fs=pitch*scale*1.02   # 交付前自查：0.88 字号明显小于真源（字/框≈0.58），二次校准
+    out=[]
+    for i,ch in enumerate(txt):
+        z=c[2]+(n-1)/2*pitch-i*pitch
+        q=proj([np.array([c[0],c[1],z])],C,scale,off,flip)[0]
+        out.append(f'<text x="{q[0]:.1f}" y="{q[1]:.1f}" font-size="{fs:.1f}" fill="{INK}" '
+                   f'text-anchor="middle" dominant-baseline="central" '
+                   f'font-family="WenQuanYi Micro Hei, serif">{ch}</text>')
+    return out
 def lug_lines(C,scale,off,flip=FLIP,view=None):
     """Z2 挂耳（step-05 S3）：真源为水滴/叶形环 + 竖向柱脚；侧视两挂耳重合成半圆。
     叶形/柱脚尺寸全部由 lug_ring_r / lug_tube_r / handle_tube_r / vector_lug_leaf_ratio 导出。"""
@@ -396,7 +425,7 @@ def render(name,svg):
 # ============ 01 三维轴测线描矢量图 ============
 C=VIEWS["iso"]
 s=head("般若自在燒壺 · 三維軸測線描矢量圖","STEP 02 / 01　|　由三視圖線描矢量真源升維　|　同等軸測相機 · 深墨輪廓 + 青灰基準線")
-s+=body_edges(C,SCALE,OFF)+handle_lines(C,SCALE,OFF)+spout_lines(C,SCALE,OFF,view="iso")+lid_lines(C,SCALE,OFF)+plaque_lines(C,SCALE,OFF)+lug_lines(C,SCALE,OFF,view="iso")
+s+=body_edges(C,SCALE,OFF)+handle_lines(C,SCALE,OFF)+spout_lines(C,SCALE,OFF,view="iso")+lid_lines(C,SCALE,OFF)+plaque_lines(C,SCALE,OFF)+plaque_text(C,SCALE,OFF)+lug_lines(C,SCALE,OFF,view="iso")
 # 基准/尺寸线（沿用二维真源语言）
 axis=np.array([[-90,0,0],[95,0,0]]);s.append(poly(proj(axis,C,SCALE,OFF,FLIP),CYAN,0.7,"6 5"))
 zax=np.array([[0,0,-8],[0,0,205]]);s.append(poly(proj(zax,C,SCALE,OFF,FLIP),CYAN,0.7,"6 5"))
@@ -416,7 +445,7 @@ s+=tail();render("01_三維軸測_線描矢量.svg",s)
 # ============ 02 三维拓扑线框图 ============
 s=head("般若自在燒壺 · 三維拓撲線框圖","STEP 02 / 02　|　由拓撲線框三視圖真源升維　|　圓形斷面放射拓撲 + 表現層藤編疊環")
 s+=body_edges(C,SCALE,OFF,color=INK,w=1.1)+body_mesh(C,SCALE,OFF)+handle_lines(C,SCALE,OFF)
-s+=spout_lines(C,SCALE,OFF,fan=True,view="iso")+lid_lines(C,SCALE,OFF,mesh=True)+plaque_lines(C,SCALE,OFF,mesh=True)+lug_lines(C,SCALE,OFF,view="iso")
+s+=spout_lines(C,SCALE,OFF,fan=True,view="iso")+lid_lines(C,SCALE,OFF,mesh=True)+plaque_lines(C,SCALE,OFF,mesh=True)+plaque_text(C,SCALE,OFF)+lug_lines(C,SCALE,OFF,view="iso")
 s.append(label(80,200,f'壺身經緯：{len(BASE)} 輪廓點 × {len(RINGS)} 斷面',14,CYAN))
 s.append(label(80,232,f'嘴部放射拓撲：{D["radial_fan_count"]} 經線 × {len(SPOUT)} 斷面',14,RED))
 s.append(label(80,264,f'藤編：線描 {D["vector_grip_rings"]} 圈 / 網格 {D["grip_rings"]} 圈（Nyquist 分工）',14,GOLD))
@@ -437,7 +466,8 @@ for title,key,(ox,oy) in cells:
     for L in handle_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
     for L in spout_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
     for L in lid_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
-    for L in plaque_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
+    for L in plaque_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
+    for L in plaque_text(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
     for L in lug_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
     # 关键对应点：珠钮、嘴口、提梁顶、壶底中心
     KP=[np.array([0,0,D["knob_z"]]),SPOUT[-1]["c"],HANDLE[len(HANDLE)//2],np.array([0,0,0])]
@@ -459,7 +489,10 @@ M={"version":"step-02","name":"自在烧壶 三视图 → 适量三维图",
    "spout_sections":len(SPOUT),"spout_fan_lines":len(FAN),"grip_rings":D["grip_rings"]},
  "honesty":"概念级线框，非工程图纸；数值全部读自 dna/assumptions，未新增；UNSET 未填",
  "z4_lid":"四環蓋板 + 整球珠鈕 + 側視雙孔（step-11 Z4 S3）",
-   "z1_spout_iteration":"step-08 椭圆接触面（正視定長/俯視定寬/兩視合定位置，沿軸漸變回圓斷面）→ step-06 三维认知：楔形四棱台（二维投影误读）→ 圆形断面扫掠锥台 + 环形根部领圈 + 斜切椭圆口 + 侧视消失；三视同一三维源",
+   "z5_plaque":{"shape":"capsule","text":D["plaque_text"],"char_pitch":D["plaque_char_pitch"],
+   "half_w":D["plaque_half_w"],"half_h":D["plaque_half_h"],"center":D["plaque_center"],
+   "visibility":{"front":True,"side":False,"top":False,"iso":True}},
+ "z1_spout_iteration":"step-08 椭圆接触面（正視定長/俯視定寬/兩視合定位置，沿軸漸變回圓斷面）→ step-06 三维认知：楔形四棱台（二维投影误读）→ 圆形断面扫掠锥台 + 环形根部领圈 + 斜切椭圆口 + 侧视消失；三视同一三维源",
  "z1_aspects":"深化（S1→S5 重跑）：A1 口面内网格 / A2 交界带 V 汇聚与连续弯折 / A3 贯穿式拓扑经线",
  "z2_step05":"提梁核心区：表现层密集藤编叠环 + 叶形挂耳柱脚 + 侧视重合半圆；Z1 冻结",
  "geometry_extra":{"junction_fold_lines":len(JUNCTION_LINES),"mouth_grid_lines":len(MOUTH_GRID),

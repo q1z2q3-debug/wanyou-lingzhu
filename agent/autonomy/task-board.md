@@ -38,6 +38,7 @@
 | TASK-088 | G-45 第十一步 | Z4 盖座/珠钮核心区：8 条偏差闭环、四环/整球/双孔、12/12 门，放行 Z5 | `z4_lid_measurement.json`、`z4_zone_state.json`、三张重出 SVG+PNG | P1 | ✅ 已閉環 |
 | TASK-087 | R44 补 | 口径统一后 Z1 凸出残差 0.0337（真源 0.1646 vs 概念口径 0.1983） | `docs/自在燒壺_第十步_壺身單變量重繪.md` §四补 | P1 | ⏳ 待 Z1 复门（本轮冻结不改、不降阈值） |
 | TASK-086 | G-44 第十步 | Z3 壶身单变量重绘：8 条偏差闭环、圆角生效、12/12 门，放行 Z4 | `z3_zone_state.json`、三张重出 SVG+PNG、`before_s3/` 对照 | P1 | ✅ 已閉環 |
+| TASK-088 | G-46 第十二步 | Z5 铭牌核心区：胶囊形制、竖排六字、三视可见性，12/12 门，放行 Z6 | `z5_zone_state.json`、三张重出 SVG+PNG、五张放大裁剪 | P1 | ✅ 已閉環 |
 | TASK-085 | G-43 第九步 | Z3 壶身结构确定（S0/S1/S2，S3 待命），8/8 门 | `z3_body_measurement.json`、`z3_structure_state.json`、三张放大裁剪 | P1 | ✅ 已閉環（结构判定）；S3 重绘待下一轮 |
 | TASK-084 | G-42 第八步 | Z1 椭圆接触面：正视定长/俯视定宽/两视合定位置，8/8 门 | `z1_ellipse_measurement.json`、`z1_ellipse_state.json`、三张重出 SVG+PNG | P1 | ✅ 已閉環（椭圆接触面） |
 | TASK-083 | G-41 第七步 | Z1 位置/尺度校准：真源反哺 + 竖直环精化 + 8/8 门 | `z1_position_measurement.json`、`z1_position_state.json`、三张重出 SVG+PNG | P1 | ✅ 已閉環（位置尺度） |

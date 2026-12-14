@@ -166,11 +166,13 @@
         "shoulder_z": 81.64,
         "chamfer": 19.87,
         "corner_round": 12.0,
-        "plaque_half_w": 9.0,
-        "plaque_half_h": 23.0,
         "vector_grip_rings": 32
       },
-      "note": "只改 Z4；椭圆接触面/提梁/壶身/铭牌一项未动"
+      "handed_over_to_Z5": {
+        "plaque_half_w": 6.53,
+        "plaque_half_h": 25.512
+      },
+      "note": "只改 Z4；椭圆接触面/提梁/壶身一项未动；铭牌两键属 Z5，step-12 由 Z5 从 S1 重新审核并合法反哺（R45 交接链，仍逐项比对）"
     },
     "Z4-9 既有門未破壞（無回指）": {
       "pass": true,
@@ -335,11 +337,13 @@
             "shoulder_z": 81.64,
             "chamfer": 19.87,
             "corner_round": 12.0,
-            "plaque_half_w": 9.0,
-            "plaque_half_h": 23.0,
             "vector_grip_rings": 32
           },
-          "note": "只改 Z4；椭圆接触面/提梁/壶身/铭牌一项未动"
+          "handed_over_to_Z5": {
+            "plaque_half_w": 6.53,
+            "plaque_half_h": 25.512
+          },
+          "note": "只改 Z4；椭圆接触面/提梁/壶身一项未动；铭牌两键属 Z5，step-12 由 Z5 从 S1 重新审核并合法反哺（R45 交接链，仍逐项比对）"
         },
         "Z4-9 既有門未破壞（無回指）": {
           "pass": true,

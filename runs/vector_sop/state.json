@@ -14,10 +14,10 @@
     "Z2": "提梁（橢圓拱 / 藤編握段 / 兩側掛耳 / 三態）",
     "Z3": "壺身（削角八棱 / 硬棱線 / 腹部微鼓）",
     "Z4": "蓋座與珠鈕（同心圈 / 透氣孔 / 止口）",
-    "Z5": "銘牌與尺寸線（橢圓銘牌 / 留白尺寸 / 箭頭）",
+    "Z5": "銘牌（膠囊形 / 豎排六字 / -Y貼面可見性；尺寸線留白屬用戶未點名凍結項）",
     "Z6": "版式與三視標註（上兩下一 / 中心虛線 / 標籤 / 圖號）"
   },
-  "current_zone": "Z4",
+  "current_zone": "Z5",
   "steps": {
     "S0 真源聲明與分區": {
       "pass": true,
@@ -33,7 +33,7 @@
         "Z2": "提梁（橢圓拱 / 藤編握段 / 兩側掛耳 / 三態）",
         "Z3": "壺身（削角八棱 / 硬棱線 / 腹部微鼓）",
         "Z4": "蓋座與珠鈕（同心圈 / 透氣孔 / 止口）",
-        "Z5": "銘牌與尺寸線（橢圓銘牌 / 留白尺寸 / 箭頭）",
+        "Z5": "銘牌（膠囊形 / 豎排六字 / -Y貼面可見性；尺寸線留白屬用戶未點名凍結項）",
         "Z6": "版式與三視標註（上兩下一 / 中心虛線 / 標籤 / 圖號）"
       },
       "frozen": "Z2..Z6 全部凍結；本輪僅 Z1 可改",
@@ -226,7 +226,7 @@
         "Z1-11 真矢量與配色": {
           "pass": true,
           "svg_count": 3,
-          "polylines": 641,
+          "polylines": 639,
           "palette": [
             "#3f3e3a",
             "#7fa8a8",
@@ -371,13 +371,25 @@
       "zone_gate": "12/12",
       "all_pass": true,
       "evidence": "runs/vector_sop/z4_zone_state.json"
+    },
+    "Z5": {
+      "phase": "S1..S5 完成",
+      "zone_gate": "12/12",
+      "all_pass": true,
+      "evidence": "runs/vector_sop/z5_zone_state.json"
     }
   },
   "z3_structure": "8/8",
   "z3_phase": "done",
   "z3_zone_gate": "12/12",
   "z4_zone_gate": "12/12",
-  "next_zone": "Z5",
+  "z5_zone_gate": "12/12",
+  "z5_plaque": {
+    "shape": "capsule",
+    "text": "般若自在烧壶",
+    "capsule": true
+  },
+  "next_zone": "Z6",
   "z3_entry": {
     "status": "S1 審核對照已完成（下一步 S2 區測量待下一輪）",
     "deviations": [

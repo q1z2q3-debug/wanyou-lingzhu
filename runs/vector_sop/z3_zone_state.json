@@ -93,14 +93,16 @@
       "pass": true,
       "frozen": {
         "spout_root_half_y": 13.333,
-        "spout_root_half_h": 17.953,
-        "plaque_half_w": 9.0,
-        "plaque_half_h": 23.0
+        "spout_root_half_h": 17.953
       },
       "handed_over_to_Z4": {
         "knob_r": 6.491
       },
-      "note": "Z3 重绘当时只改壶身；knob_r 属 Z4，step-11 由 Z4 从 S1 重新审核并合法反哺（R45 交接链）"
+      "handed_over_to_Z5": {
+        "plaque_half_w": 6.53,
+        "plaque_half_h": 25.512
+      },
+      "note": "Z3 重绘当时只改壶身；knob_r 属 Z4（step-11）、铭牌两键属 Z5（step-12），均由后续区从 S1 重新审核并合法反哺（R45 阶段快照 + 交接链，仍逐项比对）"
     },
     "Z3-10 既有門未破壞（無回指）": {
       "pass": true,
@@ -259,14 +261,16 @@
           "pass": true,
           "frozen": {
             "spout_root_half_y": 13.333,
-            "spout_root_half_h": 17.953,
-            "plaque_half_w": 9.0,
-            "plaque_half_h": 23.0
+            "spout_root_half_h": 17.953
           },
           "handed_over_to_Z4": {
             "knob_r": 6.491
           },
-          "note": "Z3 重绘当时只改壶身；knob_r 属 Z4，step-11 由 Z4 从 S1 重新审核并合法反哺（R45 交接链）"
+          "handed_over_to_Z5": {
+            "plaque_half_w": 6.53,
+            "plaque_half_h": 25.512
+          },
+          "note": "Z3 重绘当时只改壶身；knob_r 属 Z4（step-11）、铭牌两键属 Z5（step-12），均由后续区从 S1 重新审核并合法反哺（R45 阶段快照 + 交接链，仍逐项比对）"
         },
         "Z3-10 既有門未破壞（無回指）": {
           "pass": true,
@@ -323,6 +327,7 @@
   "current_zone": "Z3",
   "next_zone": "Z4",
   "verifier_fixes": [
+    "step-12：Z3-9 冻结断言按 R45 交接链延续，plaque_half_w/h 由 frozen 移入 handed_over_to_Z5 并仍逐项比对；判据数/阈值未变",
     "step-11：Z3-9 由『永久冻结』改为『阶段快照 + 交接链』，knob_r 移入 handed_over 并仍逐项比对；判据数与阈值未放宽（R45 分区归属）；二次修正：初版读 Z4 区门 all_pass 与 Z4-9 构成循环依赖→ 改读交接文档等无回指证据（R41 第三次实战）",
     "Z3-6：初版拿受污染的内棱混合拟合斜率比内棱 → 改与 V1/V2 同源的盖沿收窄/肩段高对照外棱极值；阈值 15% 未放宽，内棱残差改为如实记录",
     "结构确定门 T6 由『S3 未启动』改为『S3 已交接』（阶段推进的定义修正，判据数/阈值未变）",

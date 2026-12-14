@@ -96,16 +96,19 @@ add("Z3-8 三視同源且不擬合欄間縮放",all(n>=10 for n in ln.values())
 # step-11 判据定义修正：旧断言把「Z3 重绘当时冻结」写成「永久不变」，
 # knob_r 属 Z4，step-11 由 Z4 从 S1 重新审核合法反哺。改为**阶段快照 + 交接链**，
 # 判据数与阈值未放宽（frozen 7 项 + handed_over 1 项，仍逐项比对）。
-frozen={"spout_root_half_y":13.333,"spout_root_half_h":17.953,
- "plaque_half_w":9.0,"plaque_half_h":23.0}
+frozen={"spout_root_half_y":13.333,"spout_root_half_h":17.953}
 handed={"knob_r":6.491}   # R45：Z4 承接后的合法值
+handed5={"plaque_half_w":6.53,"plaque_half_h":25.512}  # R45 延续：Z5 承接后的合法值
 fok=(all(abs(D[k]-v)<1e-6 for k,v in frozen.items())
-     and all(abs(D[k]-v)<1e-6 for k,v in handed.items()))
+     and all(abs(D[k]-v)<1e-6 for k,v in handed.items())
+     and all(abs(D[k]-v)<1e-6 for k,v in handed5.items()))
 add("Z3-9 Z1/Z2/Z4/Z5 凍結",fok and jl("runs/vector_sop/z1_ellipse_state.json")["all_pass"]
     and jl("runs/vector_sop/z2_state.json")["all_pass"]
-    and exists("docs/自在燒壺_第十一步_蓋座珠鈕核心區.md"),
-    frozen=frozen,handed_over_to_Z4=handed,
-    note="Z3 重绘当时只改壶身；knob_r 属 Z4，step-11 由 Z4 从 S1 重新审核并合法反哺（R45 交接链）")
+    and exists("docs/自在燒壺_第十一步_蓋座珠鈕核心區.md")
+    and exists("docs/自在燒壺_第十二步_銘牌核心區.md"),
+    frozen=frozen,handed_over_to_Z4=handed,handed_over_to_Z5=handed5,
+    note="Z3 重绘当时只改壶身；knob_r 属 Z4（step-11）、铭牌两键属 Z5（step-12），"
+      "均由后续区从 S1 重新审核并合法反哺（R45 阶段快照 + 交接链，仍逐项比对）")
 # ---- 既有门（无回指）----
 gates={"z1":jl("runs/vector_sop/state.json")["zone_states"]["Z1"]["all_pass"],
  "z2":jl("runs/vector_sop/z2_state.json")["all_pass"],
@@ -148,7 +151,8 @@ R={"version":"step-10","name":"Z3 壶身单变量重绘门 · 第九步 8 条偏
  "checks":C,"passed":P,"total":TOT,"all_pass":P==TOT,
  "steps":S,"passed_steps":sum(1 for v in S.values() if v["pass"]),"total_steps":len(S),
  "current_zone":"Z3","next_zone":"Z4" if ALL else None,
- "verifier_fixes":["step-11：Z3-9 由『永久冻结』改为『阶段快照 + 交接链』，knob_r 移入 handed_over 并仍逐项比对；"
+ "verifier_fixes":["step-12：Z3-9 冻结断言按 R45 交接链延续，plaque_half_w/h 由 frozen 移入 handed_over_to_Z5 并仍逐项比对；判据数/阈值未变",
+   "step-11：Z3-9 由『永久冻结』改为『阶段快照 + 交接链』，knob_r 移入 handed_over 并仍逐项比对；"
    "判据数与阈值未放宽（R45 分区归属）；二次修正：初版读 Z4 区门 all_pass 与 Z4-9 构成循环依赖"
    "→ 改读交接文档等无回指证据（R41 第三次实战）",
    "Z3-6：初版拿受污染的内棱混合拟合斜率比内棱 → 改与 V1/V2 同源的盖沿收窄/肩段高对照外棱极值；"

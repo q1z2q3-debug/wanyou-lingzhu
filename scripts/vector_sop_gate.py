@@ -20,7 +20,7 @@ ZONES={"Z1":"壺嘴（楔形稜台 / 根部V匯聚 / 斜切橢圓口 / 側視消
  "Z2":"提梁（橢圓拱 / 藤編握段 / 兩側掛耳 / 三態）",
  "Z3":"壺身（削角八棱 / 硬棱線 / 腹部微鼓）",
  "Z4":"蓋座與珠鈕（同心圈 / 透氣孔 / 止口）",
- "Z5":"銘牌與尺寸線（橢圓銘牌 / 留白尺寸 / 箭頭）",
+ "Z5":"銘牌（膠囊形 / 豎排六字 / -Y貼面可見性；尺寸線留白屬用戶未點名凍結項）",
  "Z6":"版式與三視標註（上兩下一 / 中心虛線 / 標籤 / 圖號）"}
 STEPS=["S0 真源聲明與分區","S1 審核對照","S2 區測量","S3 單變量重繪","S4 區審核門","S5 回灌與跨區一致性"]
 TRUTHS=["projects/prajna-handle-teapot/refs/01-wire.png",
@@ -200,15 +200,17 @@ ZE=jl("runs/vector_sop/z1_ellipse_state.json") if exists("runs/vector_sop/z1_ell
 Z3S=jl("runs/vector_sop/z3_structure_state.json") if exists("runs/vector_sop/z3_structure_state.json") else None
 Z3Z=jl("runs/vector_sop/z3_zone_state.json") if exists("runs/vector_sop/z3_zone_state.json") else None
 Z4Z=jl("runs/vector_sop/z4_zone_state.json") if exists("runs/vector_sop/z4_zone_state.json") else None
+Z5Z=jl("runs/vector_sop/z5_zone_state.json") if exists("runs/vector_sop/z5_zone_state.json") else None
 D=jl("projects/prajna-handle-teapot/model/dna.json")
 Z2OK=bool(Z2 and Z2["all_pass"])
 ALL=Z1_ALL and Z2OK
 # S6 门控放行：只有当前区六步全过才写 next_zone
-NEXT=(Z4Z["next_zone"] if Z4Z and Z4Z["all_pass"] else
-       (Z3Z["next_zone"] if Z3Z and Z3Z["all_pass"] else (Z2["next_zone"] if Z2OK else "Z2")))
+NEXT=(Z5Z["next_zone"] if Z5Z and Z5Z["all_pass"] else
+       (Z4Z["next_zone"] if Z4Z and Z4Z["all_pass"] else
+       (Z3Z["next_zone"] if Z3Z and Z3Z["all_pass"] else (Z2["next_zone"] if Z2OK else "Z2"))))
 R={"version":"step-05","name":"矢量圖製作全流程 · 多區逐步審核門",
  "workflow":STEPS,"zones":ZONES,
- "current_zone":"Z4" if (Z4Z and Z4Z["all_pass"]) else ("Z3" if (Z3Z and Z3Z["all_pass"]) else ("Z2" if Z2OK else "Z1")),
+ "current_zone":"Z5" if (Z5Z and Z5Z["all_pass"]) else ("Z4" if (Z4Z and Z4Z["all_pass"]) else ("Z3" if (Z3Z and Z3Z["all_pass"]) else ("Z2" if Z2OK else "Z1"))),
  "steps":S,"all_pass":ALL,
  "passed_steps":sum(1 for v in S.values() if v["pass"]),"total_steps":len(S),
  "z1_gate":f"{S['S4 區審核門']['passed']}/{S['S4 區審核門']['total']}",
@@ -230,11 +232,18 @@ R={"version":"step-05","name":"矢量圖製作全流程 · 多區逐步審核門
    "Z4":{"phase":"S1..S5 完成" if (Z4Z and Z4Z["all_pass"]) else "pending",
      "zone_gate":(f"{Z4Z['passed']}/{Z4Z['total']}" if Z4Z else None),
      "all_pass":bool(Z4Z and Z4Z["all_pass"]),
-     "evidence":"runs/vector_sop/z4_zone_state.json"}},
+     "evidence":"runs/vector_sop/z4_zone_state.json"},
+   "Z5":{"phase":"S1..S5 完成" if (Z5Z and Z5Z["all_pass"]) else "pending",
+     "zone_gate":(f"{Z5Z['passed']}/{Z5Z['total']}" if Z5Z else None),
+     "all_pass":bool(Z5Z and Z5Z["all_pass"]),
+     "evidence":"runs/vector_sop/z5_zone_state.json"}},
  "z3_structure":(f"{Z3S['passed']}/{Z3S['total']}" if Z3S else None),
  "z3_phase":("done" if Z3Z and Z3Z["all_pass"] else (Z3S["phase"] if Z3S else None)),
  "z3_zone_gate":(f"{Z3Z['passed']}/{Z3Z['total']}" if Z3Z else None),
  "z4_zone_gate":(f"{Z4Z['passed']}/{Z4Z['total']}" if Z4Z else None),
+ "z5_zone_gate":(f"{Z5Z['passed']}/{Z5Z['total']}" if Z5Z else None),
+ "z5_plaque":{"shape":D.get("plaque_shape"),"text":D.get("plaque_text"),
+   "capsule":D.get("plaque_shape")=="capsule"},
  "next_zone":NEXT,"z3_entry":Z2["z3_entry"] if Z2 else None,
  "verifier_fix":"step-07：Z1-2 与 S2 原拿『上缘仰角』对 spout_elev_deg；"
    "R40 确立 e 为嘴轴倾角（圆形断面锥台），上/下缘为轴±锥度贡献 → 改对 (上缘+下缘)/2 与真源轴估计 46.6°；"

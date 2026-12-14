@@ -46,12 +46,12 @@
   "lug_ring_r": 9.0,
   "lug_tube_r": 2.5,
   "plaque_center": [
-    -28.0,
+    -32.772,
     -60.45,
-    48.0
+    44.787
   ],
-  "plaque_half_w": 9.0,
-  "plaque_half_h": 23.0,
+  "plaque_half_w": 6.53,
+  "plaque_half_h": 25.512,
   "handedness": "spout = +X, no side handle, handle plane = Y0 (front-back symmetry plane)",
   "unit": "concept mm (NOT engineering dimension)",
   "shoulder_taper_ratio": 0.4825,
@@ -72,5 +72,9 @@
   "lid_vent_hole_r": 1.439,
   "lid_vent_hole_dx": 10.36,
   "lid_vent_hole_z": 97.228,
-  "z4_lid_note": "step-11 Z4 单变量重绘：由真源三审核面反哺 5 个已有键 + 4 个 Z4 结构键；CIRCLES 扩为 4 环（盖板下/上沿 + 粗圈 + 内圈）；KNOB 改整球经纬（knob_z 语义由『半球顶参考』改为『球心 z』）；新增盖面双孔 YZ 圆环。Z1 椭圆接触面 / Z2 提梁 / Z3 壶身 / Z5 铭牌冻结。lid_seat_r 曾在 step-10 由 Z3 的 V7 从 44 调到 37.35（跨区反哺），本轮 Z4 从 S1 重新审核并承接。"
+  "z4_lid_note": "step-11 Z4 单变量重绘：由真源三审核面反哺 5 个已有键 + 4 个 Z4 结构键；CIRCLES 扩为 4 环（盖板下/上沿 + 粗圈 + 内圈）；KNOB 改整球经纬（knob_z 语义由『半球顶参考』改为『球心 z』）；新增盖面双孔 YZ 圆环。Z1 椭圆接触面 / Z2 提梁 / Z3 壶身 / Z5 铭牌冻结。lid_seat_r 曾在 step-10 由 Z3 的 V7 从 44 调到 37.35（跨区反哺），本轮 Z4 从 S1 重新审核并承接。",
+  "plaque_shape": "capsule",
+  "plaque_text": "般若自在烧壶",
+  "plaque_char_pitch": 7.43,
+  "plaque_note": "step-12 S3：由 Z5 真源测量反哺——胶囊形（两竖边+上下半圆端，非矩形/非纯椭圆）、中心 x/z 由正视定、贴 -Y 直边面；六字竖排，字距 7.43mm 由行墨量谷点定；侧视/俯视消失（R40）。文字为 SVG 近似复刻，非字形转曲。"
 }
