@@ -117,7 +117,7 @@ a.ext{{color:var(--cyan)}}
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
-<a href="#figs">圖證</a><a href="#pending">掛起</a><a href="#ver">版本線</a><a href="#links">連結</a><a href="#honest">邊界</a>
+<a href="#figs">圖證</a><a href="#pending">掛起</a><a href="#ver">版本線</a><a href="#links">連結</a><a href="#honest">邊界</a><a class="ext" href="rhino_guide.html">Rhino 建模指導</a>
 </nav>
 <main class="wrap">
 
@@ -189,6 +189,7 @@ a.ext{{color:var(--cyan)}}
 <li>融合互證解讀：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/runs/fusion/融合互證引擎解讀.html">…/runs/fusion/</a></li>
 <li>概念級產品畫冊：<code>runs/concept_product/般若自在燒壺_概念級產品畫冊.html</code></li>
 <li>本頁：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/progress.html">…/progress.html</a></li>
+<li>Rhino 工业级建模指导（P0→P9）：<a class="ext" href="rhino_guide.html">rhino_guide.html</a></li>
 </ul>
 
 <h2 id="honest">八、誠實邊界</h2>

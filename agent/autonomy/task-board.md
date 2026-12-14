@@ -43,6 +43,7 @@
 | TASK-090 | G-48 第十四步 | 整合审核手把复门：侧视竖杆/圆盘/圆座、俯视弧带/38圈/涡卷，四张实物图交叉验证，12/12 门 | `integration_handle_state.json`、十张对照放大图、三张重出 SVG+PNG | P1 | ✅ 已閉環 |
 | TASK-091 | G-49 第十五步 | 引擎第十六种增长落地：真源仲裁规则 + 复合量反噬检测，推广到全部建模脚本（候选） | `engine.md` §4.2l、SOP §二补十二、`integration_z1_residual_gate.py` | P2 | ✅ 已登記（推廣全倉為下一輪候選） |
 | TASK-092 | G-50 第十六步 | 手把升级轮：R49 仲裁首次实战、藤编 0.44→0.7975 / 32→48 圈 / 分段管径、拱顶入格，12/12 门 | `integration_handle_upgrade_state.json`、改前改后对照图、三张重出 SVG+PNG | P1 | ✅ 已閉環 |
+| TASK-095 | G-52 第十八步 | Rhino 工业级建模指导 P0→P9（命令/菜单/参数/排错/需试错验证） | `rhino_guide.html`、`docs/Rhino_工業級茶壺建模指導.md` | P1 | ✅ 已交付（指导手册，非可加工 NURBS） |
 | TASK-093 | G-51 第十七步 | 形制冲突待用户点名：新有效真源正视壶嘴呈楔形四棱台+斜切方口，与 R40 圆形断面扫掠认知不一致 | `vector_step17_note` 显式登记、`integration_step17_upgrade_state.json` N-9 | P2 | ⏳ 待用戶點名（不擅改形制聲明） |
 | TASK-094 | G-51 第十七步 | 新有效真源全面升级：平面尺度/手把/壶耳/壶嘴/复合量反噬修复，12/12 门 | `integration_step17_upgrade_state.json`、改前改后对照、三张重出 SVG+PNG | P1 | ✅ 已閉環 |
 | TASK-085 | G-43 第九步 | Z3 壶身结构确定（S0/S1/S2，S3 待命），8/8 门 | `z3_body_measurement.json`、`z3_structure_state.json`、三张放大裁剪 | P1 | ✅ 已閉環（结构判定）；S3 重绘待下一轮 |
