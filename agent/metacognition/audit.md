@@ -31,6 +31,11 @@
 出/迭代矢量图前须按六步走：真源声明与分区 → 审核对照（偏差须带可测判据）→ 真源测量 →
 单变量重绘（其它区冻结）→ 区专属 12 项门 → 回灌复跑全部既有门；六步全过才写 `next_zone`。
 门不过停当步，不跨区、不铺开、不降阈值；下一区从 S1 重新起步，不继承通过状态。
+**区内部再分审核面 aspect**（口部 / 交界处 / 整体拓扑走向）：各自独立测量、独立判据、独立过门，
+任一 aspect 未过则整区不算过；测量值存 `runs/vector_sop/z1_aspects_measurement.json`，
+门 `scripts/vector_sop_gate.py` 须含各 aspect 专属判据（当前 21/21）。
+交界处须验「网格连续弯折 + 共面嵌入 + 挂耳不落嘴」，整体走向须验「主经线贯穿壶身→口 + 纬线断面疏密 + 侧视整区消失」；
+口部须验「口面内网格非空腔」。这些属区级几何核对，不能被「四相机同源 / 三态 / 手性」等整体门替代。
 可跑证据：`scripts/vector_sop_gate.py`、`runs/vector_sop/state.json`、`scripts/prajna_3d_views.py`、
 `runs/wireframe/prajna_fit_100.json`、`runs/wireframe/prajna_step02_gate.json`。
 

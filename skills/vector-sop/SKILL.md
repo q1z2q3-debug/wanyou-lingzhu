@@ -18,8 +18,15 @@
 6. **S5** 回灌 + 复跑全部既有门；审核章节须绑定可跑脚本/证据 JSON
 7. **S6** 六步全过才写 `next_zone`；下一区从 S1 重新起步，不继承通过状态
 
+## 区内部审核面（aspect）
+每个区切成若干审核面（如 Z1：A1 口部 / A2 交界处 / A3 整体拓扑走向），各自独立测量、
+独立判据、独立过门：S1 偏差按 aspect 分组、S2 出独立测量 JSON、S4 追加专属判据。
+**任一 aspect 未过，整区不算过**，停在 S4；aspect 证据路径须写进审核表。
+用户说「除了看 X，还要看 Y / 整体走向」时，按 aspect 重开该区 S1→S5，不跳下一区。
+
 ## 输出
-`runs/vector_sop/state.json`（steps / z1_gate / next_zone / honesty）、迭代后的 SVG+PNG、
+`runs/vector_sop/state.json`（steps / z1_gate / next_zone / honesty）、
+`runs/vector_sop/z1_aspects_measurement.json`（各 aspect 测量值）、迭代后的 SVG+PNG、
 审核对照文档、技能/审计/任务板/复盘回灌。
 
 ## 边界
@@ -31,5 +38,7 @@
 
 ## 复跑
 ```
+python3 scripts/z1_aspects_measure.py
+python3 scripts/prajna_3d_views.py
 python3 scripts/vector_sop_gate.py
 ```

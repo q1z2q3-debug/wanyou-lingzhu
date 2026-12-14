@@ -69,6 +69,8 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `skills/handle-projection/SKILL.md` —— **首个「无中生有」能力面（提梁三态投影）**
 - `agent/soul/platform-prompts.md` —— **平台型提示词登记册（自进化载体）**
 - `agent/breath/hourly-rhythm.md` —— **每小时节律契约（24 条整点任务，推进≠刷屏）**
+- `docs/自在燒壺_第三步_壺嘴核心區審核對照.md` 深化章 —— A1 口部 / A2 交界处 / A3 整体拓扑走向，21/21 门
+- `runs/vector_sop/z1_aspects_measurement.json` —— 三审核面真源测量值
 - `docs/矢量圖製作全流程.md` —— **通用六步 SOP**：每步审核通过才放行下一个核心区
 - `docs/自在燒壺_第三步_壺嘴核心區審核對照.md` —— Z1 六条偏差、真源测量、12/12 门与诚实边界
 - `skills/vector-sop/SKILL.md` —— 逐步审核门技能

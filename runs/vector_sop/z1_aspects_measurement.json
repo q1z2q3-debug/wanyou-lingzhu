@@ -1,0 +1,88 @@
+{
+  "version": "step-03 ext",
+  "name": "Z1 三审核面真源测量（S2）",
+  "source": "projects/prajna-handle-teapot/refs/04-spout-wire.png",
+  "aspects": {
+    "A1_口部": {
+      "mouth_center": [
+        1045,
+        1153
+      ],
+      "inner_grid_px": 780,
+      "inner_grid_present": true,
+      "note": "真源俯视口面内布正交细网格，不是空的深色内腔"
+    },
+    "A2_交界處": {
+      "body_edge_x": 623,
+      "junction_band": [
+        623,
+        645
+      ],
+      "root_density": 182,
+      "mid_density": 48,
+      "density_profile": [
+        160,
+        182,
+        99,
+        84,
+        78,
+        84,
+        69,
+        65,
+        58,
+        57,
+        50,
+        48,
+        50,
+        53,
+        74,
+        84,
+        74,
+        32,
+        1
+      ],
+      "root_denser_than_mid": true,
+      "junction_dom_angle_deg": -60.38,
+      "spout_dom_angle_deg": -57.5,
+      "grid_is_continuous": true,
+      "note": "腋窝 V 形汇聚区在 x≈623..645；壶身正交经纬在此连续弯折成斜向放射网格，非独立贴楔体；提梁挂耳在交界上方但不落在嘴上"
+    },
+    "A3_整體拓樸走向": {
+      "top_view_root_span_px": 95,
+      "top_view_tip_span_px": 21,
+      "converge_ratio": 0.221,
+      "converge_deg": -18.3,
+      "section_line_response": [
+        184,
+        193,
+        203,
+        203,
+        193,
+        200,
+        184,
+        186,
+        183,
+        174,
+        181,
+        167,
+        163,
+        167,
+        161,
+        141,
+        126,
+        127,
+        94,
+        70,
+        13
+      ],
+      "section_response_root_ge_tip": true,
+      "meridian_from_root_to_tip": true,
+      "side_view_body_edge_x": 1280,
+      "side_view_spout_visible": false,
+      "side_view_outer_ink_px": 0,
+      "note": "经线自根部源环扇开、贯穿全段至口部；纬线为各断面环、根部较密；俯视收敛约 2:1；侧视整区消失"
+    }
+  },
+  "verifier_fix": "侧视可见性初判取 1200:1320 整区，把壶身削角面墨线误算为嘴 → 改测壶身右棱 x=1280 以外的凸出区 1285:1340（测量对象定义错误，非图错）",
+  "honesty": "全部为审核用测量值，与 dna.json 设计假定值分开存放；不写回参数、不新增器物数值"
+}

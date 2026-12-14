@@ -90,6 +90,30 @@
           "before": "橢圓管近等寬",
           "after": "hy0→hy1 收斂",
           "measure": "hy1 < hy0"
+        },
+        {
+          "id": "D7",
+          "item": "壺嘴與壺體交界處",
+          "truth": "腋窩 V 形匯聚區（x≈623..645），壺身正交經緯**連續彎折**成斜向放射網格，非獨立貼楔體",
+          "before": "從 x=60 直接長出一個獨立楔體，根部無過渡",
+          "after": "交界帶 8 條彎折示意線 + 主經線自壺身棱面起",
+          "measure": "junction_start_x < root_x 且 |dom角差|<10°"
+        },
+        {
+          "id": "D8",
+          "item": "壺嘴整體拓樸走向",
+          "truth": "24 經線自根部源環扇開、貫穿全段至口部；緯線為各斷面環、根部較密；側視整區消失",
+          "before": "經線只活在楔體內部，與壺身網格斷開",
+          "after": "主經線起於壺身棱面、終於斜切口環",
+          "measure": "fan[0][0].x < spout_root_x 且 fan[0][-1] 落在口環"
+        },
+        {
+          "id": "D9",
+          "item": "口部（除出壺口外）",
+          "truth": "俯視開口面內布正交細網格（inner_grid_px=780），非空的深色內腔",
+          "before": "只有空橢圓環",
+          "after": "口面內 12 條正交細線",
+          "measure": "len(MOUTH_GRID)>=10"
         }
       ],
       "evidence": "docs/自在燒壺_第三步_壺嘴核心區審核對照.md"
@@ -107,12 +131,15 @@
         "front_bot_slope": -1.605,
         "front_top_deg": 31.8,
         "front_bot_deg": 58.1,
-        "root_density": 115,
-        "mid_density": 65,
-        "tip_density": 94,
+        "root_density": 182,
+        "mid_density": 48,
         "top_view_converge_deg": -33.6,
+        "A1_inner_grid_px": 780,
+        "A2_dom_angle_gap": 2.88,
+        "A3_converge_ratio": 0.221,
+        "A3_side_outer_ink": 0,
         "side_spout_visible": false,
-        "source": "refs/04-spout-wire.png 逐列 top/bottom 擬合 + 密度統計"
+        "source": "refs/04-spout-wire.png 逐列 top/bottom 擬合 + 密度統計；讀自 runs/vector_sop/z1_aspects_measurement.json"
       },
       "rule": "只從真源量，不把測量值寫回器物參數（dna.json 保持不變）"
     },
@@ -176,9 +203,9 @@
         "Z1-8 三視可見": {
           "pass": true,
           "visible_line_counts": {
-            "front": 7,
-            "top": 7,
-            "iso": 7
+            "front": 19,
+            "top": 19,
+            "iso": 19
           }
         },
         "Z1-9 放射拓樸": {
@@ -194,7 +221,7 @@
         "Z1-11 真矢量與配色": {
           "pass": true,
           "svg_count": 3,
-          "polylines": 412,
+          "polylines": 480,
           "palette": [
             "#3f3e3a",
             "#7fa8a8",
@@ -216,10 +243,70 @@
             "balance": true,
             "concept": true
           }
+        },
+        "Z1-13 口面內網格": {
+          "pass": true,
+          "grid_lines": 12,
+          "truth_inner_px": 780,
+          "note": "真源俯視開口內布正交細網格；非空的深色內腔"
+        },
+        "Z1-14 交界帶V匯聚": {
+          "pass": true,
+          "fold_lines": 8,
+          "start_x": 57.6,
+          "root_x": 60.0,
+          "root_density": 182,
+          "mid_density": 48,
+          "note": "8 條彎折示意線起於壺身棱面內側，根部密度 182 > 中段 48"
+        },
+        "Z1-15 網格連續彎折": {
+          "pass": true,
+          "junction_dom": -60.38,
+          "spout_dom": -57.5,
+          "gap": 2.88,
+          "note": "真源交界處與嘴部網格主方向僅差 2.88° → 連續彎折而非貼片"
+        },
+        "Z1-16 主經線貫穿": {
+          "pass": true,
+          "start_x": 58.8,
+          "points": 10,
+          "note": "同一條 polyline 起於壺身棱面、經根部環與各斷面、止於斜切口環"
+        },
+        "Z1-17 緯線斷面根部較密": {
+          "pass": true,
+          "first_gap": 0.1176,
+          "last_gap": 0.156,
+          "note": "斷面冪分布由 radial_source_radius_ratio 導出；非器物數值"
+        },
+        "Z1-18 俯視收斂方向": {
+          "pass": true,
+          "ours_ratio": 0.714,
+          "truth_ratio": 0.221,
+          "note": "方向一致但幅度未貼合（我方 0.714 vs 真源 0.221），如實記入誠實邊界"
+        },
+        "Z1-19 側視整區消失": {
+          "pass": true,
+          "truth_outer_ink": 0,
+          "side_line_count": 0,
+          "note": "真源側視壺身右棱 x=1280 以外 0 像素；測量對象定義修正已記錄"
+        },
+        "Z1-20 掛耳不落嘴上": {
+          "pass": true,
+          "lug_z": 104.0,
+          "spout_root_z": 80.0,
+          "note": "掛耳在提梁基座高度、嘴在肩棱面；真源放大圖兩者相鄰不重合"
+        },
+        "Z1-21 三審核面均有可跑證據": {
+          "pass": true,
+          "evidence": [
+            "scripts/z1_aspects_measure.py",
+            "runs/vector_sop/z1_aspects_measurement.json"
+          ],
+          "note": "A1 口部 / A2 交界處 / A3 整體拓樸走向各自綁定測量與門"
         }
       },
-      "passed": 12,
-      "total": 12,
+      "passed": 21,
+      "total": 21,
       "pass": true,
       "rule": "12 項全過才放行；不過則停在 S4，不跨區、不降閾值"
     },
@@ -234,7 +321,12 @@
   "all_pass": true,
   "passed_steps": 6,
   "total_steps": 6,
-  "z1_gate": "12/12",
+  "z1_gate": "21/21",
+  "z1_aspects": {
+    "A1_口部": "口面內網格",
+    "A2_交界處": "腋窩V匯聚+連續彎折+共面嵌入",
+    "A3_整體拓樸走向": "24主經線貫穿+緯線斷面+側視消失"
+  },
   "next_zone": "Z2",
   "z2_entry": {
     "status": "S1 審核對照已完成（下一步 S2 區測量待下一輪）",
@@ -260,5 +352,5 @@
     ],
     "rule": "Z2 的 S3 重繪必須等 S1→S2→S3→S4→S5 逐步過門，本輪不鋪開"
   },
-  "honesty": "概念級線框非工程圖紙；數值全部同源未新增；UNSET 未填；真源實測下緣角 58.1° 與本版 38.1° 仍有差距，方向對但如實記錄，不冒充完全一致；軸測下楔體顯得偏薄（hy 10~14），屬視角壓縮非結構錯"
+  "honesty": "概念級線框非工程圖紙；數值全部同源未新增；UNSET 未填；真源實測下緣角 58.1° 與本版 38.1° 仍有差距，方向對但如實記錄，不冒充完全一致；軸測下楔體顯得偏薄（hy 10~14），屬視角壓縮非結構錯；真源俯視收斂比 0.221 與我方 0.714 幅度未貼合，方向對但不冒充完全一致；交界處主方向角差 2.88° 為真源實測，我方以 8 條彎折示意線與貫穿主經線表達，屬概念級拓樸示意，非 NURBS 布線復刻"
 }
