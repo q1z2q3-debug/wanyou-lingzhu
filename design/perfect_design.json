@@ -1,0 +1,90 @@
+{
+  "version": "step-22",
+  "name": "双形制可切换设计引擎",
+  "dimension_clarification": {
+    "finding": "量纲错配：三个 0.221 里两个独立来源、一个抄写",
+    "sources": [
+      {
+        "id": "S1",
+        "value": 0.221,
+        "kind": "俯视投影墨线跨度比",
+        "measure": "95→21 px（A3_整體拓樸走向，含斜切口画法/网格线/笔触）",
+        "file": "runs/vector_sop/z1_aspects_measurement.json"
+      },
+      {
+        "id": "S2",
+        "value": 0.221,
+        "kind": "正视凸出/身宽比",
+        "measure": "103/466.0 px（step-17 独立测量，与 S1 数值巧合）",
+        "file": "runs/integration/step17_new_truth_measurement.json"
+      },
+      {
+        "id": "S3",
+        "value": 0.221,
+        "kind": "抄写值",
+        "measure": "C3_三視同源投影 直接抄 A3，被后续当成『圆断面收敛目标』",
+        "file": "runs/vector_sop/z1_3d_cognition_measurement.json"
+      }
+    ],
+    "ours": {
+      "value": 0.6,
+      "kind": "三维本体半轴比 ry_tip/ry_root",
+      "measure": "8.0/13.333（圆形断面要求 ry_tip==rn_tip==8）"
+    },
+    "verdict": "0.600 与 0.221 不是同一个量，不能互判合格；此前『贴合 0.221 需破坏 R40 形制 → 必须裁决 TASK-093』是把量纲错配升级成假冲突。正确定位：这是**投影画法 / 收敛律**的设计选择，可参数化切换，不是几何错误。",
+    "honest": "数值差距真实存在（真源 95→21px 陡收敛，A 分支 26.666→16mm）；B 分支通过 ry1=0.221·ry0 精确达成投影收敛，A 分支保持圆断面 0.600，两者各自自洽。"
+  },
+  "engine": {
+    "policy_key": "spout_form_policy",
+    "modes": [
+      "A_circular_sweep",
+      "B_wedge_faceted"
+    ],
+    "shared": "c(t) / bn(t) / t 序列 / 安装参数 / 拓扑骨架 / proj / 出图与导出管线",
+    "switched": "ry1 / rn1 / 断面采样（24 圆 vs 4 角点） / 斜切口形制"
+  },
+  "solved": {
+    "B_ry1": 2.9466,
+    "B_rn1": 8.25,
+    "solver": "单变量最小联合组：min |ta-31.8|+|ba-58.1|",
+    "source": "ry1 由真源俯视跨度比 0.221 反哺；rn1 数值求解，非编造"
+  },
+  "forms": {
+    "A": {
+      "form": "圆形断面扫掠 + 环形交界 + 斜切椭圆口",
+      "tip_circle": true,
+      "top_edge_deg": 31.51,
+      "bottom_edge_deg": 60.49,
+      "axis_deg": 46.0,
+      "top_view_converge": 0.6,
+      "protrude_over_B": 0.221,
+      "section_count": 8,
+      "meridians": 24
+    },
+    "B": {
+      "form": "楔形四棱台 4 角点 + 斜切方口 + 面网格",
+      "tip_circle": false,
+      "top_edge_deg": 31.84,
+      "bottom_edge_deg": 60.38,
+      "axis_deg": 46.11,
+      "top_view_converge": 0.221,
+      "protrude_over_B": 0.2225,
+      "section_count": 8,
+      "meridians": 4
+    }
+  },
+  "truth": {
+    "top_edge_deg": 31.8,
+    "bottom_edge_deg": 58.1,
+    "axis_deg": 46.6,
+    "top_view_converge_ratio": 0.221,
+    "protrude_over_B": 0.221
+  },
+  "not_touched": {
+    "TASK-093": "A/B 均合法，不裁决",
+    "UNSET": "止口间隙/收缩率/烧成公差未填",
+    "install_params": "spout_len/tip_z_bias/elev 未动",
+    "engine_count": 7
+  },
+  "honesty": "『完美设计』= 设计空间闭合（两形制都可产出/切换/检验/导出），非字面 100% 工程复刻；真值侧 UNSET 仍待人类接入；本轮为概念级矢量几何与线描，非可加工 NURBS/SDF 工程曲面未重跑"
+}

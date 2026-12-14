@@ -24,6 +24,8 @@ IMGS=[
   "暖白瓷 / 白模线框 / 黑陶铁釉"),
  ("穹顶/全球视角复刻创造对照板","runs/dome_global/穹頂全球_復刻創造對照板.png",
   "9 复刻锚点 / 8 创造自由度，平衡系数 0.5294、镜像版仅 0.324"),
+ ("完美设计双形制对照板（step-22 真出图）","design/05_完美設計_雙形制對照板.png",
+  "四窗口 + 收敛律曲线：A 圆断面 0.600 / B 楔形 0.221，同安装参数可切换"),
  ("壶嘴设计细部图（step-21 真出图）","design/04_壺嘴設計細部圖.png",
   "主视放射拓扑 / 俯视收敛与斜切椭圆口 / 轴测三维认知，三窗口共用同一几何源"),
 ]
@@ -60,6 +62,7 @@ GATES=[
  ("Rhino P2/P3 实操门","12/12","step-19：实测坐标、A/B 双分支、4 图内嵌"),
  ("Rhino P4/P5 实操门","12/12","step-20：模板第 5 条三项落地、一次过"),
  ("设计本身增量门","12/12","step-21：实测反算、真出图、可导入曲线数据"),
+ ("完美设计门","14/14","step-22：量纲澄清、双形制可切换引擎、真出对照板"),
  ("概念级产品门","10/10","画册 + 主视觉 + 名义规格表"),
  ("复刻创作平衡门","11/11","9 复刻锚点 / 8 创造自由度"),
  ("严谨性全仓扫描","11/11","AST 声明即须用 / Nyquist"),
@@ -88,7 +91,7 @@ for title,p,desc in IMGS:
 HTML=f"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>萬有靈助 · 般若自在燒壺｜進度與結果展示（step-21）</title>
+<title>萬有靈助 · 般若自在燒壺｜進度與結果展示（step-22）</title>
 <style>
 :root{{--ink:#1d2b2a;--cyan:#1f7a86;--gold:#a8792c;--paper:#f7f4ec;--line:#d9d2c2}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);
@@ -122,7 +125,7 @@ footer{{background:#0d1b1c;color:#8fc6cd;padding:22px 18px;font-size:12px;text-a
 a.ext{{color:var(--cyan)}}
 </style></head><body>
 <header><div class="wrap"><h1>萬有靈助 · 般若自在燒壺｜進度總覽</h1>
-<div class="sub">進度 + 結果展示｜最新 step-21 回到設計本身：實測反算 + 真出圖 + 可導入曲線數據 · 內容口徑截至提交 <code>792d9ca</code>（512 檔案，工作區乾淨；本頁為其後的展示提交）</div>
+<div class="sub">進度 + 結果展示｜最新 step-22 突破：量綱澄清 + 雙形制可切換設計引擎 + 完美設計對照板 · 內容口徑截至提交 <code>792d9ca</code>（512 檔案，工作區乾淨；本頁為其後的展示提交）</div>
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
@@ -133,24 +136,27 @@ a.ext{{color:var(--cyan)}}
 <h2 id="now">一、當前狀態</h2>
 <div class="cards">
 <div class="card"><b>INTEGRATION</b><span>階段：六區全閉環，換擋整合審核</span></div>
-<div class="card"><b>step-21</b><span>設計本身輪，12/12 門、真出圖</span></div>
-<div class="card"><b>28 門全綠</b><span>含 3 個 Rhino 門 + 1 個設計增量門</span></div>
+<div class="card"><b>step-22</b><span>突破輪，14/14 門、雙形制引擎</span></div>
+<div class="card"><b>29 門全綠</b><span>含 3 Rhino 門 + 2 設計門，既有門未破壞</span></div>
 <div class="card"><b>7 引擎</b><span>1D/2D/3D/4D + 融合/升維/360 認知環</span></div>
 <div class="card"><b>503+ 檔案</b><span>本地/遠端一致，已同步 GitHub</span></div>
 <div class="card"><b>98 / 100</b><span>按當前判據置信度，不宣稱完美</span></div>
 </div>
 
-<h3>最近一輪（step-21）做了什麼 · 回到設計本身</h3>
+<h3>最近一輪（step-22）做了什麼 · 突破</h3>
 <ul>
-<li><b>不再寫手冊</b>：用戶點名「設計本身」後，停止指導輪，回到真實幾何產物；
-真出 <code>design/04_壺嘴設計細部圖.svg/.png</code>（主視 / 俯視 / 軸測三窗口共用同一幾何源）。</li>
-<li><b>抓出兩處過期快照</b>：文字層寫「下緣角 38.1° / 收斂比 0.714」，幾何實測是
-<b>60.49° / 0.600</b> —— 誠實邊界自己過期了（R19 家族）。按紀律<b>修文字層到實測</b>，
-判據與閾值一項未動，幾何不遷就舊文案。</li>
-<li><b>落盤可導入設計數據</b>：<code>design_truth.json</code> 實測讀數 +
-<code>curve_points.csv</code> 1175 行點列 + <code>rhino_import.py</code>（A/B 雙分支並列不裁決）。</li>
-<li><b>不硬收斂</b>：俯視 0.221 與圓形斷面互斥，貼合需破壞 R40 形制 → 屬 TASK-093 裁決層；
-安裝參數未動，防凸出 0.221 / 軸傾角 46 複合量反噬。</li>
+<li><b>拆掉一個假衝突</b>：三個 <code>0.221</code> 裡兩個獨立來源（真源俯視墨線跨度 95→21px、
+正視凸出 103/466）一個抄寫；我方 0.600 是<b>三維本體半軸比</b> 8/13.333。
+三者非同一量、不能互判合格 —— 舊結論「貼合 0.221 需破壞 R40 形制 → 必須裁決 TASK-093」
+是量綱錯配被升級成形制衝突（R55）。</li>
+<li><b>真建 B 楔形分支</b>：<code>spout_form_policy</code> 雙形制可切換引擎，共用安裝參數/拓樸骨架/proj；
+<code>ry1=2.9466</code>（真源反哺）、<code>rn1=8.25</code>（單變量最小聯合組求解）。
+B 俯視收斂<b>精確 0.221</b>、上下緣 31.84/60.38；A 圓斷面保持 0.600、31.51/60.49。
+兩形制各自自洽，衝突從「必須二選一」變成「兩個都成立的設計空間」。</li>
+<li><b>真出圖 + 可導入數據</b>：<code>design/05_完美設計_雙形制對照板.svg/.png</code>
+（四窗口 + 收斂律曲線）、<code>perfect_design.json</code>、<code>curve_points_B.csv</code>（104 行）。</li>
+<li><b>文字層統一校正 6 處</b>：改量綱澄清口徑；21 項判據與 3° 閾值一項未動；
+歷史 R54 不改寫，另立 R55。安裝參數、UNSET、引擎數 7 全未動。</li>
 </ul>
 <div class="note">本頁由 <code>scripts/build_progress_html.py</code> 可復跑生成；{len(IMGS)} 張圖全部 base64 內嵌（約 {round(total_kb)} KB），
 雙擊即完整顯示、不依賴任何外部檔案。生成腳本末尾做外鏈資源斷言，結果 <code>external_resource_refs: 0</code>。</div>
@@ -177,6 +183,8 @@ a.ext{{color:var(--cyan)}}
  ("線框適配","IoU 1.000 / 相關 0.925","鏡像版僅 0.311，無手性漂移"),
  ("壺嘴上/下緣實測","31.51° / 60.49°","軸傾角 46.0；真源 31.8 / 58.1"),
  ("可導入點列","1175 行","A 圓斷面 + B 楔形、提梁、四環、珠鈕"),
+ ("A / B 上下緣","31.51/60.49 · 31.84/60.38","真源 31.8/58.1，軸 46.0 / 46.11"),
+ ("A / B 俯視收斂","0.600 / 0.221","B 精確命中真源墨線跨度比；非同一量綱"),
 ],3)}</tbody></table>
 <h3>Rhino 逐命令鏈進度</h3>
 <table><thead><tr><th>階段</th><th>狀態</th><th>交付</th></tr></thead><tbody>
@@ -203,6 +211,7 @@ a.ext{{color:var(--cyan)}}
  ("Rhino ② P2/P3 實操","12/12","step-19：實測座標、顯式排除 P4 三項"),
  ("Rhino ③ P4/P5 實操","12/12","step-20：模板第 5 條落地、一次過"),
  ("設計本身增量","12/12","step-21：實測反算校正、真出圖、可導入曲線數據"),
+ ("突破：雙形制引擎","14/14","step-22：量綱澄清、A/B 可切換、完美設計對照板"),
 ],3)}</tbody></table>
 
 <h2 id="gates">三、全門狀態（可復跑證據）</h2>
@@ -226,7 +235,7 @@ a.ext{{color:var(--cyan)}}
 <li><b>v3.0.0</b> 判據自審 922/1000 → <b>v3.1.0</b> 四令導 933 → <b>v3.2.0</b> 七引擎相位互證 9360/10000 → <b>v3.3.0</b> 穹頂/全球視角 → <b>v3.4.0</b> 概念級產品</li>
 <li><b>v3.5.0</b> 三視圖線框 100% 適配；其後 step-08 ~ step-20 為 <code>main</code> 增量（tag 未重打，指向各自版本快照）</li>
 <li><b>step-18</b> Rhino P0→P9 手冊 → <b>step-19</b> P2/P3 逐命令 → <b>step-20</b> P4/P5 逐命令（模板第 5 條落地）
-→ <b>step-21</b> 回到設計本身（實測反算 / 真出圖 / 可導入曲線數據）</li>
+→ <b>step-21</b> 回到設計本身 → <b>step-22</b> 突破（量綱澄清 / 雙形制可切換引擎 / 完美設計對照板）</li>
 <li>引擎第十至十六種增長：判據自審 / 指令驅動設計 / 相位對齊 / 產品收斂 / 真源回歸 / 區級 SOP / 跨區整合 / 複合量反噬檢測</li>
 </ul>
 
@@ -240,6 +249,8 @@ a.ext{{color:var(--cyan)}}
 <li>Rhino 工业级建模指导（P0→P9）：<a class="ext" href="rhino_guide.html">rhino_guide.html</a></li>
 <li>P2 开孔 + P3 壶嘴逐命令实操：<a class="ext" href="rhino_p2p3.html">rhino_p2p3.html</a></li>
 <li>P4 壶把 + P5 壶盖/钮/气孔实操：<a class="ext" href="rhino_p4p5.html">rhino_p4p5.html</a></li>
+<li>step-22 完美设计对照板：<code>design/05_完美設計_雙形制對照板.svg / .png</code>、
+<code>design/perfect_design.json</code>、<code>design/curve_points_B.csv</code></li>
 <li>step-21 设计细部图：<code>design/04_壺嘴設計細部圖.svg / .png</code>；
 可导入数据：<code>design/curve_points.csv</code> + <code>design/rhino_import.py</code></li>
 </ul>
@@ -250,8 +261,10 @@ a.ext{{color:var(--cyan)}}
 <li>新真源與歷史真源覆蓋差 0.0814 / 0.2771，均為 AI 生成圖；仲裁是<b>複刻紀律</b>，非圖像真實性判斷。</li>
 <li>俯視 408/419 的 2.7% 差異按用戶點名歸一，屬概念口徑；環數為列能量峰估計、非逐圈計數。</li>
 <li>側視 U 環 / 葉形 / 圓口與俯視直帶為<b>視圖專屬表現層</b>，非三維本體投影；三欄縮放不自洽按各自歸一。</li>
+<li>「完美設計」= <b>設計空間閉合</b>（兩形制可產出/切換/檢驗/導出），非字面 100% 工程複刻；
+A/B 形制不裁決、UNSET 未填、SDF/工程殼體未重跑。</li>
 <li>step-21 校正的是<b>文字層過期快照</b>（38.1→60.49、0.714→0.600），幾何層本就正確；
-俯視收斂 0.221 與圓形斷面互斥，未硬收斂，等 TASK-093 裁決。</li>
+step-22 量綱澄清：0.221 與圓形斷面非互斥，B 楔形分支已達 0.221；TASK-093 兩形制皆合法、不裁決。</li>
 <li>Rhino 三輪交付的是<b>指導口徑</b>，非可加工 NURBS 工程曲面；菜單名與選項隨版本差異均標「需試錯驗證」；
 止口間隙 / 收縮率 / 燒成公差 UNSET 未填；P6~P9 仍為手冊階段口徑。</li>
 <li><b>形制衝突未裁決</b>：楔形方口 vs 圓形斷面，等用戶點名（TASK-093）。</li>

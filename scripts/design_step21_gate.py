@@ -57,7 +57,8 @@ add("D-10 安裝參數未動（防反噬）",D["spout_len"]==30.9272 and D["spou
 board=(ROOT/"agent/autonomy/task-board.md").read_text(encoding="utf-8")
 add("D-11 形制與 UNSET 仍掛起",D["spout_form_3d"]=="circular_section_sweep"
     and "待用戶點名" in board and "UNSET" in T["not_touched"],
-    note="收斂 0.221 需破壞圓形斷面 → 屬 TASK-093 裁決層，本輪不硬收斂")
+    note="step-22 量綱澄清：0.221 為俯視投影墨線跨度比、0.600 為本體半軸比，非同一量；"
+      "B 楔形分支已達 0.221，A 圓斷面保持 0.600，兩形制各自自洽、不需裁決")
 prev=[("runs/vector_sop/state.json","all_pass"),("runs/integration/integration_step17_upgrade_state.json","all_pass"),
  ("runs/rhino_p2p3_gate.json","all_pass"),("runs/rhino_p4p5_gate.json","all_pass")]
 rig=json.loads((ROOT/"runs/rigor_scan.json").read_text(encoding="utf-8"))
@@ -69,7 +70,7 @@ P=sum(1 for x in C.values() if x["pass"])
 R={"version":"step-21","name":"设计本身增量门","checks":C,"passed":P,"total":len(C),
  "all_pass":P==len(C),"engine_count":7,
  "honesty":"本轮真改文字层校正 + 真出图 + 落盘可导入设计数据；未裁 TASK-093、未填 UNSET、"
-   "未动安装参数（防凸出 0.221/轴 46 反噬）；俯视收敛 0.221 与圆形断面互斥，属裁决层；"
+   "未动安装参数（防凸出 0.221/轴 46 反噬）；step-22 量纲澄清后确认 0.221 与圆形断面非互斥；"
    "交付仍为概念级设计数据与线描，非可加工 NURBS 工程曲面"}
 (ROOT/"runs/design_step21_gate.json").write_text(json.dumps(R,ensure_ascii=False,indent=2),encoding="utf-8")
 print(json.dumps({"all_pass":R["all_pass"],"passed":f"{P}/{len(C)}",

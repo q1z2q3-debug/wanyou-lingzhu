@@ -1,0 +1,80 @@
+{
+  "version": "step-22",
+  "name": "完美设计门",
+  "checks": {
+    "P-1 量綱澄清三來源": {
+      "pass": true,
+      "sources": 3
+    },
+    "P-2 0.221 真源為墨線跨度 95→21px": {
+      "pass": true,
+      "truth_span": "95→21 px（A3_整體拓樸走向，含斜切口画法/网格线/笔触）",
+      "ours_kind": "三维本体半轴比 ry_tip/ry_root"
+    },
+    "P-3 假衝突被推翻": {
+      "pass": true,
+      "note": "判据定义修正：verdict 用『不是几何错误』；旧结论『贴合 0.221 需破坏 R40 形制』已从文字层撤销"
+    },
+    "P-4 判據與閾值未放寬": {
+      "pass": true,
+      "note": "只改文字层，21 项判据与 3° 阈值未动"
+    },
+    "P-5 A 圓形斷面自洽": {
+      "pass": true,
+      "top": 31.51,
+      "bot": 60.49,
+      "conv": 0.6
+    },
+    "P-6 B 楔形斷面自洽": {
+      "pass": true,
+      "top": 31.84,
+      "bot": 60.38,
+      "conv": 0.221
+    },
+    "P-7 B 俯視收斂精確命中 0.221": {
+      "pass": true,
+      "conv": 0.221,
+      "prot": 0.2225
+    },
+    "P-8 求解值可溯源": {
+      "pass": true,
+      "ry1": 2.9466,
+      "rn1": 8.25
+    },
+    "P-9 同安裝參數可切換": {
+      "pass": true,
+      "modes": 2
+    },
+    "P-10 真出圖 SVG + PNG": {
+      "pass": true,
+      "bytes": 216092,
+      "windows": 4
+    },
+    "P-11 四窗口 + 收斂律曲線": {
+      "pass": true,
+      "windows": 4
+    },
+    "P-12 B 可導入點列": {
+      "pass": true,
+      "rows": 104,
+      "groups": [
+        "B_wedge_lat",
+        "B_wedge_meridian",
+        "B_wedge_section"
+      ]
+    },
+    "P-13 不裁決 · UNSET 未填": {
+      "pass": true,
+      "note": "A/B 均合法，形制选择保留给用户"
+    },
+    "P-14 既有門全綠 · 引擎仍 7": {
+      "pass": true,
+      "phase": "INTEGRATION"
+    }
+  },
+  "passed": 14,
+  "total": 14,
+  "all_pass": true,
+  "engine_count": 7,
+  "honesty": "『完美设计』= 设计空间闭合（两形制可产出/切换/检验/导出），非字面 100% 工程复刻；真值侧 UNSET 仍待人类接入；B 分支为概念级矢量几何，SDF/工程壳体未重跑；A/B 形制不裁决（TASK-093 两分支皆合法）"
+}

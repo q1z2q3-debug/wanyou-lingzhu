@@ -169,7 +169,7 @@ add("Z1-18 俯視收斂方向",D["spout_tip_half_y"]<D["spout_root_half_y"],
     ours_ratio=round(D["spout_tip_half_y"]/D["spout_root_half_y"],3),
     truth_ratio=A3["converge_ratio"],
     note=f"方向一致但幅度未貼合（實測 {D['spout_tip_half_y']/D['spout_root_half_y']:.3f} vs 真源 0.221）；"
-      "step-21 校正：舊聲明 0.714 為過期快照；貼合 0.221 需破壞圓形斷面，屬 TASK-093 裁決層")
+      "step-21 校正 0.714 為過期快照；step-22 量綱澄清：0.221 是俯視投影墨線跨度比、0.600 是本體半軸比，非同一量；B 楔形分支已達 0.221，A 圓斷面保持 0.600，不需裁決 TASK-093")
 add("Z1-19 側視整區消失",A3["side_view_spout_visible"] is False
     and A3["side_view_outer_ink_px"]==0 and G.spout_lines(G.VIEWS["side"],1,(0,0),view="side")==[],
     truth_outer_ink=A3["side_view_outer_ink_px"],side_line_count=0,
@@ -275,8 +275,9 @@ R={"version":"step-05","name":"矢量圖製作全流程 · 多區逐步審核門
    f"真源實測下緣角 58.1° 與本版 {ba:.2f}° 差 {ba-58.1:+.2f}°（step-17 聯合變量組已閉合，"
    "舊聲明 38.1° 為過期快照，step-21 由幾何實測反算校正）；"
    "軸測下楔體顯得偏薄（hy 10~14），屬視角壓縮非結構錯；"
-   f"真源俯視收斂比 0.221 與實測 {D['spout_tip_half_y']/D['spout_root_half_y']:.3f} 幅度未貼合，"
-   "方向對但不冒充完全一致；貼合需破壞圓形斷面，屬 TASK-093 裁決層；"
+   f"真源俯視墨線跨度比 0.221 與本體半軸比實測 {D['spout_tip_half_y']/D['spout_root_half_y']:.3f} "
+   "非同一量（step-22 量綱澄清）；B 楔形分支已精確達 0.221，A 圓斷面保持 0.600，"
+   "兩形制各自自洽、同安裝參數可切換，不需裁決 TASK-093；"
    "交界處主方向角差 2.88° 為真源實測，我方以 8 條彎折示意線與貫穿主經線表達，屬概念級拓樸示意，非 NURBS 布線復刻"}
 (OUT/"state.json").write_text(json.dumps(R,ensure_ascii=False,indent=2),encoding="utf-8")
 print(json.dumps({"all_pass":ALL,"steps":f"{R['passed_steps']}/{R['total_steps']}",

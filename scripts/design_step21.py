@@ -48,7 +48,7 @@ TRUTH={
   "TASK-093":"A 圆断面扫掠 / B 楔形方口未裁决",
   "UNSET":"止口间隙/收缩率/烧成公差未填",
   "install_params":"spout_len/tip_z_bias/elev 未动（防凸出 0.221 与轴倾角 46 反噬）",
-  "why_ratio_cannot_close":"tip_half_y == tip_half_h 才成立圆形断面；贴合 0.221 需破坏 R40 形制，属 TASK-093 裁决层"}}
+  "why_ratio_cannot_close":"step-22 量纲澄清后修正：0.221 是俯视投影墨线跨度比、0.600 是本体半轴比，非同一量；B 楔形分支已精确达 0.221，A 圆断面保持 0.600，不需裁决 TASK-093（见 design/perfect_design.json）"}}
 (OUT/"design_truth.json").write_text(json.dumps(TRUTH,ensure_ascii=False,indent=2),encoding="utf-8")
 
 # ---------- 2. 可导入设计数据（实测点列，A/B 并列不裁决） ----------
@@ -195,7 +195,7 @@ NOTES=[("實測讀數（非假設）",GOLD,17),
  ("",INK,12),
  ("A 圓斷面掃掠 / B 楔形方口",GOLD,15),
  ("TASK-093 待點名，本圖不裁決",RED,13),
- ("收斂 0.221 需破壞圓形斷面 → 屬裁決層",CYAN,12),
+ ("量綱澄清見 step-22：0.221 為投影跨度比",CYAN,12),
  ("UNSET 未填 · 概念級非工程圖紙",GOLD,12)]
 y=690
 for t,c,sz in NOTES:
