@@ -98,7 +98,8 @@ add("Z1-2 軸傾角對齊（上/下緣均值）",abs(axis_deg-D["spout_elev_deg"
     declared=D["spout_elev_deg"],truth_axis_est=46.6,
     note="圆形断面锥台：轴倾角=(上缘+下缘)/2；真源上下缘 31°/62° → 轴约 46.6°")
 add("Z1-3 楔形收斂",ba>ta>0,bot_deg=round(ba,2),top_deg=round(ta,2),
-    truth_bot_deg=MEAS["front_bot_deg"],note="方向對；實測 58.1° 與本版 38.1° 差距如實記錄")
+    truth_bot_deg=MEAS["front_bot_deg"],note=f"方向對；本版下緣 {ba:.2f}° vs 真源 {MEAS['front_bot_deg']}°（差 {ba-MEAS['front_bot_deg']:+.2f}°）；"
+      "step-21 校正：舊聲明 38.1° 為過期快照，已由幾何實測反算取代")
 add("Z1-4 俯視收斂",D["spout_tip_half_y"]<D["spout_root_half_y"],
     hy_root=D["spout_root_half_y"],hy_tip=D["spout_tip_half_y"],truth_deg=MEAS["top_view_converge_deg"])
 # 根部 V 汇聚：源环与断面线束间距
@@ -167,7 +168,8 @@ add("Z1-17 緯線斷面根部較密",gaps[0]<gaps[-1] and A3["section_response_r
 add("Z1-18 俯視收斂方向",D["spout_tip_half_y"]<D["spout_root_half_y"],
     ours_ratio=round(D["spout_tip_half_y"]/D["spout_root_half_y"],3),
     truth_ratio=A3["converge_ratio"],
-    note="方向一致但幅度未貼合（我方 0.714 vs 真源 0.221），如實記入誠實邊界")
+    note=f"方向一致但幅度未貼合（實測 {D['spout_tip_half_y']/D['spout_root_half_y']:.3f} vs 真源 0.221）；"
+      "step-21 校正：舊聲明 0.714 為過期快照；貼合 0.221 需破壞圓形斷面，屬 TASK-093 裁決層")
 add("Z1-19 側視整區消失",A3["side_view_spout_visible"] is False
     and A3["side_view_outer_ink_px"]==0 and G.spout_lines(G.VIEWS["side"],1,(0,0),view="side")==[],
     truth_outer_ink=A3["side_view_outer_ink_px"],side_line_count=0,
@@ -270,9 +272,11 @@ R={"version":"step-05","name":"矢量圖製作全流程 · 多區逐步審核門
    "R40 确立 e 为嘴轴倾角（圆形断面锥台），上/下缘为轴±锥度贡献 → 改对 (上缘+下缘)/2 与真源轴估计 46.6°；"
    "判据数、阈值 3° 均未改，属旧认知残留的定义修正",
  "honesty":"概念級線框非工程圖紙；數值全部同源未新增；UNSET 未填；"
-   "真源實測下緣角 58.1° 與本版 38.1° 仍有差距，方向對但如實記錄，不冒充完全一致；"
+   f"真源實測下緣角 58.1° 與本版 {ba:.2f}° 差 {ba-58.1:+.2f}°（step-17 聯合變量組已閉合，"
+   "舊聲明 38.1° 為過期快照，step-21 由幾何實測反算校正）；"
    "軸測下楔體顯得偏薄（hy 10~14），屬視角壓縮非結構錯；"
-   "真源俯視收斂比 0.221 與我方 0.714 幅度未貼合，方向對但不冒充完全一致；"
+   f"真源俯視收斂比 0.221 與實測 {D['spout_tip_half_y']/D['spout_root_half_y']:.3f} 幅度未貼合，"
+   "方向對但不冒充完全一致；貼合需破壞圓形斷面，屬 TASK-093 裁決層；"
    "交界處主方向角差 2.88° 為真源實測，我方以 8 條彎折示意線與貫穿主經線表達，屬概念級拓樸示意，非 NURBS 布線復刻"}
 (OUT/"state.json").write_text(json.dumps(R,ensure_ascii=False,indent=2),encoding="utf-8")
 print(json.dumps({"all_pass":ALL,"steps":f"{R['passed_steps']}/{R['total_steps']}",

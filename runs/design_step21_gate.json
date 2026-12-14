@@ -1,0 +1,69 @@
+{
+  "version": "step-21",
+  "name": "设计本身增量门",
+  "checks": {
+    "D-1 實測真源與幾何一致": {
+      "pass": true,
+      "top": 31.51,
+      "bottom": 60.49,
+      "protrude": 0.221
+    },
+    "D-2 兩處過期聲明被抓出": {
+      "pass": true,
+      "count": 2
+    },
+    "D-3 門文案已改動態實測": {
+      "pass": true,
+      "note": "只改文字層，判據 ba>ta>0 與 tip<root、閾值一項未動"
+    },
+    "D-4 判據與閾值未放寬": {
+      "pass": true,
+      "note": "與 step-19/20 同紀律：修文字層，不放寬判據"
+    },
+    "D-5 真出圖 SVG + PNG": {
+      "pass": true,
+      "bytes": 269171,
+      "size": [
+        1400,
+        1100
+      ]
+    },
+    "D-6 三窗口共用同一幾何源": {
+      "pass": true,
+      "windows": 3
+    },
+    "D-7 圖內標註為實測讀數": {
+      "pass": true,
+      "note": "不寫假設值，全部來自 SPOUT 實測"
+    },
+    "D-8 可導入點列 A/B 並列": {
+      "pass": true,
+      "rows": 1175,
+      "groups": 8
+    },
+    "D-9 Rhino 導入腳本不裁決": {
+      "pass": true,
+      "note": "A 曲線 5 階 / B 直邊保硬棱，兩分支並列"
+    },
+    "D-10 安裝參數未動（防反噬）": {
+      "pass": true,
+      "L": 30.9272,
+      "bias": 3.3178,
+      "axis": 46
+    },
+    "D-11 形制與 UNSET 仍掛起": {
+      "pass": true,
+      "note": "收斂 0.221 需破壞圓形斷面 → 屬 TASK-093 裁決層，本輪不硬收斂"
+    },
+    "D-12 既有門全綠 · 引擎仍 7": {
+      "pass": true,
+      "phase": "INTEGRATION",
+      "engine_count": 7
+    }
+  },
+  "passed": 12,
+  "total": 12,
+  "all_pass": true,
+  "engine_count": 7,
+  "honesty": "本轮真改文字层校正 + 真出图 + 落盘可导入设计数据；未裁 TASK-093、未填 UNSET、未动安装参数（防凸出 0.221/轴 46 反噬）；俯视收敛 0.221 与圆形断面互斥，属裁决层；交付仍为概念级设计数据与线描，非可加工 NURBS 工程曲面"
+}

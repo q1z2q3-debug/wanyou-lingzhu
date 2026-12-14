@@ -73,6 +73,8 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `runs/vector_sop/z1_aspects_measurement.json` —— 三审核面真源测量值
 - `docs/自在燒壺_第十一步_蓋座珠鈕核心區.md` —— **Z4**：四环盖板、整球珠钮、侧视双孔，12/12 门
 - `runs/vector_sop/z4_zone_state.json` —— Z4 区门
+- `design/` —— **step-21**：实测真源 `design_truth.json`、壶嘴设计细部图 SVG/PNG、
+  1175 行可导入点列 `curve_points.csv`、Rhino 导入脚本 `rhino_import.py`（A/B 并列不裁决）
 - `rhino_p4p5.html` / `docs/Rhino_P4P5_實操口徑.md` —— **step-20**：Rhino P4 壶把 + P5 壶盖/钮/气孔逐命令实操（模板第5条三项落地、12/12 门）
 - `rhino_p2p3.html` / `docs/Rhino_P2P3_實操口徑.md` —— **step-19**：Rhino P2 开孔 + P3 壶嘴逐命令实操（实测坐标表、A/B 双分支、12/12 门）
 - `rhino_guide.html` / `docs/Rhino_工業級茶壺建模指導.md` —— **step-18**：Rhino 工业级茶壶建模指导 P0→P9（英文命令 + 中文菜单路径 + 参数 + 排错 + 需试错验证清单）

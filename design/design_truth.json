@@ -1,0 +1,50 @@
+{
+  "version": "step-21",
+  "source": "prajna_3d_views.py / SPOUT / HANDLE / CIRCLES / KNOB 几何实测",
+  "basis": "概念推定 · 非工程尺寸",
+  "spout_form_3d": "circular_section_sweep",
+  "measurements": {
+    "top_edge_deg": 31.51,
+    "bottom_edge_deg": 60.49,
+    "axis_deg": 46.0,
+    "truth_top_deg": 31.8,
+    "truth_bottom_deg": 58.1,
+    "bottom_edge_gap": 2.39,
+    "top_edge_gap": -0.29,
+    "top_view_converge_ratio": 0.6,
+    "truth_ratio": 0.221,
+    "protrude_over_B": 0.221,
+    "root_ellipse_y": 13.333,
+    "root_ellipse_z": 17.953,
+    "tip_circle_r": 8.0,
+    "tip_is_circle": true,
+    "mouth_ellipse_y": 8.0,
+    "mouth_ellipse_z": 5.0,
+    "section_count": 8,
+    "fan_count": 24,
+    "mouth_grid_lines": 12,
+    "junction_fold_lines": 8,
+    "handle_apex_z": 189.989,
+    "knob_top_z": 121.011
+  },
+  "stale_declarations_found": [
+    {
+      "where": "vector_sop_gate.py Z1-3 note / docs / progress",
+      "claim": "本版下缘角 38.1°",
+      "measured": 60.49,
+      "verdict": "过期快照；几何层已由 step-17 联合变量组闭合到 60.49（真源 58.1，差 +2.39）"
+    },
+    {
+      "where": "vector_sop_gate.py Z1-18 note / docs",
+      "claim": "我方俯视收敛比 0.714",
+      "measured": 0.6,
+      "verdict": "过期快照；实测 0.600，真源 0.221 差距仍在"
+    }
+  ],
+  "not_touched": {
+    "TASK-093": "A 圆断面扫掠 / B 楔形方口未裁决",
+    "UNSET": "止口间隙/收缩率/烧成公差未填",
+    "install_params": "spout_len/tip_z_bias/elev 未动（防凸出 0.221 与轴倾角 46 反噬）",
+    "why_ratio_cannot_close": "tip_half_y == tip_half_h 才成立圆形断面；贴合 0.221 需破坏 R40 形制，属 TASK-093 裁决层"
+  }
+}

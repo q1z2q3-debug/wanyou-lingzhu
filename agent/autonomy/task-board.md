@@ -43,6 +43,7 @@
 | TASK-090 | G-48 第十四步 | 整合审核手把复门：侧视竖杆/圆盘/圆座、俯视弧带/38圈/涡卷，四张实物图交叉验证，12/12 门 | `integration_handle_state.json`、十张对照放大图、三张重出 SVG+PNG | P1 | ✅ 已閉環 |
 | TASK-091 | G-49 第十五步 | 引擎第十六种增长落地：真源仲裁规则 + 复合量反噬检测，推广到全部建模脚本（候选） | `engine.md` §4.2l、SOP §二补十二、`integration_z1_residual_gate.py` | P2 | ✅ 已登記（推廣全倉為下一輪候選） |
 | TASK-092 | G-50 第十六步 | 手把升级轮：R49 仲裁首次实战、藤编 0.44→0.7975 / 32→48 圈 / 分段管径、拱顶入格，12/12 门 | `integration_handle_upgrade_state.json`、改前改后对照图、三张重出 SVG+PNG | P1 | ✅ 已閉環 |
+| TASK-098 | G-55 第二十一步 | 回到设计本身：实测反算校正两处过期声明、真出细部图、落盘可导入曲线数据 | `design/`、`scripts/design_step21.py`、`runs/design_step21_gate.json` | P1 | ✅ 已交付（12/12；未裁 TASK-093） |
 | TASK-097 | G-54 第二十步 | Rhino P4 壶把 + P5 壶盖/钮/气孔逐命令实操（模板第5条三项落地、12/12 门） | `rhino_p4p5.html`、`docs/Rhino_P4P5_實操口徑.md`、`runs/rhino_p4p5_gate.json` | P1 | ✅ 已交付（指导口径，非可加工 NURBS） |
 | TASK-096 | G-53 第十九步 | Rhino P2 开孔 + P3 壶嘴逐命令实操口径（实测坐标、A/B 双分支、12/12 门） | `rhino_p2p3.html`、`docs/Rhino_P2P3_實操口徑.md`、`runs/rhino_p2p3_gate.json` | P1 | ✅ 已交付（指导口径，非可加工 NURBS） |
 | TASK-095 | G-52 第十八步 | Rhino 工业级建模指导 P0→P9（命令/菜单/参数/排错/需试错验证） | `rhino_guide.html`、`docs/Rhino_工業級茶壺建模指導.md` | P1 | ✅ 已交付（指导手册，非可加工 NURBS） |
