@@ -20,6 +20,13 @@
 
 **任一项未勾 → 不得交付。**
 
+## 概念级产品抽检（v3.4.0 · G-32，附属于第 1、5、12、13 项）
+进入「概念级产品 / 产品提案 / 画册」语义时：`runs/concept_product/concept_product_gate.json` `all_pass: true`；
+产品身份六要素齐备、视觉资产 ≥16 项、规格名义值全部读自 `dna/assumptions/analysis` 且标「AI 推定名義值 · 非加工依據」；
+画册单文件零外链、内嵌图全可解码、含「非加工依據 / UNSET / 概念級 / 名義值」标记；
+六门全绿、form-lock 九项与手性未动、主视觉纳入平衡门且相关 ≥0.45。
+**概念级 ≠ 工程级**：不得因「产品做好」放宽 UNSET、公差或非生产模型声明。
+
 ## 穹顶/全球视角与平衡门抽检（v3.3.0 · G-31，附属于第 1、9、12、13 项）
 进入「穹顶 / 全球视角 / AI 创作 / 复刻平衡」语义时：
 `runs/dome_global/geometry_truth.json` 与 `balance_gate.json` 存在且 `all_pass: true`；

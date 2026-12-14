@@ -1,0 +1,114 @@
+{
+  "version": "v3.4.0",
+  "name": "概念级产品验收门",
+  "definition": "概念級產品提案（非生產模型）",
+  "identity": {
+    "name": "般若自在燒壺",
+    "kernel": "諸法空相 · 水過無痕即無垢",
+    "metaphor": "八棱為器，提梁為橋",
+    "scenario": "茶席 / 博物館展陳 / 設計評審",
+    "user": "茶人 · 器物設計評審 · 展陳策展",
+    "grade": "概念級產品提案（非生產模型）"
+  },
+  "assets": 16,
+  "spec_keys": 15,
+  "checks": {
+    "产品身份六要素齐备": {
+      "pass": true,
+      "card": {
+        "name": "般若自在燒壺",
+        "kernel": "諸法空相 · 水過無痕即無垢",
+        "metaphor": "八棱為器，提梁為橋",
+        "scenario": "茶席 / 博物館展陳 / 設計評審",
+        "user": "茶人 · 器物設計評審 · 展陳策展",
+        "grade": "概念級產品提案（非生產模型）"
+      }
+    },
+    "视觉资产齐备": {
+      "pass": true,
+      "count": 16,
+      "missing": []
+    },
+    "规格名义值同源": {
+      "pass": true,
+      "source": [
+        "dna.json",
+        "assumptions.json",
+        "analysis.json"
+      ],
+      "keys": 15,
+      "policy": "全部标 AI 推定名义值、非加工依据；不新增任何数值"
+    },
+    "概念级边界未越界": {
+      "pass": true,
+      "UNSET": [
+        "clay_body",
+        "firing_curve",
+        "tolerance_grade"
+      ],
+      "shrink_ratio": null,
+      "status": "DESIGN ASSUMPTIONS — NOT PRODUCTION DATA",
+      "policy": "概念级 ≠ 工程级：不填 UNSET、不编造收缩/泥料/烧成/公差"
+    },
+    "画册单文件自包含": {
+      "pass": true,
+      "external_resource_refs": 0,
+      "embedded_images": 16,
+      "all_decodable": true,
+      "KB": 1423
+    },
+    "画册含诚实边界": {
+      "pass": true,
+      "markers": [
+        "非加工依據",
+        "UNSET",
+        "概念級",
+        "名義值"
+      ]
+    },
+    "六门全绿": {
+      "pass": true,
+      "gates": {
+        "reverse": true,
+        "sdf": true,
+        "rigor": true,
+        "fusion": true,
+        "cognitive": true,
+        "balance": true
+      },
+      "detail": [
+        "23/23",
+        "17/17",
+        "11/11",
+        "11/11",
+        "6/6",
+        "11/11"
+      ]
+    },
+    "form_lock未动": {
+      "pass": true,
+      "locked": [
+        "profile_type",
+        "chamfer",
+        "handle_span_half",
+        "handle_rise",
+        "spout_elev_deg",
+        "spout_len",
+        "junction_type",
+        "spout_topology",
+        "handedness"
+      ],
+      "handedness": "spout = +X, no side handle, handle plane = Y0 (front-back symmetry plane)"
+    },
+    "主视觉纳入平衡门": {
+      "pass": true,
+      "corr": 0.458,
+      "mirror": 0.0509,
+      "note": "0.458 贴线，构图差异如实记录"
+    }
+  },
+  "passed": 9,
+  "total": 9,
+  "all_pass": true,
+  "honesty": "概念级产品 = 完整可评审提案，非生产模型；UNSET 未填；AI 图不进工程验收；铭牌文字与楔嘴为 AI 近似"
+}

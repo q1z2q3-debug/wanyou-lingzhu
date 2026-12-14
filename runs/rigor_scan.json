@@ -4,7 +4,7 @@
   "checks": {
     "all_scripts_parse": {
       "pass": true,
-      "count": 23,
+      "count": 25,
       "bad": []
     },
     "declared_constants_used": {
@@ -72,8 +72,8 @@
     },
     "PP_registry_consistency": {
       "pass": true,
-      "effective_rows": 19,
-      "unique_ids": 15,
+      "effective_rows": 20,
+      "unique_ids": 16,
       "duplicated_ids": [
         "009",
         "008",
@@ -91,12 +91,12 @@
     },
     "html_no_external_resources": {
       "pass": true,
-      "html_count": 16,
+      "html_count": 17,
       "hits": []
     },
     "audit_criteria_falsifiable": {
       "pass": true,
-      "sections": 13,
+      "sections": 14,
       "unfalsifiable": [],
       "note": "每条抽检必须能指向可跑脚本或证据 JSON，否则只是文档层声明"
     },
@@ -115,9 +115,10 @@
         10,
         11,
         12,
-        13
+        13,
+        14
       ],
-      "note": "§4.0 总表 1..13 连续（v3.3.0 增第 13 种：复刻创造平衡与球面相位扩展）；此前标题写「四种形态」而正文已到第九种（R19 同类文字层漂移）"
+      "note": "§4.0 总表 1..14 连续（v3.4.0 增第 14 种：产品收敛）；此前标题写「四种形态」而正文已到第九种（R19 同类文字层漂移）"
     },
     "maturity_scale_selfconsistent": {
       "pass": true,

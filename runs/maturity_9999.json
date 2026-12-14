@@ -15,7 +15,7 @@
       "formula": "12×门检查项 + 20×脚本数（封顶）",
       "detail": {
         "gate_items": 76,
-        "scripts": 23,
+        "scripts": 25,
         "breakdown": [
           "23",
           "17",
@@ -65,9 +65,9 @@
       "detail": {
         "layers": 7,
         "growth_forms": 8,
-        "pp_ids": 15,
-        "G": 33,
-        "R": 33
+        "pp_ids": 16,
+        "G": 34,
+        "R": 34
       }
     },
     "复用性": {

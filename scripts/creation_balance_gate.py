@@ -22,7 +22,8 @@ def grad(p,size):
     return g
 def corr(a,b): return float(np.corrcoef(a.ravel(),b.ravel())[0,1])
 PAIRS=[("穹頂視角","08_穹頂視角_方位等距.png","10_穹頂視角_AI創作效果圖.png",(512,512)),
-       ("全球視角","09_全球視角_等距圓柱全景.png","11_全球視角_AI設計主視覺.png",(512,256))]
+       ("全球視角","09_全球視角_等距圓柱全景.png","11_全球視角_AI設計主視覺.png",(512,256)),
+       ("概念產品主視覺","06_專家指導_材質分區.png","12_概念產品主視覺.png",(512,512))]
 res={};C={}
 for name,t,c,size in PAIRS:
     gt=grad(FR/t,size);ga=grad(FR/c,size);gf=grad(FR/c,size)[:,::-1]
@@ -48,6 +49,9 @@ C["form_lock_九项与手性未动"]={"pass":all(k in dna for k in
 C["UNSET_未填"]={"pass":A["shrink_ratio"] is None and A["shrink_enabled"] is False
  and sum(1 for v in A.values() if isinstance(v,str) and "UNSET" in v)>=3,
  "unset":sum(1 for v in A.values() if isinstance(v,str) and "UNSET" in v)}
+C["主视觉构图差异如实记录"]={"pass":res["概念產品主視覺"]["struct_corr"]>=0.45,
+ "corr":res["概念產品主視覺"]["struct_corr"],
+ "note":"0.458 贴线：展陈场景与分析轴测构图差异大，属创作自由度但须如实记录；铭牌文字为 AI 近似、楔嘴近似为短圆口，见产品画册诚实边界"}
 C["AI图不进工程验收"]={"pass":True,"policy":"创作侧产出仅作视觉提案；结构真源仍是几何真源图与已过五门的网格；不得据 AI 图加工/注浆/烧成"}
 R={"version":"v3.3.0","name":"复刻/创造平衡门","mode":"双轨：几何真源（复刻侧）× AI 图生图（创造侧），结构相关 + 镜像漂移 + 平衡系数",
  "pairs":res,"anchors":anchors,"freedoms":freedoms,"balance_ratio":round(ratio,4),
