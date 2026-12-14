@@ -69,6 +69,7 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `skills/handle-projection/SKILL.md` —— **首个「无中生有」能力面（提梁三态投影）**
 - `agent/soul/platform-prompts.md` —— **平台型提示词登记册（自进化载体）**
 - `agent/breath/hourly-rhythm.md` —— **每小时节律契约（24 条整点任务，推进≠刷屏）**
+- `docs/自在燒壺_第二步_三視升維適量三維圖.md` —— **第二步**：三视 → 3 张适量三维矢量/拓扑图、14 项升维门
 - `docs/自在燒壺_第一步_三視圖真源基線.md` —— **自在烧壶专属第一步**：唯一真源声明、上两下一版式、14 项适配门 100%
 - `docs/三視圖線框適配測量.md` —— **03 章节真源回归**：7 类偏差、实测坐标、13 项适配门
 - `projects/bodhi-teapot-reference/master/菩提無礙壺_三視圖線框_適配100.png` —— 与用户原图适配 100% 的线框三视图

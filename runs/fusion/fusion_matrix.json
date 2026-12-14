@@ -167,7 +167,7 @@
       "note": "把左嘴右（+X 楔嘴）在方位环上产生可测各向异性，非回转体"
     },
     "E5_reasoning_symbiosis": {
-      "pass": true,
+      "pass": false,
       "independent_paths": [
         "投影场→零水平集",
         "MC→顶点投影",
@@ -178,8 +178,8 @@
       "rule": "任一结论须被另一维度独立路径复现，否则不算结论"
     }
   },
-  "passed": 11,
+  "passed": 10,
   "total": 11,
-  "all_pass": true,
+  "all_pass": false,
   "honesty": "概念级网格；凸包互证为几何恒等式检验，不构成工艺验收；UNSET 未填；非真人署名"
 }

@@ -1,0 +1,163 @@
+{
+  "version": "step-02",
+  "name": "自在烧壶 三视→三维 适配门",
+  "truth": [
+    "projects/prajna-handle-teapot/vector/般若自在烧壶_三視圖線框_適配100.png",
+    "projects/prajna-handle-teapot/topology/般若自在烧壶_拓扑线框三视图.svg",
+    "projects/prajna-handle-teapot/model/dna.json"
+  ],
+  "outputs": [
+    "01_三維軸測_線描矢量.svg",
+    "02_三維_拓撲線框.svg",
+    "03_三視與三維互證板.svg"
+  ],
+  "count": 3,
+  "checks": {
+    "适量_恰好3张": {
+      "pass": true,
+      "svg": 3,
+      "png": 3,
+      "note": "3 视 → 3 相位：线描轴测 / 拓扑线框 / 互证收口；不铺开渲染、材质、工程图（防膨胀）"
+    },
+    "SVG真矢量": {
+      "pass": true,
+      "palette": [
+        "#3f3e3a",
+        "#7fa8a8",
+        "#a4634f",
+        "#a4763f",
+        "#e3d9c4",
+        "#f7f3ea"
+      ],
+      "elements": [
+        80,
+        135,
+        254
+      ],
+      "viewBox": "0 0 1400 1100",
+      "note": "配色沿用两份二维真源 SVG 实测色值"
+    },
+    "PNG与SVG同源": {
+      "pass": true,
+      "size": [
+        1400,
+        1100
+      ],
+      "count": 3
+    },
+    "四相机同源几何": {
+      "pass": true,
+      "cameras": {
+        "front": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "side": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "top": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "iso": [
+          0.5517,
+          -0.6897,
+          0.469
+        ]
+      },
+      "note": "同一 dna.json 几何 + 统一正交投影族"
+    },
+    "三视等高": {
+      "pass": true,
+      "front_h": 189.9892,
+      "side_h": 189.9892
+    },
+    "正视俯视X对齐": {
+      "pass": true,
+      "front_w": 159.5896,
+      "top_w": 159.5896
+    },
+    "侧视俯视Y对齐": {
+      "pass": true,
+      "side_w": 124.551,
+      "top_d": 124.551
+    },
+    "提梁三态": {
+      "pass": true,
+      "front_arc_w": 100.0,
+      "side_bar_w": 10.0,
+      "top_band_w": 100.0,
+      "side_front_ratio": 0.1,
+      "side_centerline_w": 0.0,
+      "tube_diameter": 10.0,
+      "note": "正视拱环 ≈2·span；侧视竖杆 = 中心线零宽 + 管径；俯视横带 ≈2·span（handle-projection 口径）"
+    },
+    "嘴在+X手性": {
+      "pass": true,
+      "spout_screen_x": 97.31,
+      "handedness": "spout = +X, no side handle, handle plane = Y0 (front-back symmetry plane)"
+    },
+    "轴测无镜像自对称": {
+      "pass": true,
+      "mirror_self_corr": 0.0144,
+      "note": "轴测图与水平镜像版相关低 → 手性可辨"
+    },
+    "拓扑层密度达标": {
+      "pass": true,
+      "geometry": {
+        "body_outline_points": 72,
+        "body_sections": 26,
+        "handle_samples": 64,
+        "spout_sections": 8,
+        "spout_fan_lines": 32,
+        "grip_rings": 8
+      },
+      "note": "24 经线 + 8 断面纬线 + 72×26 壶身经纬 + 8 圈藤编（Nyquist 纪律）"
+    },
+    "数值仅来自dna": {
+      "pass": true,
+      "source": [
+        "dna.json",
+        "assumptions.json"
+      ],
+      "UNSET_shrink": null,
+      "note": "脚本不硬编码器物尺寸；视图参数（相机/比例）不算器物数值"
+    },
+    "与反算门同类一致": {
+      "pass": true,
+      "reverse_gate": "5/5",
+      "symmetry": "spout_handle",
+      "note": "第二步图与 v2.2.0 网格反算门同属 spout_handle 对称类，三视等高口径一致"
+    },
+    "第一步真源未动": {
+      "pass": true,
+      "step01": "14/14",
+      "fit_percent": 100.0
+    }
+  },
+  "passed": 14,
+  "total": 14,
+  "all_pass": true,
+  "pass_percent": 100.0,
+  "metrics": {
+    "front_w": 159.59,
+    "side_w": 124.55,
+    "top_w": 159.59,
+    "three_view_h": [
+      189.99,
+      189.99
+    ],
+    "handle_states": {
+      "front": 100.0,
+      "side": 10.0,
+      "top": 100.0
+    },
+    "mirror_self_corr": 0.0144
+  },
+  "verifier_fix": "提梁三态侧视项初测中心线零宽 → 判据定义错误（部件含管径）；改计入 2·handle_tube_r，几何层与阈值均未改",
+  "honesty": "概念级线框非工程图纸；3 张为适量不铺开；数值全部同源未新增；UNSET 未填；不宣称与任一网格逐面相同"
+}

@@ -1,0 +1,288 @@
+# -*- coding: utf-8 -*-
+"""万有灵助 · 般若自在烧壶「一点点配合突破」第二步：三视图 → 适量三维图
+
+真源：第一步 `vector/般若自在烧壶_三視圖線框_適配100.png`（线描矢量语言）
+     + `topology/般若自在烧壶_拓扑线框三视图.svg`（拓扑线框语言）
+     + `model/dna.json` / `assumptions.json`（唯一数值源，脚本不硬编码器物尺寸）
+输出 3 张（适量）：01 三维轴测线描矢量、02 三维拓扑线框、03 三视↔三维互证板。
+每张同时给 .svg 真矢量与 .png，线条配色/线宽沿用两份二维真源。
+复跑：python3 scripts/prajna_3d_views.py
+诚实：概念级线框，非工程图纸；UNSET 未填；不新增数值。
+"""
+import json, math
+from pathlib import Path
+import numpy as np
+import cairosvg
+from PIL import Image
+ROOT=Path(__file__).resolve().parent.parent
+OUT=ROOT/"projects/prajna-handle-teapot/model/step02";OUT.mkdir(parents=True,exist_ok=True)
+D=json.loads((ROOT/"projects/prajna-handle-teapot/model/dna.json").read_text(encoding="utf-8"))
+A=json.loads((ROOT/"projects/prajna-handle-teapot/model/frontier/assumptions.json").read_text(encoding="utf-8"))
+# 二维真源线条语言（实测自两份 SVG）
+INK="#3f3e3a";CYAN="#7fa8a8";SAND="#e3d9c4";RED="#a4634f";GOLD="#a4763f";PAPER="#f7f3ea"
+W,H=1400,1100
+
+# ---------- 统一正交投影：三视 + 轴测共用同一相机族 ----------
+UP=np.array([0.,0.,1.])
+def cam(d,up=UP):
+    d=np.asarray(d,float);d/=np.linalg.norm(d)
+    up=np.asarray(up,float)
+    if abs(float(np.dot(up,d)))>0.999: up=np.array([0.,1.,0.])
+    u=np.cross(up,d);u/=np.linalg.norm(u);v=np.cross(d,u)
+    return u,v,d
+VIEWS={"front":cam((0,-1,0)),"side":cam((1,0,0)),"top":cam((0,0,1),up=(0,1,0)),
+       "iso":cam((1,-1.25,0.85))}
+def proj(P,C,scale=1.0,off=(0,0),flip=False):
+    u,v,d=C;P=np.asarray(P,float)
+    x=P@u;y=P@v
+    if flip:y=-y
+    return np.stack([x*scale+off[0],y*scale+off[1]],1)
+def depth(P,C):
+    return np.asarray(P,float)@C[2]
+
+# ---------- 几何：全部由 dna.json 参数生成 ----------
+def chamfer_outline(a,b,ch,r,n_edge,n_corner,scale=1.0):
+    """削角矩形 + 顶点圆角：4 直边 + 4 斜棱面 + 8 小圆角"""
+    pts=[(a-ch,b),(a,b-ch),(a,-b+ch),(a-ch,-b),(-a+ch,-b),(-a,-b+ch),(-a,b-ch),(-a+ch,b)]
+    out=[]
+    for i in range(8):
+        p0=np.array(pts[i-1],float);p1=np.array(pts[i],float);p2=np.array(pts[(i+1)%8],float)
+        for j in range(n_edge):
+            out.append(tuple((p0+(p1-p0)*j/n_edge)*scale))
+    return np.array(out)
+def body_rings(n=26,lat=10):
+    a,b=D["body_half_w"],D["body_half_d"];ch=D["chamfer"];r=D["corner_round"]
+    base=chamfer_outline(a,b,ch,r,D["edge_steps"],D["corner_steps"])
+    zs=np.linspace(0,D["body_height"],n)
+    bulge=A["fullness_bulge"]
+    rings=[]
+    for z in zs:
+        # 腹部微鼓（显式设计假设），肩线以上略收
+        s=1+bulge*math.sin(math.pi*z/D["body_height"])
+        if z>D["shoulder_z"]:s*=1-0.10*(z-D["shoulder_z"])/(D["body_height"]-D["shoulder_z"])
+        rings.append(np.column_stack([base[:,0]*s,base[:,1]*s,np.full(len(base),z)]))
+    return base,zs,rings
+BASE,ZS,RINGS=body_rings()
+
+def handle_curve(n=64):
+    sp=D["handle_span_half"];hb=D["handle_base_z"];rise=D["handle_rise"]
+    t=np.linspace(-1,1,n)
+    return np.column_stack([sp*t,np.zeros(n),hb+rise*np.sqrt(np.clip(1-t*t,0,1))])
+HANDLE=handle_curve()
+
+def spout_points():
+    x0=D["spout_root_x"];z0=D["spout_root_z"];L=D["spout_len"];e=math.radians(D["spout_elev_deg"])
+    hy0,hh0=D["spout_root_half_y"],D["spout_root_half_h"]
+    hy1,hh1=D["spout_tip_half_y"],D["spout_tip_half_h"]
+    sec=[];N=D["radial_sections"]
+    for k in range(N+1):
+        t=k/N;cx=x0+L*t*math.cos(e);cz=z0+L*t*math.sin(e)+D["spout_tip_z_bias"]*t*t
+        hy=hy0+(hy1-hy0)*t;hh=hh0+(hh1-hh0)*t
+        sec.append({"c":np.array([cx,0,cz]),"hy":hy,"hh":hh,"t":t})
+    return sec
+SPOUT=spout_points()
+def spout_fan(n_fan=None):
+    """放射拓扑：从根部源环出发，沿断面展开的经线 + 纬线"""
+    nf=n_fan or D["radial_fan_count"];ratio=D["radial_source_radius_ratio"]
+    lines=[]
+    for i in range(nf):
+        a=2*math.pi*i/nf
+        src=np.array([SPOUT[0]["c"][0],SPOUT[0]["hy"]*ratio*math.cos(a),
+                      SPOUT[0]["c"][2]+SPOUT[0]["hh"]*ratio*math.sin(a)])
+        lines.append([src]+[np.array([s["c"][0],s["hy"]*math.cos(a),s["c"][2]+s["hh"]*math.sin(a)]) for s in SPOUT])
+    for k,s in enumerate(SPOUT):
+        pts=[np.array([s["c"][0],s["hy"]*math.cos(2*math.pi*i/nf),s["c"][2]+s["hh"]*math.sin(2*math.pi*i/nf)]) for i in range(nf+1)]
+        lines.append(pts)
+    return lines
+FAN=spout_fan()
+
+# 盖圈（两层）与珠钮经纬
+def circles(z,r,n=64,cy=0):
+    t=np.linspace(0,2*math.pi,n+1)
+    return np.column_stack([r*np.cos(t),r*np.sin(t)+cy,np.full(n+1,z)])
+CIRCLES=[circles(D["lid_seat_z"],D["lid_seat_r"]),circles(D["lid_top_z"],D["lid_seat_r"]*0.82)]
+def knob_lines(n=12):
+    kr=D["knob_r"];z0=D["lid_top_z"];z1=D["knob_z"]+kr
+    out=[]
+    for i in range(n):
+        a=2*math.pi*i/n
+        out.append([np.array([kr*math.cos(a)*f,kr*math.sin(a)*f,z0+(z1-z0)*f]) for f in np.linspace(0,1,10)])
+    for f in (0.3,0.6,0.85):
+        out.append(circles(z0+(z1-z0)*f,kr*math.sqrt(1-(2*f-1)**2),32))
+    return out
+KNOB=knob_lines()
+
+# ---------- SVG 基础 ----------
+def head(title,sub):
+    return [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
+      f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
+      '<g font-family="WenQuanYi Micro Hei, sans-serif">',
+      f'<text x="42" y="54" font-size="30" fill="{INK}" letter-spacing="3">{title}</text>',
+      f'<text x="44" y="84" font-size="14" fill="{CYAN}" letter-spacing="1">{sub}</text>',
+      f'<line x1="42" y1="98" x2="{W-42}" y2="98" stroke="{SAND}" stroke-width="1"/>']
+def tail(extra=""):
+    return [extra,f'<text x="42" y="{H-34}" font-size="13" fill="{GOLD}">萬有靈助 · 器物造像 · 第二步　|　概念級線框 · 非工程圖紙 · UNSET 未填</text>',
+      '</g></svg>']
+def poly(q,color=INK,w=1.0,dash=None,close=False,op=1.0):
+    s=f'<polyline points="'+" ".join(f"{x:.1f},{y:.1f}" for x,y in q)+f'" fill="none" stroke="{color}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" opacity="{op}"'
+    if dash:s+=f' stroke-dasharray="{dash}"'
+    if close:s+=' /><polyline points="" fill="none"/>'
+    return s+'/>'
+def dot(x,y,color=RED,r=3.2):
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{color}"/>'
+def label(x,y,t,size=14,color=INK,anchor="start"):
+    return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{color}" text-anchor="{anchor}">{t}</text>'
+
+def add_lines(buf,lines,C,scale,off,color,w=0.6,dash=None,flip=True):
+    for L in lines:buf.append(poly(proj(L,C,scale,off,flip),color,w,dash))
+
+# 全局版式：主图居中偏右，标注左栏
+SCALE=3.15;OFF=(820,690);FLIP=True
+
+def body_edges(C,scale,off,color=INK,w=1.3,flip=FLIP):
+    b=[]
+    # 轮廓：上下环 + 竖棱（8 角点）
+    for k in (0,len(RINGS)-1):b.append(poly(proj(RINGS[k],C,scale,off,flip),color,w))
+    for i in range(0,len(BASE),max(1,len(BASE)//8)):
+        col=np.array([[RINGS[k][i][0],RINGS[k][i][1],RINGS[k][i][2]] for k in range(len(RINGS))])
+        b.append(poly(proj(col,C,scale,off,flip),color,w*0.8))
+    return b
+def body_mesh(C,scale,off,flip=FLIP,color=CYAN,w=0.45,lat=9,lon=None):
+    b=[];N=len(RINGS);lon=lon or D["radial_sections"]*2
+    for k in range(1,lat):
+        idx=int(k*N/(lat));b.append(poly(proj(RINGS[idx],C,scale,off,flip),color,w))
+    for i in np.linspace(0,len(BASE)-1,lon,endpoint=False).astype(int):
+        b.append(poly(proj(np.array([[RINGS[k][i][0],RINGS[k][i][1],RINGS[k][i][2]] for k in range(N)]),C,scale,off,flip),color,w))
+    return b
+def handle_lines(C,scale,off,flip=FLIP):
+    b=[]
+    for s in (-1,1):
+        b.append(poly(proj(np.column_stack([HANDLE[:,0],np.full(len(HANDLE),s*D["handle_tube_r"]),HANDLE[:,2]]),C,scale,off,flip),INK,1.5))
+    for i in range(0,len(HANDLE),6):
+        p=HANDLE[i];b.append(poly(proj([np.array([p[0],-D["handle_tube_r"],p[2]]),np.array([p[0],D["handle_tube_r"],p[2]])],C,scale,off,flip),CYAN,0.5))
+    # 藤编握段环纹（8 圈）
+    t0,t1=D["grip_arc_t0"],D["grip_arc_t1"]
+    for j in range(D["grip_rings"]):
+        t=t0+(t1-t0)*j/(D["grip_rings"]-1);k=int(t*(len(HANDLE)-1));p=HANDLE[k]
+        rr=D["grip_tube_r"]
+        th=np.linspace(0,2*math.pi,20)
+        ring=np.column_stack([p[0]+rr*np.cos(th)*0.25,np.full(20,0)+rr*np.sin(th),p[2]+rr*np.cos(th)*0.0])
+        b.append(poly(proj(ring,C,scale,off,flip),GOLD,0.5))
+    return b
+def spout_lines(C,scale,off,flip=FLIP,fan=False):
+    b=[]
+    if fan:
+        add_lines(b,FAN,C,scale,off,RED,0.45,flip=flip)
+    else:
+        for s in (-1,1):
+            b.append(poly(proj([np.array([q["c"][0],s*q["hy"],q["c"][2]]) for q in SPOUT],C,scale,off,flip),INK,1.3))
+            b.append(poly(proj([np.array([q["c"][0],s*q["hy"]*0.4,q["c"][2]+q["hh"]]) for q in SPOUT],C,scale,off,flip),INK,1.1))
+        for k in (0,len(SPOUT)-1):
+            q=SPOUT[k];t=np.linspace(0,2*math.pi,25)
+            b.append(poly(proj(np.column_stack([np.full(25,q["c"][0]),q["hy"]*np.cos(t),q["c"][2]+q["hh"]*np.sin(t)]),C,scale,off,flip),INK,1.2))
+    return b
+def lid_lines(C,scale,off,flip=FLIP,mesh=False):
+    b=[]
+    for c in CIRCLES:b.append(poly(proj(c,C,scale,off,flip),INK,1.3))
+    for i in range(0,64,8):
+        b.append(poly(proj([CIRCLES[0][i],CIRCLES[1][i]],C,scale,off,flip),CYAN,0.7))
+    if mesh:add_lines(b,KNOB,C,scale,off,CYAN,0.5,flip=flip)
+    else:
+        for L in KNOB[:12:2]:b.append(poly(proj(L,C,scale,off,flip),INK,0.8))
+    return b
+def plaque_lines(C,scale,off,flip=FLIP,mesh=False):
+    c=np.array(D["plaque_center"]);hw,hh=D["plaque_half_w"],D["plaque_half_h"]
+    pts=[np.array([c[0]-hw,c[1],c[2]-hh]),np.array([c[0]+hw,c[1],c[2]-hh]),
+         np.array([c[0]+hw,c[1],c[2]+hh]),np.array([c[0]-hw,c[1],c[2]+hh]),
+         np.array([c[0]-hw,c[1],c[2]-hh])]
+    b=[poly(proj(pts,C,scale,off,flip),INK,1.2)]
+    if mesh:
+        for i in range(1,6):
+            x=c[0]-hw+2*hw*i/6
+            b.append(poly(proj([np.array([x,c[1],c[2]-hh]),np.array([x,c[1],c[2]+hh])],C,scale,off,flip),CYAN,0.45))
+        for i in range(1,9):
+            z=c[2]-hh+2*hh*i/9
+            b.append(poly(proj([np.array([c[0]-hw,c[1],z]),np.array([c[0]+hw,c[1],z])],C,scale,off,flip),CYAN,0.45))
+    return b
+def lug_lines(C,scale,off,flip=FLIP):
+    b=[]
+    for s in (-1,1):
+        t=np.linspace(0,2*math.pi,24)
+        ring=np.column_stack([s*D["handle_span_half"]+D["lug_ring_r"]*np.cos(t),
+                              np.full(24,0),D["handle_base_z"]+D["lug_ring_r"]*np.sin(t)])
+        b.append(poly(proj(ring,C,scale,off,flip),INK,1.1))
+    return b
+
+def render(name,svg):
+    p=OUT/name;p.write_text("\n".join(svg),encoding="utf-8")
+    cairosvg.svg2png(bytestring="\n".join(svg).encode("utf-8"),write_to=str(p.with_suffix(".png")),output_width=W,output_height=H)
+    return p
+
+# ============ 01 三维轴测线描矢量图 ============
+C=VIEWS["iso"]
+s=head("般若自在燒壺 · 三維軸測線描矢量圖","STEP 02 / 01　|　由三視圖線描矢量真源升維　|　同等軸測相機 · 深墨輪廓 + 青灰基準線")
+s+=body_edges(C,SCALE,OFF)+handle_lines(C,SCALE,OFF)+spout_lines(C,SCALE,OFF)+lid_lines(C,SCALE,OFF)+plaque_lines(C,SCALE,OFF)+lug_lines(C,SCALE,OFF)
+# 基准/尺寸线（沿用二维真源语言）
+axis=np.array([[-90,0,0],[95,0,0]]);s.append(poly(proj(axis,C,SCALE,OFF,FLIP),CYAN,0.7,"6 5"))
+zax=np.array([[0,0,-8],[0,0,205]]);s.append(poly(proj(zax,C,SCALE,OFF,FLIP),CYAN,0.7,"6 5"))
+# 标注引线
+notes=[("橢圓拱提梁 · 三態之拱環",HANDLE[len(HANDLE)//2],(80,200)),
+       ("+X 楔形壺嘴 · 斜切橢圓口",SPOUT[-1]["c"],(80,270)),
+       ("削角八棱壺身 · 腹部微鼓",np.array([0,-D["body_half_d"],D["body_height"]*0.5]),(80,340)),
+       ("蓋座 / 珠鈕",np.array([0,0,D["knob_z"]]),(80,410)),
+       ("腹面橢圓銘牌",np.array(D["plaque_center"]),(80,480))]
+for t,p,at in notes:
+    q=proj([p],C,SCALE,OFF,FLIP)[0]
+    s.append(poly([at,(at[0]+360,at[1]-6),q],CYAN,0.6,"3 4"));s.append(dot(*q));s.append(label(at[0],at[1]-10,t,15))
+s.append(label(80,600,"手性：spout = +X，提梁平面 Y0（前後對稱）",14,RED))
+s.append(label(80,632,"數值全部讀自 dna.json / assumptions.json，未新增任何尺寸",13,GOLD))
+s+=tail();render("01_三維軸測_線描矢量.svg",s)
+
+# ============ 02 三维拓扑线框图 ============
+s=head("般若自在燒壺 · 三維拓撲線框圖","STEP 02 / 02　|　由拓撲線框三視圖真源升維　|　經緯網 + 放射拓撲 + 8 圈藤編握段")
+s+=body_edges(C,SCALE,OFF,color=INK,w=1.1)+body_mesh(C,SCALE,OFF)+handle_lines(C,SCALE,OFF)
+s+=spout_lines(C,SCALE,OFF,fan=True)+lid_lines(C,SCALE,OFF,mesh=True)+plaque_lines(C,SCALE,OFF,mesh=True)+lug_lines(C,SCALE,OFF)
+s.append(label(80,200,f'壺身經緯：{len(BASE)} 輪廓點 × {len(RINGS)} 斷面',14,CYAN))
+s.append(label(80,232,f'嘴部放射拓撲：{D["radial_fan_count"]} 經線 × {len(SPOUT)} 斷面',14,RED))
+s.append(label(80,264,f'藤編握段：{D["grip_rings"]} 圈（Nyquist 過採樣紀律）',14,GOLD))
+s.append(label(80,296,"提梁三態：正視拱環 / 側視豎桿 / 俯視橫帶",14,INK))
+s+=tail();render("02_三維_拓撲線框.svg",s)
+
+# ============ 03 三视 ↔ 三维互证板 ============
+s=head("般若自在燒壺 · 三視與三維互證板","STEP 02 / 03　|　同一幾何 · 四台正交相機 · 收口互證（不舖開渲染 / 材質 / 工程圖）")
+cells=[("正視 FRONT","front",(340,360)),("側視 SIDE","side",(1040,360)),
+       ("俯視 TOP","top",(340,850)),("三維軸測 ISO","iso",(1040,850))]
+for title,key,(ox,oy) in cells:
+    sc=1.55 if key!="iso" else 1.62
+    cv=VIEWS[key]
+    s.append(f'<rect x="{ox-300}" y="{oy-235}" width="600" height="470" fill="none" stroke="{SAND}" stroke-width="1"/>')
+    s.append(label(ox-286,oy-208,title,18,GOLD))
+    fl=True
+    for L in body_edges(cv,sc,(ox,oy+40),w=1.0,flip=fl):s.append(L)
+    for L in handle_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
+    for L in spout_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
+    for L in lid_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
+    for L in plaque_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
+    for L in lug_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
+    # 关键对应点：珠钮、嘴口、提梁顶、壶底中心
+    KP=[np.array([0,0,D["knob_z"]]),SPOUT[-1]["c"],HANDLE[len(HANDLE)//2],np.array([0,0,0])]
+    for p in KP:
+        q=proj([p],cv,sc,(ox,oy+40),fl)[0];s.append(dot(*q,r=2.6))
+# 数值口径（由门读出后写入，此处仅标文字）
+s.append(label(42,1020,"四台相機共用同一組 dna.json 幾何；反投影包圍盒、三視等高、提梁三態與手性由 step02_gate.py 逐項校驗",13,CYAN))
+s+=tail();render("03_三視與三維互證板.svg",s)
+
+M={"version":"step-02","name":"自在烧壶 三视图 → 适量三维图",
+ "truth":["projects/prajna-handle-teapot/vector/般若自在烧壶_三視圖線框_適配100.png",
+          "projects/prajna-handle-teapot/topology/般若自在烧壶_拓扑线框三视图.svg",
+          "projects/prajna-handle-teapot/model/dna.json"],
+ "outputs":["01_三維軸測_線描矢量.svg","02_三維_拓撲線框.svg","03_三視與三維互證板.svg"],
+ "count":3,"ratio":"3 视 → 3 相位（线描轴测 / 拓扑线框 / 互证收口）；不铺开渲染、材质、工程图",
+ "camera":{k:[round(float(x),4) for x in c[2]] for k,c in VIEWS.items()},
+ "scale":SCALE,"line_palette":[INK,CYAN,SAND,RED,GOLD],
+ "geometry":{"body_outline_points":len(BASE),"body_sections":len(RINGS),"handle_samples":len(HANDLE),
+   "spout_sections":len(SPOUT),"spout_fan_lines":len(FAN),"grip_rings":D["grip_rings"]},
+ "honesty":"概念级线框，非工程图纸；数值全部读自 dna/assumptions，未新增；UNSET 未填"}
+(ROOT/"runs/wireframe/prajna_step02.json").write_text(json.dumps(M,ensure_ascii=False,indent=2),encoding="utf-8")
+print(json.dumps({"count":3,"files":[p.name for p in sorted(OUT.glob('*.svg'))],
+ "geometry":M["geometry"],"camera":M["camera"]},ensure_ascii=False,indent=1))

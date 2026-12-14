@@ -1,0 +1,55 @@
+{
+  "version": "step-02",
+  "name": "自在烧壶 三视图 → 适量三维图",
+  "truth": [
+    "projects/prajna-handle-teapot/vector/般若自在烧壶_三視圖線框_適配100.png",
+    "projects/prajna-handle-teapot/topology/般若自在烧壶_拓扑线框三视图.svg",
+    "projects/prajna-handle-teapot/model/dna.json"
+  ],
+  "outputs": [
+    "01_三維軸測_線描矢量.svg",
+    "02_三維_拓撲線框.svg",
+    "03_三視與三維互證板.svg"
+  ],
+  "count": 3,
+  "ratio": "3 视 → 3 相位（线描轴测 / 拓扑线框 / 互证收口）；不铺开渲染、材质、工程图",
+  "camera": {
+    "front": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "side": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "top": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "iso": [
+      0.5517,
+      -0.6897,
+      0.469
+    ]
+  },
+  "scale": 3.15,
+  "line_palette": [
+    "#3f3e3a",
+    "#7fa8a8",
+    "#e3d9c4",
+    "#a4634f",
+    "#a4763f"
+  ],
+  "geometry": {
+    "body_outline_points": 72,
+    "body_sections": 26,
+    "handle_samples": 64,
+    "spout_sections": 8,
+    "spout_fan_lines": 32,
+    "grip_rings": 8
+  },
+  "honesty": "概念级线框，非工程图纸；数值全部读自 dna/assumptions，未新增；UNSET 未填"
+}
