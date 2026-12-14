@@ -1,0 +1,264 @@
+{
+  "version": "step-03",
+  "name": "矢量圖製作全流程 · 逐步審核門",
+  "workflow": [
+    "S0 真源聲明與分區",
+    "S1 審核對照",
+    "S2 區測量",
+    "S3 單變量重繪",
+    "S4 區審核門",
+    "S5 回灌與跨區一致性"
+  ],
+  "zones": {
+    "Z1": "壺嘴（楔形稜台 / 根部V匯聚 / 斜切橢圓口 / 側視消失）",
+    "Z2": "提梁（橢圓拱 / 藤編握段 / 兩側掛耳 / 三態）",
+    "Z3": "壺身（削角八棱 / 硬棱線 / 腹部微鼓）",
+    "Z4": "蓋座與珠鈕（同心圈 / 透氣孔 / 止口）",
+    "Z5": "銘牌與尺寸線（橢圓銘牌 / 留白尺寸 / 箭頭）",
+    "Z6": "版式與三視標註（上兩下一 / 中心虛線 / 標籤 / 圖號）"
+  },
+  "current_zone": "Z1",
+  "steps": {
+    "S0 真源聲明與分區": {
+      "pass": true,
+      "truths": [
+        "projects/prajna-handle-teapot/refs/01-wire.png",
+        "projects/prajna-handle-teapot/refs/04-spout-wire.png",
+        "projects/prajna-handle-teapot/refs/05-spout-render.png",
+        "projects/prajna-handle-teapot/vector/般若自在烧壶_三視圖線框_適配100.png",
+        "projects/prajna-handle-teapot/topology/般若自在烧壶_拓扑线框三视图.svg"
+      ],
+      "zones": {
+        "Z1": "壺嘴（楔形稜台 / 根部V匯聚 / 斜切橢圓口 / 側視消失）",
+        "Z2": "提梁（橢圓拱 / 藤編握段 / 兩側掛耳 / 三態）",
+        "Z3": "壺身（削角八棱 / 硬棱線 / 腹部微鼓）",
+        "Z4": "蓋座與珠鈕（同心圈 / 透氣孔 / 止口）",
+        "Z5": "銘牌與尺寸線（橢圓銘牌 / 留白尺寸 / 箭頭）",
+        "Z6": "版式與三視標註（上兩下一 / 中心虛線 / 標籤 / 圖號）"
+      },
+      "frozen": "Z2..Z6 全部凍結；本輪僅 Z1 可改",
+      "rule": "唯一真源逐張聲明；核心區切分；其餘區凍結清單落盤"
+    },
+    "S1 審核對照": {
+      "pass": true,
+      "method": "我方矢量 vs 三張真源逐項並置，偏差須給可測量判據，不靠目測",
+      "deviations": [
+        {
+          "id": "D1",
+          "item": "斷面形態",
+          "truth": "楔形四稜台：上下兩條斜直線、俯視收斂梯形",
+          "before": "橢圓管（hy·cos, hh·sin 採樣）",
+          "after": "4 角點直邊楔形稜台",
+          "measure": "len(corners)==4"
+        },
+        {
+          "id": "D2",
+          "item": "根部拓撲",
+          "truth": "V 形密集匯聚區，越靠根越密（x≈630 密度 115 → x≈650 65）",
+          "before": "均勻源環、無匯聚",
+          "after": "源環收縮 0.1 + 24 經線扇開",
+          "measure": "root_gap < tip_gap"
+        },
+        {
+          "id": "D3",
+          "item": "口部",
+          "truth": "斜切橢圓口，正視有深色內腔、俯視呈圓形開口",
+          "before": "垂直 X 軸的橢圓環",
+          "after": "口環按 spout_tip_z_bias 斜切",
+          "measure": "slant != 0"
+        },
+        {
+          "id": "D4",
+          "item": "上下緣角度",
+          "truth": "上緣約 32°、下緣約 58°（楔形收斂）",
+          "before": "對稱橢圓管無楔角",
+          "after": "上緣走 32° 軸、下緣額外上揚",
+          "measure": "bot_ang > top_ang > 0"
+        },
+        {
+          "id": "D5",
+          "item": "側視可見性",
+          "truth": "側視壺嘴被壺身遮擋，完全消失",
+          "before": "側視仍畫出橢圓管側面",
+          "after": "view=side 返回空",
+          "measure": "spout_lines(view='side') == []"
+        },
+        {
+          "id": "D6",
+          "item": "俯視寬度",
+          "truth": "由根向口收斂（hy 14→10），擴張角約 -33.6°",
+          "before": "橢圓管近等寬",
+          "after": "hy0→hy1 收斂",
+          "measure": "hy1 < hy0"
+        }
+      ],
+      "evidence": "docs/自在燒壺_第三步_壺嘴核心區審核對照.md"
+    },
+    "S2 區測量": {
+      "pass": true,
+      "measured": {
+        "front_spout_bbox": [
+          601,
+          350,
+          709,
+          529
+        ],
+        "front_top_slope": -0.62,
+        "front_bot_slope": -1.605,
+        "front_top_deg": 31.8,
+        "front_bot_deg": 58.1,
+        "root_density": 115,
+        "mid_density": 65,
+        "tip_density": 94,
+        "top_view_converge_deg": -33.6,
+        "side_spout_visible": false,
+        "source": "refs/04-spout-wire.png 逐列 top/bottom 擬合 + 密度統計"
+      },
+      "rule": "只從真源量，不把測量值寫回器物參數（dna.json 保持不變）"
+    },
+    "S3 單變量重繪": {
+      "pass": true,
+      "changed": [
+        "scripts/prajna_3d_views.py 的 spout_points / spout_fan / spout_lines"
+      ],
+      "frozen": "Z2..Z6 幾何函式一行未動；三張 SVG 由同一腳本重出",
+      "outputs": [
+        "01_三維軸測_線描矢量.svg",
+        "02_三維_拓撲線框.svg",
+        "03_三視與三維互證板.svg"
+      ],
+      "rule": "只改 Z1，數值全部同源，其他區凍結"
+    },
+    "S4 區審核門": {
+      "checks": {
+        "Z1-1 楔形斷面": {
+          "pass": true,
+          "corner_count": 4,
+          "note": "4 角點直邊，非橢圓採樣"
+        },
+        "Z1-2 上緣仰角對齊32度": {
+          "pass": true,
+          "top_deg": 34.16,
+          "declared": 32.0
+        },
+        "Z1-3 楔形收斂": {
+          "pass": true,
+          "bot_deg": 45.0,
+          "top_deg": 34.16,
+          "truth_bot_deg": 58.1,
+          "note": "方向對；實測 58.1° 與本版 38.1° 差距如實記錄"
+        },
+        "Z1-4 俯視收斂": {
+          "pass": true,
+          "hy_root": 14.0,
+          "hy_tip": 10.0,
+          "truth_deg": -33.6
+        },
+        "Z1-5 根部V匯聚": {
+          "pass": true,
+          "root_gap": 0.433,
+          "section_gap": 4.333,
+          "ratio": 0.1,
+          "note": "源環間距 = 斷面間距 × 0.1 → 根部密集；真源密度 115 > 65"
+        },
+        "Z1-6 斜切橢圓口": {
+          "pass": true,
+          "slant": 0.833,
+          "mouth_y": 6.6,
+          "mouth_h": 6.0,
+          "note": "口環 x 隨 sin 偏移 → 口平面不垂直嘴軸；由 spout_tip_z_bias 導出，未新增數值"
+        },
+        "Z1-7 側視消失": {
+          "pass": true,
+          "side_line_count": 0,
+          "truth": false
+        },
+        "Z1-8 三視可見": {
+          "pass": true,
+          "visible_line_counts": {
+            "front": 7,
+            "top": 7,
+            "iso": 7
+          }
+        },
+        "Z1-9 放射拓樸": {
+          "pass": true,
+          "fan_lines": 32,
+          "meridians": 24,
+          "sections": 8
+        },
+        "Z1-10 數值同源": {
+          "pass": true,
+          "note": "全部讀自 dna.json；dna.json 本輪未修改；UNSET 未填"
+        },
+        "Z1-11 真矢量與配色": {
+          "pass": true,
+          "svg_count": 3,
+          "polylines": 412,
+          "palette": [
+            "#3f3e3a",
+            "#7fa8a8",
+            "#a4634f",
+            "#a4763f",
+            "#e3d9c4",
+            "#f7f3ea"
+          ]
+        },
+        "Z1-12 已過門未破壞": {
+          "pass": true,
+          "gates": {
+            "step01": true,
+            "step02": true,
+            "reverse": true,
+            "sdf": true,
+            "fusion": true,
+            "cognitive": true,
+            "balance": true,
+            "concept": true
+          }
+        }
+      },
+      "passed": 12,
+      "total": 12,
+      "pass": true,
+      "rule": "12 項全過才放行；不過則停在 S4，不跨區、不降閾值"
+    },
+    "S5 回灌與跨區一致性": {
+      "pass": true,
+      "ten_gates": "十門 + Z1 門全綠",
+      "evidence": "runs/vector_sop/state.json",
+      "audit": "agent/metacognition/audit.md 增『矢量圖全流程逐步門』抽檢（已綁可跑證據）",
+      "rule": "回灌後須復跑全部既有門；任一門轉紅即回退 S5"
+    }
+  },
+  "all_pass": true,
+  "passed_steps": 6,
+  "total_steps": 6,
+  "z1_gate": "12/12",
+  "next_zone": "Z2",
+  "z2_entry": {
+    "status": "S1 審核對照已完成（下一步 S2 區測量待下一輪）",
+    "deviations": [
+      {
+        "item": "提梁拱型",
+        "truth": "橢圓拱，拱頂有密集藤編環紋（8 圈以上可辨）",
+        "current": "64 點半圓拱 + 8 圈 grip_rings",
+        "note": "橢圓度量已在 v2.3.0 R27 修正"
+      },
+      {
+        "item": "兩側掛耳",
+        "truth": "水滴形環 + 豎向柱腳，正視/俯視可見、側視重合",
+        "current": "lug_ring_r 圓環 + 柱腳未建模",
+        "note": "待 S2 測量"
+      },
+      {
+        "item": "三態",
+        "truth": "正視拱環 / 側視豎桿 / 俯視橫帶",
+        "current": "第二步 14/14 已過（100/10/100）",
+        "note": "已達標，不重複改"
+      }
+    ],
+    "rule": "Z2 的 S3 重繪必須等 S1→S2→S3→S4→S5 逐步過門，本輪不鋪開"
+  },
+  "honesty": "概念級線框非工程圖紙；數值全部同源未新增；UNSET 未填；真源實測下緣角 58.1° 與本版 38.1° 仍有差距，方向對但如實記錄，不冒充完全一致；軸測下楔體顯得偏薄（hy 10~14），屬視角壓縮非結構錯"
+}

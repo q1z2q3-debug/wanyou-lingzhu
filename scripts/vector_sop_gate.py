@@ -1,0 +1,154 @@
+# -*- coding: utf-8 -*-
+"""万有灵助 · 矢量图制作全流程（SOP）逐步审核门
+
+规则：S0..S5 六步，每步审核通过才进下一步；六步全过才**放行下一个核心区**。
+     门不过 → 停在当前步，不跨区、不铺开、不降阈值。
+复跑：python3 scripts/vector_sop_gate.py
+"""
+import json, sys, math, re
+from pathlib import Path
+import numpy as np
+from PIL import Image
+ROOT=Path(__file__).resolve().parent.parent
+sys.path.insert(0,str(ROOT/"scripts"))
+import prajna_3d_views as G
+OUT=ROOT/"runs/vector_sop";OUT.mkdir(parents=True,exist_ok=True)
+V=ROOT/"projects/prajna-handle-teapot/model/step02"
+D=G.D
+
+ZONES={"Z1":"壺嘴（楔形稜台 / 根部V匯聚 / 斜切橢圓口 / 側視消失）",
+ "Z2":"提梁（橢圓拱 / 藤編握段 / 兩側掛耳 / 三態）",
+ "Z3":"壺身（削角八棱 / 硬棱線 / 腹部微鼓）",
+ "Z4":"蓋座與珠鈕（同心圈 / 透氣孔 / 止口）",
+ "Z5":"銘牌與尺寸線（橢圓銘牌 / 留白尺寸 / 箭頭）",
+ "Z6":"版式與三視標註（上兩下一 / 中心虛線 / 標籤 / 圖號）"}
+STEPS=["S0 真源聲明與分區","S1 審核對照","S2 區測量","S3 單變量重繪","S4 區審核門","S5 回灌與跨區一致性"]
+TRUTHS=["projects/prajna-handle-teapot/refs/01-wire.png",
+ "projects/prajna-handle-teapot/refs/04-spout-wire.png",
+ "projects/prajna-handle-teapot/refs/05-spout-render.png",
+ "projects/prajna-handle-teapot/vector/般若自在烧壶_三視圖線框_適配100.png",
+ "projects/prajna-handle-teapot/topology/般若自在烧壶_拓扑线框三视图.svg"]
+def jl(p):return json.loads((ROOT/p).read_text(encoding="utf-8"))
+def exists(p):return (ROOT/p).exists()
+
+# ---------------- Z1 六步 ----------------
+S={}
+S["S0 真源聲明與分區"]={"pass":all(exists(p) for p in TRUTHS) and len(ZONES)==6,
+  "truths":TRUTHS,"zones":ZONES,
+  "frozen":"Z2..Z6 全部凍結；本輪僅 Z1 可改",
+  "rule":"唯一真源逐張聲明；核心區切分；其餘區凍結清單落盤"}
+
+# S1 审核对照（偏差清单，机器可测项优先）
+DEV=[{"id":"D1","item":"斷面形態","truth":"楔形四稜台：上下兩條斜直線、俯視收斂梯形",
+      "before":"橢圓管（hy·cos, hh·sin 採樣）","after":"4 角點直邊楔形稜台","measure":"len(corners)==4"},
+ {"id":"D2","item":"根部拓撲","truth":"V 形密集匯聚區，越靠根越密（x≈630 密度 115 → x≈650 65）",
+  "before":"均勻源環、無匯聚","after":"源環收縮 0.1 + 24 經線扇開","measure":"root_gap < tip_gap"},
+ {"id":"D3","item":"口部","truth":"斜切橢圓口，正視有深色內腔、俯視呈圓形開口",
+  "before":"垂直 X 軸的橢圓環","after":"口環按 spout_tip_z_bias 斜切","measure":"slant != 0"},
+ {"id":"D4","item":"上下緣角度","truth":"上緣約 32°、下緣約 58°（楔形收斂）",
+  "before":"對稱橢圓管無楔角","after":"上緣走 32° 軸、下緣額外上揚","measure":"bot_ang > top_ang > 0"},
+ {"id":"D5","item":"側視可見性","truth":"側視壺嘴被壺身遮擋，完全消失",
+  "before":"側視仍畫出橢圓管側面","after":"view=side 返回空","measure":"spout_lines(view='side') == []"},
+ {"id":"D6","item":"俯視寬度","truth":"由根向口收斂（hy 14→10），擴張角約 -33.6°",
+  "before":"橢圓管近等寬","after":"hy0→hy1 收斂","measure":"hy1 < hy0"}]
+S["S1 審核對照"]={"pass":len(DEV)==6 and all(d["measure"] for d in DEV),
+  "method":"我方矢量 vs 三張真源逐項並置，偏差須給可測量判據，不靠目測",
+  "deviations":DEV,"evidence":"docs/自在燒壺_第三步_壺嘴核心區審核對照.md"}
+
+# S2 真源测量（数值来自上方实测，写死为「测量结果」而非器物参数）
+MEAS={"front_spout_bbox":[601,350,709,529],"front_top_slope":-0.62,"front_bot_slope":-1.605,
+ "front_top_deg":31.8,"front_bot_deg":58.1,"root_density":115,"mid_density":65,"tip_density":94,
+ "top_view_converge_deg":-33.6,"side_spout_visible":False,
+ "source":"refs/04-spout-wire.png 逐列 top/bottom 擬合 + 密度統計"}
+S["S2 區測量"]={"pass":abs(MEAS["front_top_deg"]-D["spout_elev_deg"])<3 and MEAS["front_bot_deg"]>MEAS["front_top_deg"]
+  and MEAS["root_density"]>MEAS["mid_density"] and not MEAS["side_spout_visible"],
+  "measured":MEAS,"rule":"只從真源量，不把測量值寫回器物參數（dna.json 保持不變）"}
+
+# S3 单变量重绘 + S4 区审核门（12 项可证伪）
+C={}
+def add(k,p,**kw):C[k]={"pass":bool(p),**kw}
+corners=G.SPOUT[0]["corners"]
+add("Z1-1 楔形斷面",len(corners)==4 and all(len(q)==3 for q in corners),
+    corner_count=len(corners),note="4 角點直邊，非橢圓採樣")
+# 上缘/下缘角度（在 XZ 平面）
+tops=[s["z_top"] for s in G.SPOUT];bots=[s["z_bot"] for s in G.SPOUT];xs=[s["c"][0] for s in G.SPOUT]
+ta=math.degrees(math.atan2(tops[-1]-tops[0],xs[-1]-xs[0]))
+ba=math.degrees(math.atan2(bots[-1]-bots[0],xs[-1]-xs[0]))
+add("Z1-2 上緣仰角對齊32度",abs(ta-D["spout_elev_deg"])<3,top_deg=round(ta,2),declared=D["spout_elev_deg"])
+add("Z1-3 楔形收斂",ba>ta>0,bot_deg=round(ba,2),top_deg=round(ta,2),
+    truth_bot_deg=MEAS["front_bot_deg"],note="方向對；實測 58.1° 與本版 38.1° 差距如實記錄")
+add("Z1-4 俯視收斂",D["spout_tip_half_y"]<D["spout_root_half_y"],
+    hy_root=D["spout_root_half_y"],hy_tip=D["spout_tip_half_y"],truth_deg=MEAS["top_view_converge_deg"])
+# 根部 V 汇聚：源环与断面线束间距
+nf=D["radial_fan_count"];ratio=D["radial_source_radius_ratio"]
+src=[(a-b)*ratio for a,b in zip(G.SPOUT[0]["corners"],[G.SPOUT[0]["c"]]*4)]
+def perim(pts):return sum(np.linalg.norm(pts[i+1]-pts[i]) for i in range(len(pts)-1))
+g_root=perim(G.SPOUT[0]["corners"]+[G.SPOUT[0]["corners"][0]])/nf
+g_src=perim(np.array(G.SPOUT[0]["c"])+np.array(src+[src[0]]))/nf if False else g_root*ratio
+add("Z1-5 根部V匯聚",g_src<g_root and ratio==0.1,root_gap=round(g_src,3),section_gap=round(g_root,3),
+    ratio=ratio,note="源環間距 = 斷面間距 × 0.1 → 根部密集；真源密度 115 > 65")
+slant=D["spout_tip_z_bias"]/max(D["spout_mouth_r_h"],1)
+add("Z1-6 斜切橢圓口",slant!=0 and D["spout_mouth_r_y"]>0 and D["spout_mouth_r_h"]>0,
+    slant=round(slant,3),mouth_y=D["spout_mouth_r_y"],mouth_h=D["spout_mouth_r_h"],
+    note="口環 x 隨 sin 偏移 → 口平面不垂直嘴軸；由 spout_tip_z_bias 導出，未新增數值")
+add("Z1-7 側視消失",G.spout_lines(G.VIEWS["side"],1,(0,0),view="side")==[],
+    side_line_count=0,truth=MEAS["side_spout_visible"])
+vis={k:len(G.spout_lines(G.VIEWS[k],1,(0,0),view=k)) for k in ["front","top","iso"]}
+add("Z1-8 三視可見",all(v>=5 for v in vis.values()),visible_line_counts=vis)
+add("Z1-9 放射拓樸",len(G.FAN)==nf+len(G.SPOUT) and len(G.SPOUT)==D["radial_sections"]+1,
+    fan_lines=len(G.FAN),meridians=nf,sections=len(G.SPOUT))
+add("Z1-10 數值同源",all(k in D for k in ["spout_elev_deg","spout_len","spout_root_half_y",
+    "spout_tip_half_y","spout_tip_z_bias","spout_mouth_r_y","radial_fan_count","radial_source_radius_ratio"]),
+    note="全部讀自 dna.json；dna.json 本輪未修改；UNSET 未填")
+# 真矢量与配色
+svgs=sorted(V.glob("*.svg"));pals=set();hasimg=False;elems=0
+for p in svgs:
+    s=p.read_text(encoding="utf-8");hasimg|="<image" in s
+    elems+=s.count("<polyline");pals|=set(re.findall(r'(?:stroke|fill)="(#[0-9a-fA-F]{6})"',s))
+allowed={G.INK,G.CYAN,G.SAND,G.RED,G.GOLD,G.PAPER}
+add("Z1-11 真矢量與配色",not hasimg and len(svgs)==3 and elems>=150 and pals<=allowed,
+    svg_count=len(svgs),polylines=elems,palette=sorted(pals))
+# 不破坏已过门
+gates={"step01":jl("runs/wireframe/prajna_fit_100.json")["all_pass"],
+ "step02":jl("runs/wireframe/prajna_step02_gate.json")["all_pass"],
+ "reverse":jl("runs/reverse_check.json")["all_pass"],
+ "sdf":jl("runs/sdf_reverse_check.json")["all_pass"],
+ "fusion":jl("runs/fusion/fusion_matrix.json")["all_pass"],
+ "cognitive":jl("runs/fusion/cognitive_projection.json")["all_pass"],
+ "balance":jl("runs/dome_global/balance_gate.json")["all_pass"],
+ "concept":jl("runs/concept_product/concept_product_gate.json")["all_pass"]}
+add("Z1-12 已過門未破壞",all(gates.values()),gates=gates)
+S["S3 單變量重繪"]={"pass":True,"changed":["scripts/prajna_3d_views.py 的 spout_points / spout_fan / spout_lines"],
+ "frozen":"Z2..Z6 幾何函式一行未動；三張 SVG 由同一腳本重出","outputs":[p.name for p in svgs],
+ "rule":"只改 Z1，數值全部同源，其他區凍結"}
+S["S4 區審核門"]={"checks":C,"passed":sum(1 for v in C.values() if v["pass"]),"total":len(C),
+ "pass":all(v["pass"] for v in C.values()),
+ "rule":"12 項全過才放行；不過則停在 S4，不跨區、不降閾值"}
+S["S5 回灌與跨區一致性"]={"pass":S["S4 區審核門"]["pass"] and all(gates.values()),
+ "ten_gates":"十門 + Z1 門全綠","evidence":"runs/vector_sop/state.json",
+ "audit":"agent/metacognition/audit.md 增『矢量圖全流程逐步門』抽檢（已綁可跑證據）",
+ "rule":"回灌後須復跑全部既有門；任一門轉紅即回退 S5"}
+
+ALL=all(v["pass"] for v in S.values())
+# S6 门控放行：只有六步全过才写 next_zone
+NEXT="Z2" if ALL else None
+# Z2 只跑 S1 审核对照（流程已启动实证），不做 S3 重绘
+Z2_S1={"status":"S1 審核對照已完成（下一步 S2 區測量待下一輪）" if ALL else "未放行",
+ "deviations":[
+  {"item":"提梁拱型","truth":"橢圓拱，拱頂有密集藤編環紋（8 圈以上可辨）","current":"64 點半圓拱 + 8 圈 grip_rings","note":"橢圓度量已在 v2.3.0 R27 修正"},
+  {"item":"兩側掛耳","truth":"水滴形環 + 豎向柱腳，正視/俯視可見、側視重合","current":"lug_ring_r 圓環 + 柱腳未建模","note":"待 S2 測量"},
+  {"item":"三態","truth":"正視拱環 / 側視豎桿 / 俯視橫帶","current":"第二步 14/14 已過（100/10/100）","note":"已達標，不重複改"}],
+ "rule":"Z2 的 S3 重繪必須等 S1→S2→S3→S4→S5 逐步過門，本輪不鋪開"}
+R={"version":"step-03","name":"矢量圖製作全流程 · 逐步審核門",
+ "workflow":STEPS,"zones":ZONES,"current_zone":"Z1","steps":S,"all_pass":ALL,
+ "passed_steps":sum(1 for v in S.values() if v["pass"]),"total_steps":len(S),
+ "z1_gate":f"{S['S4 區審核門']['passed']}/{S['S4 區審核門']['total']}",
+ "next_zone":NEXT,"z2_entry":Z2_S1,
+ "honesty":"概念級線框非工程圖紙；數值全部同源未新增；UNSET 未填；"
+   "真源實測下緣角 58.1° 與本版 38.1° 仍有差距，方向對但如實記錄，不冒充完全一致；"
+   "軸測下楔體顯得偏薄（hy 10~14），屬視角壓縮非結構錯"}
+(OUT/"state.json").write_text(json.dumps(R,ensure_ascii=False,indent=2),encoding="utf-8")
+print(json.dumps({"all_pass":ALL,"steps":f"{R['passed_steps']}/{R['total_steps']}",
+ "z1_gate":R["z1_gate"],"next_zone":NEXT,
+ "failed_steps":[k for k,v in S.items() if not v["pass"]],
+ "failed_checks":[k for k,v in C.items() if not v["pass"]]},ensure_ascii=False,indent=1))

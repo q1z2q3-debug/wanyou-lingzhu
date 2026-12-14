@@ -51,5 +51,6 @@
     "spout_fan_lines": 32,
     "grip_rings": 8
   },
-  "honesty": "概念级线框，非工程图纸；数值全部读自 dna/assumptions，未新增；UNSET 未填"
+  "honesty": "概念级线框，非工程图纸；数值全部读自 dna/assumptions，未新增；UNSET 未填",
+  "z1_spout_iteration": "第三步：椭圆管 → 楔形四棱台 + 根部 V 汇聚 + 斜切椭圆口 + 侧视消失"
 }

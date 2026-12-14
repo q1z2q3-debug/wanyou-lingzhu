@@ -71,28 +71,49 @@ def handle_curve(n=64):
 HANDLE=handle_curve()
 
 def spout_points():
+    """Z1 壶嘴核心区（第三步审核迭代）：楔形四棱台，非椭圆管。
+    数值全部由 dna.json 导出，不新增器物尺寸：
+      上缘沿 spout_elev_deg 仰角；下缘以更大角度上扬使断面高度 2*hh0 → 2*hh1 收缩；
+      hy0 → hy1 使俯视呈收敛梯形；口平面按 spout_tip_z_bias 斜切。
+    """
     x0=D["spout_root_x"];z0=D["spout_root_z"];L=D["spout_len"];e=math.radians(D["spout_elev_deg"])
     hy0,hh0=D["spout_root_half_y"],D["spout_root_half_h"]
     hy1,hh1=D["spout_tip_half_y"],D["spout_tip_half_h"]
-    sec=[];N=D["radial_sections"]
+    N=D["radial_sections"]
+    sec=[]
     for k in range(N+1):
-        t=k/N;cx=x0+L*t*math.cos(e);cz=z0+L*t*math.sin(e)+D["spout_tip_z_bias"]*t*t
-        hy=hy0+(hy1-hy0)*t;hh=hh0+(hh1-hh0)*t
-        sec.append({"c":np.array([cx,0,cz]),"hy":hy,"hh":hh,"t":t})
+        t=k/N
+        cx=x0+L*t*math.cos(e)
+        zc=z0+L*t*math.sin(e)+D["spout_tip_z_bias"]*t*t
+        hy=hy0+(hy1-hy0)*t
+        hh=hh0+(hh1-hh0)*t
+        # 上下缘不关于中心对称：上缘走 32° 轴，下缘额外上扬 hh0-hh1 的两倍 → 楔形收敛
+        z_top=zc+hh
+        z_bot=zc-hh+2*(hh0-hh1)*t
+        corners=[np.array([cx,-hy,z_top]),np.array([cx,hy,z_top]),
+                 np.array([cx,hy,z_bot]),np.array([cx,-hy,z_bot])]
+        sec.append({"c":np.array([cx,0,(z_top+z_bot)/2]),"hy":hy,"hh":(z_top-z_bot)/2,
+                    "t":t,"z_top":z_top,"z_bot":z_bot,"corners":corners})
     return sec
 SPOUT=spout_points()
 def spout_fan(n_fan=None):
-    """放射拓扑：从根部源环出发，沿断面展开的经线 + 纬线"""
+    """放射拓扑：24 经线从根部源环（0.1 收缩）扇形展开 + 每断面 4 边纬线。
+    根部 V 形密集汇聚：源环半径仅断面的 radial_source_radius_ratio 倍。"""
     nf=n_fan or D["radial_fan_count"];ratio=D["radial_source_radius_ratio"]
     lines=[]
-    for i in range(nf):
-        a=2*math.pi*i/nf
-        src=np.array([SPOUT[0]["c"][0],SPOUT[0]["hy"]*ratio*math.cos(a),
-                      SPOUT[0]["c"][2]+SPOUT[0]["hh"]*ratio*math.sin(a)])
-        lines.append([src]+[np.array([s["c"][0],s["hy"]*math.cos(a),s["c"][2]+s["hh"]*math.sin(a)]) for s in SPOUT])
-    for k,s in enumerate(SPOUT):
-        pts=[np.array([s["c"][0],s["hy"]*math.cos(2*math.pi*i/nf),s["c"][2]+s["hh"]*math.sin(2*math.pi*i/nf)]) for i in range(nf+1)]
-        lines.append(pts)
+    s0=SPOUT[0];src_center=s0["c"].copy()
+    # 源环：4 角点按 ratio 向源心收缩
+    src=[src_center+(q-src_center)*ratio for q in s0["corners"]]
+    for j in range(nf):
+        u=j/nf*4; k=int(u)%4; f=u-int(u)
+        a=src[k]*(1-f)+src[(k+1)%4]*f
+        b=[]
+        for s in SPOUT:
+            q=s["corners"][k]*(1-f)+s["corners"][(k+1)%4]*f
+            b.append(q)
+        lines.append([a]+b)
+    for s in SPOUT:
+        lines.append(s["corners"]+[s["corners"][0]])
     return lines
 FAN=spout_fan()
 
@@ -169,17 +190,26 @@ def handle_lines(C,scale,off,flip=FLIP):
         ring=np.column_stack([p[0]+rr*np.cos(th)*0.25,np.full(20,0)+rr*np.sin(th),p[2]+rr*np.cos(th)*0.0])
         b.append(poly(proj(ring,C,scale,off,flip),GOLD,0.5))
     return b
-def spout_lines(C,scale,off,flip=FLIP,fan=False):
+def spout_lines(C,scale,off,flip=FLIP,fan=False,view=None):
+    """Z1 可见性纪律：侧视（沿 +X）壶嘴被壶身遮挡 → 必须消失。"""
+    if view=="side": return []
     b=[]
     if fan:
         add_lines(b,FAN,C,scale,off,RED,0.45,flip=flip)
     else:
-        for s in (-1,1):
-            b.append(poly(proj([np.array([q["c"][0],s*q["hy"],q["c"][2]]) for q in SPOUT],C,scale,off,flip),INK,1.3))
-            b.append(poly(proj([np.array([q["c"][0],s*q["hy"]*0.4,q["c"][2]+q["hh"]]) for q in SPOUT],C,scale,off,flip),INK,1.1))
+        for j in (0,1,2,3):
+            b.append(poly(proj([s["corners"][j] for s in SPOUT],C,scale,off,flip),INK,1.3 if j in (0,2) else 0.9))
         for k in (0,len(SPOUT)-1):
-            q=SPOUT[k];t=np.linspace(0,2*math.pi,25)
-            b.append(poly(proj(np.column_stack([np.full(25,q["c"][0]),q["hy"]*np.cos(t),q["c"][2]+q["hh"]*np.sin(t)]),C,scale,off,flip),INK,1.2))
+            q=SPOUT[k]
+            ring=q["corners"]+[q["corners"][0]]
+            b.append(poly(proj(ring,C,scale,off,flip),INK,1.2))
+    # 斜切椭圆口：口环平面法向与嘴轴不垂直，x 随 sin 偏移（由 spout_tip_z_bias 导出）
+    t=np.linspace(0,2*math.pi,25);q=SPOUT[-1]
+    slant=D["spout_tip_z_bias"]/max(D["spout_mouth_r_h"],1)
+    ring=np.column_stack([q["c"][0]+slant*D["spout_mouth_r_h"]*np.sin(t),
+                          D["spout_mouth_r_y"]*np.cos(t),
+                          q["c"][2]+D["spout_mouth_r_h"]*np.sin(t)])
+    b.append(poly(proj(ring,C,scale,off,flip),INK,1.4))
     return b
 def lid_lines(C,scale,off,flip=FLIP,mesh=False):
     b=[]
@@ -221,7 +251,7 @@ def render(name,svg):
 # ============ 01 三维轴测线描矢量图 ============
 C=VIEWS["iso"]
 s=head("般若自在燒壺 · 三維軸測線描矢量圖","STEP 02 / 01　|　由三視圖線描矢量真源升維　|　同等軸測相機 · 深墨輪廓 + 青灰基準線")
-s+=body_edges(C,SCALE,OFF)+handle_lines(C,SCALE,OFF)+spout_lines(C,SCALE,OFF)+lid_lines(C,SCALE,OFF)+plaque_lines(C,SCALE,OFF)+lug_lines(C,SCALE,OFF)
+s+=body_edges(C,SCALE,OFF)+handle_lines(C,SCALE,OFF)+spout_lines(C,SCALE,OFF,view="iso")+lid_lines(C,SCALE,OFF)+plaque_lines(C,SCALE,OFF)+lug_lines(C,SCALE,OFF)
 # 基准/尺寸线（沿用二维真源语言）
 axis=np.array([[-90,0,0],[95,0,0]]);s.append(poly(proj(axis,C,SCALE,OFF,FLIP),CYAN,0.7,"6 5"))
 zax=np.array([[0,0,-8],[0,0,205]]);s.append(poly(proj(zax,C,SCALE,OFF,FLIP),CYAN,0.7,"6 5"))
@@ -241,7 +271,7 @@ s+=tail();render("01_三維軸測_線描矢量.svg",s)
 # ============ 02 三维拓扑线框图 ============
 s=head("般若自在燒壺 · 三維拓撲線框圖","STEP 02 / 02　|　由拓撲線框三視圖真源升維　|　經緯網 + 放射拓撲 + 8 圈藤編握段")
 s+=body_edges(C,SCALE,OFF,color=INK,w=1.1)+body_mesh(C,SCALE,OFF)+handle_lines(C,SCALE,OFF)
-s+=spout_lines(C,SCALE,OFF,fan=True)+lid_lines(C,SCALE,OFF,mesh=True)+plaque_lines(C,SCALE,OFF,mesh=True)+lug_lines(C,SCALE,OFF)
+s+=spout_lines(C,SCALE,OFF,fan=True,view="iso")+lid_lines(C,SCALE,OFF,mesh=True)+plaque_lines(C,SCALE,OFF,mesh=True)+lug_lines(C,SCALE,OFF)
 s.append(label(80,200,f'壺身經緯：{len(BASE)} 輪廓點 × {len(RINGS)} 斷面',14,CYAN))
 s.append(label(80,232,f'嘴部放射拓撲：{D["radial_fan_count"]} 經線 × {len(SPOUT)} 斷面',14,RED))
 s.append(label(80,264,f'藤編握段：{D["grip_rings"]} 圈（Nyquist 過採樣紀律）',14,GOLD))
@@ -260,7 +290,7 @@ for title,key,(ox,oy) in cells:
     fl=True
     for L in body_edges(cv,sc,(ox,oy+40),w=1.0,flip=fl):s.append(L)
     for L in handle_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
-    for L in spout_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
+    for L in spout_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
     for L in lid_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
     for L in plaque_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
     for L in lug_lines(cv,sc,(ox,oy+40),flip=fl):s.append(L)
@@ -282,7 +312,8 @@ M={"version":"step-02","name":"自在烧壶 三视图 → 适量三维图",
  "scale":SCALE,"line_palette":[INK,CYAN,SAND,RED,GOLD],
  "geometry":{"body_outline_points":len(BASE),"body_sections":len(RINGS),"handle_samples":len(HANDLE),
    "spout_sections":len(SPOUT),"spout_fan_lines":len(FAN),"grip_rings":D["grip_rings"]},
- "honesty":"概念级线框，非工程图纸；数值全部读自 dna/assumptions，未新增；UNSET 未填"}
+ "honesty":"概念级线框，非工程图纸；数值全部读自 dna/assumptions，未新增；UNSET 未填",
+ "z1_spout_iteration":"第三步：椭圆管 → 楔形四棱台 + 根部 V 汇聚 + 斜切椭圆口 + 侧视消失"}
 (ROOT/"runs/wireframe/prajna_step02.json").write_text(json.dumps(M,ensure_ascii=False,indent=2),encoding="utf-8")
 print(json.dumps({"count":3,"files":[p.name for p in sorted(OUT.glob('*.svg'))],
  "geometry":M["geometry"],"camera":M["camera"]},ensure_ascii=False,indent=1))
