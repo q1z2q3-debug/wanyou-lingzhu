@@ -1,0 +1,115 @@
+{
+  "version": "step-26",
+  "name": "已知案例双分析门（無礙壺 × 水洗）",
+  "checks": {
+    "C-1 证据/图证齐全": {
+      "pass": true,
+      "evidence": "design/09_已知案例雙分析_無礙壺與水洗.svg/.png"
+    },
+    "C-2 8 条互证边全过": {
+      "pass": true,
+      "edges": "8/8"
+    },
+    "C-3 完整 360 视角 + 7 引擎": {
+      "pass": true,
+      "phases": 360,
+      "engines": 7
+    },
+    "C-4 Cauchy 真实案例各自自证": {
+      "pass": true,
+      "err": [
+        1.7e-05,
+        5.3e-05
+      ]
+    },
+    "C-5 回转适用性闸门把两案例分开": {
+      "pass": true,
+      "ripple": [
+        0.004603,
+        0.190356
+      ],
+      "applicable": [
+        true,
+        false
+      ]
+    },
+    "C-6 轴向回转性 ≠ 球面各向同性（本轮核心）": {
+      "pass": true,
+      "washer_axial_ripple": 0.004603,
+      "washer_sphere_field": 1.2797,
+      "sphere_sphere_field": 1.0005,
+      "note": "球 ②≈0 且 ③≈1；水洗 ②≈0 但 ③=1.2797 —— 三元组两项不可互替"
+    },
+    "C-7 2D 真源 front/side 不等宽且三栏等宽": {
+      "pass": true,
+      "ratio": 1.2705,
+      "columns": [
+        651,
+        656,
+        653
+      ]
+    },
+    "C-8 2D 真源与 3D 代理口径分列": {
+      "pass": true,
+      "truth2d": 1.2705,
+      "proxy3d": 1.0
+    },
+    "C-9 4D 尺度扰动形制零漂移 + S/V ∝ 1/λ": {
+      "pass": true,
+      "lambdas": [
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2
+      ]
+    },
+    "C-10 真源同名异物登记": {
+      "pass": true
+    },
+    "C-11 wire6 六相同版式且内容矛盾如实登记": {
+      "pass": true,
+      "corr": [
+        0.833,
+        0.9494
+      ]
+    },
+    "C-12 技能再深化：轴向/球面分工": {
+      "pass": true,
+      "skill": "skills/projection-visibility/SKILL.md"
+    },
+    "C-13 引擎/技能/增长形态不膨胀": {
+      "pass": true,
+      "engines": 7,
+      "skills": 23,
+      "growth_forms": 15
+    },
+    "C-14 既有门全绿且诚实边界完整": {
+      "pass": true,
+      "note": "含 step-24 12/12、step-25 14/14、反算门 26/26"
+    }
+  },
+  "passed": 14,
+  "total": 14,
+  "all_pass": true,
+  "key_numbers": {
+    "washer": {
+      "axial_ripple": 0.004603,
+      "sphere_field_ratio": 1.2797,
+      "iq": 0.8077,
+      "cauchy": 1.7e-05
+    },
+    "wuai_proxy": {
+      "axial_ripple": 0.190356,
+      "sphere_field_ratio": 1.4383,
+      "iq": 0.7283,
+      "cauchy": 5.3e-05
+    },
+    "truth2d_front_over_side": 1.2705,
+    "wire6_corr": [
+      0.833,
+      0.9494
+    ]
+  },
+  "honesty": "只读分析；2D 像素测量含噪声；无碍壶 3D 代理不是真源重建；wire6 内容与案例名矛盾只登记；Fibonacci 360 方向为采样；UNSET 未填；引擎 7、技能不增、增长形态 15"
+}
