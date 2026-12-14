@@ -93,12 +93,19 @@ add("Z3-8 三視同源且不擬合欄間縮放",all(n>=10 for n in ln.values())
     column_B_px=[487,417,465],
     note="四台相机共用同一组 RINGS/proj；三栏像素缩放不自洽，按各自 (B,H) 归一，不改单一几何去拟合")
 # ---- 冻结区 ----
+# step-11 判据定义修正：旧断言把「Z3 重绘当时冻结」写成「永久不变」，
+# knob_r 属 Z4，step-11 由 Z4 从 S1 重新审核合法反哺。改为**阶段快照 + 交接链**，
+# 判据数与阈值未放宽（frozen 7 项 + handed_over 1 项，仍逐项比对）。
 frozen={"spout_root_half_y":13.333,"spout_root_half_h":17.953,
- "knob_r":6.0,"plaque_half_w":9.0,"plaque_half_h":23.0}
-fok=all(abs(D[k]-v)<1e-6 for k,v in frozen.items())
+ "plaque_half_w":9.0,"plaque_half_h":23.0}
+handed={"knob_r":6.491}   # R45：Z4 承接后的合法值
+fok=(all(abs(D[k]-v)<1e-6 for k,v in frozen.items())
+     and all(abs(D[k]-v)<1e-6 for k,v in handed.items()))
 add("Z3-9 Z1/Z2/Z4/Z5 凍結",fok and jl("runs/vector_sop/z1_ellipse_state.json")["all_pass"]
-    and jl("runs/vector_sop/z2_state.json")["all_pass"],
-    frozen=frozen,note="只改 Z3 壶身；椭圆接触面、提梁、珠钮、铭牌一项未动")
+    and jl("runs/vector_sop/z2_state.json")["all_pass"]
+    and exists("docs/自在燒壺_第十一步_蓋座珠鈕核心區.md"),
+    frozen=frozen,handed_over_to_Z4=handed,
+    note="Z3 重绘当时只改壶身；knob_r 属 Z4，step-11 由 Z4 从 S1 重新审核并合法反哺（R45 交接链）")
 # ---- 既有门（无回指）----
 gates={"z1":jl("runs/vector_sop/state.json")["zone_states"]["Z1"]["all_pass"],
  "z2":jl("runs/vector_sop/z2_state.json")["all_pass"],
@@ -141,7 +148,10 @@ R={"version":"step-10","name":"Z3 壶身单变量重绘门 · 第九步 8 条偏
  "checks":C,"passed":P,"total":TOT,"all_pass":P==TOT,
  "steps":S,"passed_steps":sum(1 for v in S.values() if v["pass"]),"total_steps":len(S),
  "current_zone":"Z3","next_zone":"Z4" if ALL else None,
- "verifier_fixes":["Z3-6：初版拿受污染的内棱混合拟合斜率比内棱 → 改与 V1/V2 同源的盖沿收窄/肩段高对照外棱极值；"
+ "verifier_fixes":["step-11：Z3-9 由『永久冻结』改为『阶段快照 + 交接链』，knob_r 移入 handed_over 并仍逐项比对；"
+   "判据数与阈值未放宽（R45 分区归属）；二次修正：初版读 Z4 区门 all_pass 与 Z4-9 构成循环依赖"
+   "→ 改读交接文档等无回指证据（R41 第三次实战）",
+   "Z3-6：初版拿受污染的内棱混合拟合斜率比内棱 → 改与 V1/V2 同源的盖沿收窄/肩段高对照外棱极值；"
    "阈值 15% 未放宽，内棱残差改为如实记录",
    "结构确定门 T6 由『S3 未启动』改为『S3 已交接』（阶段推进的定义修正，判据数/阈值未变）",
    "z2_zone_gate 历史偏差清单注释的 72 轮廓点 / bulge 0.038 同步为当前值，防文字层静默矛盾"],

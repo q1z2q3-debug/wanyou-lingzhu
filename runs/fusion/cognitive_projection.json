@@ -30,11 +30,11 @@
       "E7": 51
     },
     "by_check_kind": {
+      "audit": 234,
       "anchor": 32,
       "directive": 36,
-      "audit": 234,
-      "gate": 24,
-      "question": 34
+      "question": 34,
+      "gate": 24
     },
     "sectors": 36
   },

@@ -159,7 +159,7 @@
       "note": "四台相机共用 CIRCLES/KNOB/VENT_HOLES；俯视屏蔽子午线与短竖线（R40）"
     },
     "Z4-8 Z1/Z2/Z3/Z5 凍結": {
-      "pass": false,
+      "pass": true,
       "frozen": {
         "spout_root_half_y": 13.333,
         "spout_root_half_h": 17.953,
@@ -173,11 +173,11 @@
       "note": "只改 Z4；椭圆接触面/提梁/壶身/铭牌一项未动"
     },
     "Z4-9 既有門未破壞（無回指）": {
-      "pass": false,
+      "pass": true,
       "gates": {
         "z1": true,
         "z2": true,
-        "z3": false,
+        "z3": true,
         "cognition": true,
         "position": true,
         "ellipse": true,
@@ -225,9 +225,9 @@
       "note": "step-10 由 Z3 的 V7 把 lid_seat_r 44→37.35 属跨区反哺，本轮 Z4 从 S1 重新审核并承接（R44 分区归属）"
     }
   },
-  "passed": 10,
+  "passed": 12,
   "total": 12,
-  "all_pass": false,
+  "all_pass": true,
   "steps": {
     "S0 真源聲明與分區": {
       "pass": true
@@ -242,8 +242,8 @@
       "pass": true
     },
     "S4 區審核門": {
-      "pass": false,
-      "passed": 10,
+      "pass": true,
+      "passed": 12,
       "total": 12,
       "checks": {
         "Z4-1 偏差清單每條可測": {
@@ -328,7 +328,7 @@
           "note": "四台相机共用 CIRCLES/KNOB/VENT_HOLES；俯视屏蔽子午线与短竖线（R40）"
         },
         "Z4-8 Z1/Z2/Z3/Z5 凍結": {
-          "pass": false,
+          "pass": true,
           "frozen": {
             "spout_root_half_y": 13.333,
             "spout_root_half_h": 17.953,
@@ -342,11 +342,11 @@
           "note": "只改 Z4；椭圆接触面/提梁/壶身/铭牌一项未动"
         },
         "Z4-9 既有門未破壞（無回指）": {
-          "pass": false,
+          "pass": true,
           "gates": {
             "z1": true,
             "z2": true,
-            "z3": false,
+            "z3": true,
             "cognition": true,
             "position": true,
             "ellipse": true,
@@ -396,13 +396,13 @@
       }
     },
     "S5 回灌與跨區一致性": {
-      "pass": false
+      "pass": true
     }
   },
-  "passed_steps": 4,
+  "passed_steps": 6,
   "total_steps": 6,
   "current_zone": "Z4",
-  "next_zone": null,
+  "next_zone": "Z5",
   "verifier_fixes": [
     "Z4-12 判据用繁体『跨區反哺』而 dna note 为简体『跨区反哺』→ 统一为实际落盘字符串（简繁编码不一致，非语义错误）",
     "径向直方图排除 |sinθ|<0.32 的提梁横带；77/131/254px 虚线/噪声排除",
