@@ -1,0 +1,105 @@
+{
+  "version": "step-19",
+  "name": "Rhino P2/P3 实操口径门",
+  "checks": {
+    "R-1 單文件零外鏈": {
+      "pass": true,
+      "external_resource_refs": 0,
+      "bytes": 230270
+    },
+    "R-2 內嵌圖逐張解碼": {
+      "pass": true,
+      "images": 4,
+      "decoded": 4
+    },
+    "R-3 數值由 SPOUT 實測導出": {
+      "pass": true,
+      "checked": [
+        "13.333",
+        "17.953",
+        "30.9272",
+        "3.3178",
+        "46",
+        "0.221",
+        "81.484",
+        "94.965"
+      ],
+      "protrude_over_B": 0.221
+    },
+    "R-4 兩軌實測表 8 斷面": {
+      "pass": true,
+      "rows": 8,
+      "ts": [
+        0.0,
+        0.1176,
+        0.2521,
+        0.3938,
+        0.5403,
+        0.6907,
+        0.844,
+        1.0
+      ]
+    },
+    "R-5 A/B 雙分支不裁決": {
+      "pass": true,
+      "evidence": "TASK-093 仍挂起、未擅改形制声明"
+    },
+    "R-6 P2 命令 10 條齊全": {
+      "pass": true,
+      "commands": [
+        "CPlane",
+        "Ellipse",
+        "Polyline",
+        "Rebuild",
+        "Project",
+        "Split",
+        "Delete",
+        "DupEdge",
+        "Pull",
+        "ShowEdges"
+      ]
+    },
+    "R-7 P3 命令 10 條齊全": {
+      "pass": true,
+      "commands": [
+        "Curve / InterpCrv",
+        "Rebuild",
+        "Ellipse / Circle",
+        "Polyline",
+        "Intersect",
+        "Sweep2",
+        "BlendSrf",
+        "RecordHistory / History",
+        "EdgeContinuity",
+        "CurvatureGraph"
+      ]
+    },
+    "R-8 P4 三項選項未串用": {
+      "pass": true,
+      "note": "判据定义修正：三项串出现在 p3 是『显式排除说明』而非套用；须与 P4 归属句、本步不串用同时成立；阈值未放宽"
+    },
+    "R-9 版本差異標註完整": {
+      "pass": true,
+      "count": 16,
+      "threshold": 9
+    },
+    "R-10 每節獨立排錯小節": {
+      "pass": true,
+      "sections": 3
+    },
+    "R-11 易混點分列": {
+      "pass": true,
+      "note": "末端断面 r=8 vs 斜切椭圆口 8/5，不是同一组数"
+    },
+    "R-12 既有門與掛起項未動": {
+      "pass": true,
+      "phase": "INTEGRATION",
+      "engine_count": 7
+    }
+  },
+  "passed": 12,
+  "total": 12,
+  "all_pass": true,
+  "engine_count": 7,
+  "honesty": "概念推定非工程尺寸；气孔直径/止口间隙/收缩率 UNSET 未填；A/B 形制不裁决（TASK-093）；菜单名与选项随 Rhino 版本差异均标需试错验证；本轮交付的是指导口径，非可加工 NURBS 工程曲面"
+}
