@@ -132,7 +132,7 @@
       ]
     },
     "T5 結構判定與 R40/R42 一致": {
-      "pass": false,
+      "pass": true,
       "note": "三视为同一三维壶身的不同投影面；平面轮廓由俯视定、高度分层由正视定（R42 反向用法）"
     },
     "T6 結構判定已交接 S3": {
@@ -141,13 +141,13 @@
       "note": "判据数/阈值未变；只读 dna/文档等无回指证据，不读 Z3 区门状态（R41 无环）"
     },
     "T7 既有門未破壞（無回指）": {
-      "pass": false,
+      "pass": true,
       "gates": {
         "z1": true,
         "z2": true,
         "cognition": true,
-        "position": false,
-        "ellipse": false,
+        "position": true,
+        "ellipse": true,
         "proportion": true,
         "step02": true,
         "rigor": true
@@ -162,9 +162,9 @@
       ]
     }
   },
-  "passed": 6,
+  "passed": 8,
   "total": 8,
-  "all_pass": false,
+  "all_pass": true,
   "steps": {
     "S0 真源聲明與分區": {
       "pass": true

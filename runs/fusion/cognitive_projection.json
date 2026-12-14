@@ -31,10 +31,10 @@
     },
     "by_check_kind": {
       "question": 36,
-      "directive": 36,
-      "gate": 27,
       "anchor": 36,
-      "audit": 225
+      "audit": 225,
+      "directive": 36,
+      "gate": 27
     },
     "sectors": 36
   },
