@@ -131,6 +131,7 @@
         "front_bot_slope": -1.605,
         "front_top_deg": 31.8,
         "front_bot_deg": 58.1,
+        "truth_axis_elev_est": 46.6,
         "root_density": 182,
         "mid_density": 48,
         "top_view_converge_deg": -33.6,
@@ -163,36 +164,40 @@
           "corner_count": 4,
           "note": "4 角點直邊，非橢圓採樣"
         },
-        "Z1-2 上緣仰角對齊32度": {
+        "Z1-2 軸傾角對齊（上/下緣均值）": {
           "pass": true,
-          "top_deg": 33.74,
-          "declared": 32.0
+          "axis_deg": 43.3,
+          "top_deg": 25.58,
+          "bot_deg": 61.02,
+          "declared": 46,
+          "truth_axis_est": 46.6,
+          "note": "圆形断面锥台：轴倾角=(上缘+下缘)/2；真源上下缘 31°/62° → 轴约 46.6°"
         },
         "Z1-3 楔形收斂": {
           "pass": true,
-          "bot_deg": 40.36,
-          "top_deg": 33.74,
+          "bot_deg": 61.02,
+          "top_deg": 25.58,
           "truth_bot_deg": 58.1,
           "note": "方向對；實測 58.1° 與本版 38.1° 差距如實記錄"
         },
         "Z1-4 俯視收斂": {
           "pass": true,
-          "hy_root": 14.0,
-          "hy_tip": 10.0,
+          "hy_root": 18.0,
+          "hy_tip": 8.0,
           "truth_deg": -33.6
         },
         "Z1-5 根部V匯聚": {
           "pass": true,
-          "root_gap": 0.33,
-          "section_gap": 3.3,
+          "root_gap": 0.424,
+          "section_gap": 4.243,
           "ratio": 0.1,
           "note": "源環間距 = 斷面間距 × 0.1 → 根部密集；真源密度 115 > 65"
         },
         "Z1-6 斜切橢圓口": {
           "pass": true,
-          "slant": 0.833,
-          "mouth_y": 6.6,
-          "mouth_h": 6.0,
+          "slant": 0.4,
+          "mouth_y": 8.0,
+          "mouth_h": 5.0,
           "note": "口環 x 隨 sin 偏移 → 口平面不垂直嘴軸；由 spout_tip_z_bias 導出，未新增數值"
         },
         "Z1-7 側視消失": {
@@ -253,7 +258,7 @@
         "Z1-14 交界帶V匯聚": {
           "pass": true,
           "fold_lines": 8,
-          "start_x": 48.69,
+          "start_x": 58.33,
           "root_x": 60.0,
           "root_density": 182,
           "mid_density": 48,
@@ -268,7 +273,7 @@
         },
         "Z1-16 主經線貫穿": {
           "pass": true,
-          "start_x": 58.98,
+          "start_x": 59.17,
           "points": 10,
           "note": "同一條 polyline 起於壺身棱面、經根部環與各斷面、止於斜切口環"
         },
@@ -280,7 +285,7 @@
         },
         "Z1-18 俯視收斂方向": {
           "pass": true,
-          "ours_ratio": 0.714,
+          "ours_ratio": 0.444,
           "truth_ratio": 0.221,
           "note": "方向一致但幅度未貼合（我方 0.714 vs 真源 0.221），如實記入誠實邊界"
         },
@@ -293,7 +298,7 @@
         "Z1-20 掛耳不落嘴上": {
           "pass": true,
           "lug_z": 104.0,
-          "spout_root_z": 80.0,
+          "spout_root_z": 69.4,
           "note": "掛耳在提梁基座高度、嘴在肩棱面；真源放大圖兩者相鄰不重合"
         },
         "Z1-21 三審核面均有可跑證據": {
@@ -371,5 +376,6 @@
     ],
     "rule": "Z3 的 S3 重繪必須等 S1→S2→S3→S4→S5 逐步過門，本輪不鋪開"
   },
+  "verifier_fix": "step-07：Z1-2 与 S2 原拿『上缘仰角』对 spout_elev_deg；R40 确立 e 为嘴轴倾角（圆形断面锥台），上/下缘为轴±锥度贡献 → 改对 (上缘+下缘)/2 与真源轴估计 46.6°；判据数、阈值 3° 均未改，属旧认知残留的定义修正",
   "honesty": "概念級線框非工程圖紙；數值全部同源未新增；UNSET 未填；真源實測下緣角 58.1° 與本版 38.1° 仍有差距，方向對但如實記錄，不冒充完全一致；軸測下楔體顯得偏薄（hy 10~14），屬視角壓縮非結構錯；真源俯視收斂比 0.221 與我方 0.714 幅度未貼合，方向對但不冒充完全一致；交界處主方向角差 2.88° 為真源實測，我方以 8 條彎折示意線與貫穿主經線表達，屬概念級拓樸示意，非 NURBS 布線復刻"
 }

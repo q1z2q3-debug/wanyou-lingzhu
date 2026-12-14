@@ -39,6 +39,16 @@
 可跑证据：`scripts/vector_sop_gate.py`、`runs/vector_sop/state.json`、`scripts/prajna_3d_views.py`、
 `runs/wireframe/prajna_fit_100.json`、`runs/wireframe/prajna_step02_gate.json`。
 
+## 位置/尺度抽检（第七步 · G-41）
+用户指出「偏下/偏小」时须先量后改：同一像素口径量真源与成图、归一 (B,H) 出对照表；
+由真源反哺 `dna.json` **已有键**的安装参数，**形制声明不动**、三视同一几何（R40）。
+根部环须与 +X 棱面共面竖直、断面平面沿轴渐变仍是真圆；改完必须看图并复校导出量。
+**门间依赖不得成环**：「既有门未破坏」只读无回指的下游状态（`zone_states.Z1`），不读含自身的总状态。
+旧认知残留判据按定义修正处理（测量对象/依赖方向），阈值与判据数不变并留痕。
+可跑证据：`scripts/z1_position_measure.py`、`runs/vector_sop/z1_position_measurement.json`、
+`scripts/z1_position_gate.py`、`runs/vector_sop/z1_position_state.json`、
+`docs/自在燒壺_第七步_壺嘴位置與尺度校準.md`。
+
 ## 三维认知抽检（第六步 · G-40）
 出/迭代矢量图前须**先声明三维本体形制**：断面族显式给出（如垂直于轴的真圆 + 两正交基、
 `hh≈hy·cos(仰角)` 自洽）、交界处声明环形（与棱面相交成椭圆领圈）、经线从领圈外环贯穿到口环且

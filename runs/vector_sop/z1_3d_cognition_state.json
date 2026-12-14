@@ -12,12 +12,12 @@
     "N2 交界處為環形": {
       "pass": true,
       "collar_center": [
-        58.98,
-        17.5,
-        79.36
+        59.17,
+        32.5,
+        68.54
       ],
-      "collar_radius": 17.5,
-      "root_radius": 14.0,
+      "collar_radius": 32.5,
+      "root_radius": 26.0,
       "blend": 0.8,
       "blen": 1.2,
       "v_converge_from_R37": true,
@@ -57,7 +57,7 @@
     },
     "N7 不為投影擬合改形制": {
       "pass": true,
-      "truth_2d_gap": 0.206,
+      "truth_2d_gap": 0.1513,
       "note": "二维对照差距如实保留进诚实边界；不把圆形本体削成棱台去凑二维图，也不改参数拟合"
     },
     "N8 既有門未破壞": {

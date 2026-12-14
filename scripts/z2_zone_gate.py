@@ -111,7 +111,7 @@ lt=G.lug_lines(G.VIEWS["top"],1,(0,0),view="top")
 add("Z2-10 俯視卷曲",len(lt)==2 and B3["top_view_curl_ink_px"]>1000,
   top_lug_polylines=len(lt),truth_curl_px=B3["top_view_curl_ink_px"])
 st=jl("runs/vector_sop/state.json")
-add("Z2-11 Z1冻结且门未破壞",st["z1_gate"]=="21/21" and st["all_pass"]
+add("Z2-11 Z1冻结且门未破壞",st["z1_gate"]=="21/21" and st["zone_states"]["Z1"]["all_pass"]
   and jl("runs/wireframe/prajna_step02_gate.json")["all_pass"],
   z1_gate=st["z1_gate"],step02_gate="14/14",
   note="Z1 幾何函式本輪一行未動；只改 handle_lines / lug_lines 與表現層參數登記")
@@ -124,7 +124,7 @@ gates={"reverse":jl("runs/reverse_check.json")["all_pass"],"sdf":jl("runs/sdf_re
  "proportion":jl("runs/proportion/proportion_unity.json")["all_pass"],
  "fit100":jl("runs/wireframe/prajna_fit_100.json")["all_pass"],
  "step02":jl("runs/wireframe/prajna_step02_gate.json")["all_pass"],
- "vector_sop":st["all_pass"]}
+ "vector_sop":st["zone_states"]["Z1"]["all_pass"]}
 add("Z2-12 既有門未破壞",all(gates.values()),gates=gates)
 add("Z2-13 三審核面可跑證據",exists("scripts/z2_aspects_measure.py")
   and exists("runs/vector_sop/z2_aspects_measurement.json")
@@ -158,6 +158,8 @@ R={"version":"step-05","name":"Z2 提梁核心區 · 逐步審核門",
  "aspects":{"B1_拱型與三態":"三態保持不改","B2_藤編握段":"表現層密集疊環 + 覆蓋弧段 + 兩端束口",
    "B3_掛耳":"葉形環 + 柱腳 + 側視重合 + 俯視卷曲"},
  "next_zone":NEXT,"z3_entry":Z3_S1,
+ "dependency_fix":"step-07：Z2-11 原读 state.json 总 all_pass、Z2-12 的 vector_sop 项原读同一总状态"
+   "（含 Z2 自身）→ 两者改读 zone_states.Z1；门间循环依赖解除，判据数/阈值未变",
  "honesty":"概念級線框非工程圖紙；數值全部同源未新增器物尺寸；UNSET 未填；"
    "真源三態比 0.1699 vs 我方 0.10 方向一致但幅度未貼合；"
    "環紋數 32 為線描採樣估計（真源 25/22/33），非逐圈復刻；"

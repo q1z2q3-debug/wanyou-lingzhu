@@ -78,8 +78,8 @@
     },
     "正视俯视X对齐": {
       "pass": true,
-      "front_w": 159.5896,
-      "top_w": 159.5896
+      "front_w": 141.0313,
+      "top_w": 141.0313
     },
     "侧视俯视Y对齐": {
       "pass": true,
@@ -98,12 +98,12 @@
     },
     "嘴在+X手性": {
       "pass": true,
-      "spout_screen_x": 97.31,
+      "spout_screen_x": 78.76,
       "handedness": "spout = +X, no side handle, handle plane = Y0 (front-back symmetry plane)"
     },
     "轴测无镜像自对称": {
       "pass": true,
-      "mirror_self_corr": 0.0146,
+      "mirror_self_corr": 0.0128,
       "note": "轴测图与水平镜像版相关低 → 手性可辨"
     },
     "拓扑层密度达标": {
@@ -144,9 +144,9 @@
   "all_pass": true,
   "pass_percent": 100.0,
   "metrics": {
-    "front_w": 159.59,
+    "front_w": 141.03,
     "side_w": 124.55,
-    "top_w": 159.59,
+    "top_w": 141.03,
     "three_view_h": [
       189.99,
       189.99
@@ -156,7 +156,7 @@
       "side": 10.0,
       "top": 100.0
     },
-    "mirror_self_corr": 0.0146
+    "mirror_self_corr": 0.0128
   },
   "verifier_fix": "提梁三态侧视项初测中心线零宽 → 判据定义错误（部件含管径）；改计入 2·handle_tube_r，几何层与阈值均未改",
   "honesty": "概念级线框非工程图纸；3 张为适量不铺开；数值全部同源未新增；UNSET 未填；不宣称与任一网格逐面相同"

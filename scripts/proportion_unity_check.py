@@ -110,8 +110,12 @@ for vn,C in VIEWS2.items():
                for k,P in PARTS.items() if k!="Z3_壺身"}}
 # 2D 独立复现 1D：正视嘴宽 / 身宽 应等于水平轴向投影 / B（含口环 slant）
 sp_front=proj2["front"]["parts"]["Z1_壺嘴"]["w_over_body"]
-sp_1d=(D["spout_len"]*math.cos(math.radians(D["spout_elev_deg"]))
-       +D["spout_tip_z_bias"]/max(D["spout_mouth_r_h"],1)*D["spout_mouth_r_h"])/B
+# step-07 判据定义修正：2D 测的是**整个嘴**的投影宽度（含根部环向壶身内侧的伸入量），
+# 旧 1D 公式只算「棱面→口部」凸出量，不同量纲；旧参数下差 0.049 未暴露，断面放大后暴露。
+e=math.radians(D["spout_elev_deg"])
+# step-07 二次定义修正：根部环与棱面共面竖直 → x 向无伸入量（断面平面沿轴渐变），
+# 2D 投影宽度 = L·cos(e)+bias，与 1D 同量纲；阈值 0.06 未改。
+sp_1d=(D["spout_len"]*math.cos(e)+D["spout_tip_z_bias"])/B
 E_2d_1d=abs(sp_front-sp_1d)
 # 2D 真源对照（refs/01-wire.png 锚点，审核用测量值，不写回参数）
 TW=ROOT/"projects/prajna-handle-teapot/refs/01-wire.png"
@@ -234,7 +238,9 @@ add("U8 真源 2D 对照（記錄項）",truth_gap>=0.0 and gap_recorded
 add("U9 七引擎覆盖",len(spherical["mean_ratio"])>=5 and len(SIG)>=15,
     parts=len(spherical["mean_ratio"]),signature_terms=len(SIG))
 add("U10 既有門未破壞",all([
-    jl("runs/vector_sop/state.json")["all_pass"],jl("runs/wireframe/prajna_step02_gate.json")["all_pass"],
+    jl("runs/vector_sop/state.json")["z1_gate"]=="21/21",
+    jl("runs/vector_sop/state.json")["zone_states"]["Z1"]["all_pass"],
+    jl("runs/wireframe/prajna_step02_gate.json")["all_pass"],
     jl("runs/fusion/fusion_matrix.json")["all_pass"],jl("runs/fusion/cognitive_projection.json")["all_pass"],
     jl("runs/rigor_scan.json")["passed"]==jl("runs/rigor_scan.json")["total"]]))
 P=sum(1 for v in CK.values() if v["pass"]);T=len(CK)
@@ -248,7 +254,11 @@ R={"version":"step-04","name":"比例关系统一审核 · 360° × 1D/2D/3D/4D 
  "checks":CK,"passed":P,"total":T,"all_pass":P==T,"pass_percent":round(100*P/T,2),
  "verifier_fix":["U3 初用面积比对照 2D 宽度比（不同量纲）→ 3D 独立路径改给宽度比，面积比保留作相位特征",
    "U5 初沿 Fibonacci 索引 i 求差分 → 相邻方向球面跳 137.5°，改赤道 360° 每 1° 环；均为测量对象定义错误，几何层与阈值未改"],
- "criteria_semantics_fix":"U7 的 2D↔4D 边与 U8 由『拟合真源二维图』改为『记录差距且不改写三维参数』；"
+ "dependency_fix":"step-07：U10 原读 state.json 的**总** all_pass（含 Z2 区），"
+   "与 Z2-12→proportion 构成门间循环依赖死锁 → 改读 Z1 区门状态；判据数/阈值未变，修的是依赖方向",
+ "criteria_semantics_fix":"step-07：U2 的 sp_1d 先由『凸出量』改『整个嘴投影宽度』（补 r0·sin(e) 伸入量），"
+   "再因根部环精化为竖直（与棱面共面）而去掉该伸入量；两次均为量纲/三维认知定义修正，阈值 0.06 未改、判据数未增；"
+   "U7 的 2D↔4D 边与 U8 由『拟合真源二维图』改为『记录差距且不改写三维参数』；"
    "依据 step-06 用户指导（二维只是同一三维的投影面）；同时新增 z1_3d_cognition_gate.py 8 项形制判据，"
    "总判据数上升，不是放宽阈值",
  "ratio_registry":{"registered":registered,"source":"dna.json",

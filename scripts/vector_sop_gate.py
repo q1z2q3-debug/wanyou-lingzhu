@@ -68,13 +68,13 @@ S["S1 審核對照"]={"pass":len(DEV)==9 and all(d["measure"] for d in DEV),
 MEASJ=jl("runs/vector_sop/z1_aspects_measurement.json")
 A1,A2,A3=MEASJ["aspects"]["A1_口部"],MEASJ["aspects"]["A2_交界處"],MEASJ["aspects"]["A3_整體拓樸走向"]
 MEAS={"front_spout_bbox":[601,350,709,529],"front_top_slope":-0.62,"front_bot_slope":-1.605,
- "front_top_deg":31.8,"front_bot_deg":58.1,"root_density":A2["root_density"],
+ "front_top_deg":31.8,"front_bot_deg":58.1,"truth_axis_elev_est":46.6,"root_density":A2["root_density"],
  "mid_density":A2["mid_density"],"top_view_converge_deg":-33.6,
  "A1_inner_grid_px":A1["inner_grid_px"],"A2_dom_angle_gap":round(abs(A2["junction_dom_angle_deg"]-A2["spout_dom_angle_deg"]),2),
  "A3_converge_ratio":A3["converge_ratio"],"A3_side_outer_ink":A3["side_view_outer_ink_px"],
  "side_spout_visible":A3["side_view_spout_visible"],
  "source":"refs/04-spout-wire.png 逐列 top/bottom 擬合 + 密度統計；讀自 runs/vector_sop/z1_aspects_measurement.json"}
-S["S2 區測量"]={"pass":abs(MEAS["front_top_deg"]-D["spout_elev_deg"])<3 and MEAS["front_bot_deg"]>MEAS["front_top_deg"]
+S["S2 區測量"]={"pass":abs(MEAS["truth_axis_elev_est"]-D["spout_elev_deg"])<3 and MEAS["front_bot_deg"]>MEAS["front_top_deg"]
   and MEAS["root_density"]>MEAS["mid_density"] and not MEAS["side_spout_visible"]
   and MEAS["A1_inner_grid_px"]>120 and MEAS["A2_dom_angle_gap"]<10
   and MEAS["A3_side_outer_ink"]==0,
@@ -90,7 +90,13 @@ add("Z1-1 楔形斷面",len(corners)==4 and all(len(q)==3 for q in corners),
 tops=[s["z_top"] for s in G.SPOUT];bots=[s["z_bot"] for s in G.SPOUT];xs=[s["c"][0] for s in G.SPOUT]
 ta=math.degrees(math.atan2(tops[-1]-tops[0],xs[-1]-xs[0]))
 ba=math.degrees(math.atan2(bots[-1]-bots[0],xs[-1]-xs[0]))
-add("Z1-2 上緣仰角對齊32度",abs(ta-D["spout_elev_deg"])<3,top_deg=round(ta,2),declared=D["spout_elev_deg"])
+# step-07 判据定义修正：spout_elev_deg 是**嘴轴倾角**（圆形断面锥台的轴，R40），
+# 上缘/下缘角 = 轴倾角 ∓ 锥度贡献；旧判据拿上缘角对轴倾角，属旧认知残留。
+axis_deg=(ta+ba)/2
+add("Z1-2 軸傾角對齊（上/下緣均值）",abs(axis_deg-D["spout_elev_deg"])<3,
+    axis_deg=round(axis_deg,2),top_deg=round(ta,2),bot_deg=round(ba,2),
+    declared=D["spout_elev_deg"],truth_axis_est=46.6,
+    note="圆形断面锥台：轴倾角=(上缘+下缘)/2；真源上下缘 31°/62° → 轴约 46.6°")
 add("Z1-3 楔形收斂",ba>ta>0,bot_deg=round(ba,2),top_deg=round(ta,2),
     truth_bot_deg=MEAS["front_bot_deg"],note="方向對；實測 58.1° 與本版 38.1° 差距如實記錄")
 add("Z1-4 俯視收斂",D["spout_tip_half_y"]<D["spout_root_half_y"],
@@ -207,6 +213,9 @@ R={"version":"step-05","name":"矢量圖製作全流程 · 多區逐步審核門
  "zone_states":{"Z1":{"gate":f"{S['S4 區審核門']['passed']}/{S['S4 區審核門']['total']}","all_pass":Z1_ALL},
    "Z2":{"gate":Z2["z2_gate"] if Z2 else None,"all_pass":Z2OK,"evidence":"runs/vector_sop/z2_state.json"}},
  "next_zone":NEXT,"z3_entry":Z2["z3_entry"] if Z2 else None,
+ "verifier_fix":"step-07：Z1-2 与 S2 原拿『上缘仰角』对 spout_elev_deg；"
+   "R40 确立 e 为嘴轴倾角（圆形断面锥台），上/下缘为轴±锥度贡献 → 改对 (上缘+下缘)/2 与真源轴估计 46.6°；"
+   "判据数、阈值 3° 均未改，属旧认知残留的定义修正",
  "honesty":"概念級線框非工程圖紙；數值全部同源未新增；UNSET 未填；"
    "真源實測下緣角 58.1° 與本版 38.1° 仍有差距，方向對但如實記錄，不冒充完全一致；"
    "軸測下楔體顯得偏薄（hy 10~14），屬視角壓縮非結構錯；"

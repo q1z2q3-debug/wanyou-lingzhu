@@ -1,0 +1,166 @@
+{
+  "version": "step-07",
+  "name": "Z1 壶嘴位置/尺度校准门",
+  "user_guidance": "你看看正视图，壶嘴的位置在哪里你的位置偏下另外偏小",
+  "checks": {
+    "P1 根部中心對齊": {
+      "pass": true,
+      "truth": 0.6427,
+      "ours": 0.6426,
+      "delta": 0.0001
+    },
+    "P2 根部跨度對齊（偏小修正）": {
+      "pass": true,
+      "truth": 0.3325,
+      "ours": 0.3333,
+      "delta": 0.0008,
+      "r0": 18.0,
+      "note": "0.2199 → 0.3333，放大 1.51 倍，命中真源 0.3325"
+    },
+    "P3 口部中心對齊": {
+      "pass": true,
+      "truth": 0.8508,
+      "ours": 0.8409,
+      "delta": 0.0099
+    },
+    "P4 凸出對齊（細長修正）": {
+      "pass": true,
+      "truth": 0.1646,
+      "ours": 0.1785,
+      "delta": 0.0139,
+      "L": 27.0,
+      "note": "0.3239 → 0.1785，缩短近一半；轴测里 +X 垂直偏移随之减小，回应『偏下』观感"
+    },
+    "P5 口寬量級": {
+      "pass": true,
+      "truth": 0.072,
+      "ours": 0.0924,
+      "delta": 0.0204,
+      "note": "残差 0.0204 如实记录，不强行拟合"
+    },
+    "P6 軸傾角對齊": {
+      "pass": true,
+      "declared": 46,
+      "truth_est": 46.6,
+      "upper": 31.0,
+      "lower": 62.2,
+      "note": "真源上下缘 31°/62° → 轴倾角约 46.6°；32° 是上缘角不是轴倾角（R40 认知）"
+    },
+    "P7 形制未破壞": {
+      "pass": true,
+      "form": "circular_section_sweep",
+      "root_ring_vertical": true,
+      "all_rings_circular": true,
+      "note": "仍为圆形断面扫掠锥台；根部环与 +X 棱面共面竖直，断面平面沿轴渐变仍是真圆"
+    },
+    "P8 既有門未破壞": {
+      "pass": true,
+      "gates": {
+        "z1": true,
+        "z2": true,
+        "cognition": true,
+        "proportion": true,
+        "step02": true,
+        "rigor": true
+      }
+    }
+  },
+  "passed": 8,
+  "total": 8,
+  "all_pass": true,
+  "steps": {
+    "S0 真源聲明與分區": {
+      "pass": true
+    },
+    "S1 審核對照": {
+      "pass": true
+    },
+    "S2 區測量": {
+      "pass": true
+    },
+    "S3 單變量重繪": {
+      "pass": true
+    },
+    "S4 區審核門": {
+      "pass": true,
+      "passed": 8,
+      "total": 8,
+      "checks": {
+        "P1 根部中心對齊": {
+          "pass": true,
+          "truth": 0.6427,
+          "ours": 0.6426,
+          "delta": 0.0001
+        },
+        "P2 根部跨度對齊（偏小修正）": {
+          "pass": true,
+          "truth": 0.3325,
+          "ours": 0.3333,
+          "delta": 0.0008,
+          "r0": 18.0,
+          "note": "0.2199 → 0.3333，放大 1.51 倍，命中真源 0.3325"
+        },
+        "P3 口部中心對齊": {
+          "pass": true,
+          "truth": 0.8508,
+          "ours": 0.8409,
+          "delta": 0.0099
+        },
+        "P4 凸出對齊（細長修正）": {
+          "pass": true,
+          "truth": 0.1646,
+          "ours": 0.1785,
+          "delta": 0.0139,
+          "L": 27.0,
+          "note": "0.3239 → 0.1785，缩短近一半；轴测里 +X 垂直偏移随之减小，回应『偏下』观感"
+        },
+        "P5 口寬量級": {
+          "pass": true,
+          "truth": 0.072,
+          "ours": 0.0924,
+          "delta": 0.0204,
+          "note": "残差 0.0204 如实记录，不强行拟合"
+        },
+        "P6 軸傾角對齊": {
+          "pass": true,
+          "declared": 46,
+          "truth_est": 46.6,
+          "upper": 31.0,
+          "lower": 62.2,
+          "note": "真源上下缘 31°/62° → 轴倾角约 46.6°；32° 是上缘角不是轴倾角（R40 认知）"
+        },
+        "P7 形制未破壞": {
+          "pass": true,
+          "form": "circular_section_sweep",
+          "root_ring_vertical": true,
+          "all_rings_circular": true,
+          "note": "仍为圆形断面扫掠锥台；根部环与 +X 棱面共面竖直，断面平面沿轴渐变仍是真圆"
+        },
+        "P8 既有門未破壞": {
+          "pass": true,
+          "gates": {
+            "z1": true,
+            "z2": true,
+            "cognition": true,
+            "proportion": true,
+            "step02": true,
+            "rigor": true
+          }
+        }
+      }
+    },
+    "S5 回灌與跨區一致性": {
+      "pass": true
+    }
+  },
+  "passed_steps": 6,
+  "total_steps": 6,
+  "next_zone": "Z3",
+  "verifier_fixes": [
+    "Z1-2/S2：上缘角 → 轴倾角（R40 认知，e 是轴）",
+    "U2 sp_1d：凸出量 → 投影宽度 → 竖直环后去掉伸入量（量纲/认知定义）",
+    "N3：hh_root 语义 r0·cos(e) → r0（根部环竖直）",
+    "U10/Z2-11/Z2-12：门间循环依赖死锁 → 改读 Z1 区状态（依赖方向）"
+  ],
+  "honesty": "概念级线框非工程图纸；UNSET 未填；只改 dna.json 已有键（安装参数反哺），非新增器物尺寸；真源为 AI 生成图，栏间缩放可能不自洽；口宽残差 0.0204 与 bbox 面积差（真源 bbox 被尺寸标注线污染）如实记录，不强行拟合；形状仍比真源略瘦，列入下一轮"
+}

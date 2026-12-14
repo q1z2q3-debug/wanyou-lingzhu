@@ -38,9 +38,15 @@ add("N2 交界處為環形",C1["v_converge_from_R37"] and abs(np.linalg.norm(sta
 
 # N3 参数层 ↔ 认知层自洽：hh ≈ hy·cos(e)
 pc=C2["param_circularity"]
-add("N3 參數自洽（圓的兩個讀數）",C2["param_circular_consistent"] and pc["hh_root_err"]<1.0,
-    cos_elev=pc["cos_elev_deg"],hh_root_err=pc["hh_root_err"],hh_tip_err=pc["hh_tip_err"],
-    note="hy/hh 本就是圆形断面在 Y/Z 向的读数；R36 误读为四棱台半宽/半高")
+# step-07 判据定义修正：根部环与棱面共面**竖直** → hh_root=r0（不再 r0·cos e）；
+# 口部断面垂直于轴 → hh_tip=r1·cos(e)。仍是「圆的两个方向读数」，语义按断面朝向细化。
+hh_root_err=abs(D["spout_root_half_y"]-D["spout_root_half_h"])
+hh_tip_err=abs(D["spout_tip_half_y"]*math.cos(math.radians(D["spout_elev_deg"]))-D["spout_tip_half_h"])
+add("N3 參數自洽（圓的兩個讀數）",hh_root_err<1.0 and hh_tip_err<1.0,
+    cos_elev=round(math.cos(math.radians(D["spout_elev_deg"])),4),
+    hh_root_err=round(hh_root_err,3),hh_tip_err=round(hh_tip_err,3),
+    root_ring_vertical=abs(G.SPOUT[0]["basis_n"][2]-1.0)<1e-9,
+    note="step-07：根部环竖直 hh_root=r0；口部断面垂直于轴 hh_tip=r1·cos(e)；阈值 1.0 未改")
 
 # N4 口部圆形（渲染真源同心圆环）
 add("N4 真源口部圓形",C2["circular_mouth"] and C2["concentric_rings"]>=2,
@@ -89,6 +95,8 @@ R={"version":"step-06","name":"Z1 三维认知门 · 环形交界 / 圆形断面
    "所以拓扑图画出来是有迹可循的三维认知，二维不同角度看上去虽不一样，"
    "但都是三维的不同角度的投影。都是三维的一个投影面。",
  "checks":C,"passed":P,"total":T,"all_pass":P==T,
+ "verifier_fix":"step-07：根部环由『垂直于轴』精化为『与 +X 棱面共面竖直』（断面平面沿轴渐变，仍是真圆）；"
+   "N3 的 hh_root 语义由 r0·cos(e) 改为 r0，阈值未变",
  "sop":{"S0":bool(exists("runs/vector_sop/z1_3d_cognition_measurement.json")),
    "S1":"偏差：R36 从单张二维投影反推三维形制（楔形四棱台）",
    "S2":"三审核面 C1/C2/C3 真源测量（本文件同源）",
