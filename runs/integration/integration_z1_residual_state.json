@@ -114,9 +114,14 @@
       "changed": [
         "spout_len",
         "spout_residual_review_note",
-        "spout_tip_z_bias"
+        "spout_tip_z_bias",
+        "vector_grip_arc_t0",
+        "vector_grip_arc_t1",
+        "vector_grip_rings",
+        "vector_grip_thick_segment",
+        "vector_handle_upgrade_note"
       ],
-      "count": 3,
+      "count": 8,
       "old": {
         "spout_len": 27.0,
         "spout_tip_z_bias": 2.0
@@ -125,7 +130,14 @@
         "spout_len": 21.1325,
         "spout_tip_z_bias": 4.5314
       },
-      "note": "与 step-14 基线 d0b13e5 逐键比对；2 个几何键 + 1 个说明键，其余一项未动"
+      "handed_over_to_step16": [
+        "vector_grip_arc_t0",
+        "vector_grip_arc_t1",
+        "vector_grip_rings",
+        "vector_grip_thick_segment",
+        "vector_handle_upgrade_note"
+      ],
+      "note": "与 step-14 基线 d0b13e5 逐键比对；step-15 的 2 几何键 + 1 说明键，step-16 的 5 项表现层升级由 R45 交接链合法移交、仍逐项比对；其余一项未动"
     },
     "L-5 複合量反噬已修復": {
       "pass": true,
@@ -273,9 +285,14 @@
           "changed": [
             "spout_len",
             "spout_residual_review_note",
-            "spout_tip_z_bias"
+            "spout_tip_z_bias",
+            "vector_grip_arc_t0",
+            "vector_grip_arc_t1",
+            "vector_grip_rings",
+            "vector_grip_thick_segment",
+            "vector_handle_upgrade_note"
           ],
-          "count": 3,
+          "count": 8,
           "old": {
             "spout_len": 27.0,
             "spout_tip_z_bias": 2.0
@@ -284,7 +301,14 @@
             "spout_len": 21.1325,
             "spout_tip_z_bias": 4.5314
           },
-          "note": "与 step-14 基线 d0b13e5 逐键比对；2 个几何键 + 1 个说明键，其余一项未动"
+          "handed_over_to_step16": [
+            "vector_grip_arc_t0",
+            "vector_grip_arc_t1",
+            "vector_grip_rings",
+            "vector_grip_thick_segment",
+            "vector_handle_upgrade_note"
+          ],
+          "note": "与 step-14 基线 d0b13e5 逐键比对；step-15 的 2 几何键 + 1 说明键，step-16 的 5 项表现层升级由 R45 交接链合法移交、仍逐项比对；其余一项未动"
         },
         "L-5 複合量反噬已修復": {
           "pass": true,
@@ -375,6 +399,7 @@
   "phase": "INTEGRATION",
   "engine_growth": "第十六种增长：真源仲裁与复合量反噬检测",
   "verifier_fixes": [
+    "step-16 交接链延续：L-4/S3 增 handed_over_to_step16 五项仍逐项比对；判据数 12/阈值未放宽；git subprocess 加 -c safe.directory=*（工具层）",
     "L-3 期望值：J2 是改后重测值 0.1643，不能再要求等于派单值 0.1983 → 改证当前测量与产物一致、派单值由 step-10 文档佐证",
     "L-12 期望值：shrink_ratio 为 UNSET 字符串（非 None）、且 assumptions 文件无 shrink_enabled 键 → 改前缀判断 + is not True（未开启口径），门自身定义修正、非 UNSET 状态变化",
     "dna 说明键补写：python 相邻字符串未拼接导致二次校准说明丢失（工具层 bug，非判据）",

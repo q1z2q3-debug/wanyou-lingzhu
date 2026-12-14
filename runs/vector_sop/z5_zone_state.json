@@ -186,8 +186,7 @@
         "chamfer": 19.87,
         "corner_round": 12.0,
         "knob_r": 6.491,
-        "lid_seat_r": 39.226,
-        "vector_grip_rings": 32
+        "lid_seat_r": 39.226
       },
       "note": "只改 Z5 的 3 个已有键 + 3 个 Z5 结构键；其余区一项未动"
     },
@@ -370,8 +369,7 @@
             "chamfer": 19.87,
             "corner_round": 12.0,
             "knob_r": 6.491,
-            "lid_seat_r": 39.226,
-            "vector_grip_rings": 32
+            "lid_seat_r": 39.226
           },
           "note": "只改 Z5 的 3 个已有键 + 3 个 Z5 结构键；其余区一项未动"
         },

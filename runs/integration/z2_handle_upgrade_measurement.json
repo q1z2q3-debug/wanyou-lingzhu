@@ -1,0 +1,117 @@
+{
+  "version": "step-16",
+  "name": "Z2 手把升级轮 · 正视/ISO 本体与藤编测量（S2）",
+  "sources": {
+    "authoritative": "/data/inputs/CMP_20261213133223279_a85dc0f4.png",
+    "瓷渲染": "/data/inputs/CMP_20261212065044256_e4bf56fa.png",
+    "黑陶": "/data/inputs/CMP_20261212065456825_4d7c5e68.png",
+    "木提梁": "/data/inputs/CMP_20261212072523403_b3e82d30.png",
+    "灰陶": "/data/inputs/CMP_20261213094330290_855b2449.png"
+  },
+  "aspects": {
+    "U1_拱形": {
+      "arch_top_y": 60,
+      "arch_foot_y": 310,
+      "arch_span_px": 474,
+      "arch_height_px": 250,
+      "arch_h_over_halfspan": 1.0549,
+      "arch_h_over_span": 0.5274,
+      "arch_left_x": 143,
+      "arch_right_x": 617,
+      "arch_center_x": 380.0,
+      "knob_circle_center": [
+        378.0,
+        312.0
+      ],
+      "knob_to_arch_top_px": 252.0,
+      "truth": "拱为近圆扁拱（非半椭圆高拱）；拱顶高于珠钮圆心，两端向下收成叶形挂耳",
+      "note": "逐行取 x[140,620] 最外墨点，排除尺寸线与题头"
+    },
+    "U2_藤編覆蓋與環密度": {
+      "grip_span_px": [
+        201,
+        579
+      ],
+      "grip_coverage_over_arch": 0.7975,
+      "grip_ring_peaks": 48,
+      "grip_center_x": 387.6,
+      "grip_band_y": [
+        60,
+        155
+      ],
+      "truth": "藤编覆盖拱顶大段（约 0.8 跨）、密排粗环、两端有明显束口；黑杆裸露段在两端下侧",
+      "note": "局部高通列墨量取环纹峰；环数为峰列估计非逐圈精确计数"
+    },
+    "U3_掛耳柱腳與實物交叉": {
+      "lug_form": "葉形/水滴形環 + 白色柱腳（線描真源）；實物圖為小黑環套白柱腳",
+      "lug_left_x": 143,
+      "lug_right_x": 617,
+      "lid_edge_y": 317,
+      "truth": "挂耳在盖沿两侧、柱脚自叶底向下；挂耳不侵入拱内轮廓",
+      "note": "step-05 已闭环叶形+柱脚，本轮冻结不动；仅记录位置作交叉"
+    },
+    "H3_實物交叉": {
+      "sources": {
+        "瓷渲染": "/data/inputs/CMP_20261212065044256_e4bf56fa.png",
+        "黑陶": "/data/inputs/CMP_20261212065456825_4d7c5e68.png",
+        "木提梁": "/data/inputs/CMP_20261212072523403_b3e82d30.png",
+        "灰陶": "/data/inputs/CMP_20261213094330290_855b2449.png"
+      },
+      "measurements": {
+        "瓷渲染": {
+          "arch_top_y": 96,
+          "arch_span_px": 431,
+          "arch_height_px": 214,
+          "arch_h_over_halfspan": 0.993,
+          "grip_span_px": [
+            200,
+            583
+          ],
+          "grip_coverage_over_arch": 0.8886,
+          "evidence_crop": "runs/integration/handle_upgrade/瓷渲染_正視手把.png"
+        },
+        "黑陶": {
+          "arch_top_y": 60,
+          "arch_span_px": 436,
+          "arch_height_px": 250,
+          "arch_h_over_halfspan": 1.1468,
+          "grip_span_px": [
+            220,
+            567
+          ],
+          "grip_coverage_over_arch": 0.7959,
+          "evidence_crop": "runs/integration/handle_upgrade/黑陶_正視手把.png"
+        },
+        "木提梁": {
+          "arch_top_y": 66,
+          "arch_span_px": 430,
+          "arch_height_px": 244,
+          "arch_h_over_halfspan": 1.1349,
+          "grip_span_px": [
+            224,
+            567
+          ],
+          "grip_coverage_over_arch": 0.7977,
+          "evidence_crop": "runs/integration/handle_upgrade/木提梁_正視手把.png"
+        },
+        "灰陶": {
+          "arch_top_y": 60,
+          "arch_span_px": 463,
+          "arch_height_px": 250,
+          "arch_h_over_halfspan": 1.0799,
+          "grip_span_px": [
+            200,
+            573
+          ],
+          "grip_coverage_over_arch": 0.8056,
+          "evidence_crop": "runs/integration/handle_upgrade/灰陶_正視手把.png"
+        }
+      },
+      "consistency": "四張實物圖正視一致：近圓扁拱 + 藤編覆蓋約 0.75~0.85 跨 + 兩端黑桿裸露 + 小環掛耳",
+      "numeric_scope": "渲染材質明暗使梯度能量閾值不穩，數值只記範圍作旁證；復刻數值以線描真源 U1/U2 為準",
+      "note": "与 U1/U2 同向，构成手把升级的实物侧证据（R48 参考面完整性）"
+    }
+  },
+  "user_guidance": "该手把升级（承接 step-14 侧/俯视复门后，定向升级正视/ISO 与三维本体）",
+  "honesty": "审核用测量值，不写回参数、不重绘；两份以上 AI 真源/渲染比例不自洽，按 R49 以用户最近点名的线描三视图为有效真源、四张实物图作形制证据；环数为峰列估计非逐圈计数；UNSET 未填；概念级非工程图纸"
+}

@@ -165,8 +165,7 @@
         "spout_root_half_h": 17.953,
         "shoulder_z": 81.64,
         "chamfer": 19.87,
-        "corner_round": 12.0,
-        "vector_grip_rings": 32
+        "corner_round": 12.0
       },
       "handed_over_to_Z5": {
         "plaque_half_w": 6.53,
@@ -336,8 +335,7 @@
             "spout_root_half_h": 17.953,
             "shoulder_z": 81.64,
             "chamfer": 19.87,
-            "corner_round": 12.0,
-            "vector_grip_rings": 32
+            "corner_round": 12.0
           },
           "handed_over_to_Z5": {
             "plaque_half_w": 6.53,

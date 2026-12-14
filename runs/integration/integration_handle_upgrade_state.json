@@ -1,0 +1,409 @@
+{
+  "version": "step-16",
+  "name": "整合审核第三轮 · Z2 手把升级门",
+  "deviations": [
+    {
+      "id": "W1",
+      "item": "藤编覆盖只 0.44 跨",
+      "truth": 0.7975,
+      "before": 0.44,
+      "ours": 0.7975000000000001,
+      "measure": "线描有效真源 0.7975；四张实物图 0.796~0.889"
+    },
+    {
+      "id": "W2",
+      "item": "环数 32 偏疏",
+      "truth": 48,
+      "before": 32,
+      "ours": 48,
+      "measure": "局部高通列墨量 48 峰"
+    },
+    {
+      "id": "W3",
+      "item": "等径杆，无中间粗两端细",
+      "truth": "藤编段 grip_tube_r=7 / 裸露段 handle_tube_r=5",
+      "before": "全长 ±handle_tube_r 等径",
+      "ours": "seg=[(0,t0,tr),(t0,t1,rr),(t1,1,tr)]",
+      "measure": "四张实物图正视均为粗藤管 + 两端细黑杆"
+    },
+    {
+      "id": "W4",
+      "item": "真源冲突未仲裁",
+      "truth": "R49：最近点名者优先",
+      "before": "step-05 用 refs/01-wire 的 0.439",
+      "ours": "有效真源 0.7975、历史降旁证",
+      "measure": "两份真源差 0.3585；四张实物图独立旁证"
+    },
+    {
+      "id": "W5",
+      "item": "拱顶出格被裁",
+      "truth": "拱顶须落在格上界与虚线范围内",
+      "before": "拱顶 y≈135.5 < 格上界 155",
+      "ours": "上排 oy 360→390、几何 off +20",
+      "measure": "交付前看图自查两次（版式层，不改 proj/scale）"
+    },
+    {
+      "id": "W6",
+      "item": "三维本体风险",
+      "truth": "handle_rise/span 与 SDF 网格共享",
+      "before": "未声明",
+      "ours": "冻结不动",
+      "measure": "dna 逐键比对 + step02 三态门"
+    },
+    {
+      "id": "W7",
+      "item": "侧/俯视表现层回退风险",
+      "truth": "step-14 闭环不继承",
+      "before": "未声明",
+      "ours": "side/top overlay 一项未动",
+      "measure": "handle_side_overlay=4 / handle_top_overlay=40 polylines"
+    },
+    {
+      "id": "W8",
+      "item": "挂耳与柱脚",
+      "truth": "葉形/水滴形環 + 白色柱腳（線描真源）；實物圖為小黑環套白柱腳",
+      "before": "step-05 已闭环",
+      "ours": "冻结不动",
+      "measure": "lug_lines 源码与 Z2-7/Z2-8 门"
+    }
+  ],
+  "checks": {
+    "W-1 偏差清單每條可測": {
+      "pass": true,
+      "count": 8,
+      "ids": [
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7",
+        "W8"
+      ]
+    },
+    "W-2 真源仲裁生效": {
+      "pass": true,
+      "authoritative": 0.7975,
+      "historical": 0.439,
+      "gap": 0.3585,
+      "note": "R49 仲裁规则第一次在新任务里生效：不取平均、历史降旁证"
+    },
+    "W-3 覆蓋與環數產物層": {
+      "pass": true,
+      "coverage": 0.7975,
+      "truth_coverage": 0.7975,
+      "rings": 48,
+      "truth_ring_peaks": 48,
+      "note": "0.44→0.7975、32→48，均为矢量表现层参数"
+    },
+    "W-4 分段管徑由產物層證明": {
+      "pass": true,
+      "front_polylines": 56,
+      "iso_polylines": 56,
+      "grip_tube_r": 7.0,
+      "handle_tube_r": 5.0,
+      "segment_count": 3,
+      "note": "3 段杆线 ×2 + 48 环 + 2 束口 = 56；中间粗管两端细杆"
+    },
+    "W-5 三維本體與跨介質鍵凍結": {
+      "pass": true,
+      "frozen": [
+        "grip_rings",
+        "grip_tube_r",
+        "handle_base_z",
+        "handle_rise",
+        "handle_span_half",
+        "handle_tube_r",
+        "knob_r",
+        "lug_ring_r",
+        "lug_tube_r",
+        "plaque_half_w",
+        "spout_len",
+        "spout_tip_z_bias"
+      ],
+      "count": 12,
+      "side_polylines": 4,
+      "top_polylines": 40,
+      "handle_samples": 64,
+      "note": "handle_rise=86 与 v2.3.0 SDF 网格拱顶 z=190 共享，擅自改会破坏跨介质一致性（R27）"
+    },
+    "W-6 變更面僅五項表現層鍵": {
+      "pass": true,
+      "changed": [
+        "vector_grip_arc_t0",
+        "vector_grip_arc_t1",
+        "vector_grip_rings",
+        "vector_grip_thick_segment",
+        "vector_handle_upgrade_note"
+      ],
+      "count": 5,
+      "old": {
+        "vector_grip_arc_t0": 0.28,
+        "vector_grip_arc_t1": 0.72,
+        "vector_grip_rings": 32
+      },
+      "new": {
+        "vector_grip_arc_t0": 0.1013,
+        "vector_grip_arc_t1": 0.8988,
+        "vector_grip_rings": 48
+      },
+      "note": "与 step-15 基线 6bc5ff5 逐键比对；3 项升级 + 1 开关 + 1 说明键"
+    },
+    "W-7 拱頂入格與虛線範圍": {
+      "pass": true,
+      "front_oy": 390,
+      "geometry_off": "oy+60",
+      "arch_h_over_halfspan": 1.0549,
+      "note": "两次看图自查：整体平移 oy 不改相对关系 → 改几何 off +20；版式层不动 proj/scale"
+    },
+    "W-8 四張實物圖形制交叉": {
+      "pass": true,
+      "coverage_range": [
+        0.7959,
+        0.8886
+      ],
+      "consistency": "四張實物圖正視一致：近圓扁拱 + 藤編覆蓋約 0.75~0.85 跨 + 兩端黑桿裸露 + 小環掛耳",
+      "note": "实物图只作形制存在性与覆盖区间旁证，不出复刻数值（渲染明暗干扰）"
+    },
+    "W-9 既有門未破壞（無回指）": {
+      "pass": true,
+      "gates": {
+        "z1": true,
+        "z2": true,
+        "z3": true,
+        "z4": true,
+        "z5": true,
+        "z6": true,
+        "handle_review": true,
+        "z1_residual": true,
+        "step02": true,
+        "rigor": true,
+        "proportion": true,
+        "fit100": true
+      }
+    },
+    "W-10 複合量反噬檢測": {
+      "pass": true,
+      "derived": [
+        "提梁三态 100/10/100",
+        "Z2-3 覆盖对齐",
+        "Z2-2 量级窗口",
+        "三视等高",
+        "比例签名",
+        "反投影包围盒"
+      ],
+      "note": "Z2-3 truth 按 R49 换有效真源、Z2-2 量级窗口平移（宽度 20 不变，非放宽）；I-5/L-4 按 R45 交接链延续；判据数与阈值未放宽"
+    },
+    "W-11 三審核面與重出證據": {
+      "pass": true,
+      "evidence": [
+        "scripts/z2_handle_upgrade_measure.py",
+        "scripts/integration_handle_upgrade_gate.py",
+        "docs/自在燒壺_第十六步_手把升級.md"
+      ],
+      "svgs": 3,
+      "pngs": 3
+    },
+    "W-12 掛起項未擅自推進": {
+      "pass": true,
+      "pending": [
+        "工藝 UNSET/收縮率",
+        "實測數據",
+        "用戶未點名補尺寸",
+        "跨器物泛化驗證"
+      ],
+      "base_B": 120.0,
+      "base_H0": 108.0,
+      "note": "3 张恰好不铺开、B/H0 稳定；按第六条不宣称元认知满意（R9）"
+    }
+  },
+  "passed": 12,
+  "total": 12,
+  "all_pass": true,
+  "steps": {
+    "S0 真源聲明與分區": {
+      "pass": true
+    },
+    "S1 審核對照": {
+      "pass": true
+    },
+    "S2 區測量": {
+      "pass": true
+    },
+    "S3 單變量重繪": {
+      "pass": true
+    },
+    "S4 區審核門": {
+      "pass": true,
+      "passed": 12,
+      "total": 12,
+      "checks": {
+        "W-1 偏差清單每條可測": {
+          "pass": true,
+          "count": 8,
+          "ids": [
+            "W1",
+            "W2",
+            "W3",
+            "W4",
+            "W5",
+            "W6",
+            "W7",
+            "W8"
+          ]
+        },
+        "W-2 真源仲裁生效": {
+          "pass": true,
+          "authoritative": 0.7975,
+          "historical": 0.439,
+          "gap": 0.3585,
+          "note": "R49 仲裁规则第一次在新任务里生效：不取平均、历史降旁证"
+        },
+        "W-3 覆蓋與環數產物層": {
+          "pass": true,
+          "coverage": 0.7975,
+          "truth_coverage": 0.7975,
+          "rings": 48,
+          "truth_ring_peaks": 48,
+          "note": "0.44→0.7975、32→48，均为矢量表现层参数"
+        },
+        "W-4 分段管徑由產物層證明": {
+          "pass": true,
+          "front_polylines": 56,
+          "iso_polylines": 56,
+          "grip_tube_r": 7.0,
+          "handle_tube_r": 5.0,
+          "segment_count": 3,
+          "note": "3 段杆线 ×2 + 48 环 + 2 束口 = 56；中间粗管两端细杆"
+        },
+        "W-5 三維本體與跨介質鍵凍結": {
+          "pass": true,
+          "frozen": [
+            "grip_rings",
+            "grip_tube_r",
+            "handle_base_z",
+            "handle_rise",
+            "handle_span_half",
+            "handle_tube_r",
+            "knob_r",
+            "lug_ring_r",
+            "lug_tube_r",
+            "plaque_half_w",
+            "spout_len",
+            "spout_tip_z_bias"
+          ],
+          "count": 12,
+          "side_polylines": 4,
+          "top_polylines": 40,
+          "handle_samples": 64,
+          "note": "handle_rise=86 与 v2.3.0 SDF 网格拱顶 z=190 共享，擅自改会破坏跨介质一致性（R27）"
+        },
+        "W-6 變更面僅五項表現層鍵": {
+          "pass": true,
+          "changed": [
+            "vector_grip_arc_t0",
+            "vector_grip_arc_t1",
+            "vector_grip_rings",
+            "vector_grip_thick_segment",
+            "vector_handle_upgrade_note"
+          ],
+          "count": 5,
+          "old": {
+            "vector_grip_arc_t0": 0.28,
+            "vector_grip_arc_t1": 0.72,
+            "vector_grip_rings": 32
+          },
+          "new": {
+            "vector_grip_arc_t0": 0.1013,
+            "vector_grip_arc_t1": 0.8988,
+            "vector_grip_rings": 48
+          },
+          "note": "与 step-15 基线 6bc5ff5 逐键比对；3 项升级 + 1 开关 + 1 说明键"
+        },
+        "W-7 拱頂入格與虛線範圍": {
+          "pass": true,
+          "front_oy": 390,
+          "geometry_off": "oy+60",
+          "arch_h_over_halfspan": 1.0549,
+          "note": "两次看图自查：整体平移 oy 不改相对关系 → 改几何 off +20；版式层不动 proj/scale"
+        },
+        "W-8 四張實物圖形制交叉": {
+          "pass": true,
+          "coverage_range": [
+            0.7959,
+            0.8886
+          ],
+          "consistency": "四張實物圖正視一致：近圓扁拱 + 藤編覆蓋約 0.75~0.85 跨 + 兩端黑桿裸露 + 小環掛耳",
+          "note": "实物图只作形制存在性与覆盖区间旁证，不出复刻数值（渲染明暗干扰）"
+        },
+        "W-9 既有門未破壞（無回指）": {
+          "pass": true,
+          "gates": {
+            "z1": true,
+            "z2": true,
+            "z3": true,
+            "z4": true,
+            "z5": true,
+            "z6": true,
+            "handle_review": true,
+            "z1_residual": true,
+            "step02": true,
+            "rigor": true,
+            "proportion": true,
+            "fit100": true
+          }
+        },
+        "W-10 複合量反噬檢測": {
+          "pass": true,
+          "derived": [
+            "提梁三态 100/10/100",
+            "Z2-3 覆盖对齐",
+            "Z2-2 量级窗口",
+            "三视等高",
+            "比例签名",
+            "反投影包围盒"
+          ],
+          "note": "Z2-3 truth 按 R49 换有效真源、Z2-2 量级窗口平移（宽度 20 不变，非放宽）；I-5/L-4 按 R45 交接链延续；判据数与阈值未放宽"
+        },
+        "W-11 三審核面與重出證據": {
+          "pass": true,
+          "evidence": [
+            "scripts/z2_handle_upgrade_measure.py",
+            "scripts/integration_handle_upgrade_gate.py",
+            "docs/自在燒壺_第十六步_手把升級.md"
+          ],
+          "svgs": 3,
+          "pngs": 3
+        },
+        "W-12 掛起項未擅自推進": {
+          "pass": true,
+          "pending": [
+            "工藝 UNSET/收縮率",
+            "實測數據",
+            "用戶未點名補尺寸",
+            "跨器物泛化驗證"
+          ],
+          "base_B": 120.0,
+          "base_H0": 108.0,
+          "note": "3 张恰好不铺开、B/H0 稳定；按第六条不宣称元认知满意（R9）"
+        }
+      }
+    },
+    "S5 回灌與跨區一致性": {
+      "pass": true
+    }
+  },
+  "passed_steps": 6,
+  "total_steps": 6,
+  "phase": "INTEGRATION",
+  "engine_count": 7,
+  "verifier_fixes": [
+    "U1 拱顶测量：y=5..10 只有中心虚线（x≈376）→ 排除虚线列取弧线最上行（测量对象定义修正）",
+    "Z2-3 truth 按 R49 换有效真源 0.7975；Z2-2 量级窗口 20..40→40..60（宽度 20 不变，非放宽阈值）",
+    "I-4 36→56 polylines、I-5/L-4 增 handed_over_to_step16 五项仍逐项比对；判据数/阈值未放宽",
+    "git subprocess 加 -c safe.directory=* 修 dubious ownership（工具层，非判据）",
+    "交付前两次看图自查：整体平移 oy 不改变拱顶与格上界相对差 → 改几何 off +20（版式层）"
+  ],
+  "honesty": "概念级线框非工程图纸；UNSET 未填；两份 AI 真源覆盖差 0.3585，按 R49 以用户最近点名线描三视图为有效真源、refs/01-wire 降历史旁证，仲裁是复刻纪律非图像真实性判断；48 环为峰列估计非逐圈计数；拱高/半跨 1.0549 与本体 1.72 的幅度差如实保留，因 handle_rise 与 SDF 网格共享而不擅改；环纹为正视投影短线、非逐圈 NURBS 复刻；实物图只作形制证据不出复刻数值；工艺 UNSET、实测数据、未点名补尺寸、跨器物泛化验证仍挂起，不宣称元认知满意"
+}

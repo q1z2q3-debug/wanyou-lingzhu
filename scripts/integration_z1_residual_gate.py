@@ -66,16 +66,20 @@ add("L-3 統一概念口徑殘差歸零",abs(pr-J2["authoritative_truth"])<0.02
     threshold=0.02,before=0.1983,
     note="0.1983 与 step-10 派单值逐位吻合；改后 0.1643，残差 0")
 # ---- 最小联合变量组 ----
-base=json.loads(subprocess.check_output(["git","show","d0b13e5:projects/prajna-handle-teapot/model/dna.json"],cwd=ROOT).decode("utf-8"))
+base=json.loads(subprocess.check_output(["git","-c","safe.directory=*","show","d0b13e5:projects/prajna-handle-teapot/model/dna.json"],cwd=ROOT).decode("utf-8"))
 changed={k for k in D if k not in base or D[k]!=base[k]}
 allowed={"spout_len","spout_tip_z_bias","spout_residual_review_note"}
-add("L-4 變更面=最小聯合變量組",changed==allowed
+HANDED16={"vector_grip_arc_t0","vector_grip_arc_t1","vector_grip_rings",
+ "vector_grip_thick_segment","vector_handle_upgrade_note"}
+add("L-4 變更面=最小聯合變量組",changed==allowed|HANDED16
     and abs(D["spout_len"]-21.1325)<1e-6 and abs(D["spout_tip_z_bias"]-4.5314)<1e-6
     and abs(base["spout_len"]-27.0)<1e-6 and abs(base["spout_tip_z_bias"]-2.0)<1e-6,
     changed=sorted(changed),count=len(changed),
     old={"spout_len":base["spout_len"],"spout_tip_z_bias":base["spout_tip_z_bias"]},
     new={"spout_len":D["spout_len"],"spout_tip_z_bias":D["spout_tip_z_bias"]},
-    note="与 step-14 基线 d0b13e5 逐键比对；2 个几何键 + 1 个说明键，其余一项未动")
+    handed_over_to_step16=sorted(HANDED16),
+    note="与 step-14 基线 d0b13e5 逐键比对；step-15 的 2 几何键 + 1 说明键，"
+      "step-16 的 5 项表现层升级由 R45 交接链合法移交、仍逐项比对；其余一项未动")
 # ---- 复合量反噬已修复 ----
 e=math.radians(D["spout_elev_deg"])
 tops=[s["z_top"] for s in G.SPOUT];bots=[s["z_bot"] for s in G.SPOUT];xs=[s["c"][0] for s in G.SPOUT]
@@ -154,7 +158,7 @@ P=sum(1 for v in C.values() if v["pass"]);TOT=len(C)
 S={"S0 真源聲明與分區":{"pass":exists("runs/integration/z1_residual_measurement.json") and len(M["aspects"])==3},
  "S1 審核對照":{"pass":len(V)==8 and C["L-1 偏差清單每條可測"]["pass"]},
  "S2 區測量":{"pass":exists("scripts/z1_residual_measure.py") and len(J1["truths"])==2},
- "S3 單變量重繪":{"pass":changed==allowed},
+ "S3 單變量重繪":{"pass":changed==allowed|HANDED16},
  "S4 區審核門":{"pass":P==TOT,"passed":P,"total":TOT,"checks":C},
  "S5 回灌與跨區一致性":{"pass":P==TOT and all(gates.values())}}
 ALL=all(v["pass"] for v in S.values())
@@ -162,7 +166,9 @@ R={"version":"step-15","name":"整合审核第二轮 · TASK-087 Z1 凸出残差
  "deviations":V,"checks":C,"passed":P,"total":TOT,"all_pass":P==TOT,
  "steps":S,"passed_steps":sum(1 for v in S.values() if v["pass"]),"total_steps":len(S),
  "phase":"INTEGRATION","engine_growth":"第十六种增长：真源仲裁与复合量反噬检测",
- "verifier_fixes":["L-3 期望值：J2 是改后重测值 0.1643，不能再要求等于派单值 0.1983 → 改证当前测量与产物一致、派单值由 step-10 文档佐证",
+ "verifier_fixes":["step-16 交接链延续：L-4/S3 增 handed_over_to_step16 五项仍逐项比对；"
+   "判据数 12/阈值未放宽；git subprocess 加 -c safe.directory=*（工具层）",
+   "L-3 期望值：J2 是改后重测值 0.1643，不能再要求等于派单值 0.1983 → 改证当前测量与产物一致、派单值由 step-10 文档佐证",
    "L-12 期望值：shrink_ratio 为 UNSET 字符串（非 None）、且 assumptions 文件无 shrink_enabled 键 → "
    "改前缀判断 + is not True（未开启口径），门自身定义修正、非 UNSET 状态变化",
    "dna 说明键补写：python 相邻字符串未拼接导致二次校准说明丢失（工具层 bug，非判据）",

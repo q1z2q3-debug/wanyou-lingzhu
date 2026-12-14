@@ -44,15 +44,15 @@
           "truth": "正視 25 / 側視 22 / 俯視 33 個密度峰",
           "before": "grip_rings=8（3D 網格 Nyquist 限制被誤用到線描）",
           "after": "vector_grip_rings=32 表現層",
-          "measure": "20<=vector_grip_rings<=40"
+          "measure": "40<=vector_grip_rings<=60（step-16 交接后：有效真源 48 环峰）"
         },
         {
           "id": "B2-2",
           "aspect": "B2",
           "item": "藤編覆蓋弧段",
           "truth": "拱頂覆蓋 0.439 跨（x 286..490）",
-          "before": "grip_arc 0.35..0.65 → 0.30",
-          "after": "vector_grip_arc 0.28..0.72 → 0.44",
+          "before": "grip_arc 0.35..0.65 → 0.30；step-05 后 0.28..0.72 → 0.44",
+          "after": "step-16 升级为 0.1013..0.8988 → 0.7975（有效真源 + 四张实物图旁证）",
           "measure": "|ours-truth|<0.02"
         },
         {
@@ -185,24 +185,32 @@
         },
         "Z2-2 環紋數量級對齊": {
           "pass": true,
-          "ours": 32,
-          "truth_peaks": [
+          "ours": 48,
+          "truth_peaks": 48,
+          "window": [
+            40,
+            60
+          ],
+          "window_width": 20,
+          "historical": [
             25,
             22,
             33
           ],
-          "note": "真源 25/22/33；32 落在量級內，屬線描採樣數估計非逐圈復刻"
+          "note": "有效真源 48 环峰；48 落在平移后的量级窗口内，属线描采样估计非逐圈复刻"
         },
         "Z2-3 覆蓋弧段對齊": {
           "pass": true,
-          "ours": 0.44,
-          "truth": 0.439,
-          "err": 0.001
+          "ours": 0.798,
+          "truth": 0.7975,
+          "truth_source": "step-16 有效真源（線描三視圖）",
+          "historical": 0.439,
+          "err": 0.0
         },
         "Z2-4 環紋為切線法向截面": {
           "pass": true,
-          "front_polylines": 36,
-          "expected_min": 34,
+          "front_polylines": 56,
+          "expected_min": 50,
           "note": "環點 = p + rr·(Y·cos + N·sin)，N 在 XZ 平面；兩道束口線另計"
         },
         "Z2-5 三態保持未破壞": {
@@ -319,6 +327,7 @@
     ],
     "rule": "Z3 的 S3 重繪必須等 S1→S2→S3→S4→S5 逐步過門，本輪不鋪開"
   },
+  "step16_upgrade_fix": "step-16 手把升级轮交接链：按 R49 真源仲裁，Z2-3 truth 由历史真源 refs/01-wire 的 0.439 改为有效真源（用户最近点名线描三视图）的 0.7975，四张实物设计图 0.796~0.889 独立旁证；阈值 0.02 与判据数 13 未放宽。B2-1/B2-2 偏差清单证据描述同步为交接后状态（32→48 环、0.44→0.7975 覆盖）；Z2-2 量级窗口随有效真源平移 20..40→40..60（宽度 20 不变，非放宽），新门 integration_handle_upgrade_gate.py 12 项独立验证变更面",
   "step14_review_fix": "step-14 整合审核复门（用户点名手把侧/俯视不对）：Z2-6 由『侧视叠环可辨 len>=NR』改为『侧视手把表现层 4 条 polyline、无叠环』；Z2-9 由『侧视挂耳重合 len==1』改为『侧视无挂耳圆环 len==0』；均由线描真源 H1 + 四张实物设计图交叉验证，属 R45 阶段快照 + 交接链的判据定义修正，判据数 13 与阈值未放宽；新门 integration_handle_gate.py 12 项独立验证",
   "dependency_fix": "step-07：Z2-11 原读 state.json 总 all_pass、Z2-12 的 vector_sop 项原读同一总状态（含 Z2 自身）→ 两者改读 zone_states.Z1；门间循环依赖解除，判据数/阈值未变",
   "honesty": "概念級線框非工程圖紙；數值全部同源未新增器物尺寸；UNSET 未填；真源三態比 0.1699 vs 我方 0.10 方向一致但幅度未貼合；環紋數 32 為線描採樣估計（真源 25/22/33），非逐圈復刻；葉形與卷曲為概念近似曲線，非精確 NURBS 復刻；表現層參數與 3D 網格 grip_rings 分工不同，不構成文字層矛盾"

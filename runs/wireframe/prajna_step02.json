@@ -103,7 +103,7 @@
       ],
       "gradient_to_circle": true
     },
-    "z2_vector_grip_rings": 32,
+    "z2_vector_grip_rings": 48,
     "z2_lug_leaf": true
   }
 }

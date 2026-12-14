@@ -73,6 +73,8 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `runs/vector_sop/z1_aspects_measurement.json` —— 三审核面真源测量值
 - `docs/自在燒壺_第十一步_蓋座珠鈕核心區.md` —— **Z4**：四环盖板、整球珠钮、侧视双孔，12/12 门
 - `runs/vector_sop/z4_zone_state.json` —— Z4 区门
+- `docs/自在燒壺_第十六步_手把升級.md` —— **整合审核第三轮**：手把升级、R49 仲裁首次实战、复合量反噬检测，12/12 门
+- `runs/integration/integration_handle_upgrade_state.json` —— 手把升级门状态
 - `docs/自在燒壺_第十五步_Z1殘差復門與真源仲裁.md` —— **整合审核第二轮**：TASK-087 闭环、双真源仲裁、复合量反噬检测，12/12 门
 - `runs/integration/integration_z1_residual_state.json` —— Z1 残差复门状态
 - `docs/自在燒壺_第十四步_手把側俯視復門.md` —— **整合审核首轮**：手把侧/俯视复门 + 四张实物设计图交叉验证，12/12 门

@@ -51,6 +51,21 @@
 `scripts/z4_zone_gate.py`、`runs/vector_sop/z4_zone_state.json`、
 `docs/自在燒壺_第十一步_蓋座珠鈕核心區.md`。
 
+## 整合审核·手把升级抽检（第十六步 · G-50）
+用户点名「升级某部件」时，须先按 R49 重新审**该部件的有效真源**：
+历史测量快照可能来自另一份真源，与最近点名图冲突时不得沿用。
+实物/渲染设计图作形制存在性与区间旁证，不出复刻数值。
+升级若涉及与 3D 网格/SDF 共享的尺寸键（如 handle_rise 对应拱顶 z），
+**必须冻结**，只在视图专属表现层改；改后按第十六种增长重算全部几何派生复合量，
+阶段快照断言按 R45 交接链更新、量级窗口可平移但宽度不得放宽、判据数不变。
+交付前看图自查须确认「升级效果确实可见」（拱顶是否出格被裁），
+整体平移版式坐标不改变几何与格界的相对差，需改几何 off 并同步尺寸线/关键点。
+可跑证据：`scripts/z2_handle_upgrade_measure.py`、
+`runs/integration/z2_handle_upgrade_measurement.json`、
+`scripts/integration_handle_upgrade_gate.py`、
+`runs/integration/integration_handle_upgrade_state.json`、
+`docs/自在燒壺_第十六步_手把升級.md`。
+
 ## 整合审核·Z1 残差复门抽检（第十五步 · G-49）
 挂起残差复门第一步不是改参数，而是**审真源**：多份 AI 真源冲突时，
 以用户最近一次点名的图为当前有效真源，其余降历史旁证，**不取平均、不静默混用**。

@@ -58,9 +58,9 @@
   "lid_top_ratio": 0.9013,
   "grip_ring_flatten": 0.25,
   "ratio_registry_note": "step-04 比例口径统一：三项形态比例系数登记入唯一参数源，脚本不得私藏",
-  "vector_grip_rings": 32,
-  "vector_grip_arc_t0": 0.28,
-  "vector_grip_arc_t1": 0.72,
+  "vector_grip_rings": 48,
+  "vector_grip_arc_t0": 0.1013,
+  "vector_grip_arc_t1": 0.8988,
   "vector_lug_leaf_ratio": 2.3,
   "vector_layer_note": "step-05 表现层/几何层分工：grip_rings=8 属 3D 网格（MC 步长 Nyquist 限制）；vector_grip_rings / vector_grip_arc_* / vector_lug_leaf_ratio 属矢量线描表现层，由真源测量反哺，非器物尺寸；两者分工不同，不构成文字层矛盾",
   "spout_form_3d": "circular_section_sweep",
@@ -90,5 +90,7 @@
   "vector_lug_top_curl_scale": 1.7,
   "vector_view_layer_note": "step-14 整合审核 Z2 复门：用户指出手把只参考正视图、侧/俯视不对，须再参考实物设计图。新增 11 个**视图专属表现层键**（side/top 二视绘制参数，由线描真源 H1/H2 像素测量反哺、四张实物图作形制交叉验证），非器物尺寸、不写入 3D 几何；HANDLE 三维本体与其他区参数一项未动。侧视圆盘/圆座、俯视弧带为各视真源语言，与严格正交投影不完全自洽（AI 图内在矛盾），如实记录不冒充三维自洽。 [交付前二次校准：藤编覆盖分母改俯视挂耳跨 430px（0.57→0.884）；",
   "vector_handle_top_belt_offset": 10.84,
-  "spout_residual_review_note": "step-15 整合审核第二轮 TASK-087 复门：按双真源口径仲裁，以用户最近点名的 step-07 新三视图为当前有效真源（凸出/身宽 0.1643），统一概念口径 B=120 下目标凸出 19.713mm；原 spout_len=27 得 23.792mm（0.1983）、残差 0.034>0.02，数值求解改单变量 spout_len=21.1325，实测 0.1643 过线。倾角/偏置/两半轴/根部位置/环数/手性全不动；step-07 位置门仍读历史快照（R44），本轮新门独立验证（R45 交接链）。 [交付前二次校准：单变量 L 缩短使几何派生的『上/下缘均值轴倾角』由 46.6 漂到 40.87（Z1-2 判红，复合量反噬）； 数值求解最小联合变量组第 2 项 tip_z_bias 2→4.5314，轴倾角回 46.0、凸出不变，因 bias 只加 z 不加 x 与 L 解耦。]"
+  "spout_residual_review_note": "step-15 整合审核第二轮 TASK-087 复门：按双真源口径仲裁，以用户最近点名的 step-07 新三视图为当前有效真源（凸出/身宽 0.1643），统一概念口径 B=120 下目标凸出 19.713mm；原 spout_len=27 得 23.792mm（0.1983）、残差 0.034>0.02，数值求解改单变量 spout_len=21.1325，实测 0.1643 过线。倾角/偏置/两半轴/根部位置/环数/手性全不动；step-07 位置门仍读历史快照（R44），本轮新门独立验证（R45 交接链）。 [交付前二次校准：单变量 L 缩短使几何派生的『上/下缘均值轴倾角』由 46.6 漂到 40.87（Z1-2 判红，复合量反噬）； 数值求解最小联合变量组第 2 项 tip_z_bias 2→4.5314，轴倾角回 46.0、凸出不变，因 bias 只加 z 不加 x 与 L 解耦。]",
+  "vector_grip_thick_segment": true,
+  "vector_handle_upgrade_note": "step-16 Z2 手把升级轮：按 R49 真源仲裁，以用户最近点名的线描三视图为有效真源（藤编覆盖 0.7975、环峰 48），refs/01-wire 的 0.439 降历史旁证；四张实物设计图0.796~0.889 独立旁证支持。升级仅限矢量表现层：覆盖 0.28/0.72→0.1013/0.8988、环数 32→48、藤编段用 grip_tube_r=7 粗管双线 / 裸露段用 handle_tube_r=5 细杆双线（中间粗两端细）。**HANDLE 三维本体、handle_rise/span、grip_rings=8（3D 网格 Nyquist）、侧/俯视表现层、挂耳与柱脚、其余区参数一项未动**（跨介质共享尺寸，不擅自改）。"
 }

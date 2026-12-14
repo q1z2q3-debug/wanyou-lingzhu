@@ -76,15 +76,17 @@ add("I-3 俯視弧帶與藤編由產物層證明",len(ht)==2+NR and len(lt)==2
 # ---- 正视图/ISO/三维本体冻结 ----
 hf=G.handle_lines(G.VIEWS["front"],1,(0,0))
 hi=G.handle_lines(G.VIEWS["iso"],1,(0,0))
-add("I-4 正視/ISO/三維本體凍結",len(hf)==36 and len(hi)==36
+add("I-4 正視/ISO/三維本體凍結",len(hf)==56 and len(hi)==56
     and "def handle_curve" in SRC and "HANDLE=handle_curve()" in SRC
-    and len(G.HANDLE)==64 and D["vector_grip_rings"]==32
+    and len(G.HANDLE)==64 and D["vector_grip_rings"]==48
     and jl("runs/wireframe/prajna_step02_gate.json")["all_pass"],
     front_polylines=len(hf),iso_polylines=len(hi),handle_samples=len(G.HANDLE),
     front_grip_rings=D["vector_grip_rings"],
-    note="用户确认正视图正确；正/ISO 仍走三维本体 proj 拱环 + 32 圈表现层藤编")
+    note16="step-16 交接链：正/ISO 仍走三维本体 proj 拱环，藤编表现层由 32 圈升级 48 圈",
+    note="用户确认正视图正确；正/ISO 仍走三维本体 proj 拱环；"
+      "step-16 交接链后表现层为 48 圈 + 分段管径（6 段杆线 + 48 环 + 2 束口 = 56）")
 # ---- dna 变更面：仅表现层键 ----
-base=json.loads(subprocess.check_output(["git","show","6a6b475:projects/prajna-handle-teapot/model/dna.json"],cwd=ROOT).decode("utf-8"))
+base=json.loads(subprocess.check_output(["git","-c","safe.directory=*","show","6a6b475:projects/prajna-handle-teapot/model/dna.json"],cwd=ROOT).decode("utf-8"))
 changed={k for k in D if k not in base or D[k]!=base[k]}
 allowed={"vector_side_rod_halfw","vector_side_collar_r","vector_side_collar_above_lid",
  "vector_side_seat_r","vector_side_seat_below_lid","vector_side_rod_above_collar",
@@ -94,13 +96,18 @@ allowed={"vector_side_rod_halfw","vector_side_collar_r","vector_side_collar_abov
 # step-15 交接链延续（R45 阶段快照）：step-14 基线 6a6b475 之后，
 # TASK-087 复门合法改动 2 个 Z1 安装参数 + 1 个说明键，移入 handed_over_to_step15 仍逐项比对。
 handed15={"spout_len":21.1325,"spout_tip_z_bias":4.5314}
-add("I-5 變更面僅視圖表現層鍵",(changed-allowed)==set(handed15)|{"spout_residual_review_note"}
-    and (allowed-changed)==set() and len(changed)==len(allowed)+len(handed15)+1
+HANDED16={"vector_grip_arc_t0":0.1013,"vector_grip_arc_t1":0.8988,
+ "vector_grip_rings":48,"vector_grip_thick_segment":True,
+ "vector_handle_upgrade_note":None}   # 说明键只验存在，值自由
+add("I-5 變更面僅視圖表現層鍵",(changed-allowed)==set(handed15)|{"spout_residual_review_note"}|set(HANDED16)
+    and (allowed-changed)==set() and len(changed)==len(allowed)+len(handed15)+len(HANDED16)+1
     and all(abs(D[k]-v)<1e-6 for k,v in handed15.items())
+    and all(k in D and (v is None or (abs(D[k]-v)<1e-6 if isinstance(v,(int,float)) else D[k]==v))
+            for k,v in HANDED16.items())
     and all(D["body_half_w"]==60 and H0==108 and len(G.BASE)==104 for _ in [0]),
     changed=sorted(changed),count=len(changed),
-    forbidden_changed=sorted(changed-allowed-set(handed15)-{"spout_residual_review_note"}),
-    handed_over_to_step15=handed15,
+    forbidden_changed=sorted(changed-allowed-set(handed15)-{"spout_residual_review_note"}-set(HANDED16)),
+    handed_over_to_step15=handed15,handed_over_to_step16=list(HANDED16),
     note="与 step-13 基线 6a6b475 逐键比对；13 个键全为 vector_* 表现层/说明，"
       "器物尺寸与其余区参数一项未动")
 # ---- 实物图交叉验证 ----
@@ -171,7 +178,11 @@ R={"version":"step-14","name":"整合审核 · Z2 手把侧/俯视复门",
  "deviations":V,"checks":C,"passed":P,"total":TOT,"all_pass":P==TOT,
  "steps":S,"passed_steps":sum(1 for v in S.values() if v["pass"]),"total_steps":len(S),
  "phase":"INTEGRATION","current_zone":"Z6（分区链已闭环）",
- "verifier_fixes":["step-15 交接链延续：I-5 由『与 step-13 基线逐键比、只增 vector_*』"
+ "verifier_fixes":["step-16 交接链延续：I-4 的 polylines 36→56（分段管径）、环数 32→48；"
+   "I-5 增 handed_over_to_step16 五项仍逐项比对；判据数 12/阈值未放宽；"
+   "git subprocess 加 -c safe.directory=* 修 dubious ownership（工具层）",
+   "三维本体 HANDLE 仍冻结），判据数 12/阈值未放宽",
+   "step-15 交接链延续：I-5 由『与 step-13 基线逐键比、只增 vector_*』"
    "改为『step-14 阶段快照 + handed_over_to_step15 三项仍逐项比对』，判据数 12/阈值未放宽；"
    "新门 integration_z1_residual_gate.py 独立验证变更面",
    "I-4 期望值：front/iso polylines 应为 36（2 杆 + 32 圈 + 2 束口），初版写 34；"

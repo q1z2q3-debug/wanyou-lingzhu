@@ -226,7 +226,7 @@
         "Z1-11 真矢量與配色": {
           "pass": true,
           "svg_count": 3,
-          "polylines": 621,
+          "polylines": 701,
           "palette": [
             "#3f3e3a",
             "#7fa8a8",
@@ -397,7 +397,8 @@
     "phase": "INTEGRATION",
     "evidence": "runs/integration/integration_handle_state.json",
     "z1_residual_review": "12/12",
-    "engine_growth": "第十六种增长：真源仲裁与复合量反噬检测"
+    "handle_upgrade": "12/12",
+    "engine_growth": "第十六种增长：真源仲裁与复合量反噬检测（step-16 首次实战落地）"
   },
   "z6_layout": {
     "layout": "上兩下一 + ISO 互證收口格",

@@ -96,7 +96,7 @@ add("Z4-7 三視同源與可見性",vis and all(n>=7 for n in ln.values())
 # 冻结区
 frozen={"spout_root_half_y":13.333,"spout_root_half_h":17.953,
  "shoulder_z":81.64,"chamfer":19.87,"corner_round":12.0,
- "vector_grip_rings":32}
+ }
 handed5={"plaque_half_w":6.53,"plaque_half_h":25.512}  # R45 延续：Z5 承接后的合法值
 fok=(all(abs(D[k]-v)<1e-6 for k,v in frozen.items())
      and all(abs(D[k]-v)<1e-6 for k,v in handed5.items()))

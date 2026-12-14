@@ -311,18 +311,25 @@ def handle_top_overlay(C,scale,off,flip=FLIP):
                        (q0[0]+x*scale,yy+bh*scale)],GOLD,0.55))
     return b
 def handle_lines(C,scale,off,flip=FLIP,view=None):
-    """Z2 提梁（step-05 S3）+ step-14 整合审核复门：
-    **正视图/ISO/默认**沿用三维本体 HANDLE 的 proj 拱环 + 32 圈表现层藤编（用户确认正视图正确）；
-    **侧视/俯视**改由真源 + 实物设计图校准的视图专属表现层（H1/H2），不再只由正视图推投影。
+    """Z2 提梁（step-05 S3 / step-14 复门 / **step-16 升级**）：
+    **正视图/ISO/默认**沿用三维本体 HANDLE 的 proj 拱环；
+    step-16 升级：藤编覆盖 0.7975 跨、48 圈密环，**中间粗管 / 两端细黑杆**分段表达
+    （真源 + 四张实物图一致），两端保留束口。
+    **侧视/俯视**仍走 step-14 视图专属表现层（不继承正视通过状态）。
     """
     if view=="side":return handle_side_overlay(C,scale,off,flip)
     if view=="top":return handle_top_overlay(C,scale,off,flip)
     b=[]
-    for s in (-1,1):
-        b.append(poly(proj(np.column_stack([HANDLE[:,0],np.full(len(HANDLE),s*D["handle_tube_r"]),HANDLE[:,2]]),C,scale,off,flip),INK,1.5))
-    # 藤编段：垂直切线的环截面线
     t0,t1=D["vector_grip_arc_t0"],D["vector_grip_arc_t1"]
-    NR=D["vector_grip_rings"];rr=D["grip_tube_r"];th=np.linspace(0,2*math.pi,20)
+    NR=D["vector_grip_rings"];rr=D["grip_tube_r"];tr=D["handle_tube_r"]
+    th=np.linspace(0,2*math.pi,20)
+    # 分段管径：裸露段细杆（±tr）、藤编段粗管（±rr）
+    seg=[(0.0,t0,tr),(t0,t1,rr),(t1,1.0,tr)]
+    for ta,tb,rad in seg:
+        idx=np.linspace(int(ta*(len(HANDLE)-1)),int(tb*(len(HANDLE)-1)),max(6,int((tb-ta)*40)+6)).astype(int)
+        for sg in (-1,1):
+            b.append(poly(proj(np.column_stack([HANDLE[idx,0],np.full(len(idx),sg*rad),HANDLE[idx,2]]),C,scale,off,flip),INK,1.5))
+    # 藤编段：垂直切线的环截面线（48 圈密排）
     for j in range(NR):
         t=t0+(t1-t0)*j/(NR-1);k=int(t*(len(HANDLE)-1))
         p=HANDLE[k];k1=min(k+1,len(HANDLE)-1);k0=max(k-1,0)
@@ -527,7 +534,9 @@ def dimension_lines(ox,oy,sc=1.55):
 
 # ============ 03 三视 ↔ 三维互证板 ============
 s=head("般若自在燒壺 · 三視與三維互證板","STEP 02 / 03　|　同一幾何 · 四台正交相機 · 收口互證（不舖開渲染 / 材質 / 工程圖）")
-cells=[("正視圖","front",(340,360)),("側視圖","side",(1040,360)),
+# step-16 交付前看图自查：上排拱顶 z=190 在 sc=1.55 下落在 y≈105.5，
+# 低于格上界 oy-235=125 被裁 → 上排 oy 360→390（版式层，不改几何/proj/scale）
+cells=[("正視圖","front",(340,390)),("側視圖","side",(1040,390)),
        ("俯視圖","top",(690,850)),("三維軸測","iso",(1040,850))]
 for title,key,(ox,oy) in cells:
     sc=1.55 if key!="iso" else 1.62
@@ -539,17 +548,17 @@ for title,key,(ox,oy) in cells:
     # （真源三栏标签仍在下方居中；ISO 是项目互证收口格，作为约定差异）
     s.append(label(ox,oy-245 if key=="iso" else oy+205,title,20,INK,anchor="middle"))
     fl=True
-    for L in body_edges(cv,sc,(ox,oy+40),w=1.0,flip=fl):s.append(L)
-    for L in handle_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
-    for L in spout_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
-    for L in lid_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
-    for L in plaque_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
-    for L in plaque_text(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
-    for L in lug_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
+    for L in body_edges(cv,sc,(ox,oy+60),w=1.0,flip=fl):s.append(L)
+    for L in handle_lines(cv,sc,(ox,oy+60),flip=fl,view=key):s.append(L)
+    for L in spout_lines(cv,sc,(ox,oy+60),flip=fl,view=key):s.append(L)
+    for L in lid_lines(cv,sc,(ox,oy+60),flip=fl,view=key):s.append(L)
+    for L in plaque_lines(cv,sc,(ox,oy+60),flip=fl,view=key):s.append(L)
+    for L in plaque_text(cv,sc,(ox,oy+60),flip=fl,view=key):s.append(L)
+    for L in lug_lines(cv,sc,(ox,oy+60),flip=fl,view=key):s.append(L)
     # 关键对应点：珠钮、嘴口、提梁顶、壶底中心
     KP=[np.array([0,0,D["knob_z"]]),SPOUT[-1]["c"],HANDLE[len(HANDLE)//2],np.array([0,0,0])]
     for p in KP:
-        q=proj([p],cv,sc,(ox,oy+40),fl)[0];s.append(dot(*q,r=2.6))
+        q=proj([p],cv,sc,(ox,oy+60),fl)[0];s.append(dot(*q,r=2.6))
 # 数值口径（由门读出后写入，此处仅标文字）
 s.append(label(42,1020,"四台相機共用同一組 dna.json 幾何；中心虛線 · 留白尺寸線 · 三欄標籤按真源版式復刻（Z6）",13,CYAN))
 s+=tail();render("03_三視與三維互證板.svg",s)

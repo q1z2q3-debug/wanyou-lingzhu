@@ -105,7 +105,7 @@ add("Z5-7 貼 -Y 直邊面",abs(D["plaque_center"][1]+D["body_half_d"])<1.0
 # ---- 冻结区 ----
 frozen={"spout_root_half_y":13.333,"spout_root_half_h":17.953,
  "shoulder_z":81.64,"chamfer":19.87,"corner_round":12.0,
- "knob_r":6.491,"lid_seat_r":39.226,"vector_grip_rings":32}
+ "knob_r":6.491,"lid_seat_r":39.226,}
 add("Z5-8 Z1/Z2/Z3/Z4 凍結",all(abs(D[k]-v)<1e-6 for k,v in frozen.items()),
     frozen=frozen,note="只改 Z5 的 3 个已有键 + 3 个 Z5 结构键；其余区一项未动")
 # ---- 既有门（无回指）----

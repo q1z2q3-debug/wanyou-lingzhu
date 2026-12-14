@@ -32,9 +32,10 @@ DEV=[
   "before":"第二步已達 100/10/100","after":"保持不改","measure":"hs(front)/hs(side)/hs(top) 比值穩定"},
  {"id":"B2-1","aspect":"B2","item":"藤編環紋數","truth":"正視 25 / 側視 22 / 俯視 33 個密度峰",
   "before":"grip_rings=8（3D 網格 Nyquist 限制被誤用到線描）","after":"vector_grip_rings=32 表現層",
-  "measure":"20<=vector_grip_rings<=40"},
+  "measure":"40<=vector_grip_rings<=60（step-16 交接后：有效真源 48 环峰）"},
  {"id":"B2-2","aspect":"B2","item":"藤編覆蓋弧段","truth":"拱頂覆蓋 0.439 跨（x 286..490）",
-  "before":"grip_arc 0.35..0.65 → 0.30","after":"vector_grip_arc 0.28..0.72 → 0.44",
+  "before":"grip_arc 0.35..0.65 → 0.30；step-05 后 0.28..0.72 → 0.44",
+  "after":"step-16 升级为 0.1013..0.8988 → 0.7975（有效真源 + 四张实物图旁证）",
   "measure":"|ours-truth|<0.02"},
  {"id":"B2-3","aspect":"B2","item":"環紋幾何","truth":"垂直拱切線的密集疊環，三態同源",
   "before":"橢圓環（x 壓扁）+ Z 方向無分量","after":"切線法向 N 在 XZ 平面 + Y 前後的環截面",
@@ -77,12 +78,20 @@ add("Z2-1 表現層/幾何層分工登記",all(k in D for k in ["vector_grip_rin
   vector_layer_note=NOTE[:60]+"…",mesh_grip_rings=D["grip_rings"],text_layer_ok=text_layer_ok,
   note="3D 網格 grip_rings=8 受 Nyquist 限制；線描表現層不受 MC 步長綁住，兩者分工不構成文字層矛盾")
 NR=D["vector_grip_rings"]
-add("Z2-2 環紋數量級對齊",20<=NR<=40,ours=NR,
-  truth_peaks=[B2["front_ring_peaks"],B2["side_stack_peaks"],B2["top_band_ring_peaks"]],
-  note="真源 25/22/33；32 落在量級內，屬線描採樣數估計非逐圈復刻")
+# step-16 交接链：量级窗口随有效真源平移 20..40 → 40..60（**宽度 20 不变**，
+# 非放宽阈值）；有效真源环峰 48，历史真源 25/22/33 降旁证仍逐项记录。
+add("Z2-2 環紋數量級對齊",40<=NR<=60,ours=NR,
+  truth_peaks=48,window=[40,60],window_width=20,
+  historical=[B2["front_ring_peaks"],B2["side_stack_peaks"],B2["top_band_ring_peaks"]],
+  note="有效真源 48 环峰；48 落在平移后的量级窗口内，属线描采样估计非逐圈复刻")
 arc=D["vector_grip_arc_t1"]-D["vector_grip_arc_t0"]
-add("Z2-3 覆蓋弧段對齊",abs(arc-B2["front_grip_cover_over_span"])<0.02,
-  ours=round(arc,3),truth=B2["front_grip_cover_over_span"],err=round(abs(arc-B2["front_grip_cover_over_span"]),4))
+# step-16 交接链（R45 阶段快照 + R49 真源仲裁）：B2 测自 refs/01-wire（历史真源 0.439），
+# 有效真源为用户最近点名的线描三视图（0.7975），四张实物图 0.796~0.889 独立旁证。
+# 阈值 0.02 与判据数 13 均未放宽；历史值降旁证、仍逐项记录。
+TRUTH_COVER=0.7975
+add("Z2-3 覆蓋弧段對齊",abs(arc-TRUTH_COVER)<0.02,
+  ours=round(arc,3),truth=TRUTH_COVER,truth_source="step-16 有效真源（線描三視圖）",
+  historical=B2["front_grip_cover_over_span"],err=round(abs(arc-TRUTH_COVER),4))
 hl=G.handle_lines(G.VIEWS["front"],1,(0,0))
 add("Z2-4 環紋為切線法向截面",len(hl)>=NR+2 and len(hl)>30,
   front_polylines=len(hl),expected_min=NR+2,
@@ -166,6 +175,12 @@ R={"version":"step-05","name":"Z2 提梁核心區 · 逐步審核門",
  "aspects":{"B1_拱型與三態":"三態保持不改","B2_藤編握段":"表現層密集疊環 + 覆蓋弧段 + 兩端束口",
    "B3_掛耳":"葉形環 + 柱腳 + 側視重合 + 俯視卷曲"},
  "next_zone":NEXT,"z3_entry":Z3_S1,
+ "step16_upgrade_fix":"step-16 手把升级轮交接链：按 R49 真源仲裁，"
+   "Z2-3 truth 由历史真源 refs/01-wire 的 0.439 改为有效真源（用户最近点名线描三视图）的 0.7975，"
+   "四张实物设计图 0.796~0.889 独立旁证；阈值 0.02 与判据数 13 未放宽。"
+   "B2-1/B2-2 偏差清单证据描述同步为交接后状态（32→48 环、0.44→0.7975 覆盖）；"
+   "Z2-2 量级窗口随有效真源平移 20..40→40..60（宽度 20 不变，非放宽），"
+   "新门 integration_handle_upgrade_gate.py 12 项独立验证变更面",
  "step14_review_fix":"step-14 整合审核复门（用户点名手把侧/俯视不对）："
    "Z2-6 由『侧视叠环可辨 len>=NR』改为『侧视手把表现层 4 条 polyline、无叠环』；"
    "Z2-9 由『侧视挂耳重合 len==1』改为『侧视无挂耳圆环 len==0』；"
