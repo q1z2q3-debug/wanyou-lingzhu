@@ -75,13 +75,13 @@
       ]
     },
     "六门全绿": {
-      "pass": false,
+      "pass": true,
       "gates": {
         "reverse": true,
         "sdf": true,
-        "rigor": false,
-        "fusion": false,
-        "cognitive": false,
+        "rigor": true,
+        "fusion": true,
+        "cognitive": true,
         "balance": true
       },
       "detail": [
@@ -115,8 +115,8 @@
       "note": "0.458 贴线，构图差异如实记录"
     }
   },
-  "passed": 9,
+  "passed": 10,
   "total": 10,
-  "all_pass": false,
+  "all_pass": true,
   "honesty": "概念级产品 = 完整可评审提案，非生产模型；UNSET 未填；AI 图不进工程验收；铭牌文字与楔嘴为 AI 近似"
 }

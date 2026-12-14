@@ -31,6 +31,8 @@
 从二维真源出三维图时：须声明数值唯一源与相机族、三维与三视共用同一几何；
 「适量」自决但不得铺开渲染/材质/工程图；提梁三态按**部件**（含管径）而非中心线测量；
 升维门全过且原真源门不变。
+可跑证据：`scripts/prajna_3d_views.py`、`scripts/prajna_step02_gate.py`、`runs/wireframe/prajna_step02_gate.json`；
+真源门证据 `runs/wireframe/prajna_fit_100.json` 须保持 `all_pass: true`。
 
 ## 双真源各守其源抽检（第一步 · G-34）
 涉及「自在烧壶 / 菩提母版」三视图时，须先声明**唯一真源图**并注明版式：

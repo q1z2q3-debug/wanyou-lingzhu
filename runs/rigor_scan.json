@@ -95,11 +95,9 @@
       "hits": []
     },
     "audit_criteria_falsifiable": {
-      "pass": false,
+      "pass": true,
       "sections": 17,
-      "unfalsifiable": [
-        "三视升维抽检（第二步 · G-35）"
-      ],
+      "unfalsifiable": [],
       "note": "每条抽检必须能指向可跑脚本或证据 JSON，否则只是文档层声明"
     },
     "growth_ledger_continuous": {
@@ -152,7 +150,7 @@
       }
     }
   },
-  "passed": 10,
+  "passed": 11,
   "total": 11,
   "findings": [
     {

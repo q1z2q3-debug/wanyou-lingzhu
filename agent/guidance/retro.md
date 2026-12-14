@@ -517,3 +517,9 @@
 - 机制：升维门 14/14；第一步真源门 14/14 未动；与 v2.2.0 网格反算门同属 `spout_handle` 类。
 - 诚实：概念级线框非工程图纸；数值全部同源未新增；UNSET 未填；不宣称与网格逐面相同；
   下一步 A/B/C/D 交用户点，不自行铺开。
+
+**R35 附记（回灌自身被自检拦下）**：第二次回灌时新增的「三视升维抽检」章节没绑定可跑脚本/证据 JSON，
+`rigor_scan` 第 7 项立刻判红，连带 `fusion_matrix` / `cognitive_projection` / `concept_product_gate` 三门转红。
+这是**回灌层自己变成新错误源**（R27 家族），不是图错：给章节补上
+`prajna_3d_views.py` / `prajna_step02_gate.py` / `prajna_fit_100.json` 证据绑定后十门全绿。
+未改任何阈值、未改几何。
