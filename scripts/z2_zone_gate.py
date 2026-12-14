@@ -68,9 +68,12 @@ S["S2 區測量"]={"pass":B1["three_state_ratio"] is not None
 C={}
 def add(k,p,**kw):C[k]={"pass":bool(p),**kw}
 NOTE=D.get("vector_layer_note","")
+svg02=(ROOT/"projects/prajna-handle-teapot/model/step02/02_三維_拓撲線框.svg").read_text(encoding="utf-8")
+text_layer_ok=("8 圈藤編握段" not in svg02) and (f'線描 {D["vector_grip_rings"]} 圈' in svg02)
 add("Z2-1 表現層/幾何層分工登記",all(k in D for k in ["vector_grip_rings","vector_grip_arc_t0",
-  "vector_grip_arc_t1","vector_lug_leaf_ratio","vector_layer_note"]) and D["grip_rings"]==8,
-  vector_layer_note=NOTE[:60]+"…",mesh_grip_rings=D["grip_rings"],
+  "vector_grip_arc_t1","vector_lug_leaf_ratio","vector_layer_note"]) and D["grip_rings"]==8
+  and text_layer_ok,
+  vector_layer_note=NOTE[:60]+"…",mesh_grip_rings=D["grip_rings"],text_layer_ok=text_layer_ok,
   note="3D 網格 grip_rings=8 受 Nyquist 限制；線描表現層不受 MC 步長綁住，兩者分工不構成文字層矛盾")
 NR=D["vector_grip_rings"]
 add("Z2-2 環紋數量級對齊",20<=NR<=40,ours=NR,

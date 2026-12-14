@@ -355,12 +355,12 @@ s.append(label(80,632,"數值全部讀自 dna.json / assumptions.json，未新�
 s+=tail();render("01_三維軸測_線描矢量.svg",s)
 
 # ============ 02 三维拓扑线框图 ============
-s=head("般若自在燒壺 · 三維拓撲線框圖","STEP 02 / 02　|　由拓撲線框三視圖真源升維　|　經緯網 + 放射拓撲 + 8 圈藤編握段")
+s=head("般若自在燒壺 · 三維拓撲線框圖","STEP 02 / 02　|　由拓撲線框三視圖真源升維　|　經緯網 + 放射拓撲 + 表現層藤編疊環")
 s+=body_edges(C,SCALE,OFF,color=INK,w=1.1)+body_mesh(C,SCALE,OFF)+handle_lines(C,SCALE,OFF)
 s+=spout_lines(C,SCALE,OFF,fan=True,view="iso")+lid_lines(C,SCALE,OFF,mesh=True)+plaque_lines(C,SCALE,OFF,mesh=True)+lug_lines(C,SCALE,OFF,view="iso")
 s.append(label(80,200,f'壺身經緯：{len(BASE)} 輪廓點 × {len(RINGS)} 斷面',14,CYAN))
 s.append(label(80,232,f'嘴部放射拓撲：{D["radial_fan_count"]} 經線 × {len(SPOUT)} 斷面',14,RED))
-s.append(label(80,264,f'藤編握段：{D["grip_rings"]} 圈（Nyquist 過採樣紀律）',14,GOLD))
+s.append(label(80,264,f'藤編：線描 {D["vector_grip_rings"]} 圈 / 網格 {D["grip_rings"]} 圈（Nyquist 分工）',14,GOLD))
 s.append(label(80,296,"提梁三態：正視拱環 / 側視豎桿 / 俯視橫帶",14,INK))
 s+=tail();render("02_三維_拓撲線框.svg",s)
 

@@ -180,6 +180,7 @@
           "pass": true,
           "vector_layer_note": "step-05 表现层/几何层分工：grip_rings=8 属 3D 网格（MC 步长 Nyquist 限制）；vec…",
           "mesh_grip_rings": 8,
+          "text_layer_ok": true,
           "note": "3D 網格 grip_rings=8 受 Nyquist 限制；線描表現層不受 MC 步長綁住，兩者分工不構成文字層矛盾"
         },
         "Z2-2 環紋數量級對齊": {
