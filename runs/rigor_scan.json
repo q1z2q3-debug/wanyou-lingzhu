@@ -4,7 +4,7 @@
   "checks": {
     "all_scripts_parse": {
       "pass": true,
-      "count": 54,
+      "count": 56,
       "bad": []
     },
     "declared_constants_used": {
@@ -96,7 +96,7 @@
     },
     "audit_criteria_falsifiable": {
       "pass": true,
-      "sections": 28,
+      "sections": 29,
       "unfalsifiable": [],
       "note": "每条抽检必须能指向可跑脚本或证据 JSON，否则只是文档层声明"
     },

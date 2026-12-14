@@ -202,6 +202,7 @@ Z3Z=jl("runs/vector_sop/z3_zone_state.json") if exists("runs/vector_sop/z3_zone_
 Z4Z=jl("runs/vector_sop/z4_zone_state.json") if exists("runs/vector_sop/z4_zone_state.json") else None
 Z5Z=jl("runs/vector_sop/z5_zone_state.json") if exists("runs/vector_sop/z5_zone_state.json") else None
 Z6Z=jl("runs/vector_sop/z6_zone_state.json") if exists("runs/vector_sop/z6_zone_state.json") else None
+IH=jl("runs/integration/integration_handle_state.json") if exists("runs/integration/integration_handle_state.json") else None
 D=jl("projects/prajna-handle-teapot/model/dna.json")
 Z2OK=bool(Z2 and Z2["all_pass"])
 ALL=Z1_ALL and Z2OK
@@ -249,6 +250,9 @@ R={"version":"step-05","name":"矢量圖製作全流程 · 多區逐步審核門
  "z4_zone_gate":(f"{Z4Z['passed']}/{Z4Z['total']}" if Z4Z else None),
  "z5_zone_gate":(f"{Z5Z['passed']}/{Z5Z['total']}" if Z5Z else None),
  "z6_zone_gate":(f"{Z6Z['passed']}/{Z6Z['total']}" if Z6Z else None),
+ "integration":{"handle_review":(f"{IH['passed']}/{IH['total']}" if IH else None),
+   "all_pass":bool(IH and IH["all_pass"]),"phase":"INTEGRATION",
+   "evidence":"runs/integration/integration_handle_state.json"},
  "z6_layout":{"layout":"上兩下一 + ISO 互證收口格","center_dash":True,
    "dimension_lines":"留白無數值","figure_number":None},
  "z5_plaque":{"shape":D.get("plaque_shape"),"text":D.get("plaque_text"),

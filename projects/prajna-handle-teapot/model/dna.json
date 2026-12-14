@@ -76,5 +76,18 @@
   "plaque_shape": "capsule",
   "plaque_text": "般若自在烧壶",
   "plaque_char_pitch": 7.43,
-  "plaque_note": "step-12 S3：由 Z5 真源测量反哺——胶囊形（两竖边+上下半圆端，非矩形/非纯椭圆）、中心 x/z 由正视定、贴 -Y 直边面；六字竖排，字距 7.43mm 由行墨量谷点定；侧视/俯视消失（R40）。文字为 SVG 近似复刻，非字形转曲。"
+  "plaque_note": "step-12 S3：由 Z5 真源测量反哺——胶囊形（两竖边+上下半圆端，非矩形/非纯椭圆）、中心 x/z 由正视定、贴 -Y 直边面；六字竖排，字距 7.43mm 由行墨量谷点定；侧视/俯视消失（R40）。文字为 SVG 近似复刻，非字形转曲。",
+  "vector_side_rod_halfw": 3.74,
+  "vector_side_collar_r": 7.77,
+  "vector_side_collar_above_lid": 7.09,
+  "vector_side_seat_r": 7.77,
+  "vector_side_seat_below_lid": 16.44,
+  "vector_side_rod_above_collar": 31.0,
+  "vector_handle_top_sag": 5.94,
+  "vector_handle_top_belt_half": 7.75,
+  "vector_handle_top_rings": 38,
+  "vector_handle_top_grip_frac": 0.884,
+  "vector_lug_top_curl_scale": 1.7,
+  "vector_view_layer_note": "step-14 整合审核 Z2 复门：用户指出手把只参考正视图、侧/俯视不对，须再参考实物设计图。新增 11 个**视图专属表现层键**（side/top 二视绘制参数，由线描真源 H1/H2 像素测量反哺、四张实物图作形制交叉验证），非器物尺寸、不写入 3D 几何；HANDLE 三维本体与其他区参数一项未动。侧视圆盘/圆座、俯视弧带为各视真源语言，与严格正交投影不完全自洽（AI 图内在矛盾），如实记录不冒充三维自洽。 [交付前二次校准：藤编覆盖分母改俯视挂耳跨 430px（0.57→0.884）；",
+  "vector_handle_top_belt_offset": 10.84
 }

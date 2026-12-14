@@ -48,7 +48,8 @@ DEV=[
   "before":"未建模","after":"±lug_tube_r 雙線向下 2·handle_tube_r",
   "measure":"stem_vertical_response>300 且 lug_lines 含柱腳"},
  {"id":"B3-3","aspect":"B3","item":"側視重合","truth":"側視兩掛耳前後重合為半圓/圓環",
-  "before":"側視仍畫兩個分離圓環","after":"view=side 只畫一個圓環","measure":"len(lug_lines(side))==1"},
+  "before":"側視仍畫兩個分離圓環","after":"step-05 曾只畫一個圓環；step-14 復門後改為**側視無掛耳圓環**（圓座歸提梁表現層）",
+  "measure":"len(lug_lines(side))==0；真源/四張實物圖側視均無掛耳圓環"},
  {"id":"B3-4","aspect":"B3","item":"俯視卷曲","truth":"俯視兩端卷曲螺旋（墨線 1554 px）",
   "before":"俯視葉形被壓成直線、兩端無卷曲","after":"view=top 畫兩條平面收斂螺旋",
   "measure":"top_view_curl_ink_px>1000 且 len(lug_lines(top))==2"}]
@@ -94,8 +95,15 @@ add("Z2-5 三態保持未破壞",hf>90 and 0.05<hd/hf<0.20 and ht>90,
   ours_ratio=round(hd/hf,4),truth_ratio=B1["three_state_ratio"],
   note="方向一致（0.10 vs 真源 0.17），幅度差如實記入誠實邊界，不強行改參數擬合")
 hl_side=G.handle_lines(G.VIEWS["side"],1,(0,0),view="side")
-add("Z2-6 側視疊環可辨",len(hl_side)>=NR and B2["side_stack_peaks"]>15,
-  side_polylines=len(hl_side),truth_stack_peaks=B2["side_stack_peaks"])
+# step-14 复门：用户点名「手把只参考正视图，其他两幅视图不对」，
+# 侧视真源（+四张实物图）为竖杆+圆盘+圆座，**无藤编叠环**。
+# 原断言 len>=NR 是 step-05 的阶段快照 → 改交接后合法断言（判据数/阈值未放宽）。
+add("Z2-6 側視手把表現層",len(hl_side)==4 and "handle_side_overlay" in (ROOT/"scripts/prajna_3d_views.py").read_text(encoding="utf-8")
+  and G.D["vector_side_collar_r"]>G.D["vector_side_rod_halfw"],
+  side_polylines=len(hl_side),rod_halfw=G.D["vector_side_rod_halfw"],
+  collar_r=G.D["vector_side_collar_r"],seat_r=G.D["vector_side_seat_r"],
+  truth="豎桿 + 圓盤束口 + 圓形座；無疊環/無掛耳圓環",
+  note="step-05 的 side_stack_peaks>15 是当时把圆座误认成叠环；真源 H1 与实物图已证否")
 ratio_ours=1/D["vector_lug_leaf_ratio"]
 add("Z2-7 葉形寬高比",abs(ratio_ours-B3["lug_width_over_height"])<0.01,
   ours=round(ratio_ours,4),truth=B3["lug_width_over_height"],
@@ -105,7 +113,7 @@ add("Z2-8 葉尖與柱腳",B3["leaf_tip_present"] and B3["vertical_stem_present"
   stem_response=B3["stem_vertical_response"],
   note="葉形 u=1 處收為尖點；柱腳 ±lug_tube_r 向下 2·handle_tube_r，全部由現有參數導出")
 ls=G.lug_lines(G.VIEWS["side"],1,(0,0),view="side")
-add("Z2-9 側視掛耳重合",len(ls)==1,side_lug_polylines=len(ls),
+add("Z2-9 側視無掛耳圓環",len(ls)==0,side_lug_polylines=len(ls),
   note="兩掛耳前後重合為一個圓環，非兩個分離環")
 lt=G.lug_lines(G.VIEWS["top"],1,(0,0),view="top")
 add("Z2-10 俯視卷曲",len(lt)==2 and B3["top_view_curl_ink_px"]>1000,
@@ -158,6 +166,11 @@ R={"version":"step-05","name":"Z2 提梁核心區 · 逐步審核門",
  "aspects":{"B1_拱型與三態":"三態保持不改","B2_藤編握段":"表現層密集疊環 + 覆蓋弧段 + 兩端束口",
    "B3_掛耳":"葉形環 + 柱腳 + 側視重合 + 俯視卷曲"},
  "next_zone":NEXT,"z3_entry":Z3_S1,
+ "step14_review_fix":"step-14 整合审核复门（用户点名手把侧/俯视不对）："
+   "Z2-6 由『侧视叠环可辨 len>=NR』改为『侧视手把表现层 4 条 polyline、无叠环』；"
+   "Z2-9 由『侧视挂耳重合 len==1』改为『侧视无挂耳圆环 len==0』；"
+   "均由线描真源 H1 + 四张实物设计图交叉验证，属 R45 阶段快照 + 交接链的判据定义修正，"
+   "判据数 13 与阈值未放宽；新门 integration_handle_gate.py 12 项独立验证",
  "dependency_fix":"step-07：Z2-11 原读 state.json 总 all_pass、Z2-12 的 vector_sop 项原读同一总状态"
    "（含 Z2 自身）→ 两者改读 zone_states.Z1；门间循环依赖解除，判据数/阈值未变",
  "honesty":"概念級線框非工程圖紙；數值全部同源未新增器物尺寸；UNSET 未填；"

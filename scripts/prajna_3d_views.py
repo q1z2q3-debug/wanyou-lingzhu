@@ -266,10 +266,57 @@ def body_mesh(C,scale,off,flip=FLIP,color=CYAN,w=0.45,lat=9,lon=None):
     for i in np.linspace(0,len(BASE)-1,lon,endpoint=False).astype(int):
         b.append(poly(proj(np.array([[RINGS[k][i][0],RINGS[k][i][1],RINGS[k][i][2]] for k in range(N)]),C,scale,off,flip),color,w))
     return b
+def ring_yz(y0,z0,r,n=32):
+    """侧视表现层：YZ 平面圆（side 相机的投影面），proj 后仍是圆。"""
+    th=np.linspace(0,2*math.pi,n+1)
+    return np.column_stack([np.full(n+1,0.),y0+r*np.cos(th),z0+r*np.sin(th)])
+def handle_side_overlay(C,scale,off,flip=FLIP):
+    """step-14 S3 · H1 侧视（真源 + 四张实物图一致）：
+    一根豎直圓桿（雙線為管徑）+ 桿上一個圓盤束口 + 桿腳圓形座；
+    **無**掛耳圓環、**無**藤編疊環、**無**葉形掛耳。
+    偽三維點仍走 proj（YZ 投影面），不改 HANDLE 本體。
+    """
+    rh=D["vector_side_rod_halfw"];rc=D["vector_side_collar_r"];rs=D["vector_side_seat_r"]
+    z0=D["lid_top_z"];zc=z0+D["vector_side_collar_above_lid"]
+    zs=z0-D["vector_side_seat_below_lid"];zt=zc+D["vector_side_rod_above_collar"]
+    b=[]
+    for sgn in (-1,1):
+        b.append(poly(proj(np.array([[0.,sgn*rh,zs],[0.,sgn*rh,zt]]),C,scale,off,flip),INK,1.5))
+    b.append(poly(proj(ring_yz(0,zc,rc),C,scale,off,flip),INK,1.2))
+    b.append(poly(proj(ring_yz(0,zs,rs),C,scale,off,flip),INK,1.2))
+    return b
+def handle_top_overlay(C,scale,off,flip=FLIP):
+    """step-14 S3 · H2 俯视（真源 + 四张实物图一致）：
+    **弧形**藤編帶（中點上凸）+ 38 圈密集環紋覆蓋中段 0.57 跨 + 兩端渦卷掛耳。
+    屏幕坐標繪製（同 Z6 版式層先例）；帶與藤編為各視真源語言，非三維本體投影。
+    """
+    q0=proj(np.array([[0.,0.,0.]]),C,scale,off,flip)[0]
+    half=D["handle_span_half"];gfrac=D["vector_handle_top_grip_frac"]
+    sag=D["vector_handle_top_sag"];bh=D["vector_handle_top_belt_half"]
+    yoff=D["vector_handle_top_belt_offset"]   # 带整体上移，露出版心珠钮圆（真源/实物一致）
+    NR=D["vector_handle_top_rings"]
+    b=[]
+    # 两条弧带边界（细线，从一端挂耳连到另一端）
+    u=np.linspace(-1,1,60)
+    arc=sag*np.sqrt(np.clip(1-u*u,0,1))
+    for sgn in (-1,1):
+        b.append(poly(np.column_stack([q0[0]+u*half*scale,
+            q0[1]-yoff*scale-arc*scale+sgn*bh*scale]),INK,1.1))
+    # 38 圈藤编：沿弧带法向的短截面线，只覆盖中段 0.57 跨
+    for i in range(NR):
+        uu=-1+2*i/(NR-1);x=uu*gfrac*half
+        a=sag*np.sqrt(max(0,1-(x/half)**2))
+        yy=q0[1]-yoff*scale-a*scale
+        b.append(poly([(q0[0]+x*scale,yy-bh*scale),
+                       (q0[0]+x*scale,yy+bh*scale)],GOLD,0.55))
+    return b
 def handle_lines(C,scale,off,flip=FLIP,view=None):
-    """Z2 提梁（step-05 S3）：藤编握段由**表现层参数**驱动，与 3D 网格 grip_rings 分工。
-    真源为密集叠环、覆盖拱顶大段；环平面垂直于提梁切线（法向 N 在 XZ 平面 + Y 前后），
-    正视呈斜向短线、侧视呈横向叠线、俯视呈横向短线 —— 三态同源。"""
+    """Z2 提梁（step-05 S3）+ step-14 整合审核复门：
+    **正视图/ISO/默认**沿用三维本体 HANDLE 的 proj 拱环 + 32 圈表现层藤编（用户确认正视图正确）；
+    **侧视/俯视**改由真源 + 实物设计图校准的视图专属表现层（H1/H2），不再只由正视图推投影。
+    """
+    if view=="side":return handle_side_overlay(C,scale,off,flip)
+    if view=="top":return handle_top_overlay(C,scale,off,flip)
     b=[]
     for s in (-1,1):
         b.append(poly(proj(np.column_stack([HANDLE[:,0],np.full(len(HANDLE),s*D["handle_tube_r"]),HANDLE[:,2]]),C,scale,off,flip),INK,1.5))
@@ -385,22 +432,21 @@ def plaque_text(C,scale,off,flip=FLIP,view=None):
                    f'font-family="WenQuanYi Micro Hei, serif">{ch}</text>')
     return out
 def lug_lines(C,scale,off,flip=FLIP,view=None):
-    """Z2 挂耳（step-05 S3）：真源为水滴/叶形环 + 竖向柱脚；侧视两挂耳重合成半圆。
+    """Z2 挂耳（step-05 S3）+ step-14 复门：侧视无挂耳（圆座归提梁表现层）、俯视涡卷放大。
     叶形/柱脚尺寸全部由 lug_ring_r / lug_tube_r / handle_tube_r / vector_lug_leaf_ratio 导出。"""
     b=[]
     R=D["lug_ring_r"];tube=D["lug_tube_r"];hb=D["handle_base_z"]
     leaf_h=2*R*D["vector_lug_leaf_ratio"]
     if view=="side":
-        # 侧视：两挂耳前后重合为一个圆环（真源侧视提梁底部半圆），只画一次
-        t=np.linspace(0,2*math.pi,24)
-        b.append(poly(proj(np.column_stack([R*np.cos(t),np.zeros(24),hb+R*np.sin(t)]),C,scale,off,flip),INK,1.1))
-        return b
+        # step-14 复门：真源/实物侧视**无挂耳圆环**；杆脚圆形座由
+        # handle_side_overlay 绘制（此前把圆座误认成挂耳半圆，属判据定义错）
+        return []
     for s in (-1,1):
         cx=s*D["handle_span_half"]
         if view=="top":
             # 俯视：两端卷曲螺旋（真源 top_view_curl_ink_px=1554），平面 XY 内收
             a=np.linspace(0,2*math.pi*1.4,30)
-            r=R*(1-0.55*a/(2*math.pi*1.4))
+            r=R*D["vector_lug_top_curl_scale"]*(1-0.55*a/(2*math.pi*1.4))
             b.append(poly(proj(np.column_stack([cx+r*np.cos(a),r*np.sin(a),np.full(30,hb)]),C,scale,off,flip),INK,0.9))
             continue
         # 叶形：左右两条曲线自底部汇于上方尖点

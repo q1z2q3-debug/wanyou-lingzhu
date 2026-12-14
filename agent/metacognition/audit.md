@@ -51,6 +51,19 @@
 `scripts/z4_zone_gate.py`、`runs/vector_sop/z4_zone_state.json`、
 `docs/自在燒壺_第十一步_蓋座珠鈕核心區.md`。
 
+## 整合审核·手把复门抽检（第十四步 · G-48）
+分区链闭环后不得再扩张分区；用户点名纠正走**定向复门**，且须声明参考面：
+「只由某一视推投影」是复刻参考面不全，不是几何错。视图专属细节须由**该视真源 +
+实物/渲染设计图**双向校准；实物图只作形制存在性证据（渲染明暗会污染自动像素测量），
+复刻数值以线描真源为准。表现层键必须逐键比对基线、确认只增 `vector_*`，
+三维本体/正视/ISO/其余区参数一项不动。视图专属层与严格正交投影不自洽时
+写进诚实边界（AI 图内在矛盾），不改本体、不冒充三维自洽。
+历史区门的阶段断言按 R45 交接链更新并留痕，判据数与阈值不放宽，新门独立验证。
+可跑证据：`scripts/z2_handle_review_measure.py`、
+`runs/integration/z2_handle_review_measurement.json`、
+`scripts/integration_handle_gate.py`、`runs/integration/integration_handle_state.json`、
+`docs/自在燒壺_第十四步_手把側俯視復門.md`。
+
 ## Z6 版式抽检（第十三步 · G-47）
 版式层必须与几何层**完全分离**：只改版式代码与辅助函数，dna.json 与几何函数一项不动，
 区门须逐项断言。布局核心是「上两下一、下排俯视中心 = 上排两视中心中点」（真源 delta 0px），

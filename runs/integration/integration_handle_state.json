@@ -1,0 +1,374 @@
+{
+  "version": "step-14",
+  "name": "整合审核 · Z2 手把侧/俯视复门",
+  "deviations": [
+    {
+      "id": "K1",
+      "item": "侧视误画挂耳圆环",
+      "truth": "真源/实物侧视无挂耳圆环（H1 lug_ring_present=False）",
+      "before": true,
+      "ours": "lug_lines(side) 返回空",
+      "measure": "线描真源侧视放大 + 四张实物图侧视"
+    },
+    {
+      "id": "K2",
+      "item": "侧视误画藤编叠环",
+      "truth": "侧视＝竖杆，无叠环",
+      "before": "32 圈叠环",
+      "ours": "handle_side_overlay 无环纹",
+      "measure": "H1 collar/seat 测量、side_stack 判据证否"
+    },
+    {
+      "id": "K3",
+      "item": "侧视缺圆盘束口与圆形座",
+      "truth": "杆宽 26.0px、圆盘/座最大宽 54px",
+      "before": "只有杆 + 一个小圆",
+      "ours": "圆盘 r=7.77 + 圆座 r=7.77（概念口径）",
+      "measure": "H1 collar_swell_y / seat_y；四张实物图侧视圆盘均存在"
+    },
+    {
+      "id": "K4",
+      "item": "俯视提梁是直线横带",
+      "truth": "弧形带，弧高 23.0px（0.0495·B）",
+      "before": "proj(HANDLE) 得 y=±tube_r 直线",
+      "ours": "handle_top_overlay 弧带上凸 5.94mm",
+      "measure": "真源俯视逐列上缘拟合；四张实物图俯视均为弧带"
+    },
+    {
+      "id": "K5",
+      "item": "俯视藤编覆盖过短",
+      "truth": "38 圈 / pitch 11.43px / 覆盖 ≈0.884 挂耳跨",
+      "before": "0.57 跨、仅中心一段",
+      "ours": "38 圈铺满 0.884 跨",
+      "measure": "H2 列墨量谷点 + 视觉放大图"
+    },
+    {
+      "id": "K6",
+      "item": "俯视带压住珠钮圆",
+      "truth": "带中心比壶中心上移 42px（10.84mm），珠钮圆完整可见",
+      "before": "带中心=壶中心",
+      "ours": "整体上移 10.84mm",
+      "measure": "真源俯视带 y1075..1135 / 珠钮圆 y1130..1185"
+    },
+    {
+      "id": "K7",
+      "item": "俯视挂耳非涡卷、过小",
+      "truth": "两端涡卷（螺旋收口）",
+      "before": "小圆环 / 螺旋半径 9mm",
+      "ours": "螺旋 ×1.70",
+      "measure": "真源俯视两端卷曲墨量；四张实物图涡卷"
+    },
+    {
+      "id": "K8",
+      "item": "只由正视图推投影",
+      "truth": "侧/俯视须参考各自真源 + 实物设计图",
+      "before": "三态同源自动投影",
+      "ours": "视图专属表现层（同 step-05 vector_* 与 Z6 版式层先例）",
+      "measure": "H3 四张实物图形制存在性全 True"
+    }
+  ],
+  "checks": {
+    "I-1 偏差清單每條可測": {
+      "pass": true,
+      "count": 8,
+      "ids": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6",
+        "K7",
+        "K8"
+      ]
+    },
+    "I-2 側視四要素由產物層證明": {
+      "pass": true,
+      "side_polylines": 4,
+      "side_lug_polylines": 0,
+      "rod_halfw": 3.74,
+      "collar_r": 7.77,
+      "seat_r": 7.77,
+      "collar_above_lid": 7.09,
+      "truth": "側視＝一根豎直圓桿（雙線為管徑）+ 桿中上部一個圓盤束口 + 桿腳圓形座；無掛耳圓環、無藤編疊環、無葉形掛耳",
+      "note": "2 条杆线 + 圆盘 + 圆座；无叠环、无挂耳圆环"
+    },
+    "I-3 俯視弧帶與藤編由產物層證明": {
+      "pass": true,
+      "arc_edges": 2,
+      "grip_rings": 38,
+      "top_lugs": 2,
+      "sag_mm": 5.94,
+      "belt_offset_mm": 10.84,
+      "grip_frac": 0.884,
+      "curl_scale": 1.7,
+      "truth_rings": 38,
+      "truth_pitch_px": 11.43,
+      "truth_sag_over_B": 0.0495,
+      "note": "2 条弧带边界 + 38 圈藤编 + 2 条涡卷挂耳；带整体上移露珠钮"
+    },
+    "I-4 正視/ISO/三維本體凍結": {
+      "pass": true,
+      "front_polylines": 36,
+      "iso_polylines": 36,
+      "handle_samples": 64,
+      "front_grip_rings": 32,
+      "note": "用户确认正视图正确；正/ISO 仍走三维本体 proj 拱环 + 32 圈表现层藤编"
+    },
+    "I-5 變更面僅視圖表現層鍵": {
+      "pass": true,
+      "changed": [
+        "vector_handle_top_belt_half",
+        "vector_handle_top_belt_offset",
+        "vector_handle_top_grip_frac",
+        "vector_handle_top_rings",
+        "vector_handle_top_sag",
+        "vector_lug_top_curl_scale",
+        "vector_side_collar_above_lid",
+        "vector_side_collar_r",
+        "vector_side_rod_above_collar",
+        "vector_side_rod_halfw",
+        "vector_side_seat_below_lid",
+        "vector_side_seat_r",
+        "vector_view_layer_note"
+      ],
+      "count": 13,
+      "forbidden_changed": [],
+      "note": "与 step-13 基线 6a6b475 逐键比对；13 个键全为 vector_* 表现层/说明，器物尺寸与其余区参数一项未动"
+    },
+    "I-6 四張實物圖形制交叉驗證": {
+      "pass": true,
+      "sources": [
+        "瓷渲染",
+        "黑陶",
+        "木提梁",
+        "灰陶"
+      ],
+      "consistency": "四張實物圖俯視均為『弧形藤編帶 + 兩端渦卷』、側視均為『豎桿 + 圓盤束口 + 圓形座』",
+      "note": "实物图只作形制存在性证据，不出复刻数值（渲染明暗干扰）；放大裁剪图已落盘"
+    },
+    "I-7 既有門未破壞（無回指）": {
+      "pass": true,
+      "gates": {
+        "z1": true,
+        "z2": true,
+        "z3": true,
+        "z4": true,
+        "z5": true,
+        "z6": true,
+        "step02": true,
+        "rigor": true,
+        "proportion": true,
+        "fit100": true
+      }
+    },
+    "I-8 三審核面與重出證據": {
+      "pass": true,
+      "evidence": [
+        "scripts/z2_handle_review_measure.py",
+        "scripts/integration_handle_gate.py",
+        "docs/自在燒壺_第十四步_手把側俯視復門.md"
+      ],
+      "svgs": 3,
+      "pngs": 3
+    },
+    "I-9 三維認知邊界如實承接": {
+      "pass": true,
+      "honesty": "俯视弧带与侧视直杆在严格正交投影下不自洽（AI 图内在矛盾）；按各视真源语言分别复刻，不改 HANDLE 本体，不冒充三维自洽",
+      "note": "R40 三维认知优先仍生效：本体不动，视图专属层是标注语言而非新几何"
+    },
+    "I-10 交接鏈與判據修正可追溯": {
+      "pass": true,
+      "z2_gate": "13/13",
+      "z2_fix": "step-14 整合审核复门（用户点名手把侧/俯视不对）：Z2-6 由『侧视叠环可辨 len>=NR』改为『侧视手把表现层 4 条 polyline、无叠环』；Z2-9 由『侧视挂耳重合 len==1』改为『侧视无挂耳圆环 len==0』；均由线描真源 H1 + 四张实物设计图交叉验证，属 R45 阶段快照 + 交接链的判据定义修正，判据数 13 与阈值未放",
+      "note": "Z2-6/Z2-9 按 R45 阶段快照 + 交接链更新；判据数 13/阈值未放宽，新门 12 项独立验证"
+    },
+    "I-11 S3 單變量且可復跑": {
+      "pass": true,
+      "svg_count": 3,
+      "base_B": 120.0,
+      "base_H0": 108.0,
+      "note": "3 张恰好不铺开、viewBox 一致；B/H0 与所有归一量口径稳定"
+    },
+    "I-12 掛起項未擅自推進": {
+      "pass": true,
+      "pending": [
+        "TASK-087 Z1 凸出殘差",
+        "工藝 UNSET",
+        "實測數據",
+        "用戶未點名補尺寸"
+      ],
+      "note": "整合审核阶段不扩张分区、不宣称元认知满意（R9 / 第六条）"
+    }
+  },
+  "passed": 12,
+  "total": 12,
+  "all_pass": true,
+  "steps": {
+    "S0 真源聲明與分區": {
+      "pass": true
+    },
+    "S1 審核對照": {
+      "pass": true
+    },
+    "S2 區測量": {
+      "pass": true
+    },
+    "S3 單變量重繪": {
+      "pass": true
+    },
+    "S4 區審核門": {
+      "pass": true,
+      "passed": 12,
+      "total": 12,
+      "checks": {
+        "I-1 偏差清單每條可測": {
+          "pass": true,
+          "count": 8,
+          "ids": [
+            "K1",
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K6",
+            "K7",
+            "K8"
+          ]
+        },
+        "I-2 側視四要素由產物層證明": {
+          "pass": true,
+          "side_polylines": 4,
+          "side_lug_polylines": 0,
+          "rod_halfw": 3.74,
+          "collar_r": 7.77,
+          "seat_r": 7.77,
+          "collar_above_lid": 7.09,
+          "truth": "側視＝一根豎直圓桿（雙線為管徑）+ 桿中上部一個圓盤束口 + 桿腳圓形座；無掛耳圓環、無藤編疊環、無葉形掛耳",
+          "note": "2 条杆线 + 圆盘 + 圆座；无叠环、无挂耳圆环"
+        },
+        "I-3 俯視弧帶與藤編由產物層證明": {
+          "pass": true,
+          "arc_edges": 2,
+          "grip_rings": 38,
+          "top_lugs": 2,
+          "sag_mm": 5.94,
+          "belt_offset_mm": 10.84,
+          "grip_frac": 0.884,
+          "curl_scale": 1.7,
+          "truth_rings": 38,
+          "truth_pitch_px": 11.43,
+          "truth_sag_over_B": 0.0495,
+          "note": "2 条弧带边界 + 38 圈藤编 + 2 条涡卷挂耳；带整体上移露珠钮"
+        },
+        "I-4 正視/ISO/三維本體凍結": {
+          "pass": true,
+          "front_polylines": 36,
+          "iso_polylines": 36,
+          "handle_samples": 64,
+          "front_grip_rings": 32,
+          "note": "用户确认正视图正确；正/ISO 仍走三维本体 proj 拱环 + 32 圈表现层藤编"
+        },
+        "I-5 變更面僅視圖表現層鍵": {
+          "pass": true,
+          "changed": [
+            "vector_handle_top_belt_half",
+            "vector_handle_top_belt_offset",
+            "vector_handle_top_grip_frac",
+            "vector_handle_top_rings",
+            "vector_handle_top_sag",
+            "vector_lug_top_curl_scale",
+            "vector_side_collar_above_lid",
+            "vector_side_collar_r",
+            "vector_side_rod_above_collar",
+            "vector_side_rod_halfw",
+            "vector_side_seat_below_lid",
+            "vector_side_seat_r",
+            "vector_view_layer_note"
+          ],
+          "count": 13,
+          "forbidden_changed": [],
+          "note": "与 step-13 基线 6a6b475 逐键比对；13 个键全为 vector_* 表现层/说明，器物尺寸与其余区参数一项未动"
+        },
+        "I-6 四張實物圖形制交叉驗證": {
+          "pass": true,
+          "sources": [
+            "瓷渲染",
+            "黑陶",
+            "木提梁",
+            "灰陶"
+          ],
+          "consistency": "四張實物圖俯視均為『弧形藤編帶 + 兩端渦卷』、側視均為『豎桿 + 圓盤束口 + 圓形座』",
+          "note": "实物图只作形制存在性证据，不出复刻数值（渲染明暗干扰）；放大裁剪图已落盘"
+        },
+        "I-7 既有門未破壞（無回指）": {
+          "pass": true,
+          "gates": {
+            "z1": true,
+            "z2": true,
+            "z3": true,
+            "z4": true,
+            "z5": true,
+            "z6": true,
+            "step02": true,
+            "rigor": true,
+            "proportion": true,
+            "fit100": true
+          }
+        },
+        "I-8 三審核面與重出證據": {
+          "pass": true,
+          "evidence": [
+            "scripts/z2_handle_review_measure.py",
+            "scripts/integration_handle_gate.py",
+            "docs/自在燒壺_第十四步_手把側俯視復門.md"
+          ],
+          "svgs": 3,
+          "pngs": 3
+        },
+        "I-9 三維認知邊界如實承接": {
+          "pass": true,
+          "honesty": "俯视弧带与侧视直杆在严格正交投影下不自洽（AI 图内在矛盾）；按各视真源语言分别复刻，不改 HANDLE 本体，不冒充三维自洽",
+          "note": "R40 三维认知优先仍生效：本体不动，视图专属层是标注语言而非新几何"
+        },
+        "I-10 交接鏈與判據修正可追溯": {
+          "pass": true,
+          "z2_gate": "13/13",
+          "z2_fix": "step-14 整合审核复门（用户点名手把侧/俯视不对）：Z2-6 由『侧视叠环可辨 len>=NR』改为『侧视手把表现层 4 条 polyline、无叠环』；Z2-9 由『侧视挂耳重合 len==1』改为『侧视无挂耳圆环 len==0』；均由线描真源 H1 + 四张实物设计图交叉验证，属 R45 阶段快照 + 交接链的判据定义修正，判据数 13 与阈值未放",
+          "note": "Z2-6/Z2-9 按 R45 阶段快照 + 交接链更新；判据数 13/阈值未放宽，新门 12 项独立验证"
+        },
+        "I-11 S3 單變量且可復跑": {
+          "pass": true,
+          "svg_count": 3,
+          "base_B": 120.0,
+          "base_H0": 108.0,
+          "note": "3 张恰好不铺开、viewBox 一致；B/H0 与所有归一量口径稳定"
+        },
+        "I-12 掛起項未擅自推進": {
+          "pass": true,
+          "pending": [
+            "TASK-087 Z1 凸出殘差",
+            "工藝 UNSET",
+            "實測數據",
+            "用戶未點名補尺寸"
+          ],
+          "note": "整合审核阶段不扩张分区、不宣称元认知满意（R9 / 第六条）"
+        }
+      }
+    },
+    "S5 回灌與跨區一致性": {
+      "pass": true
+    }
+  },
+  "passed_steps": 6,
+  "total_steps": 6,
+  "phase": "INTEGRATION",
+  "current_zone": "Z6（分区链已闭环）",
+  "verifier_fixes": [
+    "I-4 期望值：front/iso polylines 应为 36（2 杆 + 32 圈 + 2 束口），初版写 34；I-10 字段名：改读 z2_state.json 的 step14_review_fix 交接留痕；均为门自身定义修正，非图错",
+    "H3 实物图：初版把渲染阴影/背景暗区当成藤编带与圆盘，得 arc_sag 79.5/138/-75.5/204、side_collar_max_width 275~299 → 改窄窗 + 形制存在性判据，数值只记范围；测量对象定义修正，非图错",
+    "H2 藤编覆盖分母：初版用 2·376.5px 正视派生量 → 改俯视两挂耳中心跨 430px；并补测带中心/珠钮圆中心，得带上移 42px（10.84mm）",
+    "Z2-6/Z2-9 按 R45 阶段快照 + 交接链更新（step-05 把圆座误认成叠环/挂耳半圆），判据数 13/阈值未放宽"
+  ],
+  "honesty": "概念级线框非工程图纸；UNSET 未填；13 个变更键全为 vector_* 视图专属表现层，由线描真源像素测量反哺、四张实物设计图作形制交叉验证，非器物尺寸、不写入 3D 几何；俯视弧带与侧视直杆在严格正交投影下不自洽（AI 图内在矛盾），按各视真源语言分别复刻，不改 HANDLE 本体；侧视圆盘/圆座 z 为伪三维屏幕对位，受 AI 图缩放影响属估计；实物图为概念渲染，明暗干扰下自动像素弧高不稳（71/-0.2/None/36），只作形制证据不出复刻数值；藤编覆盖自动检测 0.998 含挂耳/盖圈墨线，复刻取视觉放大图 0.884；TASK-087 Z1 凸出残差、工艺 UNSET 与实测数据仍挂起，不宣称元认知满意"
+}

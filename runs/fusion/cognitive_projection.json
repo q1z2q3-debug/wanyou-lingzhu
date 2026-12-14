@@ -33,8 +33,8 @@
       "directive": 32,
       "anchor": 32,
       "question": 32,
-      "audit": 240,
-      "gate": 24
+      "gate": 24,
+      "audit": 240
     },
     "sectors": 36
   },

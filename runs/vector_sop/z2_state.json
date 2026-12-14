@@ -97,8 +97,8 @@
           "item": "側視重合",
           "truth": "側視兩掛耳前後重合為半圓/圓環",
           "before": "側視仍畫兩個分離圓環",
-          "after": "view=side 只畫一個圓環",
-          "measure": "len(lug_lines(side))==1"
+          "after": "step-05 曾只畫一個圓環；step-14 復門後改為**側視無掛耳圓環**（圓座歸提梁表現層）",
+          "measure": "len(lug_lines(side))==0；真源/四張實物圖側視均無掛耳圓環"
         },
         {
           "id": "B3-4",
@@ -214,10 +214,14 @@
           "truth_ratio": 0.1699,
           "note": "方向一致（0.10 vs 真源 0.17），幅度差如實記入誠實邊界，不強行改參數擬合"
         },
-        "Z2-6 側視疊環可辨": {
+        "Z2-6 側視手把表現層": {
           "pass": true,
-          "side_polylines": 36,
-          "truth_stack_peaks": 22
+          "side_polylines": 4,
+          "rod_halfw": 3.74,
+          "collar_r": 7.77,
+          "seat_r": 7.77,
+          "truth": "豎桿 + 圓盤束口 + 圓形座；無疊環/無掛耳圓環",
+          "note": "step-05 的 side_stack_peaks>15 是当时把圆座误认成叠环；真源 H1 与实物图已证否"
         },
         "Z2-7 葉形寬高比": {
           "pass": true,
@@ -230,9 +234,9 @@
           "stem_response": 690.9,
           "note": "葉形 u=1 處收為尖點；柱腳 ±lug_tube_r 向下 2·handle_tube_r，全部由現有參數導出"
         },
-        "Z2-9 側視掛耳重合": {
+        "Z2-9 側視無掛耳圓環": {
           "pass": true,
-          "side_lug_polylines": 1,
+          "side_lug_polylines": 0,
           "note": "兩掛耳前後重合為一個圓環，非兩個分離環"
         },
         "Z2-10 俯視卷曲": {
@@ -315,6 +319,7 @@
     ],
     "rule": "Z3 的 S3 重繪必須等 S1→S2→S3→S4→S5 逐步過門，本輪不鋪開"
   },
+  "step14_review_fix": "step-14 整合审核复门（用户点名手把侧/俯视不对）：Z2-6 由『侧视叠环可辨 len>=NR』改为『侧视手把表现层 4 条 polyline、无叠环』；Z2-9 由『侧视挂耳重合 len==1』改为『侧视无挂耳圆环 len==0』；均由线描真源 H1 + 四张实物设计图交叉验证，属 R45 阶段快照 + 交接链的判据定义修正，判据数 13 与阈值未放宽；新门 integration_handle_gate.py 12 项独立验证",
   "dependency_fix": "step-07：Z2-11 原读 state.json 总 all_pass、Z2-12 的 vector_sop 项原读同一总状态（含 Z2 自身）→ 两者改读 zone_states.Z1；门间循环依赖解除，判据数/阈值未变",
   "honesty": "概念級線框非工程圖紙；數值全部同源未新增器物尺寸；UNSET 未填；真源三態比 0.1699 vs 我方 0.10 方向一致但幅度未貼合；環紋數 32 為線描採樣估計（真源 25/22/33），非逐圈復刻；葉形與卷曲為概念近似曲線，非精確 NURBS 復刻；表現層參數與 3D 網格 grip_rings 分工不同，不構成文字層矛盾"
 }
