@@ -197,6 +197,7 @@ Z1_ALL=all(v["pass"] for v in S.values())
 Z2=jl("runs/vector_sop/z2_state.json") if exists("runs/vector_sop/z2_state.json") else None
 Z3C=jl("runs/vector_sop/z1_3d_cognition_state.json") if exists("runs/vector_sop/z1_3d_cognition_state.json") else None
 ZE=jl("runs/vector_sop/z1_ellipse_state.json") if exists("runs/vector_sop/z1_ellipse_state.json") else None
+Z3S=jl("runs/vector_sop/z3_structure_state.json") if exists("runs/vector_sop/z3_structure_state.json") else None
 D=jl("projects/prajna-handle-teapot/model/dna.json")
 Z2OK=bool(Z2 and Z2["all_pass"])
 ALL=Z1_ALL and Z2OK
@@ -215,7 +216,12 @@ R={"version":"step-05","name":"矢量圖製作全流程 · 多區逐步審核門
  "z2_gate":Z2["z2_gate"] if Z2 else None,
  "z2_aspects":Z2["aspects"] if Z2 else None,
  "zone_states":{"Z1":{"gate":f"{S['S4 區審核門']['passed']}/{S['S4 區審核門']['total']}","all_pass":Z1_ALL},
-   "Z2":{"gate":Z2["z2_gate"] if Z2 else None,"all_pass":Z2OK,"evidence":"runs/vector_sop/z2_state.json"}},
+   "Z2":{"gate":Z2["z2_gate"] if Z2 else None,"all_pass":Z2OK,"evidence":"runs/vector_sop/z2_state.json"},
+   "Z3":{"phase":"S0/S1/S2 完成，S3 pending","structure_gate":(f"{Z3S['passed']}/{Z3S['total']}" if Z3S else None),
+     "all_pass":bool(Z3S and Z3S["all_pass"]),"s3":"pending",
+     "evidence":"runs/vector_sop/z3_structure_state.json"}},
+ "z3_structure":(f"{Z3S['passed']}/{Z3S['total']}" if Z3S else None),
+ "z3_phase":Z3S["phase"] if Z3S else None,
  "next_zone":NEXT,"z3_entry":Z2["z3_entry"] if Z2 else None,
  "verifier_fix":"step-07：Z1-2 与 S2 原拿『上缘仰角』对 spout_elev_deg；"
    "R40 确立 e 为嘴轴倾角（圆形断面锥台），上/下缘为轴±锥度贡献 → 改对 (上缘+下缘)/2 与真源轴估计 46.6°；"

@@ -1,0 +1,209 @@
+{
+  "version": "step-09",
+  "name": "Z3 壶身结构确定门（S0/S1/S2 收口，S3 待命）",
+  "user_guidance": "先把壶身的结构确定",
+  "structure_spec": {
+    "平面輪廓": "削角矩形 + 顶点圆角（4 直边面 + 4 斜棱面 + 8 圆角）；俯视 bbox 465×486px；中心 (729,1154)",
+    "高度分層": "直壁八棱柱 0.7559·H + 斜收肩四棱台 0.2441·H + 盖座/珠钮",
+    "肩斜稜面": "dx/dy≈-1.20（约 40° 从水平）；盖沿宽/身宽=0.5175",
+    "內稜": "正視 166.5 / 527；側視 907.5 / 1265",
+    "同心圓": "俯视珠钮≈6.84mm、盖圈≈35.6/39.1mm（归一 B=120）",
+    "分件錨點": {
+      "銘牌": "正视椭圆铭牌 x≈216..270、y≈450..630（左半腹面，竖排般若自在烧壶）",
+      "蓋座/珠鈕": "俯视同心圆组、正视盖沿 y=317 上珠钮圆",
+      "提梁掛耳": "正视/侧视肩线上方叶形挂耳；俯视两端卷曲",
+      "肩斜棱面": "正视/侧视两条内棱斜线；俯视四条 45° 虚线"
+    },
+    "歸一基準": {
+      "B_concept_mm": 120.0,
+      "H0_concept_mm": 108.0
+    }
+  },
+  "deviations": [
+    {
+      "id": "V1",
+      "item": "肩段高度占比",
+      "truth": 0.2441,
+      "ours": 0.1111,
+      "measure": "(410-317)/381 vs (108-96)/108"
+    },
+    {
+      "id": "V2",
+      "item": "肩部收窄（盖宽/身宽）",
+      "truth": 0.5175,
+      "ours": 0.9,
+      "measure": "252/487 vs 1-shoulder_taper_ratio(0.10)"
+    },
+    {
+      "id": "V3",
+      "item": "顶点圆角是否实现",
+      "truth": 8.335483870967742,
+      "ours": 0.0,
+      "measure": "corner_round/corner_steps 在 chamfer_outline 中未被使用（声明即须使用，R27 家族）"
+    },
+    {
+      "id": "V4",
+      "item": "削角量 ch",
+      "truth": 19.872,
+      "ours": 16.0,
+      "measure": "run/B=0.1656·B vs chamfer=16"
+    },
+    {
+      "id": "V5",
+      "item": "腹部微鼓",
+      "truth": 0.0246,
+      "ours": 0.038,
+      "measure": "直壁外棱逐行采样 vs fullness_bulge"
+    },
+    {
+      "id": "V6",
+      "item": "肩段棱线语言",
+      "truth": -1.2029,
+      "ours": "uniform_scale",
+      "measure": "真源肩段内棱为独立斜线（dx/dy≈-1.20）；我方整圈统一缩放"
+    },
+    {
+      "id": "V7",
+      "item": "盖座/珠钮半径",
+      "truth": [
+        6.84,
+        35.61,
+        39.1
+      ],
+      "ours": [
+        6.0,
+        44.0
+      ],
+      "measure": "俯视同心圆半径归一 vs knob_r/lid_seat_r"
+    },
+    {
+      "id": "V8",
+      "item": "三栏缩放自洽性",
+      "truth": [
+        487,
+        417,
+        465
+      ],
+      "ours": 1.0,
+      "measure": "正视/侧视/俯视 B 之比 0.8563 / 0.955（AI 图栏间误差，按各自归一）"
+    }
+  ],
+  "checks": {
+    "T1 偏差清單每條可測": {
+      "pass": true,
+      "count": 8,
+      "ids": [
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8"
+      ]
+    },
+    "T2 平面輪廓錨點齊": {
+      "pass": true,
+      "bbox": [
+        500,
+        904,
+        965,
+        1390
+      ],
+      "chamfer_over_B": 0.1656,
+      "corner_round_mm": 8.34
+    },
+    "T3 高度分層錨點齊": {
+      "pass": true,
+      "shoulder_over_H": 0.2441,
+      "straight_over_H": 0.7559,
+      "cap_over_body": 0.5175,
+      "shoulder_deg": 39.74
+    },
+    "T4 三視同源錨點齊": {
+      "pass": true,
+      "front_vs_side": 0.8563,
+      "anchors": [
+        "銘牌",
+        "蓋座/珠鈕",
+        "提梁掛耳",
+        "肩斜棱面"
+      ]
+    },
+    "T5 結構判定與 R40/R42 一致": {
+      "pass": true,
+      "note": "三视为同一三维壶身的不同投影面；平面轮廓由俯视定、高度分层由正视定（R42 反向用法）"
+    },
+    "T6 S3 未啟動（一點點來）": {
+      "pass": true,
+      "unchanged": [
+        "shoulder_z",
+        "chamfer",
+        "shoulder_taper_ratio",
+        "corner_round",
+        "fullness_bulge"
+      ],
+      "note": "本轮零重绘：dna.json 壶身键与 Z1 椭圆键一项未动；三张 SVG 未重出"
+    },
+    "T7 既有門未破壞（無回指）": {
+      "pass": true,
+      "gates": {
+        "z1": true,
+        "z2": true,
+        "cognition": true,
+        "position": true,
+        "ellipse": true,
+        "proportion": true,
+        "step02": true,
+        "rigor": true
+      }
+    },
+    "T8 證據可跑": {
+      "pass": true,
+      "evidence": [
+        "scripts/z3_body_measure.py",
+        "runs/vector_sop/z3_body_measurement.json",
+        "docs/自在燒壺_第九步_壺身結構確定.md"
+      ]
+    }
+  },
+  "passed": 8,
+  "total": 8,
+  "all_pass": true,
+  "steps": {
+    "S0 真源聲明與分區": {
+      "pass": true
+    },
+    "S1 審核對照": {
+      "pass": true
+    },
+    "S2 區測量": {
+      "pass": true
+    },
+    "S3 單變量重繪": {
+      "pass": false,
+      "status": "pending",
+      "note": "用户要求『先确定结构』，本轮不重绘"
+    },
+    "S4 區審核門": {
+      "pass": false,
+      "status": "pending",
+      "checks": "待 S3 后由 z3_zone_gate 执行"
+    },
+    "S5 回灌": {
+      "pass": false,
+      "status": "pending"
+    }
+  },
+  "phase": "S3_pending",
+  "current_zone": "Z3",
+  "next_step": "S3 单变量重绘（壶身）",
+  "verifier_fixes": [
+    "B1 外轮廓初版全窗极值把提梁横带/嘴部/水印算入 → 改四条直边最长连续段",
+    "B2 盖沿初版叠 7 行求和被珠钮/挂耳切断 → 改单行最长连续段 [251,503]",
+    "B2 肩斜线初版拟合到挂耳外缘（近水平）→ 改逐行取外轮廓最右墨点拟合 x(y)",
+    "B3 侧视盖沿被提梁竖杆切成两段 → 合并两段取左右极值 [972,1201]"
+  ],
+  "honesty": "审核用测量值，与 dna.json 设计假定值分开存放；不写回参数、不重绘；真源为 AI 生成图，三栏像素缩放不自洽（正视 487 / 侧视 417 / 俯视 465），按各自 B/H 归一；圆角半径、斜角为像素估计，非工程测量；椭圆接触面/圆形断面等 Z1 结论本轮不动；UNSET 未填；概念级线框非工程图纸"
+}

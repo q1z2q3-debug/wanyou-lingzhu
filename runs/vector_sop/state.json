@@ -354,8 +354,17 @@
       "gate": "13/13",
       "all_pass": true,
       "evidence": "runs/vector_sop/z2_state.json"
+    },
+    "Z3": {
+      "phase": "S0/S1/S2 完成，S3 pending",
+      "structure_gate": "8/8",
+      "all_pass": true,
+      "s3": "pending",
+      "evidence": "runs/vector_sop/z3_structure_state.json"
     }
   },
+  "z3_structure": "8/8",
+  "z3_phase": "S3_pending",
   "next_zone": "Z3",
   "z3_entry": {
     "status": "S1 審核對照已完成（下一步 S2 區測量待下一輪）",

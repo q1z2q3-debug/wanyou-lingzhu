@@ -39,6 +39,18 @@
 可跑证据：`scripts/vector_sop_gate.py`、`runs/vector_sop/state.json`、`scripts/prajna_3d_views.py`、
 `runs/wireframe/prajna_fit_100.json`、`runs/wireframe/prajna_step02_gate.json`。
 
+## 壶身结构抽检（第九步 · G-43）
+用户要求「先把结构确定」时，按 SOP 只走 S0/S1/S2 并**独立交付结构判定，不重绘**；
+偏差清单每条必须带 `measure`（不许写「不太像」）；三审核面各绑可跑证据。
+平面轮廓由俯视定（削角八棱 + 顶点圆角）、高度分层由正视定（直壁/斜收肩/盖座）、
+三视同源与分件锚点由两视合定（R42）；三栏缩放不自洽按各自 (B,H) 归一并写进诚实边界。
+**「声明即须使用」抽检**：几何函数的参数须真的参与生成（如 `corner_round`/`corner_steps`
+若未进入轮廓点计算，即属声明未实现）；肩段收窄不得靠整圈统一缩放冒充斜棱面。
+门间依赖仍守 R41 无回指；S3 状态显式标 `pending`，不继承本轮通过状态。
+可跑证据：`scripts/z3_body_measure.py`、`runs/vector_sop/z3_body_measurement.json`、
+`scripts/z3_structure_gate.py`、`runs/vector_sop/z3_structure_state.json`、
+`docs/自在燒壺_第九步_壺身結構確定.md`。
+
 ## 椭圆接触面抽检（第八步 · G-42）
 接触面/交界环为**椭圆**：正视定长(Z 半轴)、俯视定宽(Y 半轴)、两视合定中心 (x,y,z)；
 不得两半轴共用一个半径。两视缩放不自洽则各自归一 (B,H) 并把误差写进诚实边界、不强行拟合；
