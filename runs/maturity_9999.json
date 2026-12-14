@@ -1,0 +1,158 @@
+{
+  "version": "v3.2.0",
+  "scale": 10000,
+  "target": 9999,
+  "current": 9360,
+  "gap_to_9999": 639,
+  "after_intake_simulated": 10000,
+  "to_10000": 640,
+  "machine_side_gap": 0,
+  "truth_side_gap": 640,
+  "dimensions": {
+    "可复测证据密度": {
+      "cap": 1200,
+      "score": 1200,
+      "formula": "12×门检查项 + 20×脚本数（封顶）",
+      "detail": {
+        "gate_items": 76,
+        "scripts": 20,
+        "breakdown": [
+          "23",
+          "17",
+          "11",
+          "11",
+          "6",
+          "8"
+        ]
+      }
+    },
+    "跨介质校验覆盖": {
+      "cap": 1200,
+      "score": 1200,
+      "formula": "5 介质 × 240（每介质均有抽检或反算门）",
+      "detail": {
+        "media": [
+          "二维设计图",
+          "构造式三角网格",
+          "纯线拓扑(glb LINES)",
+          "带壁厚壳体",
+          "SDF 隐式场"
+        ]
+      }
+    },
+    "文字↔几何一致性": {
+      "cap": 1200,
+      "score": 1200,
+      "formula": "四门全绿→满分，否则 480",
+      "detail": {
+        "reverse": true,
+        "sdf": true,
+        "fusion": true
+      }
+    },
+    "数值严谨性": {
+      "cap": 1200,
+      "score": 1200,
+      "formula": "1200 × rigor_scan 通过率",
+      "detail": {
+        "rigor": "11/11"
+      }
+    },
+    "内核自指完备": {
+      "cap": 1200,
+      "score": 1200,
+      "formula": "七层×40 + 增长形态×30 + PP×20 + G×8 + R×8",
+      "detail": {
+        "layers": 7,
+        "growth_forms": 8,
+        "pp_ids": 14,
+        "G": 32,
+        "R": 32
+      }
+    },
+    "复用性": {
+      "cap": 900,
+      "score": 900,
+      "formula": "spec×30 + 技能×25 + 可复跑生成器×30（封顶）",
+      "detail": {
+        "specs": 4,
+        "skills": 22,
+        "generators": 8
+      }
+    },
+    "交付完整性": {
+      "cap": 900,
+      "score": 900,
+      "formula": "10 类交付物 × 90",
+      "detail": {
+        "local_artifacts": 10
+      }
+    },
+    "跨维互证密度": {
+      "cap": 800,
+      "score": 800,
+      "formula": "7 条互证边×60 + 跨维检查项×20 + Cauchy 精度×100（封顶）",
+      "detail": {
+        "edges": 7,
+        "checks": 17,
+        "cauchy_accuracy": 0.999927,
+        "mode": "相位对齐互证（7 引擎 × 4 维 × 360 相位；6 条相邻维互证边 + 1 闭环）"
+      }
+    },
+    "360 认知覆盖": {
+      "cap": 700,
+      "score": 700,
+      "formula": "700 × 360 视角验证率",
+      "detail": {
+        "verified": 360,
+        "sectors": 36,
+        "by_dimension": {
+          "1D": 90,
+          "2D": 90,
+          "3D": 90,
+          "4D": 90
+        }
+      }
+    },
+    "真值接口（人类接入）": {
+      "cap": 700,
+      "score": 60,
+      "formula": "4 项真值×160 + 交接单接口就绪×60；**不由我自填**",
+      "detail": {
+        "intake": {
+          "shrink_ratio_given": false,
+          "UNSET_filled": false,
+          "expert_review_recorded": false,
+          "measured_data": false,
+          "handoff_exists": true
+        },
+        "UNSET": [
+          "clay_body",
+          "firing_curve",
+          "tolerance_grade"
+        ]
+      }
+    }
+  },
+  "breakthrough_path": [
+    {
+      "owner": "machine",
+      "gap": 0,
+      "action": "补齐口径/证据/复核检查项留白，不改公式凑数"
+    },
+    {
+      "owner": "human",
+      "gap": 640,
+      "action": "工艺方给收缩率/UNSET/实测 + 真人评审签署（TASK-040/043/030 + 交接单）"
+    },
+    {
+      "owner": "by_design",
+      "gap": -1.0,
+      "action": "10000 分制扣 1 分给判据不完备性（R9），不自评"
+    }
+  ],
+  "thesis": "999 是 1000 分制的留白 1；9999 是 10000 分制的留白 1。升维不靠涂分数，靠维度、互证边与证据密度真实增加",
+  "engine_count": 7,
+  "mode": "相位对齐互证（7 引擎 × 4 维 × 360 相位；6 条相邻维互证边 + 1 闭环）",
+  "honesty": "分数由真实文件与证据 JSON 计算；不宣称 10000；UNSET 未填；概念级网格非生产模型"
+}

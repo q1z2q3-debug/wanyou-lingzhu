@@ -6,26 +6,27 @@
   "wall_profile": [
     [
       0,
-      5.0
+      5.1
     ],
     [
       10,
-      4.6
+      4.7
     ],
     [
       70,
-      4.0
+      4.1
     ],
     [
       96,
-      3.8
+      3.9
     ],
     [
       108,
-      3.6
+      3.75
     ]
   ],
   "wall_gradient_scale": 1.0,
+  "fullness_bulge": 0.038,
   "root_fillet_R": 3.0,
   "root_inner_blend_k": 1.5,
   "lid_clearance": 0.8,

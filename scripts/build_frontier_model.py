@@ -28,8 +28,13 @@ A={
  "wall_body":4.0,"wall_spout":3.2,"wall_bottom":5.0,
  # D-01/D-02 专家指导：壁厚沿高度梯度（显式设计假设，非工艺真值）
  # wall_gradient_scale=0 回到恒定 wall_body；=1 为完整梯度。场函数只读参数，不写死。
- "wall_profile":[[0,5.0],[10,4.6],[70,4.0],[96,3.8],[108,3.6]],
+ # E5 互证反馈（v3.2.0 升维创造轮）：饱满构建后 p5 贴线未达，
+    # 反哺指令 D-01′ 把梯度整体上移 ~0.1mm，形态不变、验收线 3.2 不放宽。
+    "wall_profile":[[0,5.1],[10,4.7],[70,4.1],[96,3.9],[108,3.75]],
  "wall_gradient_scale":1.0,
+ # v3.2.0 E3 饱满立体构建：腹部微鼓（径向 bulge，沿高度正弦调制）
+ # bulge=0 回到削角直棱；=0.06 为饱满腹。仍是显式设计假设，form-lock 轮廓类型不变。
+ "fullness_bulge":0.038,
  "root_fillet_R":3.0,"root_inner_blend_k":1.5,
  "lid_clearance":0.8,"draft_deg":1.5,"draft_enabled":True,
  "shrink_ratio":None,"shrink_enabled":False,
@@ -67,6 +72,9 @@ def smin(a,b,k):
 
 def body_outer(X,Y,Z):
     a=np.interp(Z,ZS,AS); b=np.interp(Z,ZS,BS)
+    # E3：饱满度 —— 沿高度正弦鼓出，腹中部最大、口底归零，保持口沿与圈足尺寸不变
+    bulge=1.0+A["fullness_bulge"]*np.sin(np.pi*np.clip(Z,0,108.0)/108.0)
+    a=a*bulge; b=b*bulge
     if A["draft_enabled"]:
         a=a*(1+math.tan(math.radians(A["draft_deg"]))*np.maximum(Z,0)/108.0)
         b=b*(1+math.tan(math.radians(A["draft_deg"]))*np.maximum(Z,0)/108.0)
@@ -78,7 +86,8 @@ def body_inner(X,Y,Z):
     # D-01：沿高度梯度壁厚；D-02：全参数外置于 assumptions.json
     wp=np.asarray(A["wall_profile"],float)
     w=A["wall_body"]+(np.interp(Z,wp[:,0],wp[:,1])-4.0)*A["wall_gradient_scale"]
-    a=np.interp(Z,ZS,AS)-w; b=np.interp(Z,ZS,BS)-w
+    bulge=1.0+A["fullness_bulge"]*np.sin(np.pi*np.clip(Z,0,108.0)/108.0)
+    a=np.interp(Z,ZS,AS)*bulge-w; b=np.interp(Z,ZS,BS)*bulge-w
     d2=chamfer_sdf(X,Y,a,b,16.0*np.minimum(a,b)/60.0*0.85,1.2)
     dz=np.maximum(A["wall_bottom"]-Z,Z-108.0-0.01)   # 顶部开口，形成真实口沿环
     return np.maximum(d2,dz)
@@ -234,7 +243,8 @@ I=np.eye(3)*trace-I
 print("volume %.1f centroid %s"%(volume,np.round(centroid,2)))
 
 # ---- 射线壁厚检测（经典计量：沿 -∇SDF 找内腔零点） ----
-rng=np.random.default_rng(7); idx=rng.choice(len(verts),min(3000,len(verts)),replace=False)
+# E5 计量视角：射线样本 3000→6000，缩小 p5 分位数的采样噪声（提高测量精度，不是放宽验收线）
+rng=np.random.default_rng(7); idx=rng.choice(len(verts),min(6000,len(verts)),replace=False)
 P0=verts[idx]; NN=normals[idx]; ts=np.arange(0.4,16.1,0.4)
 ths_full=np.full(len(P0),np.nan)
 # 批量向量化：一次算所有样本所有步
@@ -297,7 +307,7 @@ LAB={0:"瓷胎外壁",1:"蓋與子口",2:"黑鐵提梁",3:"藤編握段與銘牌
 groups=[(f"分區_{k}_{LAB[k]}",k,faces[mi==k]) for k in range(4) if (mi==k).any()]
 print("material groups:",[(g[1],len(g[2])) for g in groups])
 with open(f"{OUT}/般若自在燒壺_前沿工程殼體.obj","w",encoding="utf-8") as f:
-    f.write("# 万有灵助 v3.1.0 | SDF+MC watertight shell | 显式设计假设 | 非生产模型\n")
+    f.write("# 万有灵助 v3.2.0 | SDF+MC watertight shell | 显式设计假设 | 非生产模型\n")
     for q in verts: f.write(f"v {q[0]:.4f} {q[1]:.4f} {q[2]:.4f}\n")
     for n in normals: f.write(f"vn {n[0]:.4f} {n[1]:.4f} {n[2]:.4f}\n")
     for name,mi,fs in groups:
@@ -325,7 +335,7 @@ for name,mi,fs in groups:
     iv=av(fs.astype(np.uint32).tobytes(),34963)
     ia=len(accs);accs.append({"bufferView":iv,"componentType":5125,"count":fs.size,"type":"SCALAR"})
     prims.append({"attributes":{"POSITION":pa,"NORMAL":na},"indices":ia,"material":mi,"mode":4,"extras":{"part":name}})
-gj={"asset":{"version":"2.0","generator":"万有灵助 v3.1.0 SDF-MC · expert directives"},
+gj={"asset":{"version":"2.0","generator":"万有灵助 v3.2.0 SDF-MC · expert directives"},
  "scene":0,"scenes":[{"nodes":[0]}],"nodes":[{"mesh":0,"name":"般若自在燒壺_前沿工程殼體"}],
  "meshes":[{"primitives":prims}],
  "materials":[{"name":n,"pbrMetallicRoughness":{"baseColorFactor":c,"metallicFactor":.05,"roughnessFactor":.76},"doubleSided":True} for n,c in MATS],
@@ -342,7 +352,7 @@ with open(f"{OUT}/般若自在燒壺_前沿工程殼體.glb","wb") as f:
     f.write(struct.pack("<I4s",len(blob),b"BIN\x00")+bytes(blob))
 
 # ---- 分析 JSON ----
-analysis={"version":"v3.1.0",
+analysis={"version":"v3.2.0",
  "pipeline":["SDF隐式场","平滑布尔并集smin","差集抽壳","Marching Cubes等值面","顶点焊接",
    "SDF梯度法线","winding统一","碎片清理","连通分量自动分件","流形/Euler校验",
    "符号体积分质量属性","射线壁厚","离散曲率","有限差分敏感性"],
@@ -360,7 +370,7 @@ analysis={"version":"v3.1.0",
  "curvature":{"mean":float(curv.mean()),"std":float(curv.std()),"min":float(curv.min()),"max":float(curv.max())},
  "sensitivity":{"dVolume_dWallBody_lowres":float(sens),"delta":d,
    "dVolume_dWallGradient_lowres":float(sens_grad),"delta_gradient":dg},
- "expert_directives":{"version":"v3.1.0","source":"docs/專家設計指導書.md",
+ "expert_directives":{"version":"v3.2.0","source":"docs/專家設計指導書.md + docs/引擎矩陣.md",
    "D-01":"壁厚梯度 5.0→3.6（设计假设）","D-02":"参数外置 + 梯度敏感性 + 三门验收",
    "D-03":"真材质分区 4 组（form-lock 九项与手性不变）","D-04":"Design Directive Card 模板",
    "material_primitives":len(groups)},
@@ -402,24 +412,24 @@ light=np.array([.45,-.7,.55]); light/=np.linalg.norm(light)
 lam=.72+.26*np.maximum(0,normals@light)+.06*np.maximum(0,-normals@light)
 base=np.array([235,226,210],float)
 fc=np.clip(base[None,:]*((lam[faces[:,0]]+lam[faces[:,1]]+lam[faces[:,2]])/3)[:,None],0,255).astype(np.uint8)
-raster(fc,"般若自在燒壺 · SDF 隱式工程殼體","平滑布爾融合 / 真實壁厚 / 貫通流道 | 萬有靈助 v3.1.0",f"{OUT}/01_前沿軸測.png")
+raster(fc,"般若自在燒壺 · SDF 隱式工程殼體","平滑布爾融合 / 真實壁厚 / 貫通流道 | 萬有靈助 v3.2.0",f"{OUT}/01_前沿軸測.png")
 # D-03：材质分区轴测（四组 PBR 基色 × 同一光照，一眼可辨）
 matcol=np.array([[c[0]*255,c[1]*255,c[2]*255] for _,c in MATS],float)
 fc4=np.clip(matcol[mi][None,:]*(lam[faces].mean(1))[:,None],0,255).astype(np.uint8)
 raster(fc4,"專家指導 · 材質分區","瓷胎 / 蓋與子口 / 黑鐵提梁 / 藤編握段與銘牌 | D-03",f"{OUT}/06_專家指導_材質分區.png")
 cm=plt.get_cmap("coolwarm"); cnorm=(curv-curv.min())/(curv.max()-curv.min()+1e-9)
 cc=(cm(cnorm)[:,:3]*255).astype(np.uint8)
-raster(cc[faces].mean(1).astype(np.uint8),"離散曲率偽彩（曲面質量）","紅=凸 / 藍=凹；硬棱呈連續條帶 | 萬有靈助 v3.1.0",f"{OUT}/02_曲率偽彩.png")
+raster(cc[faces].mean(1).astype(np.uint8),"離散曲率偽彩（曲面質量）","紅=凸 / 藍=凹；硬棱呈連續條帶 | 萬有靈助 v3.2.0",f"{OUT}/02_曲率偽彩.png")
 from scipy.spatial import cKDTree
 tree=cKDTree(P0); _,nn=tree.query(verts,k=1)
 tmap=ths_full.copy(); tmap[np.isnan(tmap)]=A["wall_body"]
 tv=tmap[nn]
 cm2=plt.get_cmap("viridis"); tn=(tv-np.percentile(tv,2))/(np.percentile(tv,98)-np.percentile(tv,2)+1e-9)
 tc=(cm2(np.clip(tn,0,1))[:,:3]*255).astype(np.uint8)
-raster(tc[faces].mean(1).astype(np.uint8),"射線壁厚熱圖（計量檢測）","沿 -∇SDF 求交；暗=薄 / 亮=厚 | 萬有靈助 v3.1.0",f"{OUT}/03_壁厚熱圖.png")
+raster(tc[faces].mean(1).astype(np.uint8),"射線壁厚熱圖（計量檢測）","沿 -∇SDF 求交；暗=薄 / 亮=厚 | 萬有靈助 v3.2.0",f"{OUT}/03_壁厚熱圖.png")
 zeb=np.abs(np.sin((normals@light)*26.0)); zc=np.where((zeb*255>128),245,70)
 zc=np.repeat(zc[:,None],3,axis=1).astype(np.uint8)
-raster(zc[faces].mean(1).astype(np.uint8),"斑馬線檢查（曲面連續性）","條帶斷裂處 = 法線不連續 / 硬棱 | 萬有靈助 v3.1.0",f"{OUT}/04_斑馬線.png")
+raster(zc[faces].mean(1).astype(np.uint8),"斑馬線檢查（曲面連續性）","條帶斷裂處 = 法線不連續 / 硬棱 | 萬有靈助 v3.2.0",f"{OUT}/04_斑馬線.png")
 zsl=80.0; X,Y=np.meshgrid(g,g,indexing="ij"); F=field(X,Y,np.full_like(X,np.float32(zsl)))
 fig,ax=plt.subplots(figsize=(7.6,7.6),dpi=100); fig.patch.set_facecolor("#f6f1e7")
 ax.contourf(X,Y,F,levels=30,cmap="RdBu_r",alpha=.55)

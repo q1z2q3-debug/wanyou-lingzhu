@@ -1,0 +1,132 @@
+{
+  "version": "v3.2.0",
+  "pipeline": [
+    "SDF隐式场",
+    "平滑布尔并集smin",
+    "差集抽壳",
+    "Marching Cubes等值面",
+    "顶点焊接",
+    "SDF梯度法线",
+    "winding统一",
+    "碎片清理",
+    "连通分量自动分件",
+    "流形/Euler校验",
+    "符号体积分质量属性",
+    "射线壁厚",
+    "离散曲率",
+    "有限差分敏感性"
+  ],
+  "topology": {
+    "V": 104089,
+    "E": 312315,
+    "F": 208210,
+    "euler_chi": -16,
+    "connected_components": 1,
+    "nonmanifold_edges": 0,
+    "boundary_edges": 0,
+    "watertight": true
+  },
+  "mass_properties": {
+    "volume_mm3": 387100.8542566324,
+    "centroid_mm": [
+      1.846229229787027,
+      0.0029066793499299727,
+      62.199131114961055
+    ],
+    "inertia_trace": 2125880752.8382983,
+    "note": "点质量近似惯性张量"
+  },
+  "thickness_raycast": {
+    "samples": 5826,
+    "mean": 5.462915782575901,
+    "p5": 3.347594117213114,
+    "p95": 10.370721700878764,
+    "min": 0.6247898527130503,
+    "max": 15.993884770133162,
+    "nominal_body": 4.0,
+    "nominal_spout": 3.2,
+    "ceramic_only": {
+      "samples": 3859,
+      "mean": 4.90098834204302,
+      "p5": 3.2033659266946,
+      "p95": 5.585440248967696,
+      "note": "排除实心提梁/挂耳/藤编/铭牌后的瓷胎壁厚；全域热图含后装件故显示更厚"
+    }
+  },
+  "curvature": {
+    "mean": 0.007090381113891831,
+    "std": 0.053730583938766195,
+    "min": -0.25,
+    "max": 0.25
+  },
+  "sensitivity": {
+    "dVolume_dWallBody_lowres": 57778.0859375,
+    "delta": 0.4,
+    "dVolume_dWallGradient_lowres": 13467.1875,
+    "delta_gradient": 0.15
+  },
+  "expert_directives": {
+    "version": "v3.2.0",
+    "source": "docs/專家設計指導書.md + docs/引擎矩陣.md",
+    "D-01": "壁厚梯度 5.0→3.6（设计假设）",
+    "D-02": "参数外置 + 梯度敏感性 + 三门验收",
+    "D-03": "真材质分区 4 组（form-lock 九项与手性不变）",
+    "D-04": "Design Directive Card 模板",
+    "material_primitives": 4
+  },
+  "assumptions": {
+    "_status": "DESIGN ASSUMPTIONS — NOT PRODUCTION DATA",
+    "wall_body": 4.0,
+    "wall_spout": 3.2,
+    "wall_bottom": 5.0,
+    "wall_profile": [
+      [
+        0,
+        5.1
+      ],
+      [
+        10,
+        4.7
+      ],
+      [
+        70,
+        4.1
+      ],
+      [
+        96,
+        3.9
+      ],
+      [
+        108,
+        3.75
+      ]
+    ],
+    "wall_gradient_scale": 1.0,
+    "fullness_bulge": 0.038,
+    "root_fillet_R": 3.0,
+    "root_inner_blend_k": 1.5,
+    "lid_clearance": 0.8,
+    "draft_deg": 1.5,
+    "draft_enabled": true,
+    "shrink_ratio": null,
+    "shrink_enabled": false,
+    "clay_body": "UNSET",
+    "firing_curve": "UNSET",
+    "tolerance_grade": "UNSET",
+    "mc_grid": {
+      "xy": [
+        -96.0,
+        136.0
+      ],
+      "z": [
+        -16.0,
+        220.0
+      ],
+      "Nxy": 160,
+      "Nz": 210
+    },
+    "unit": "concept mm (design assumptions)"
+  },
+  "honesty": "工艺常数为显式设计假设；UNSET 项未填；非经工艺确认的生产模型",
+  "elapsed_sec": 22.7
+}

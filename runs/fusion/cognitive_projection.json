@@ -1,0 +1,5810 @@
+{
+  "version": "v3.2.0",
+  "name": "360° 认知投影互证补充（E7）",
+  "mode": "36 扇区 × 10 视角 = 360，与 Fibonacci 球面 360 方向逐一同相位",
+  "checks": {
+    "all_360_verified": true,
+    "four_dim_balanced": true,
+    "seven_engines_covered": true,
+    "phase_aligned": true,
+    "gates_green": true,
+    "sectors_36": true
+  },
+  "all_pass": true,
+  "coverage": {
+    "verified": 360,
+    "total": 360,
+    "by_dimension": {
+      "1D": 90,
+      "2D": 90,
+      "3D": 90,
+      "4D": 90
+    },
+    "by_engine": {
+      "E1": 52,
+      "E2": 52,
+      "E3": 52,
+      "E4": 51,
+      "E5": 51,
+      "E6": 51,
+      "E7": 51
+    },
+    "by_check_kind": {
+      "question": 52,
+      "anchor": 52,
+      "gate": 39,
+      "directive": 52,
+      "audit": 165
+    },
+    "sectors": 36
+  },
+  "gates": {
+    "reverse": true,
+    "sdf": true,
+    "fusion": true,
+    "rigor": true
+  },
+  "views": [
+    {
+      "i": 0,
+      "sector": 0,
+      "dim": "1D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.0745,
+        0.0,
+        0.9972
+      ],
+      "proj_area": 18174.144275544284,
+      "status": "verified"
+    },
+    {
+      "i": 1,
+      "sector": 0,
+      "dim": "1D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.095,
+        0.087,
+        0.9917
+      ],
+      "proj_area": 18992.54935046572,
+      "status": "verified"
+    },
+    {
+      "i": 2,
+      "sector": 0,
+      "dim": "1D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.0145,
+        -0.1655,
+        0.9861
+      ],
+      "proj_area": 19156.238595850344,
+      "status": "verified"
+    },
+    {
+      "i": 3,
+      "sector": 0,
+      "dim": "1D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.1194,
+        0.1557,
+        0.9806
+      ],
+      "proj_area": 19043.513502962538,
+      "status": "verified"
+    },
+    {
+      "i": 4,
+      "sector": 0,
+      "dim": "1D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.2188,
+        -0.0387,
+        0.975
+      ],
+      "proj_area": 19661.310584280058,
+      "status": "verified"
+    },
+    {
+      "i": 5,
+      "sector": 0,
+      "dim": "1D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.207,
+        -0.1317,
+        0.9694
+      ],
+      "proj_area": 18985.67266589246,
+      "status": "verified"
+    },
+    {
+      "i": 6,
+      "sector": 0,
+      "dim": "1D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.0691,
+        0.2572,
+        0.9639
+      ],
+      "proj_area": 20065.707386529524,
+      "status": "verified"
+    },
+    {
+      "i": 7,
+      "sector": 0,
+      "dim": "1D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.1317,
+        -0.2535,
+        0.9583
+      ],
+      "proj_area": 20336.366866848577,
+      "status": "verified"
+    },
+    {
+      "i": 8,
+      "sector": 0,
+      "dim": "1D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.2852,
+        0.1042,
+        0.9528
+      ],
+      "proj_area": 18937.368782099365,
+      "status": "verified"
+    },
+    {
+      "i": 9,
+      "sector": 0,
+      "dim": "1D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "标签抽检（v0.9.4 · TASK-022，附属于第 5 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.2963,
+        0.1223,
+        0.9472
+      ],
+      "proj_area": 20465.45941818715,
+      "status": "verified"
+    },
+    {
+      "i": 10,
+      "sector": 1,
+      "dim": "1D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "节律附注（v0.8）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.1426,
+        -0.3048,
+        0.9417
+      ],
+      "proj_area": 20045.09063056078,
+      "status": "verified"
+    },
+    {
+      "i": 11,
+      "sector": 1,
+      "dim": "1D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "提示词写法铁律（R6 追加）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.1053,
+        0.3356,
+        0.9361
+      ],
+      "proj_area": 20220.639069983023,
+      "status": "verified"
+    },
+    {
+      "i": 12,
+      "sector": 1,
+      "dim": "1D",
+      "engine": "E6",
+      "kind": "directive",
+      "item": "D-01",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.3168,
+        -0.1836,
+        0.9306
+      ],
+      "proj_area": 20844.91961333732,
+      "status": "verified"
+    },
+    {
+      "i": 13,
+      "sector": 1,
+      "dim": "1D",
+      "engine": "E7",
+      "kind": "directive",
+      "item": "D-02",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.3711,
+        -0.0816,
+        0.925
+      ],
+      "proj_area": 19053.85975090065,
+      "status": "verified"
+    },
+    {
+      "i": 14,
+      "sector": 1,
+      "dim": "1D",
+      "engine": "E1",
+      "kind": "directive",
+      "item": "D-03",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.2262,
+        0.3217,
+        0.9194
+      ],
+      "proj_area": 21078.17036391399,
+      "status": "verified"
+    },
+    {
+      "i": 15,
+      "sector": 1,
+      "dim": "1D",
+      "engine": "E2",
+      "kind": "directive",
+      "item": "D-04",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.0522,
+        -0.4026,
+        0.9139
+      ],
+      "proj_area": 20778.760525736965,
+      "status": "verified"
+    },
+    {
+      "i": 16,
+      "sector": 1,
+      "dim": "1D",
+      "engine": "E3",
+      "kind": "question",
+      "item": "可证伪",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        0.3198,
+        0.2695,
+        0.9083
+      ],
+      "proj_area": 19736.667588604978,
+      "status": "verified"
+    },
+    {
+      "i": 17,
+      "sector": 1,
+      "dim": "1D",
+      "engine": "E4",
+      "kind": "question",
+      "item": "可复跑",
+      "evidence": "runs/rigor_scan.json",
+      "dir": [
+        -0.4297,
+        0.0178,
+        0.9028
+      ],
+      "proj_area": 20574.039265518484,
+      "status": "verified"
+    },
+    {
+      "i": 18,
+      "sector": 1,
+      "dim": "1D",
+      "engine": "E5",
+      "kind": "question",
+      "item": "可辨",
+      "evidence": "skills/expert-panel/SKILL.md",
+      "dir": [
+        0.313,
+        -0.3115,
+        0.8972
+      ],
+      "proj_area": 19902.837851633056,
+      "status": "verified"
+    },
+    {
+      "i": 19,
+      "sector": 1,
+      "dim": "1D",
+      "engine": "E6",
+      "kind": "question",
+      "item": "可教",
+      "evidence": "templates/Design-Directive-Card.md",
+      "dir": [
+        -0.0209,
+        0.4522,
+        0.8917
+      ],
+      "proj_area": 20894.088125889,
+      "status": "verified"
+    },
+    {
+      "i": 20,
+      "sector": 2,
+      "dim": "1D",
+      "engine": "E7",
+      "kind": "anchor",
+      "item": "不失忆",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.297,
+        -0.3558,
+        0.8861
+      ],
+      "proj_area": 21435.422623478356,
+      "status": "verified"
+    },
+    {
+      "i": 21,
+      "sector": 2,
+      "dim": "1D",
+      "engine": "E1",
+      "kind": "anchor",
+      "item": "不糊弄",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.4697,
+        0.0632,
+        0.8806
+      ],
+      "proj_area": 19468.766148388822,
+      "status": "verified"
+    },
+    {
+      "i": 22,
+      "sector": 2,
+      "dim": "1D",
+      "engine": "E2",
+      "kind": "anchor",
+      "item": "不自嗨",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.3974,
+        0.2765,
+        0.875
+      ],
+      "proj_area": 21472.182484700872,
+      "status": "verified"
+    },
+    {
+      "i": 23,
+      "sector": 2,
+      "dim": "1D",
+      "engine": "E3",
+      "kind": "anchor",
+      "item": "诚",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.1084,
+        -0.482,
+        0.8694
+      ],
+      "proj_area": 20972.67684473602,
+      "status": "verified"
+    },
+    {
+      "i": 24,
+      "sector": 2,
+      "dim": "1D",
+      "engine": "E4",
+      "kind": "gate",
+      "item": "reverse",
+      "evidence": "runs/reverse_check.json",
+      "dir": [
+        0.2504,
+        0.437,
+        0.8639
+      ],
+      "proj_area": 20529.845475671085,
+      "status": "verified"
+    },
+    {
+      "i": 25,
+      "sector": 2,
+      "dim": "1D",
+      "engine": "E5",
+      "kind": "gate",
+      "item": "sdf",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.4888,
+        -0.1559,
+        0.8583
+      ],
+      "proj_area": 21277.090618155547,
+      "status": "verified"
+    },
+    {
+      "i": 26,
+      "sector": 2,
+      "dim": "1D",
+      "engine": "E6",
+      "kind": "gate",
+      "item": "fusion",
+      "evidence": "runs/fusion/fusion_matrix.json",
+      "dir": [
+        0.4741,
+        -0.2191,
+        0.8528
+      ],
+      "proj_area": 20307.13823964396,
+      "status": "verified"
+    },
+    {
+      "i": 27,
+      "sector": 2,
+      "dim": "1D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.2051,
+        0.4901,
+        0.8472
+      ],
+      "proj_area": 22067.006378290083,
+      "status": "verified"
+    },
+    {
+      "i": 28,
+      "sector": 2,
+      "dim": "1D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.1828,
+        -0.5081,
+        0.8417
+      ],
+      "proj_area": 22189.76618187416,
+      "status": "verified"
+    },
+    {
+      "i": 29,
+      "sector": 2,
+      "dim": "1D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.4856,
+        0.2552,
+        0.8361
+      ],
+      "proj_area": 20583.95933340708,
+      "status": "verified"
+    },
+    {
+      "i": 30,
+      "sector": 3,
+      "dim": "1D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.5385,
+        0.142,
+        0.8306
+      ],
+      "proj_area": 21281.38928225034,
+      "status": "verified"
+    },
+    {
+      "i": 31,
+      "sector": 3,
+      "dim": "1D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.3056,
+        -0.4753,
+        0.825
+      ],
+      "proj_area": 21012.23041810545,
+      "status": "verified"
+    },
+    {
+      "i": 32,
+      "sector": 3,
+      "dim": "1D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.0971,
+        0.5649,
+        0.8194
+      ],
+      "proj_area": 21855.18868049398,
+      "status": "verified"
+    },
+    {
+      "i": 33,
+      "sector": 3,
+      "dim": "1D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.4594,
+        -0.3558,
+        0.8139
+      ],
+      "proj_area": 22091.276069802345,
+      "status": "verified"
+    },
+    {
+      "i": 34,
+      "sector": 3,
+      "dim": "1D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.5867,
+        -0.0486,
+        0.8083
+      ],
+      "proj_area": 20183.781980470536,
+      "status": "verified"
+    },
+    {
+      "i": 35,
+      "sector": 3,
+      "dim": "1D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.4049,
+        0.4377,
+        0.8028
+      ],
+      "proj_area": 22424.722251627718,
+      "status": "verified"
+    },
+    {
+      "i": 36,
+      "sector": 3,
+      "dim": "1D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "标签抽检（v0.9.4 · TASK-022，附属于第 5 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.0029,
+        -0.6037,
+        0.7972
+      ],
+      "proj_area": 22405.557576825937,
+      "status": "verified"
+    },
+    {
+      "i": 37,
+      "sector": 3,
+      "dim": "1D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "节律附注（v0.8）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.4105,
+        0.4525,
+        0.7917
+      ],
+      "proj_area": 21104.768375212312,
+      "status": "verified"
+    },
+    {
+      "i": 38,
+      "sector": 3,
+      "dim": "1D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "提示词写法铁律（R6 追加）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.6154,
+        -0.057,
+        0.7861
+      ],
+      "proj_area": 20853.060462495807,
+      "status": "verified"
+    },
+    {
+      "i": 39,
+      "sector": 3,
+      "dim": "1D",
+      "engine": "E5",
+      "kind": "directive",
+      "item": "D-01",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.4979,
+        -0.3779,
+        0.7806
+      ],
+      "proj_area": 21222.89019854401,
+      "status": "verified"
+    },
+    {
+      "i": 40,
+      "sector": 4,
+      "dim": "1D",
+      "engine": "E6",
+      "kind": "directive",
+      "item": "D-02",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.1131,
+        0.6218,
+        0.775
+      ],
+      "proj_area": 23380.48498579141,
+      "status": "verified"
+    },
+    {
+      "i": 41,
+      "sector": 4,
+      "dim": "1D",
+      "engine": "E7",
+      "kind": "directive",
+      "item": "D-03",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.3402,
+        -0.5406,
+        0.7694
+      ],
+      "proj_area": 23561.335027923516,
+      "status": "verified"
+    },
+    {
+      "i": 42,
+      "sector": 4,
+      "dim": "1D",
+      "engine": "E1",
+      "kind": "directive",
+      "item": "D-04",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.6224,
+        0.1706,
+        0.7639
+      ],
+      "proj_area": 21174.83451966147,
+      "status": "verified"
+    },
+    {
+      "i": 43,
+      "sector": 4,
+      "dim": "1D",
+      "engine": "E2",
+      "kind": "question",
+      "item": "可证伪",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.58,
+        0.2976,
+        0.7583
+      ],
+      "proj_area": 22355.383423319883,
+      "status": "verified"
+    },
+    {
+      "i": 44,
+      "sector": 4,
+      "dim": "1D",
+      "engine": "E3",
+      "kind": "question",
+      "item": "可复跑",
+      "evidence": "runs/rigor_scan.json",
+      "dir": [
+        0.2288,
+        -0.6172,
+        0.7528
+      ],
+      "proj_area": 22709.70551697066,
+      "status": "verified"
+    },
+    {
+      "i": 45,
+      "sector": 4,
+      "dim": "1D",
+      "engine": "E4",
+      "kind": "question",
+      "item": "可辨",
+      "evidence": "skills/expert-panel/SKILL.md",
+      "dir": [
+        0.2506,
+        0.6155,
+        0.7472
+      ],
+      "proj_area": 22709.938003174117,
+      "status": "verified"
+    },
+    {
+      "i": 46,
+      "sector": 4,
+      "dim": "1D",
+      "engine": "E5",
+      "kind": "question",
+      "item": "可教",
+      "evidence": "templates/Design-Directive-Card.md",
+      "dir": [
+        -0.6061,
+        -0.2873,
+        0.7417
+      ],
+      "proj_area": 22382.759269583217,
+      "status": "verified"
+    },
+    {
+      "i": 47,
+      "sector": 4,
+      "dim": "1D",
+      "engine": "E6",
+      "kind": "anchor",
+      "item": "不失忆",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.6468,
+        -0.1994,
+        0.7361
+      ],
+      "proj_area": 21490.21331766926,
+      "status": "verified"
+    },
+    {
+      "i": 48,
+      "sector": 4,
+      "dim": "1D",
+      "engine": "E7",
+      "kind": "anchor",
+      "item": "不糊弄",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.3453,
+        0.5891,
+        0.7306
+      ],
+      "proj_area": 24272.22482188276,
+      "status": "verified"
+    },
+    {
+      "i": 49,
+      "sector": 4,
+      "dim": "1D",
+      "engine": "E1",
+      "kind": "anchor",
+      "item": "不自嗨",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.1446,
+        -0.6734,
+        0.725
+      ],
+      "proj_area": 24337.808258768724,
+      "status": "verified"
+    },
+    {
+      "i": 50,
+      "sector": 5,
+      "dim": "1D",
+      "engine": "E2",
+      "kind": "anchor",
+      "item": "诚",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.5662,
+        0.4022,
+        0.7194
+      ],
+      "proj_area": 22032.065559100152,
+      "status": "verified"
+    },
+    {
+      "i": 51,
+      "sector": 5,
+      "dim": "1D",
+      "engine": "E3",
+      "kind": "gate",
+      "item": "reverse",
+      "evidence": "runs/reverse_check.json",
+      "dir": [
+        -0.6949,
+        0.0866,
+        0.7139
+      ],
+      "proj_area": 21251.869425843848,
+      "status": "verified"
+    },
+    {
+      "i": 52,
+      "sector": 5,
+      "dim": "1D",
+      "engine": "E4",
+      "kind": "gate",
+      "item": "sdf",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        0.4575,
+        -0.5375,
+        0.7083
+      ],
+      "proj_area": 22629.040812620922,
+      "status": "verified"
+    },
+    {
+      "i": 53,
+      "sector": 5,
+      "dim": "1D",
+      "engine": "E5",
+      "kind": "gate",
+      "item": "fusion",
+      "evidence": "runs/fusion/fusion_matrix.json",
+      "dir": [
+        0.0259,
+        0.7109,
+        0.7028
+      ],
+      "proj_area": 23999.453063966652,
+      "status": "verified"
+    },
+    {
+      "i": 54,
+      "sector": 5,
+      "dim": "1D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.5032,
+        -0.5106,
+        0.6972
+      ],
+      "proj_area": 23914.99188924113,
+      "status": "verified"
+    },
+    {
+      "i": 55,
+      "sector": 5,
+      "dim": "1D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.7213,
+        0.0369,
+        0.6917
+      ],
+      "proj_area": 21001.422520163032,
+      "status": "verified"
+    },
+    {
+      "i": 56,
+      "sector": 5,
+      "dim": "1D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.5608,
+        0.4634,
+        0.6861
+      ],
+      "proj_area": 23681.07523933194,
+      "status": "verified"
+    },
+    {
+      "i": 57,
+      "sector": 5,
+      "dim": "1D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.1012,
+        -0.7257,
+        0.6806
+      ],
+      "proj_area": 24152.051251359328,
+      "status": "verified"
+    },
+    {
+      "i": 58,
+      "sector": 5,
+      "dim": "1D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.4184,
+        0.6077,
+        0.675
+      ],
+      "proj_area": 23314.742658875337,
+      "status": "verified"
+    },
+    {
+      "i": 59,
+      "sector": 5,
+      "dim": "1D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.7239,
+        -0.1666,
+        0.6694
+      ],
+      "proj_area": 21921.82105443717,
+      "status": "verified"
+    },
+    {
+      "i": 60,
+      "sector": 6,
+      "dim": "1D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.6507,
+        -0.3686,
+        0.6639
+      ],
+      "proj_area": 22422.033930473423,
+      "status": "verified"
+    },
+    {
+      "i": 61,
+      "sector": 6,
+      "dim": "1D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.2323,
+        0.716,
+        0.6583
+      ],
+      "proj_area": 25415.8498743533,
+      "status": "verified"
+    },
+    {
+      "i": 62,
+      "sector": 6,
+      "dim": "1D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.3144,
+        -0.6892,
+        0.6528
+      ],
+      "proj_area": 25446.870331997416,
+      "status": "verified"
+    },
+    {
+      "i": 63,
+      "sector": 6,
+      "dim": "1D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "标签抽检（v0.9.4 · TASK-022，附属于第 5 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.7018,
+        0.2977,
+        0.6472
+      ],
+      "proj_area": 22250.098438099652,
+      "status": "verified"
+    },
+    {
+      "i": 64,
+      "sector": 6,
+      "dim": "1D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "节律附注（v0.8）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.723,
+        0.2561,
+        0.6417
+      ],
+      "proj_area": 22520.229839647953,
+      "status": "verified"
+    },
+    {
+      "i": 65,
+      "sector": 6,
+      "dim": "1D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "提示词写法铁律（R6 追加）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.3623,
+        -0.6813,
+        0.6361
+      ],
+      "proj_area": 23874.360598334417,
+      "status": "verified"
+    },
+    {
+      "i": 66,
+      "sector": 6,
+      "dim": "1D",
+      "engine": "E4",
+      "kind": "directive",
+      "item": "D-01",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.1942,
+        0.7515,
+        0.6306
+      ],
+      "proj_area": 24519.609214159012,
+      "status": "verified"
+    },
+    {
+      "i": 67,
+      "sector": 6,
+      "dim": "1D",
+      "engine": "E5",
+      "kind": "directive",
+      "item": "D-02",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.6545,
+        -0.4254,
+        0.625
+      ],
+      "proj_area": 23791.73062172148,
+      "status": "verified"
+    },
+    {
+      "i": 68,
+      "sector": 6,
+      "dim": "1D",
+      "engine": "E6",
+      "kind": "directive",
+      "item": "D-03",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.7743,
+        -0.1292,
+        0.6194
+      ],
+      "proj_area": 21793.174187261116,
+      "status": "verified"
+    },
+    {
+      "i": 69,
+      "sector": 6,
+      "dim": "1D",
+      "engine": "E7",
+      "kind": "directive",
+      "item": "D-04",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.4864,
+        0.6217,
+        0.6139
+      ],
+      "proj_area": 25245.113320502263,
+      "status": "verified"
+    },
+    {
+      "i": 70,
+      "sector": 7,
+      "dim": "1D",
+      "engine": "E1",
+      "kind": "question",
+      "item": "可证伪",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.0617,
+        -0.7913,
+        0.6083
+      ],
+      "proj_area": 25493.56523925277,
+      "status": "verified"
+    },
+    {
+      "i": 71,
+      "sector": 7,
+      "dim": "1D",
+      "engine": "E2",
+      "kind": "question",
+      "item": "可复跑",
+      "evidence": "runs/rigor_scan.json",
+      "dir": [
+        0.5831,
+        0.5447,
+        0.6028
+      ],
+      "proj_area": 23630.977046859174,
+      "status": "verified"
+    },
+    {
+      "i": 72,
+      "sector": 7,
+      "dim": "1D",
+      "engine": "E3",
+      "kind": "question",
+      "item": "可辨",
+      "evidence": "skills/expert-panel/SKILL.md",
+      "dir": [
+        -0.802,
+        -0.0078,
+        0.5972
+      ],
+      "proj_area": 21294.99707662095,
+      "status": "verified"
+    },
+    {
+      "i": 73,
+      "sector": 7,
+      "dim": "1D",
+      "engine": "E4",
+      "kind": "question",
+      "item": "可教",
+      "evidence": "templates/Design-Directive-Card.md",
+      "dir": [
+        0.5997,
+        -0.5387,
+        0.5917
+      ],
+      "proj_area": 23699.366411985804,
+      "status": "verified"
+    },
+    {
+      "i": 74,
+      "sector": 7,
+      "dim": "1D",
+      "engine": "E5",
+      "kind": "anchor",
+      "item": "不失忆",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.0787,
+        0.8064,
+        0.5861
+      ],
+      "proj_area": 25786.532212168095,
+      "status": "verified"
+    },
+    {
+      "i": 75,
+      "sector": 7,
+      "dim": "1D",
+      "engine": "E6",
+      "kind": "anchor",
+      "item": "不糊弄",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.4891,
+        -0.651,
+        0.5806
+      ],
+      "proj_area": 25611.11339187727,
+      "status": "verified"
+    },
+    {
+      "i": 76,
+      "sector": 7,
+      "dim": "1D",
+      "engine": "E7",
+      "kind": "anchor",
+      "item": "不自嗨",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.8042,
+        0.1504,
+        0.575
+      ],
+      "proj_area": 22019.663188100152,
+      "status": "verified"
+    },
+    {
+      "i": 77,
+      "sector": 7,
+      "dim": "1D",
+      "engine": "E1",
+      "kind": "anchor",
+      "item": "诚",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.6979,
+        0.4344,
+        0.5694
+      ],
+      "proj_area": 24114.964153421104,
+      "status": "verified"
+    },
+    {
+      "i": 78,
+      "sector": 7,
+      "dim": "1D",
+      "engine": "E2",
+      "kind": "gate",
+      "item": "reverse",
+      "evidence": "runs/reverse_check.json",
+      "dir": [
+        0.2222,
+        -0.7954,
+        0.5639
+      ],
+      "proj_area": 25127.139194645773,
+      "status": "verified"
+    },
+    {
+      "i": 79,
+      "sector": 7,
+      "dim": "1D",
+      "engine": "E3",
+      "kind": "gate",
+      "item": "sdf",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        0.3752,
+        0.7399,
+        0.5583
+      ],
+      "proj_area": 24830.10528097109,
+      "status": "verified"
+    },
+    {
+      "i": 80,
+      "sector": 8,
+      "dim": "1D",
+      "engine": "E4",
+      "kind": "gate",
+      "item": "fusion",
+      "evidence": "runs/fusion/fusion_matrix.json",
+      "dir": [
+        -0.7799,
+        -0.2935,
+        0.5528
+      ],
+      "proj_area": 22767.768322481217,
+      "status": "verified"
+    },
+    {
+      "i": 81,
+      "sector": 8,
+      "dim": "1D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.7767,
+        -0.3118,
+        0.5472
+      ],
+      "proj_area": 22761.55521325284,
+      "status": "verified"
+    },
+    {
+      "i": 82,
+      "sector": 8,
+      "dim": "1D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.3637,
+        0.7578,
+        0.5417
+      ],
+      "proj_area": 26474.587699439842,
+      "status": "verified"
+    },
+    {
+      "i": 83,
+      "sector": 8,
+      "dim": "1D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.2448,
+        -0.8079,
+        0.5361
+      ],
+      "proj_area": 26614.65824769267,
+      "status": "verified"
+    },
+    {
+      "i": 84,
+      "sector": 8,
+      "dim": "1D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.7292,
+        0.4322,
+        0.5306
+      ],
+      "proj_area": 23657.748493822844,
+      "status": "verified"
+    },
+    {
+      "i": 85,
+      "sector": 8,
+      "dim": "1D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.833,
+        0.1746,
+        0.525
+      ],
+      "proj_area": 22183.721929175772,
+      "status": "verified"
+    },
+    {
+      "i": 86,
+      "sector": 8,
+      "dim": "1D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.4982,
+        -0.6942,
+        0.5194
+      ],
+      "proj_area": 24859.042600826084,
+      "status": "verified"
+    },
+    {
+      "i": 87,
+      "sector": 8,
+      "dim": "1D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.1019,
+        0.8518,
+        0.5139
+      ],
+      "proj_area": 25812.720350347066,
+      "status": "verified"
+    },
+    {
+      "i": 88,
+      "sector": 8,
+      "dim": "1D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.653,
+        -0.5614,
+        0.5083
+      ],
+      "proj_area": 25165.99068368225,
+      "status": "verified"
+    },
+    {
+      "i": 89,
+      "sector": 8,
+      "dim": "1D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.864,
+        -0.0273,
+        0.5028
+      ],
+      "proj_area": 21455.721686570894,
+      "status": "verified"
+    },
+    {
+      "i": 90,
+      "sector": 9,
+      "dim": "2D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "标签抽检（v0.9.4 · TASK-022，附属于第 5 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.6209,
+        0.606,
+        0.4972
+      ],
+      "proj_area": 25504.312227135928,
+      "status": "verified"
+    },
+    {
+      "i": 91,
+      "sector": 9,
+      "dim": "2D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "节律附注（v0.8）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.0487,
+        -0.8694,
+        0.4917
+      ],
+      "proj_area": 25957.41837484821,
+      "status": "verified"
+    },
+    {
+      "i": 92,
+      "sector": 9,
+      "dim": "2D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "提示词写法铁律（R6 追加）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.5533,
+        0.6764,
+        0.4861
+      ],
+      "proj_area": 24917.518252346403,
+      "status": "verified"
+    },
+    {
+      "i": 93,
+      "sector": 9,
+      "dim": "2D",
+      "engine": "E3",
+      "kind": "directive",
+      "item": "D-01",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.868,
+        -0.1254,
+        0.4806
+      ],
+      "proj_area": 21971.70974505441,
+      "status": "verified"
+    },
+    {
+      "i": 94,
+      "sector": 9,
+      "dim": "2D",
+      "engine": "E4",
+      "kind": "directive",
+      "item": "D-02",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.7272,
+        -0.4955,
+        0.475
+      ],
+      "proj_area": 24210.079828000213,
+      "status": "verified"
+    },
+    {
+      "i": 95,
+      "sector": 9,
+      "dim": "2D",
+      "engine": "E5",
+      "kind": "directive",
+      "item": "D-03",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.2022,
+        0.8595,
+        0.4694
+      ],
+      "proj_area": 27000.368116130398,
+      "status": "verified"
+    },
+    {
+      "i": 96,
+      "sector": 9,
+      "dim": "2D",
+      "engine": "E6",
+      "kind": "directive",
+      "item": "D-04",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.4329,
+        -0.7729,
+        0.4639
+      ],
+      "proj_area": 26792.72838044008,
+      "status": "verified"
+    },
+    {
+      "i": 97,
+      "sector": 9,
+      "dim": "2D",
+      "engine": "E7",
+      "kind": "question",
+      "item": "可证伪",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        0.8441,
+        0.2784,
+        0.4583
+      ],
+      "proj_area": 22846.00424832689,
+      "status": "verified"
+    },
+    {
+      "i": 98,
+      "sector": 9,
+      "dim": "2D",
+      "engine": "E1",
+      "kind": "question",
+      "item": "可复跑",
+      "evidence": "runs/rigor_scan.json",
+      "dir": [
+        -0.813,
+        0.3661,
+        0.4528
+      ],
+      "proj_area": 23640.557207139973,
+      "status": "verified"
+    },
+    {
+      "i": 99,
+      "sector": 9,
+      "dim": "2D",
+      "engine": "E2",
+      "kind": "question",
+      "item": "可辨",
+      "evidence": "skills/expert-panel/SKILL.md",
+      "dir": [
+        0.3533,
+        -0.8217,
+        0.4472
+      ],
+      "proj_area": 26022.08230813159,
+      "status": "verified"
+    },
+    {
+      "i": 100,
+      "sector": 10,
+      "dim": "2D",
+      "engine": "E3",
+      "kind": "question",
+      "item": "可教",
+      "evidence": "templates/Design-Directive-Card.md",
+      "dir": [
+        0.2954,
+        0.8472,
+        0.4417
+      ],
+      "proj_area": 26098.67256866326,
+      "status": "verified"
+    },
+    {
+      "i": 101,
+      "sector": 10,
+      "dim": "2D",
+      "engine": "E4",
+      "kind": "anchor",
+      "item": "不失忆",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.7925,
+        -0.4264,
+        0.4361
+      ],
+      "proj_area": 24204.213385967614,
+      "status": "verified"
+    },
+    {
+      "i": 102,
+      "sector": 10,
+      "dim": "2D",
+      "engine": "E5",
+      "kind": "anchor",
+      "item": "不糊弄",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.875,
+        -0.2215,
+        0.4306
+      ],
+      "proj_area": 22430.580695937693,
+      "status": "verified"
+    },
+    {
+      "i": 103,
+      "sector": 10,
+      "dim": "2D",
+      "engine": "E6",
+      "kind": "anchor",
+      "item": "不自嗨",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.497,
+        0.7566,
+        0.425
+      ],
+      "proj_area": 26801.987845034833,
+      "status": "verified"
+    },
+    {
+      "i": 104,
+      "sector": 10,
+      "dim": "2D",
+      "engine": "E7",
+      "kind": "anchor",
+      "item": "诚",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.145,
+        -0.8961,
+        0.4194
+      ],
+      "proj_area": 27020.619262893088,
+      "status": "verified"
+    },
+    {
+      "i": 105,
+      "sector": 10,
+      "dim": "2D",
+      "engine": "E1",
+      "kind": "gate",
+      "item": "reverse",
+      "evidence": "runs/reverse_check.json",
+      "dir": [
+        0.7143,
+        0.5644,
+        0.4139
+      ],
+      "proj_area": 24679.891102134305,
+      "status": "verified"
+    },
+    {
+      "i": 106,
+      "sector": 10,
+      "dim": "2D",
+      "engine": "E2",
+      "kind": "gate",
+      "item": "sdf",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.9104,
+        0.0665,
+        0.4083
+      ],
+      "proj_area": 21574.335108378284,
+      "status": "verified"
+    },
+    {
+      "i": 107,
+      "sector": 10,
+      "dim": "2D",
+      "engine": "E3",
+      "kind": "gate",
+      "item": "fusion",
+      "evidence": "runs/fusion/fusion_matrix.json",
+      "dir": [
+        0.6281,
+        -0.6658,
+        0.4028
+      ],
+      "proj_area": 25014.131786621627,
+      "status": "verified"
+    },
+    {
+      "i": 108,
+      "sector": 10,
+      "dim": "2D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.0134,
+        0.9176,
+        0.3972
+      ],
+      "proj_area": 26421.895000380668,
+      "status": "verified"
+    },
+    {
+      "i": 109,
+      "sector": 10,
+      "dim": "2D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.6115,
+        -0.6875,
+        0.3917
+      ],
+      "proj_area": 26162.372701348082,
+      "status": "verified"
+    },
+    {
+      "i": 110,
+      "sector": 11,
+      "dim": "2D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.9176,
+        0.0941,
+        0.3861
+      ],
+      "proj_area": 21709.66766269147,
+      "status": "verified"
+    },
+    {
+      "i": 111,
+      "sector": 11,
+      "dim": "2D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.742,
+        0.5519,
+        0.3806
+      ],
+      "proj_area": 25259.464142594326,
+      "status": "verified"
+    },
+    {
+      "i": 112,
+      "sector": 11,
+      "dim": "2D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.1748,
+        -0.9104,
+        0.375
+      ],
+      "proj_area": 26319.488633148656,
+      "status": "verified"
+    },
+    {
+      "i": 113,
+      "sector": 11,
+      "dim": "2D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.4872,
+        0.7913,
+        0.3694
+      ],
+      "proj_area": 26154.2285490415,
+      "status": "verified"
+    },
+    {
+      "i": 114,
+      "sector": 11,
+      "dim": "2D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.8959,
+        -0.2549,
+        0.3639
+      ],
+      "proj_area": 22756.997450526716,
+      "status": "verified"
+    },
+    {
+      "i": 115,
+      "sector": 11,
+      "dim": "2D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.8347,
+        -0.4181,
+        0.3583
+      ],
+      "proj_area": 24039.167582357637,
+      "status": "verified"
+    },
+    {
+      "i": 116,
+      "sector": 11,
+      "dim": "2D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.3338,
+        0.8741,
+        0.3528
+      ],
+      "proj_area": 27509.590661700946,
+      "status": "verified"
+    },
+    {
+      "i": 117,
+      "sector": 11,
+      "dim": "2D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "标签抽检（v0.9.4 · TASK-022，附属于第 5 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.3451,
+        -0.872,
+        0.3472
+      ],
+      "proj_area": 27502.978449131115,
+      "status": "verified"
+    },
+    {
+      "i": 118,
+      "sector": 11,
+      "dim": "2D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "节律附注（v0.8）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.8453,
+        0.4108,
+        0.3417
+      ],
+      "proj_area": 24006.591261305774,
+      "status": "verified"
+    },
+    {
+      "i": 119,
+      "sector": 11,
+      "dim": "2D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "提示词写法铁律（R6 追加）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.9027,
+        0.2687,
+        0.3361
+      ],
+      "proj_area": 22886.834378927357,
+      "status": "verified"
+    },
+    {
+      "i": 120,
+      "sector": 12,
+      "dim": "2D",
+      "engine": "E2",
+      "kind": "directive",
+      "item": "D-01",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.4851,
+        -0.8096,
+        0.3306
+      ],
+      "proj_area": 26387.10928893104,
+      "status": "verified"
+    },
+    {
+      "i": 121,
+      "sector": 12,
+      "dim": "2D",
+      "engine": "E3",
+      "kind": "directive",
+      "item": "D-02",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.1895,
+        0.9265,
+        0.325
+      ],
+      "proj_area": 26535.177012327775,
+      "status": "verified"
+    },
+    {
+      "i": 122,
+      "sector": 12,
+      "dim": "2D",
+      "engine": "E4",
+      "kind": "directive",
+      "item": "D-03",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.7671,
+        -0.5563,
+        0.3194
+      ],
+      "proj_area": 25175.721898855696,
+      "status": "verified"
+    },
+    {
+      "i": 123,
+      "sector": 12,
+      "dim": "2D",
+      "engine": "E5",
+      "kind": "directive",
+      "item": "D-04",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.9433,
+        -0.1082,
+        0.3139
+      ],
+      "proj_area": 21577.472350127726,
+      "status": "verified"
+    },
+    {
+      "i": 124,
+      "sector": 12,
+      "dim": "2D",
+      "engine": "E6",
+      "kind": "question",
+      "item": "可证伪",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.6236,
+        0.7183,
+        0.3083
+      ],
+      "proj_area": 26352.817158077058,
+      "status": "verified"
+    },
+    {
+      "i": 125,
+      "sector": 12,
+      "dim": "2D",
+      "engine": "E7",
+      "kind": "question",
+      "item": "可复跑",
+      "evidence": "runs/rigor_scan.json",
+      "dir": [
+        -0.0254,
+        -0.9527,
+        0.3028
+      ],
+      "proj_area": 26545.296022399198,
+      "status": "verified"
+    },
+    {
+      "i": 126,
+      "sector": 12,
+      "dim": "2D",
+      "engine": "E1",
+      "kind": "question",
+      "item": "可辨",
+      "evidence": "skills/expert-panel/SKILL.md",
+      "dir": [
+        0.6635,
+        0.6866,
+        0.2972
+      ],
+      "proj_area": 25171.626895434252,
+      "status": "verified"
+    },
+    {
+      "i": 127,
+      "sector": 12,
+      "dim": "2D",
+      "engine": "E2",
+      "kind": "question",
+      "item": "可教",
+      "evidence": "templates/Design-Directive-Card.md",
+      "dir": [
+        -0.9548,
+        -0.0582,
+        0.2917
+      ],
+      "proj_area": 21183.988932556065,
+      "status": "verified"
+    },
+    {
+      "i": 128,
+      "sector": 12,
+      "dim": "2D",
+      "engine": "E3",
+      "kind": "anchor",
+      "item": "不失忆",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.7446,
+        -0.6031,
+        0.2861
+      ],
+      "proj_area": 24899.500611472176,
+      "status": "verified"
+    },
+    {
+      "i": 129,
+      "sector": 12,
+      "dim": "2D",
+      "engine": "E4",
+      "kind": "anchor",
+      "item": "不糊弄",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.1419,
+        0.9493,
+        0.2806
+      ],
+      "proj_area": 27126.25715368303,
+      "status": "verified"
+    },
+    {
+      "i": 130,
+      "sector": 13,
+      "dim": "2D",
+      "engine": "E5",
+      "kind": "anchor",
+      "item": "不自嗨",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.5375,
+        -0.7972,
+        0.275
+      ],
+      "proj_area": 26952.855097903957,
+      "status": "verified"
+    },
+    {
+      "i": 131,
+      "sector": 13,
+      "dim": "2D",
+      "engine": "E6",
+      "kind": "anchor",
+      "item": "诚",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.9363,
+        0.2251,
+        0.2694
+      ],
+      "proj_area": 22463.997469184716,
+      "status": "verified"
+    },
+    {
+      "i": 132,
+      "sector": 13,
+      "dim": "2D",
+      "engine": "E7",
+      "kind": "gate",
+      "item": "reverse",
+      "evidence": "runs/reverse_check.json",
+      "dir": [
+        -0.8438,
+        0.4673,
+        0.2639
+      ],
+      "proj_area": 24318.922816875736,
+      "status": "verified"
+    },
+    {
+      "i": 133,
+      "sector": 13,
+      "dim": "2D",
+      "engine": "E1",
+      "kind": "gate",
+      "item": "sdf",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        0.3071,
+        -0.916,
+        0.2583
+      ],
+      "proj_area": 26952.360970501017,
+      "status": "verified"
+    },
+    {
+      "i": 134,
+      "sector": 13,
+      "dim": "2D",
+      "engine": "E2",
+      "kind": "gate",
+      "item": "fusion",
+      "evidence": "runs/fusion/fusion_matrix.json",
+      "dir": [
+        0.3929,
+        0.8842,
+        0.2528
+      ],
+      "proj_area": 26965.568738709815,
+      "status": "verified"
+    },
+    {
+      "i": 135,
+      "sector": 13,
+      "dim": "2D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.8883,
+        -0.3871,
+        0.2472
+      ],
+      "proj_area": 23779.150758206466,
+      "status": "verified"
+    },
+    {
+      "i": 136,
+      "sector": 13,
+      "dim": "2D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.9178,
+        -0.315,
+        0.2417
+      ],
+      "proj_area": 23243.830069139432,
+      "status": "verified"
+    },
+    {
+      "i": 137,
+      "sector": 13,
+      "dim": "2D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.4646,
+        0.8535,
+        0.2361
+      ],
+      "proj_area": 27372.366483988517,
+      "status": "verified"
+    },
+    {
+      "i": 138,
+      "sector": 13,
+      "dim": "2D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.2342,
+        -0.9444,
+        0.2306
+      ],
+      "proj_area": 27407.159909170383,
+      "status": "verified"
+    },
+    {
+      "i": 139,
+      "sector": 13,
+      "dim": "2D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.8118,
+        0.5389,
+        0.225
+      ],
+      "proj_area": 24625.203620761884,
+      "status": "verified"
+    },
+    {
+      "i": 140,
+      "sector": 14,
+      "dim": "2D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.9638,
+        0.1512,
+        0.2194
+      ],
+      "proj_area": 21600.464156716316,
+      "status": "verified"
+    },
+    {
+      "i": 141,
+      "sector": 14,
+      "dim": "2D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.6094,
+        -0.7635,
+        0.2139
+      ],
+      "proj_area": 25903.741139028934,
+      "status": "verified"
+    },
+    {
+      "i": 142,
+      "sector": 14,
+      "dim": "2D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.0665,
+        0.9758,
+        0.2083
+      ],
+      "proj_area": 26356.661369715483,
+      "status": "verified"
+    },
+    {
+      "i": 143,
+      "sector": 14,
+      "dim": "2D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.709,
+        -0.6754,
+        0.2028
+      ],
+      "proj_area": 25589.43142966604,
+      "status": "verified"
+    },
+    {
+      "i": 144,
+      "sector": 14,
+      "dim": "2D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "标签抽检（v0.9.4 · TASK-022，附属于第 5 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.9802,
+        0.0191,
+        0.1972
+      ],
+      "proj_area": 20460.209475319873,
+      "status": "verified"
+    },
+    {
+      "i": 145,
+      "sector": 14,
+      "dim": "2D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "节律附注（v0.8）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.7365,
+        0.6487,
+        0.1917
+      ],
+      "proj_area": 25408.113635615206,
+      "status": "verified"
+    },
+    {
+      "i": 146,
+      "sector": 14,
+      "dim": "2D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "提示词写法铁律（R6 追加）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.105,
+        -0.9769,
+        0.1861
+      ],
+      "proj_area": 26374.996600110215,
+      "status": "verified"
+    },
+    {
+      "i": 147,
+      "sector": 14,
+      "dim": "2D",
+      "engine": "E1",
+      "kind": "directive",
+      "item": "D-01",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.5831,
+        0.7921,
+        0.1806
+      ],
+      "proj_area": 26158.21505986806,
+      "status": "verified"
+    },
+    {
+      "i": 148,
+      "sector": 14,
+      "dim": "2D",
+      "engine": "E2",
+      "kind": "directive",
+      "item": "D-02",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.966,
+        -0.1904,
+        0.175
+      ],
+      "proj_area": 21870.822867801035,
+      "status": "verified"
+    },
+    {
+      "i": 149,
+      "sector": 14,
+      "dim": "2D",
+      "engine": "E3",
+      "kind": "directive",
+      "item": "D-03",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.8417,
+        -0.5126,
+        0.1694
+      ],
+      "proj_area": 24394.96885751038,
+      "status": "verified"
+    },
+    {
+      "i": 150,
+      "sector": 15,
+      "dim": "2D",
+      "engine": "E4",
+      "kind": "directive",
+      "item": "D-04",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.2746,
+        0.9475,
+        0.1639
+      ],
+      "proj_area": 27359.309438515425,
+      "status": "verified"
+    },
+    {
+      "i": 151,
+      "sector": 15,
+      "dim": "2D",
+      "engine": "E5",
+      "kind": "question",
+      "item": "可证伪",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.4379,
+        -0.885,
+        0.1583
+      ],
+      "proj_area": 27321.375686956235,
+      "status": "verified"
+    },
+    {
+      "i": 152,
+      "sector": 15,
+      "dim": "2D",
+      "engine": "E6",
+      "kind": "question",
+      "item": "可复跑",
+      "evidence": "runs/rigor_scan.json",
+      "dir": [
+        0.9215,
+        0.3571,
+        0.1528
+      ],
+      "proj_area": 23373.103262981327,
+      "status": "verified"
+    },
+    {
+      "i": 153,
+      "sector": 15,
+      "dim": "2D",
+      "engine": "E7",
+      "kind": "question",
+      "item": "可辨",
+      "evidence": "skills/expert-panel/SKILL.md",
+      "dir": [
+        -0.9215,
+        0.3595,
+        0.1472
+      ],
+      "proj_area": 23365.73071758278,
+      "status": "verified"
+    },
+    {
+      "i": 154,
+      "sector": 15,
+      "dim": "2D",
+      "engine": "E1",
+      "kind": "question",
+      "item": "可教",
+      "evidence": "templates/Design-Directive-Card.md",
+      "dir": [
+        0.437,
+        -0.8882,
+        0.1417
+      ],
+      "proj_area": 26942.765848105963,
+      "status": "verified"
+    },
+    {
+      "i": 155,
+      "sector": 15,
+      "dim": "2D",
+      "engine": "E2",
+      "kind": "anchor",
+      "item": "不失忆",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.278,
+        0.9509,
+        0.1361
+      ],
+      "proj_area": 26964.354177867266,
+      "status": "verified"
+    },
+    {
+      "i": 156,
+      "sector": 15,
+      "dim": "2D",
+      "engine": "E3",
+      "kind": "anchor",
+      "item": "不糊弄",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.8479,
+        -0.5138,
+        0.1306
+      ],
+      "proj_area": 24280.851983425455,
+      "status": "verified"
+    },
+    {
+      "i": 157,
+      "sector": 15,
+      "dim": "2D",
+      "engine": "E4",
+      "kind": "anchor",
+      "item": "不自嗨",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.973,
+        -0.1941,
+        0.125
+      ],
+      "proj_area": 21767.15876756505,
+      "status": "verified"
+    },
+    {
+      "i": 158,
+      "sector": 15,
+      "dim": "2D",
+      "engine": "E5",
+      "kind": "anchor",
+      "item": "诚",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.5868,
+        0.8009,
+        0.1194
+      ],
+      "proj_area": 26427.877908222756,
+      "status": "verified"
+    },
+    {
+      "i": 159,
+      "sector": 15,
+      "dim": "2D",
+      "engine": "E6",
+      "kind": "gate",
+      "item": "reverse",
+      "evidence": "runs/reverse_check.json",
+      "dir": [
+        -0.1084,
+        -0.9876,
+        0.1139
+      ],
+      "proj_area": 26469.17579962476,
+      "status": "verified"
+    },
+    {
+      "i": 160,
+      "sector": 16,
+      "dim": "2D",
+      "engine": "E7",
+      "kind": "gate",
+      "item": "sdf",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        0.7475,
+        0.6554,
+        0.1083
+      ],
+      "proj_area": 24611.442501932237,
+      "status": "verified"
+    },
+    {
+      "i": 161,
+      "sector": 16,
+      "dim": "2D",
+      "engine": "E1",
+      "kind": "gate",
+      "item": "fusion",
+      "evidence": "runs/fusion/fusion_matrix.json",
+      "dir": [
+        -0.9945,
+        0.0217,
+        0.1028
+      ],
+      "proj_area": 19867.262875809305,
+      "status": "verified"
+    },
+    {
+      "i": 162,
+      "sector": 16,
+      "dim": "2D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.719,
+        -0.6881,
+        0.0972
+      ],
+      "proj_area": 24762.510122921543,
+      "status": "verified"
+    },
+    {
+      "i": 163,
+      "sector": 16,
+      "dim": "2D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.0654,
+        0.9936,
+        0.0917
+      ],
+      "proj_area": 26109.97767150696,
+      "status": "verified"
+    },
+    {
+      "i": 164,
+      "sector": 16,
+      "dim": "2D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.6233,
+        -0.7772,
+        0.0861
+      ],
+      "proj_area": 25939.32473211894,
+      "status": "verified"
+    },
+    {
+      "i": 165,
+      "sector": 16,
+      "dim": "2D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.9851,
+        0.1522,
+        0.0806
+      ],
+      "proj_area": 21129.81638364918,
+      "status": "verified"
+    },
+    {
+      "i": 166,
+      "sector": 16,
+      "dim": "2D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.8295,
+        0.5534,
+        0.075
+      ],
+      "proj_area": 24233.615464516013,
+      "status": "verified"
+    },
+    {
+      "i": 167,
+      "sector": 16,
+      "dim": "2D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.2379,
+        -0.9688,
+        0.0694
+      ],
+      "proj_area": 26700.421085141475,
+      "status": "verified"
+    },
+    {
+      "i": 168,
+      "sector": 16,
+      "dim": "2D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.4792,
+        0.8754,
+        0.0639
+      ],
+      "proj_area": 26657.18094443885,
+      "status": "verified"
+    },
+    {
+      "i": 169,
+      "sector": 16,
+      "dim": "2D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.945,
+        -0.3219,
+        0.0583
+      ],
+      "proj_area": 22686.713989503223,
+      "status": "verified"
+    },
+    {
+      "i": 170,
+      "sector": 17,
+      "dim": "2D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.9145,
+        -0.4011,
+        0.0528
+      ],
+      "proj_area": 23292.633092355107,
+      "status": "verified"
+    },
+    {
+      "i": 171,
+      "sector": 17,
+      "dim": "2D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "标签抽检（v0.9.4 · TASK-022，附属于第 5 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.4035,
+        0.9137,
+        0.0472
+      ],
+      "proj_area": 26917.282226342693,
+      "status": "verified"
+    },
+    {
+      "i": 172,
+      "sector": 17,
+      "dim": "2D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "节律附注（v0.8）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.3197,
+        -0.9466,
+        0.0417
+      ],
+      "proj_area": 26900.29879546218,
+      "status": "verified"
+    },
+    {
+      "i": 173,
+      "sector": 17,
+      "dim": "2D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "提示词写法铁律（R6 追加）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.8754,
+        0.4821,
+        0.0361
+      ],
+      "proj_area": 23714.717359612594,
+      "status": "verified"
+    },
+    {
+      "i": 174,
+      "sector": 17,
+      "dim": "2D",
+      "engine": "E7",
+      "kind": "directive",
+      "item": "D-01",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.9713,
+        0.2359,
+        0.0306
+      ],
+      "proj_area": 21765.5416624024,
+      "status": "verified"
+    },
+    {
+      "i": 175,
+      "sector": 17,
+      "dim": "2D",
+      "engine": "E1",
+      "kind": "directive",
+      "item": "D-02",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.557,
+        -0.8302,
+        0.025
+      ],
+      "proj_area": 26114.97076367875,
+      "status": "verified"
+    },
+    {
+      "i": 176,
+      "sector": 17,
+      "dim": "2D",
+      "engine": "E2",
+      "kind": "directive",
+      "item": "D-03",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.1501,
+        0.9885,
+        0.0194
+      ],
+      "proj_area": 26153.949001031913,
+      "status": "verified"
+    },
+    {
+      "i": 177,
+      "sector": 17,
+      "dim": "2D",
+      "engine": "E3",
+      "kind": "directive",
+      "item": "D-04",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.7785,
+        -0.6276,
+        0.0139
+      ],
+      "proj_area": 24194.31035120886,
+      "status": "verified"
+    },
+    {
+      "i": 178,
+      "sector": 17,
+      "dim": "2D",
+      "engine": "E4",
+      "kind": "question",
+      "item": "可证伪",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        0.998,
+        -0.0631,
+        0.0083
+      ],
+      "proj_area": 19713.091250939346,
+      "status": "verified"
+    },
+    {
+      "i": 179,
+      "sector": 17,
+      "dim": "2D",
+      "engine": "E5",
+      "kind": "question",
+      "item": "可复跑",
+      "evidence": "runs/rigor_scan.json",
+      "dir": [
+        -0.6933,
+        0.7207,
+        0.0028
+      ],
+      "proj_area": 24726.885293948595,
+      "status": "verified"
+    },
+    {
+      "i": 180,
+      "sector": 18,
+      "dim": "3D",
+      "engine": "E6",
+      "kind": "question",
+      "item": "可辨",
+      "evidence": "skills/expert-panel/SKILL.md",
+      "dir": [
+        0.0244,
+        -0.9997,
+        -0.0028
+      ],
+      "proj_area": 25351.505658532085,
+      "status": "verified"
+    },
+    {
+      "i": 181,
+      "sector": 18,
+      "dim": "3D",
+      "engine": "E7",
+      "kind": "question",
+      "item": "可教",
+      "evidence": "templates/Design-Directive-Card.md",
+      "dir": [
+        0.6573,
+        0.7536,
+        -0.0083
+      ],
+      "proj_area": 25150.646410374713,
+      "status": "verified"
+    },
+    {
+      "i": 182,
+      "sector": 18,
+      "dim": "3D",
+      "engine": "E1",
+      "kind": "anchor",
+      "item": "不失忆",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.9936,
+        -0.1117,
+        -0.0139
+      ],
+      "proj_area": 20313.54060413671,
+      "status": "verified"
+    },
+    {
+      "i": 183,
+      "sector": 18,
+      "dim": "3D",
+      "engine": "E2",
+      "kind": "anchor",
+      "item": "不糊弄",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.8081,
+        -0.5888,
+        -0.0194
+      ],
+      "proj_area": 24080.963752513242,
+      "status": "verified"
+    },
+    {
+      "i": 184,
+      "sector": 18,
+      "dim": "3D",
+      "engine": "E3",
+      "kind": "anchor",
+      "item": "不自嗨",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.1981,
+        0.9799,
+        -0.025
+      ],
+      "proj_area": 26389.622338173103,
+      "status": "verified"
+    },
+    {
+      "i": 185,
+      "sector": 18,
+      "dim": "3D",
+      "engine": "E4",
+      "kind": "anchor",
+      "item": "诚",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.5157,
+        -0.8562,
+        -0.0306
+      ],
+      "proj_area": 26371.205750841094,
+      "status": "verified"
+    },
+    {
+      "i": 186,
+      "sector": 18,
+      "dim": "3D",
+      "engine": "E5",
+      "kind": "gate",
+      "item": "reverse",
+      "evidence": "runs/reverse_check.json",
+      "dir": [
+        0.9585,
+        0.2829,
+        -0.0361
+      ],
+      "proj_area": 22229.604775359836,
+      "status": "verified"
+    },
+    {
+      "i": 187,
+      "sector": 18,
+      "dim": "3D",
+      "engine": "E6",
+      "kind": "gate",
+      "item": "sdf",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.8976,
+        0.4387,
+        -0.0417
+      ],
+      "proj_area": 23492.042837251873,
+      "status": "verified"
+    },
+    {
+      "i": 188,
+      "sector": 18,
+      "dim": "3D",
+      "engine": "E7",
+      "kind": "gate",
+      "item": "fusion",
+      "evidence": "runs/fusion/fusion_matrix.json",
+      "dir": [
+        0.3654,
+        -0.9296,
+        -0.0472
+      ],
+      "proj_area": 26945.731971076675,
+      "status": "verified"
+    },
+    {
+      "i": 189,
+      "sector": 18,
+      "dim": "3D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.3584,
+        0.9321,
+        -0.0528
+      ],
+      "proj_area": 26983.45038843302,
+      "status": "verified"
+    },
+    {
+      "i": 190,
+      "sector": 19,
+      "dim": "3D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.8936,
+        -0.4451,
+        -0.0583
+      ],
+      "proj_area": 23614.526405983997,
+      "status": "verified"
+    },
+    {
+      "i": 191,
+      "sector": 19,
+      "dim": "3D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.9592,
+        -0.2754,
+        -0.0639
+      ],
+      "proj_area": 22305.252592962897,
+      "status": "verified"
+    },
+    {
+      "i": 192,
+      "sector": 19,
+      "dim": "3D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.5211,
+        0.8507,
+        -0.0694
+      ],
+      "proj_area": 26478.554330486557,
+      "status": "verified"
+    },
+    {
+      "i": 193,
+      "sector": 19,
+      "dim": "3D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.1903,
+        -0.9789,
+        -0.075
+      ],
+      "proj_area": 26541.800836819915,
+      "status": "verified"
+    },
+    {
+      "i": 194,
+      "sector": 19,
+      "dim": "3D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.8012,
+        0.593,
+        -0.0806
+      ],
+      "proj_area": 24424.600476138363,
+      "status": "verified"
+    },
+    {
+      "i": 195,
+      "sector": 19,
+      "dim": "3D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.9909,
+        0.1039,
+        -0.0861
+      ],
+      "proj_area": 20603.7661245867,
+      "status": "verified"
+    },
+    {
+      "i": 196,
+      "sector": 19,
+      "dim": "3D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.6601,
+        -0.7456,
+        -0.0917
+      ],
+      "proj_area": 25618.653025434905,
+      "status": "verified"
+    },
+    {
+      "i": 197,
+      "sector": 19,
+      "dim": "3D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.0169,
+        0.9951,
+        -0.0972
+      ],
+      "proj_area": 25898.511249640185,
+      "status": "verified"
+    },
+    {
+      "i": 198,
+      "sector": 19,
+      "dim": "3D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "标签抽检（v0.9.4 · TASK-022，附属于第 5 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.6842,
+        -0.722,
+        -0.1028
+      ],
+      "proj_area": 25106.797406774844,
+      "status": "verified"
+    },
+    {
+      "i": 199,
+      "sector": 19,
+      "dim": "3D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "节律附注（v0.8）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.9916,
+        0.0701,
+        -0.1083
+      ],
+      "proj_area": 20307.47371301483,
+      "status": "verified"
+    },
+    {
+      "i": 200,
+      "sector": 20,
+      "dim": "3D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "提示词写法铁律（R6 追加）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.7781,
+        0.6177,
+        -0.1139
+      ],
+      "proj_area": 24577.312863056766,
+      "status": "verified"
+    },
+    {
+      "i": 201,
+      "sector": 20,
+      "dim": "3D",
+      "engine": "E6",
+      "kind": "directive",
+      "item": "D-01",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.1564,
+        -0.9805,
+        -0.1194
+      ],
+      "proj_area": 26756.57253513648,
+      "status": "verified"
+    },
+    {
+      "i": 202,
+      "sector": 20,
+      "dim": "3D",
+      "engine": "E7",
+      "kind": "directive",
+      "item": "D-02",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.5466,
+        0.828,
+        -0.125
+      ],
+      "proj_area": 26710.189316418386,
+      "status": "verified"
+    },
+    {
+      "i": 203,
+      "sector": 20,
+      "dim": "3D",
+      "engine": "E1",
+      "kind": "directive",
+      "item": "D-03",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.9617,
+        -0.2411,
+        -0.1306
+      ],
+      "proj_area": 22265.603135009023,
+      "status": "verified"
+    },
+    {
+      "i": 204,
+      "sector": 20,
+      "dim": "3D",
+      "engine": "E2",
+      "kind": "directive",
+      "item": "D-04",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.8713,
+        -0.4714,
+        -0.1361
+      ],
+      "proj_area": 24081.139281140517,
+      "status": "verified"
+    },
+    {
+      "i": 205,
+      "sector": 20,
+      "dim": "3D",
+      "engine": "E3",
+      "kind": "question",
+      "item": "可证伪",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.3238,
+        0.9355,
+        -0.1417
+      ],
+      "proj_area": 27032.24702879817,
+      "status": "verified"
+    },
+    {
+      "i": 206,
+      "sector": 20,
+      "dim": "3D",
+      "engine": "E4",
+      "kind": "question",
+      "item": "可复跑",
+      "evidence": "runs/rigor_scan.json",
+      "dir": [
+        -0.3928,
+        -0.9078,
+        -0.1472
+      ],
+      "proj_area": 27036.805980205652,
+      "status": "verified"
+    },
+    {
+      "i": 207,
+      "sector": 20,
+      "dim": "3D",
+      "engine": "E5",
+      "kind": "question",
+      "item": "可辨",
+      "evidence": "skills/expert-panel/SKILL.md",
+      "dir": [
+        0.9021,
+        0.4036,
+        -0.1528
+      ],
+      "proj_area": 23690.838916747685,
+      "status": "verified"
+    },
+    {
+      "i": 208,
+      "sector": 20,
+      "dim": "3D",
+      "engine": "E6",
+      "kind": "question",
+      "item": "可教",
+      "evidence": "templates/Design-Directive-Card.md",
+      "dir": [
+        -0.937,
+        0.3114,
+        -0.1583
+      ],
+      "proj_area": 23013.306416028914,
+      "status": "verified"
+    },
+    {
+      "i": 209,
+      "sector": 20,
+      "dim": "3D",
+      "engine": "E7",
+      "kind": "anchor",
+      "item": "不失忆",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.4801,
+        -0.8618,
+        -0.1639
+      ],
+      "proj_area": 27204.018722481444,
+      "status": "verified"
+    },
+    {
+      "i": 210,
+      "sector": 21,
+      "dim": "3D",
+      "engine": "E1",
+      "kind": "anchor",
+      "item": "不糊弄",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.2279,
+        0.9588,
+        -0.1694
+      ],
+      "proj_area": 27256.13818417453,
+      "status": "verified"
+    },
+    {
+      "i": 211,
+      "sector": 21,
+      "dim": "3D",
+      "engine": "E2",
+      "kind": "anchor",
+      "item": "不自嗨",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.8149,
+        -0.5525,
+        -0.175
+      ],
+      "proj_area": 24578.299257539373,
+      "status": "verified"
+    },
+    {
+      "i": 212,
+      "sector": 21,
+      "dim": "3D",
+      "engine": "E3",
+      "kind": "anchor",
+      "item": "诚",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.9731,
+        -0.1429,
+        -0.1806
+      ],
+      "proj_area": 21406.15912999203,
+      "status": "verified"
+    },
+    {
+      "i": 213,
+      "sector": 21,
+      "dim": "3D",
+      "engine": "E4",
+      "kind": "gate",
+      "item": "reverse",
+      "evidence": "runs/reverse_check.json",
+      "dir": [
+        -0.6204,
+        0.7619,
+        -0.1861
+      ],
+      "proj_area": 25837.77521679456,
+      "status": "verified"
+    },
+    {
+      "i": 214,
+      "sector": 21,
+      "dim": "3D",
+      "engine": "E5",
+      "kind": "gate",
+      "item": "sdf",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.0572,
+        -0.9798,
+        -0.1917
+      ],
+      "proj_area": 26301.63054838928,
+      "status": "verified"
+    },
+    {
+      "i": 215,
+      "sector": 21,
+      "dim": "3D",
+      "engine": "E6",
+      "kind": "gate",
+      "item": "fusion",
+      "evidence": "runs/fusion/fusion_matrix.json",
+      "dir": [
+        0.7032,
+        0.6831,
+        -0.1972
+      ],
+      "proj_area": 25611.19856061631,
+      "status": "verified"
+    },
+    {
+      "i": 216,
+      "sector": 21,
+      "dim": "3D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.9788,
+        -0.0287,
+        -0.2028
+      ],
+      "proj_area": 20561.46125662832,
+      "status": "verified"
+    },
+    {
+      "i": 217,
+      "sector": 21,
+      "dim": "3D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.7402,
+        -0.6393,
+        -0.2083
+      ],
+      "proj_area": 25420.300583620636,
+      "status": "verified"
+    },
+    {
+      "i": 218,
+      "sector": 21,
+      "dim": "3D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.1138,
+        0.9702,
+        -0.2139
+      ],
+      "proj_area": 26430.577036882154,
+      "status": "verified"
+    },
+    {
+      "i": 219,
+      "sector": 21,
+      "dim": "3D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.5707,
+        -0.7913,
+        -0.2194
+      ],
+      "proj_area": 26209.895029438536,
+      "status": "verified"
+    },
+    {
+      "i": 220,
+      "sector": 22,
+      "dim": "3D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.9541,
+        0.1977,
+        -0.225
+      ],
+      "proj_area": 22083.04092499066,
+      "status": "verified"
+    },
+    {
+      "i": 221,
+      "sector": 22,
+      "dim": "3D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.836,
+        0.498,
+        -0.2306
+      ],
+      "proj_area": 24448.116087926,
+      "status": "verified"
+    },
+    {
+      "i": 222,
+      "sector": 22,
+      "dim": "3D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.2796,
+        -0.9306,
+        -0.2361
+      ],
+      "proj_area": 27521.177287493774,
+      "status": "verified"
+    },
+    {
+      "i": 223,
+      "sector": 22,
+      "dim": "3D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.4219,
+        0.8739,
+        -0.2417
+      ],
+      "proj_area": 27492.904594320768,
+      "status": "verified"
+    },
+    {
+      "i": 224,
+      "sector": 22,
+      "dim": "3D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.9,
+        -0.3589,
+        -0.2472
+      ],
+      "proj_area": 23603.7574640549,
+      "status": "verified"
+    },
+    {
+      "i": 225,
+      "sector": 22,
+      "dim": "3D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "标签抽检（v0.9.4 · TASK-022，附属于第 5 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.9047,
+        -0.3428,
+        -0.2528
+      ],
+      "proj_area": 23470.995669581484,
+      "status": "verified"
+    },
+    {
+      "i": 226,
+      "sector": 22,
+      "dim": "3D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "节律附注（v0.8）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.4349,
+        0.8626,
+        -0.2583
+      ],
+      "proj_area": 26852.68178977254,
+      "status": "verified"
+    },
+    {
+      "i": 227,
+      "sector": 22,
+      "dim": "3D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "提示词写法铁律（R6 追加）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.2616,
+        -0.9284,
+        -0.2639
+      ],
+      "proj_area": 26868.60103266701,
+      "status": "verified"
+    },
+    {
+      "i": 228,
+      "sector": 22,
+      "dim": "3D",
+      "engine": "E5",
+      "kind": "directive",
+      "item": "D-01",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.8187,
+        0.507,
+        -0.2694
+      ],
+      "proj_area": 24653.130230175717,
+      "status": "verified"
+    },
+    {
+      "i": 229,
+      "sector": 22,
+      "dim": "3D",
+      "engine": "E6",
+      "kind": "directive",
+      "item": "D-02",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.9447,
+        0.1789,
+        -0.275
+      ],
+      "proj_area": 22012.390232587088,
+      "status": "verified"
+    },
+    {
+      "i": 230,
+      "sector": 23,
+      "dim": "3D",
+      "engine": "E7",
+      "kind": "directive",
+      "item": "D-03",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.5748,
+        -0.7687,
+        -0.2806
+      ],
+      "proj_area": 26735.685896319977,
+      "status": "verified"
+    },
+    {
+      "i": 231,
+      "sector": 23,
+      "dim": "3D",
+      "engine": "E1",
+      "kind": "directive",
+      "item": "D-04",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.0953,
+        0.9534,
+        -0.2861
+      ],
+      "proj_area": 26925.629096288263,
+      "status": "verified"
+    },
+    {
+      "i": 232,
+      "sector": 23,
+      "dim": "3D",
+      "engine": "E2",
+      "kind": "question",
+      "item": "可证伪",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.713,
+        -0.6376,
+        -0.2917
+      ],
+      "proj_area": 25011.93246660697,
+      "status": "verified"
+    },
+    {
+      "i": 233,
+      "sector": 23,
+      "dim": "3D",
+      "engine": "E3",
+      "kind": "question",
+      "item": "可复跑",
+      "evidence": "runs/rigor_scan.json",
+      "dir": [
+        0.9547,
+        -0.0115,
+        -0.2972
+      ],
+      "proj_area": 20950.66676233744,
+      "status": "verified"
+    },
+    {
+      "i": 234,
+      "sector": 23,
+      "dim": "3D",
+      "engine": "E4",
+      "kind": "question",
+      "item": "可辨",
+      "evidence": "skills/expert-panel/SKILL.md",
+      "dir": [
+        -0.6949,
+        0.6522,
+        -0.3028
+      ],
+      "proj_area": 25028.13003310749,
+      "status": "verified"
+    },
+    {
+      "i": 235,
+      "sector": 23,
+      "dim": "3D",
+      "engine": "E5",
+      "kind": "question",
+      "item": "可教",
+      "evidence": "templates/Design-Directive-Card.md",
+      "dir": [
+        0.0717,
+        -0.9486,
+        -0.3083
+      ],
+      "proj_area": 26824.476306828263,
+      "status": "verified"
+    },
+    {
+      "i": 236,
+      "sector": 23,
+      "dim": "3D",
+      "engine": "E6",
+      "kind": "anchor",
+      "item": "不失忆",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.5867,
+        0.7465,
+        -0.3139
+      ],
+      "proj_area": 26587.340007836567,
+      "status": "verified"
+    },
+    {
+      "i": 237,
+      "sector": 23,
+      "dim": "3D",
+      "engine": "E7",
+      "kind": "anchor",
+      "item": "不糊弄",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.935,
+        -0.1538,
+        -0.3194
+      ],
+      "proj_area": 21860.640569055548,
+      "status": "verified"
+    },
+    {
+      "i": 238,
+      "sector": 23,
+      "dim": "3D",
+      "engine": "E1",
+      "kind": "anchor",
+      "item": "不自嗨",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.7918,
+        -0.5172,
+        -0.325
+      ],
+      "proj_area": 24902.042797414386,
+      "status": "verified"
+    },
+    {
+      "i": 239,
+      "sector": 23,
+      "dim": "3D",
+      "engine": "E2",
+      "kind": "anchor",
+      "item": "诚",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.234,
+        0.9143,
+        -0.3306
+      ],
+      "proj_area": 26627.368181542144,
+      "status": "verified"
+    },
+    {
+      "i": 240,
+      "sector": 24,
+      "dim": "3D",
+      "engine": "E3",
+      "kind": "gate",
+      "item": "reverse",
+      "evidence": "runs/reverse_check.json",
+      "dir": [
+        -0.4441,
+        -0.8305,
+        -0.3361
+      ],
+      "proj_area": 26540.214517908535,
+      "status": "verified"
+    },
+    {
+      "i": 241,
+      "sector": 24,
+      "dim": "3D",
+      "engine": "E4",
+      "kind": "gate",
+      "item": "sdf",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        0.8866,
+        0.3117,
+        -0.3417
+      ],
+      "proj_area": 23244.41363498115,
+      "status": "verified"
+    },
+    {
+      "i": 242,
+      "sector": 24,
+      "dim": "3D",
+      "engine": "E5",
+      "kind": "gate",
+      "item": "fusion",
+      "evidence": "runs/fusion/fusion_matrix.json",
+      "dir": [
+        -0.8625,
+        0.3682,
+        -0.3472
+      ],
+      "proj_area": 23715.386855107834,
+      "status": "verified"
+    },
+    {
+      "i": 243,
+      "sector": 24,
+      "dim": "3D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.3863,
+        -0.8522,
+        -0.3528
+      ],
+      "proj_area": 27460.79229834673,
+      "status": "verified"
+    },
+    {
+      "i": 244,
+      "sector": 24,
+      "dim": "3D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.2901,
+        0.8874,
+        -0.3583
+      ],
+      "proj_area": 27463.98130664036,
+      "status": "verified"
+    },
+    {
+      "i": 245,
+      "sector": 24,
+      "dim": "3D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.8115,
+        -0.4573,
+        -0.3639
+      ],
+      "proj_area": 24249.03459253021,
+      "status": "verified"
+    },
+    {
+      "i": 246,
+      "sector": 24,
+      "dim": "3D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.9051,
+        -0.2105,
+        -0.3694
+      ],
+      "proj_area": 22353.816710848965,
+      "status": "verified"
+    },
+    {
+      "i": 247,
+      "sector": 24,
+      "dim": "3D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.524,
+        0.7647,
+        -0.375
+      ],
+      "proj_area": 25890.63814129315,
+      "status": "verified"
+    },
+    {
+      "i": 248,
+      "sector": 24,
+      "dim": "3D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.1299,
+        -0.9156,
+        -0.3806
+      ],
+      "proj_area": 26383.0215302546,
+      "status": "verified"
+    },
+    {
+      "i": 249,
+      "sector": 24,
+      "dim": "3D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.7125,
+        0.5859,
+        -0.3861
+      ],
+      "proj_area": 25460.1247903527,
+      "status": "verified"
+    },
+    {
+      "i": 250,
+      "sector": 25,
+      "dim": "3D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.9188,
+        0.0491,
+        -0.3917
+      ],
+      "proj_area": 21456.668022361482,
+      "status": "verified"
+    },
+    {
+      "i": 251,
+      "sector": 25,
+      "dim": "3D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.6427,
+        -0.6551,
+        -0.3972
+      ],
+      "proj_area": 25929.9579462106,
+      "status": "verified"
+    },
+    {
+      "i": 252,
+      "sector": 25,
+      "dim": "3D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "标签抽检（v0.9.4 · TASK-022，附属于第 5 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.0312,
+        0.9148,
+        -0.4028
+      ],
+      "proj_area": 26321.150412324845,
+      "status": "verified"
+    },
+    {
+      "i": 253,
+      "sector": 25,
+      "dim": "3D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "节律附注（v0.8）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.5933,
+        -0.6938,
+        -0.4083
+      ],
+      "proj_area": 25214.611686541582,
+      "status": "verified"
+    },
+    {
+      "i": 254,
+      "sector": 25,
+      "dim": "3D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "提示词写法铁律（R6 追加）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.9036,
+        0.1105,
+        -0.4139
+      ],
+      "proj_area": 21835.660977167325,
+      "status": "verified"
+    },
+    {
+      "i": 255,
+      "sector": 25,
+      "dim": "3D",
+      "engine": "E4",
+      "kind": "directive",
+      "item": "D-01",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.7389,
+        0.5274,
+        -0.4194
+      ],
+      "proj_area": 24504.91930183349,
+      "status": "verified"
+    },
+    {
+      "i": 256,
+      "sector": 25,
+      "dim": "3D",
+      "engine": "E5",
+      "kind": "directive",
+      "item": "D-02",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.188,
+        -0.8855,
+        -0.425
+      ],
+      "proj_area": 27142.683826404653,
+      "status": "verified"
+    },
+    {
+      "i": 257,
+      "sector": 25,
+      "dim": "3D",
+      "engine": "E6",
+      "kind": "directive",
+      "item": "D-03",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.4581,
+        0.7776,
+        -0.4306
+      ],
+      "proj_area": 26884.510116027042,
+      "status": "verified"
+    },
+    {
+      "i": 258,
+      "sector": 25,
+      "dim": "3D",
+      "engine": "E7",
+      "kind": "directive",
+      "item": "D-04",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.8606,
+        -0.2632,
+        -0.4361
+      ],
+      "proj_area": 22765.11443867546,
+      "status": "verified"
+    },
+    {
+      "i": 259,
+      "sector": 25,
+      "dim": "3D",
+      "engine": "E1",
+      "kind": "question",
+      "item": "可证伪",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        0.8099,
+        -0.3861,
+        -0.4417
+      ],
+      "proj_area": 23843.071091736376,
+      "status": "verified"
+    },
+    {
+      "i": 260,
+      "sector": 26,
+      "dim": "3D",
+      "engine": "E2",
+      "kind": "question",
+      "item": "可复跑",
+      "evidence": "runs/rigor_scan.json",
+      "dir": [
+        -0.3353,
+        0.8292,
+        -0.4472
+      ],
+      "proj_area": 26040.68253559078,
+      "status": "verified"
+    },
+    {
+      "i": 261,
+      "sector": 26,
+      "dim": "3D",
+      "engine": "E3",
+      "kind": "question",
+      "item": "可辨",
+      "evidence": "skills/expert-panel/SKILL.md",
+      "dir": [
+        -0.3119,
+        -0.8353,
+        -0.4528
+      ],
+      "proj_area": 26014.11213699532,
+      "status": "verified"
+    },
+    {
+      "i": 262,
+      "sector": 26,
+      "dim": "3D",
+      "engine": "E4",
+      "kind": "question",
+      "item": "可教",
+      "evidence": "templates/Design-Directive-Card.md",
+      "dir": [
+        0.7917,
+        0.404,
+        -0.4583
+      ],
+      "proj_area": 23992.798142616375,
+      "status": "verified"
+    },
+    {
+      "i": 263,
+      "sector": 26,
+      "dim": "3D",
+      "engine": "E5",
+      "kind": "anchor",
+      "item": "不失忆",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.8538,
+        0.2361,
+        -0.4639
+      ],
+      "proj_area": 22501.281161401406,
+      "status": "verified"
+    },
+    {
+      "i": 264,
+      "sector": 26,
+      "dim": "3D",
+      "engine": "E6",
+      "kind": "anchor",
+      "item": "不糊弄",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.4685,
+        -0.7484,
+        -0.4694
+      ],
+      "proj_area": 26686.0990649866,
+      "status": "verified"
+    },
+    {
+      "i": 265,
+      "sector": 26,
+      "dim": "3D",
+      "engine": "E7",
+      "kind": "anchor",
+      "item": "不自嗨",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.1595,
+        0.8654,
+        -0.475
+      ],
+      "proj_area": 26854.181440965564,
+      "status": "verified"
+    },
+    {
+      "i": 266,
+      "sector": 26,
+      "dim": "3D",
+      "engine": "E1",
+      "kind": "anchor",
+      "item": "诚",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.6998,
+        -0.5286,
+        -0.4806
+      ],
+      "proj_area": 24331.540285593186,
+      "status": "verified"
+    },
+    {
+      "i": 267,
+      "sector": 26,
+      "dim": "3D",
+      "engine": "E2",
+      "kind": "gate",
+      "item": "reverse",
+      "evidence": "runs/reverse_check.json",
+      "dir": [
+        0.87,
+        -0.0827,
+        -0.4861
+      ],
+      "proj_area": 21740.755630375075,
+      "status": "verified"
+    },
+    {
+      "i": 268,
+      "sector": 26,
+      "dim": "3D",
+      "engine": "E3",
+      "kind": "gate",
+      "item": "sdf",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.5836,
+        0.6463,
+        -0.4917
+      ],
+      "proj_area": 24695.17442192328,
+      "status": "verified"
+    },
+    {
+      "i": 269,
+      "sector": 26,
+      "dim": "3D",
+      "engine": "E4",
+      "kind": "gate",
+      "item": "fusion",
+      "evidence": "runs/fusion/fusion_matrix.json",
+      "dir": [
+        -0.0062,
+        -0.8676,
+        -0.4972
+      ],
+      "proj_area": 26012.332489103876,
+      "status": "verified"
+    },
+    {
+      "i": 270,
+      "sector": 27,
+      "dim": "4D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.5885,
+        0.6332,
+        -0.5028
+      ],
+      "proj_area": 25669.3360802986,
+      "status": "verified"
+    },
+    {
+      "i": 271,
+      "sector": 27,
+      "dim": "4D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.8584,
+        -0.0691,
+        -0.5083
+      ],
+      "proj_area": 21686.071568529587,
+      "status": "verified"
+    },
+    {
+      "i": 272,
+      "sector": 27,
+      "dim": "4D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.677,
+        -0.5268,
+        -0.5139
+      ],
+      "proj_area": 24957.39575613675,
+      "status": "verified"
+    },
+    {
+      "i": 273,
+      "sector": 27,
+      "dim": "4D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.1428,
+        0.8425,
+        -0.5194
+      ],
+      "proj_area": 25724.66931938041,
+      "status": "verified"
+    },
+    {
+      "i": 274,
+      "sector": 27,
+      "dim": "4D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.462,
+        -0.7148,
+        -0.525
+      ],
+      "proj_area": 24944.35857975338,
+      "status": "verified"
+    },
+    {
+      "i": 275,
+      "sector": 27,
+      "dim": "4D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.8201,
+        0.2142,
+        -0.5306
+      ],
+      "proj_area": 22323.868430088587,
+      "status": "verified"
+    },
+    {
+      "i": 276,
+      "sector": 27,
+      "dim": "4D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.7463,
+        0.3944,
+        -0.5361
+      ],
+      "proj_area": 23388.732478728693,
+      "status": "verified"
+    },
+    {
+      "i": 277,
+      "sector": 27,
+      "dim": "4D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.2827,
+        -0.7916,
+        -0.5417
+      ],
+      "proj_area": 26587.726218367563,
+      "status": "verified"
+    },
+    {
+      "i": 278,
+      "sector": 27,
+      "dim": "4D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.3249,
+        0.7714,
+        -0.5472
+      ],
+      "proj_area": 26460.164698364097,
+      "status": "verified"
+    },
+    {
+      "i": 279,
+      "sector": 27,
+      "dim": "4D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "标签抽检（v0.9.4 · TASK-022，附属于第 5 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.7573,
+        -0.3478,
+        -0.5528
+      ],
+      "proj_area": 22977.243518738163,
+      "status": "verified"
+    },
+    {
+      "i": 280,
+      "sector": 28,
+      "dim": "4D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "节律附注（v0.8）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.7898,
+        -0.254,
+        -0.5583
+      ],
+      "proj_area": 22528.562572887116,
+      "status": "verified"
+    },
+    {
+      "i": 281,
+      "sector": 28,
+      "dim": "4D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "提示词写法铁律（R6 追加）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.4089,
+        0.7175,
+        -0.5639
+      ],
+      "proj_area": 24659.643249577814,
+      "status": "verified"
+    },
+    {
+      "i": 282,
+      "sector": 28,
+      "dim": "4D",
+      "engine": "E3",
+      "kind": "directive",
+      "item": "D-01",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.1823,
+        -0.8016,
+        -0.5694
+      ],
+      "proj_area": 25223.71756172085,
+      "status": "verified"
+    },
+    {
+      "i": 283,
+      "sector": 28,
+      "dim": "4D",
+      "engine": "E4",
+      "kind": "directive",
+      "item": "D-02",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.6727,
+        0.4657,
+        -0.575
+      ],
+      "proj_area": 24329.788622953434,
+      "status": "verified"
+    },
+    {
+      "i": 284,
+      "sector": 28,
+      "dim": "4D",
+      "engine": "E5",
+      "kind": "directive",
+      "item": "D-03",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.8067,
+        0.1104,
+        -0.5806
+      ],
+      "proj_area": 21810.710794083512,
+      "status": "verified"
+    },
+    {
+      "i": 285,
+      "sector": 28,
+      "dim": "4D",
+      "engine": "E6",
+      "kind": "directive",
+      "item": "D-04",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.5177,
+        -0.6233,
+        -0.5861
+      ],
+      "proj_area": 25376.906947266878,
+      "status": "verified"
+    },
+    {
+      "i": 286,
+      "sector": 28,
+      "dim": "4D",
+      "engine": "E7",
+      "kind": "question",
+      "item": "可证伪",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        0.0391,
+        0.8052,
+        -0.5917
+      ],
+      "proj_area": 25524.91021731627,
+      "status": "verified"
+    },
+    {
+      "i": 287,
+      "sector": 28,
+      "dim": "4D",
+      "engine": "E1",
+      "kind": "question",
+      "item": "可复跑",
+      "evidence": "runs/rigor_scan.json",
+      "dir": [
+        -0.5698,
+        -0.5645,
+        -0.5972
+      ],
+      "proj_area": 23720.879903370223,
+      "status": "verified"
+    },
+    {
+      "i": 288,
+      "sector": 28,
+      "dim": "4D",
+      "engine": "E2",
+      "kind": "question",
+      "item": "可辨",
+      "evidence": "skills/expert-panel/SKILL.md",
+      "dir": [
+        0.7973,
+        0.0311,
+        -0.6028
+      ],
+      "proj_area": 21325.92822782226,
+      "status": "verified"
+    },
+    {
+      "i": 289,
+      "sector": 28,
+      "dim": "4D",
+      "engine": "E3",
+      "kind": "question",
+      "item": "可教",
+      "evidence": "templates/Design-Directive-Card.md",
+      "dir": [
+        -0.6057,
+        0.5129,
+        -0.6083
+      ],
+      "proj_area": 23503.044044188184,
+      "status": "verified"
+    },
+    {
+      "i": 290,
+      "sector": 29,
+      "dim": "4D",
+      "engine": "E4",
+      "kind": "anchor",
+      "item": "不失忆",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.0996,
+        -0.7831,
+        -0.6139
+      ],
+      "proj_area": 25619.173838287825,
+      "status": "verified"
+    },
+    {
+      "i": 291,
+      "sector": 29,
+      "dim": "4D",
+      "engine": "E5",
+      "kind": "anchor",
+      "item": "不糊弄",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.453,
+        0.6412,
+        -0.6194
+      ],
+      "proj_area": 25374.59820992904,
+      "status": "verified"
+    },
+    {
+      "i": 292,
+      "sector": 29,
+      "dim": "4D",
+      "engine": "E6",
+      "kind": "anchor",
+      "item": "不自嗨",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.7628,
+        -0.1659,
+        -0.625
+      ],
+      "proj_area": 21930.220253639214,
+      "status": "verified"
+    },
+    {
+      "i": 293,
+      "sector": 29,
+      "dim": "4D",
+      "engine": "E7",
+      "kind": "anchor",
+      "item": "诚",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.6706,
+        -0.3907,
+        -0.6306
+      ],
+      "proj_area": 23497.305141875284,
+      "status": "verified"
+    },
+    {
+      "i": 294,
+      "sector": 29,
+      "dim": "4D",
+      "engine": "E1",
+      "kind": "gate",
+      "item": "reverse",
+      "evidence": "runs/reverse_check.json",
+      "dir": [
+        -0.2292,
+        0.7368,
+        -0.6361
+      ],
+      "proj_area": 24307.75038759679,
+      "status": "verified"
+    },
+    {
+      "i": 295,
+      "sector": 29,
+      "dim": "4D",
+      "engine": "E2",
+      "kind": "gate",
+      "item": "sdf",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.3267,
+        -0.6939,
+        -0.6417
+      ],
+      "proj_area": 23808.32190225995,
+      "status": "verified"
+    },
+    {
+      "i": 296,
+      "sector": 29,
+      "dim": "4D",
+      "engine": "E3",
+      "kind": "gate",
+      "item": "fusion",
+      "evidence": "runs/fusion/fusion_matrix.json",
+      "dir": [
+        0.7053,
+        0.2892,
+        -0.6472
+      ],
+      "proj_area": 22676.01119159424,
+      "status": "verified"
+    },
+    {
+      "i": 297,
+      "sector": 29,
+      "dim": "4D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.711,
+        0.2615,
+        -0.6528
+      ],
+      "proj_area": 22124.369478495486,
+      "status": "verified"
+    },
+    {
+      "i": 298,
+      "sector": 29,
+      "dim": "4D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.3454,
+        -0.6688,
+        -0.6583
+      ],
+      "proj_area": 25331.944424960864,
+      "status": "verified"
+    },
+    {
+      "i": 299,
+      "sector": 29,
+      "dim": "4D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.1958,
+        0.7217,
+        -0.6639
+      ],
+      "proj_area": 25298.84498344901,
+      "status": "verified"
+    },
+    {
+      "i": 300,
+      "sector": 30,
+      "dim": "4D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.6277,
+        -0.3973,
+        -0.6694
+      ],
+      "proj_area": 22537.168878922384,
+      "status": "verified"
+    },
+    {
+      "i": 301,
+      "sector": 30,
+      "dim": "4D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.7262,
+        -0.1302,
+        -0.675
+      ],
+      "proj_area": 21672.67412655001,
+      "status": "verified"
+    },
+    {
+      "i": 302,
+      "sector": 30,
+      "dim": "4D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.4445,
+        0.5825,
+        -0.6806
+      ],
+      "proj_area": 23146.492848434224,
+      "status": "verified"
+    },
+    {
+      "i": 303,
+      "sector": 30,
+      "dim": "4D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.0653,
+        -0.7246,
+        -0.6861
+      ],
+      "proj_area": 24120.34672155436,
+      "status": "verified"
+    },
+    {
+      "i": 304,
+      "sector": 30,
+      "dim": "4D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.5337,
+        0.4866,
+        -0.6917
+      ],
+      "proj_area": 23790.789626334386,
+      "status": "verified"
+    },
+    {
+      "i": 305,
+      "sector": 30,
+      "dim": "4D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.7169,
+        0.0017,
+        -0.6972
+      ],
+      "proj_area": 20915.492639683587,
+      "status": "verified"
+    },
+    {
+      "i": 306,
+      "sector": 30,
+      "dim": "4D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "标签抽检（v0.9.4 · TASK-022，附属于第 5 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.5235,
+        -0.4818,
+        -0.7028
+      ],
+      "proj_area": 23684.937949387488,
+      "status": "verified"
+    },
+    {
+      "i": 307,
+      "sector": 30,
+      "dim": "4D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "节律附注（v0.8）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.0601,
+        0.7033,
+        -0.7083
+      ],
+      "proj_area": 23838.944276308684,
+      "status": "verified"
+    },
+    {
+      "i": 308,
+      "sector": 30,
+      "dim": "4D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "提示词写法铁律（R6 追加）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.4273,
+        -0.5547,
+        -0.7139
+      ],
+      "proj_area": 22658.03823270851,
+      "status": "verified"
+    },
+    {
+      "i": 309,
+      "sector": 30,
+      "dim": "4D",
+      "engine": "E2",
+      "kind": "directive",
+      "item": "D-01",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.6842,
+        0.1194,
+        -0.7194
+      ],
+      "proj_area": 21479.993985470166,
+      "status": "verified"
+    },
+    {
+      "i": 310,
+      "sector": 31,
+      "dim": "4D",
+      "engine": "E3",
+      "kind": "directive",
+      "item": "D-02",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.5803,
+        0.371,
+        -0.725
+      ],
+      "proj_area": 21869.67792743058,
+      "status": "verified"
+    },
+    {
+      "i": 311,
+      "sector": 31,
+      "dim": "4D",
+      "engine": "E4",
+      "kind": "directive",
+      "item": "D-03",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.1758,
+        -0.6598,
+        -0.7306
+      ],
+      "proj_area": 24349.607284495112,
+      "status": "verified"
+    },
+    {
+      "i": 312,
+      "sector": 31,
+      "dim": "4D",
+      "engine": "E5",
+      "kind": "directive",
+      "item": "D-04",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.3134,
+        0.6,
+        -0.7361
+      ],
+      "proj_area": 24273.444553678077,
+      "status": "verified"
+    },
+    {
+      "i": 313,
+      "sector": 31,
+      "dim": "4D",
+      "engine": "E6",
+      "kind": "question",
+      "item": "可证伪",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.6306,
+        -0.2286,
+        -0.7417
+      ],
+      "proj_area": 21545.058522551684,
+      "status": "verified"
+    },
+    {
+      "i": 314,
+      "sector": 31,
+      "dim": "4D",
+      "engine": "E7",
+      "kind": "question",
+      "item": "可复跑",
+      "evidence": "runs/rigor_scan.json",
+      "dir": [
+        0.6137,
+        -0.255,
+        -0.7472
+      ],
+      "proj_area": 22228.10271075061,
+      "status": "verified"
+    },
+    {
+      "i": 315,
+      "sector": 31,
+      "dim": "4D",
+      "engine": "E1",
+      "kind": "question",
+      "item": "可辨",
+      "evidence": "skills/expert-panel/SKILL.md",
+      "dir": [
+        -0.2776,
+        0.5969,
+        -0.7528
+      ],
+      "proj_area": 22525.87019049524,
+      "status": "verified"
+    },
+    {
+      "i": 316,
+      "sector": 31,
+      "dim": "4D",
+      "engine": "E2",
+      "kind": "question",
+      "item": "可教",
+      "evidence": "templates/Design-Directive-Card.md",
+      "dir": [
+        -0.1965,
+        -0.6215,
+        -0.7583
+      ],
+      "proj_area": 22691.30943433712,
+      "status": "verified"
+    },
+    {
+      "i": 317,
+      "sector": 31,
+      "dim": "4D",
+      "engine": "E3",
+      "kind": "anchor",
+      "item": "不失忆",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.5591,
+        0.3223,
+        -0.7639
+      ],
+      "proj_area": 22398.843415216186,
+      "status": "verified"
+    },
+    {
+      "i": 318,
+      "sector": 31,
+      "dim": "4D",
+      "engine": "E4",
+      "kind": "anchor",
+      "item": "不糊弄",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.6235,
+        0.1386,
+        -0.7694
+      ],
+      "proj_area": 20985.968252181556,
+      "status": "verified"
+    },
+    {
+      "i": 319,
+      "sector": 31,
+      "dim": "4D",
+      "engine": "E5",
+      "kind": "anchor",
+      "item": "不自嗨",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.3623,
+        -0.5178,
+        -0.775
+      ],
+      "proj_area": 23334.68477146035,
+      "status": "verified"
+    },
+    {
+      "i": 320,
+      "sector": 32,
+      "dim": "4D",
+      "engine": "E6",
+      "kind": "anchor",
+      "item": "诚",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.0818,
+        0.6197,
+        -0.7806
+      ],
+      "proj_area": 23130.326996914227,
+      "status": "verified"
+    },
+    {
+      "i": 321,
+      "sector": 32,
+      "dim": "4D",
+      "engine": "E7",
+      "kind": "gate",
+      "item": "reverse",
+      "evidence": "runs/reverse_check.json",
+      "dir": [
+        -0.4735,
+        -0.3972,
+        -0.7861
+      ],
+      "proj_area": 21103.53388892862,
+      "status": "verified"
+    },
+    {
+      "i": 322,
+      "sector": 32,
+      "dim": "4D",
+      "engine": "E1",
+      "kind": "gate",
+      "item": "sdf",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        0.6104,
+        -0.0266,
+        -0.7917
+      ],
+      "proj_area": 20776.9947722269,
+      "status": "verified"
+    },
+    {
+      "i": 323,
+      "sector": 32,
+      "dim": "4D",
+      "engine": "E2",
+      "kind": "gate",
+      "item": "fusion",
+      "evidence": "runs/fusion/fusion_matrix.json",
+      "dir": [
+        -0.4269,
+        0.4268,
+        -0.7972
+      ],
+      "proj_area": 20900.588335180917,
+      "status": "verified"
+    },
+    {
+      "i": 324,
+      "sector": 32,
+      "dim": "4D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.0262,
+        -0.5957,
+        -0.8028
+      ],
+      "proj_area": 22389.67103830492,
+      "status": "verified"
+    },
+    {
+      "i": 325,
+      "sector": 32,
+      "dim": "4D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.3782,
+        0.4511,
+        -0.8083
+      ],
+      "proj_area": 22458.688131162315,
+      "status": "verified"
+    },
+    {
+      "i": 326,
+      "sector": 32,
+      "dim": "4D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.576,
+        -0.0762,
+        -0.8139
+      ],
+      "proj_area": 20259.944238588505,
+      "status": "verified"
+    },
+    {
+      "i": 327,
+      "sector": 32,
+      "dim": "4D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.4697,
+        -0.3284,
+        -0.8194
+      ],
+      "proj_area": 22007.942168991707,
+      "status": "verified"
+    },
+    {
+      "i": 328,
+      "sector": 32,
+      "dim": "4D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.1228,
+        0.5516,
+        -0.825
+      ],
+      "proj_area": 21747.381825337186,
+      "status": "verified"
+    },
+    {
+      "i": 329,
+      "sector": 32,
+      "dim": "4D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.278,
+        -0.4826,
+        -0.8306
+      ],
+      "proj_area": 21068.258660238695,
+      "status": "verified"
+    },
+    {
+      "i": 330,
+      "sector": 33,
+      "dim": "4D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.523,
+        0.1655,
+        -0.8361
+      ],
+      "proj_area": 21371.537798239544,
+      "status": "verified"
+    },
+    {
+      "i": 331,
+      "sector": 33,
+      "dim": "4D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.4897,
+        0.2276,
+        -0.8417
+      ],
+      "proj_area": 20486.23769112758,
+      "status": "verified"
+    },
+    {
+      "i": 332,
+      "sector": 33,
+      "dim": "4D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.204,
+        -0.4905,
+        -0.8472
+      ],
+      "proj_area": 22066.752069238166,
+      "status": "verified"
+    },
+    {
+      "i": 333,
+      "sector": 33,
+      "dim": "4D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "标签抽检（v0.9.4 · TASK-022，附属于第 5 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.1779,
+        0.491,
+        -0.8528
+      ],
+      "proj_area": 21899.512820033124,
+      "status": "verified"
+    },
+    {
+      "i": 334,
+      "sector": 33,
+      "dim": "4D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "节律附注（v0.8）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.4547,
+        -0.2377,
+        -0.8583
+      ],
+      "proj_area": 20227.03524519584,
+      "status": "verified"
+    },
+    {
+      "i": 335,
+      "sector": 33,
+      "dim": "4D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "提示词写法铁律（R6 追加）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.4867,
+        -0.1295,
+        -0.8639
+      ],
+      "proj_area": 21144.900012430975,
+      "status": "verified"
+    },
+    {
+      "i": 336,
+      "sector": 33,
+      "dim": "4D",
+      "engine": "E1",
+      "kind": "directive",
+      "item": "D-01",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.2662,
+        0.4162,
+        -0.8694
+      ],
+      "proj_area": 20421.05129801201,
+      "status": "verified"
+    },
+    {
+      "i": 337,
+      "sector": 33,
+      "dim": "4D",
+      "engine": "E2",
+      "kind": "directive",
+      "item": "D-02",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.0831,
+        -0.4769,
+        -0.875
+      ],
+      "proj_area": 20903.966309228,
+      "status": "verified"
+    },
+    {
+      "i": 338,
+      "sector": 33,
+      "dim": "4D",
+      "engine": "E3",
+      "kind": "directive",
+      "item": "D-03",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        0.3754,
+        0.2893,
+        -0.8806
+      ],
+      "proj_area": 21449.14289980156,
+      "status": "verified"
+    },
+    {
+      "i": 339,
+      "sector": 33,
+      "dim": "4D",
+      "engine": "E4",
+      "kind": "directive",
+      "item": "D-04",
+      "evidence": "docs/專家設計指導書.md",
+      "dir": [
+        -0.4618,
+        0.0393,
+        -0.8861
+      ],
+      "proj_area": 19337.656871697916,
+      "status": "verified"
+    },
+    {
+      "i": 340,
+      "sector": 34,
+      "dim": "4D",
+      "engine": "E5",
+      "kind": "question",
+      "item": "可证伪",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        0.3066,
+        -0.333,
+        -0.8917
+      ],
+      "proj_area": 21379.995794566865,
+      "status": "verified"
+    },
+    {
+      "i": 341,
+      "sector": 34,
+      "dim": "4D",
+      "engine": "E6",
+      "kind": "question",
+      "item": "可复跑",
+      "evidence": "runs/rigor_scan.json",
+      "dir": [
+        -0.0011,
+        0.4416,
+        -0.8972
+      ],
+      "proj_area": 20820.654354680046,
+      "status": "verified"
+    },
+    {
+      "i": 342,
+      "sector": 34,
+      "dim": "4D",
+      "engine": "E7",
+      "kind": "question",
+      "item": "可辨",
+      "evidence": "skills/expert-panel/SKILL.md",
+      "dir": [
+        -0.2897,
+        -0.3179,
+        -0.9028
+      ],
+      "proj_area": 19931.615551655348,
+      "status": "verified"
+    },
+    {
+      "i": 343,
+      "sector": 34,
+      "dim": "4D",
+      "engine": "E1",
+      "kind": "question",
+      "item": "可教",
+      "evidence": "templates/Design-Directive-Card.md",
+      "dir": [
+        0.4166,
+        0.0376,
+        -0.9083
+      ],
+      "proj_area": 20575.735362703366,
+      "status": "verified"
+    },
+    {
+      "i": 344,
+      "sector": 34,
+      "dim": "4D",
+      "engine": "E2",
+      "kind": "anchor",
+      "item": "不失忆",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.3228,
+        0.2462,
+        -0.9139
+      ],
+      "proj_area": 19662.77973158832,
+      "status": "verified"
+    },
+    {
+      "i": 345,
+      "sector": 34,
+      "dim": "4D",
+      "engine": "E3",
+      "kind": "anchor",
+      "item": "不糊弄",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.0695,
+        -0.387,
+        -0.9194
+      ],
+      "proj_area": 20780.84428571287,
+      "status": "verified"
+    },
+    {
+      "i": 346,
+      "sector": 34,
+      "dim": "4D",
+      "engine": "E4",
+      "kind": "anchor",
+      "item": "不自嗨",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        0.2031,
+        0.3211,
+        -0.925
+      ],
+      "proj_area": 20989.214903236425,
+      "status": "verified"
+    },
+    {
+      "i": 347,
+      "sector": 34,
+      "dim": "4D",
+      "engine": "E5",
+      "kind": "anchor",
+      "item": "诚",
+      "evidence": "agent/soul/charter.md",
+      "dir": [
+        -0.3534,
+        -0.096,
+        -0.9306
+      ],
+      "proj_area": 19068.689590924856,
+      "status": "verified"
+    },
+    {
+      "i": 348,
+      "sector": 34,
+      "dim": "4D",
+      "engine": "E6",
+      "kind": "gate",
+      "item": "reverse",
+      "evidence": "runs/reverse_check.json",
+      "dir": [
+        0.3125,
+        -0.1613,
+        -0.9361
+      ],
+      "proj_area": 20732.225196608546,
+      "status": "verified"
+    },
+    {
+      "i": 349,
+      "sector": 34,
+      "dim": "4D",
+      "engine": "E7",
+      "kind": "gate",
+      "item": "sdf",
+      "evidence": "runs/sdf_reverse_check.json",
+      "dir": [
+        -0.1163,
+        0.3158,
+        -0.9417
+      ],
+      "proj_area": 20120.86871822206,
+      "status": "verified"
+    },
+    {
+      "i": 350,
+      "sector": 35,
+      "dim": "4D",
+      "engine": "E1",
+      "kind": "gate",
+      "item": "fusion",
+      "evidence": "runs/fusion/fusion_matrix.json",
+      "dir": [
+        -0.1216,
+        -0.2966,
+        -0.9472
+      ],
+      "proj_area": 19996.362697345387,
+      "status": "verified"
+    },
+    {
+      "i": 351,
+      "sector": 35,
+      "dim": "4D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "融合互证与认知投影抽检（v3.2.0 · G-30，附属于第 1、9、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.2747,
+        0.1294,
+        -0.9528
+      ],
+      "proj_area": 20388.89931199659,
+      "status": "verified"
+    },
+    {
+      "i": 352,
+      "sector": 35,
+      "dim": "4D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "专家指令落地抽检（v3.1.0 · G-29，附属于第 1、9、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.2728,
+        0.0848,
+        -0.9583
+      ],
+      "proj_area": 18825.27636994369,
+      "status": "verified"
+    },
+    {
+      "i": 353,
+      "sector": 35,
+      "dim": "4D",
+      "engine": "E4",
+      "kind": "audit",
+      "item": "判据自审抽检（v3.0.0 · G-28，附属于第 1、12、13 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.1341,
+        -0.2301,
+        -0.9639
+      ],
+      "proj_area": 20208.048726931447,
+      "status": "verified"
+    },
+    {
+      "i": 354,
+      "sector": 35,
+      "dim": "4D",
+      "engine": "E5",
+      "kind": "audit",
+      "item": "SDF 端到端反算抽检（v2.3.0 · 附属于顶级通道抽检）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.0521,
+        0.2397,
+        -0.9694
+      ],
+      "proj_area": 19874.355193326563,
+      "status": "verified"
+    },
+    {
+      "i": 355,
+      "sector": 35,
+      "dim": "4D",
+      "engine": "E6",
+      "kind": "audit",
+      "item": "可见性反算抽检（v2.2.0 · G-27，附属于第 1、3、8 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.1814,
+        -0.1283,
+        -0.975
+      ],
+      "proj_area": 18923.173130929834,
+      "status": "verified"
+    },
+    {
+      "i": 356,
+      "sector": 35,
+      "dim": "4D",
+      "engine": "E7",
+      "kind": "audit",
+      "item": "顶级通道抽检（v2.0.0 · G-26，附属于第 1、9、12 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.1947,
+        -0.0247,
+        -0.9806
+      ],
+      "proj_area": 19473.270755344478,
+      "status": "verified"
+    },
+    {
+      "i": 357,
+      "sector": 35,
+      "dim": "4D",
+      "engine": "E1",
+      "kind": "audit",
+      "item": "壳体完整性抽检（v1.0.0 · G-25，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.1074,
+        0.1267,
+        -0.9861
+      ],
+      "proj_area": 18812.18181477506,
+      "status": "verified"
+    },
+    {
+      "i": 358,
+      "sector": 35,
+      "dim": "4D",
+      "engine": "E2",
+      "kind": "audit",
+      "item": "嘴身连接抽检（v0.9.7 · G-23，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        -0.005,
+        -0.1287,
+        -0.9917
+      ],
+      "proj_area": 18864.325868779888,
+      "status": "verified"
+    },
+    {
+      "i": 359,
+      "sector": 35,
+      "dim": "4D",
+      "engine": "E3",
+      "kind": "audit",
+      "item": "轮廓可辨性抽检（v0.9.6 · R19，附属于第 1 项）",
+      "evidence": "agent/metacognition/audit.md",
+      "dir": [
+        0.0524,
+        0.0529,
+        -0.9972
+      ],
+      "proj_area": 18551.84158573881,
+      "status": "verified"
+    }
+  ],
+  "honesty": "认知视角是检查项投影，不是物理测量；未绑定证据者标 unverified 不隐藏；概念级网格"
+}

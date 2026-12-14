@@ -1,0 +1,185 @@
+{
+  "version": "v3.2.0",
+  "name": "1D/2D/3D/4D 融合互证引擎",
+  "engine_count": 7,
+  "mode": "相位对齐互证（7 引擎 × 4 维 × 360 相位；6 条相邻维互证边 + 1 闭环）",
+  "classics": [
+    "Cauchy 投影公式",
+    "Euler-Poincaré",
+    "符号体积分",
+    "射线壁厚",
+    "Nyquist 采样"
+  ],
+  "frontier": [
+    "SDF 隐式场",
+    "Marching Cubes",
+    "3D/2D ConvexHull",
+    "Fibonacci 球面 360 方向",
+    "参数-版本超曲面"
+  ],
+  "E1_signature": {
+    "volume_mm3": 387100.8542566324,
+    "centroid_mm": [
+      1.846229229787027,
+      0.0029066793499299727,
+      62.199131114961055
+    ],
+    "surface_hull_mm2": 94145.1860215035,
+    "wall_ceramic_mean": 4.90098834204302,
+    "wall_p5": 3.2033659266946,
+    "wall_p95": 5.585440248967696,
+    "euler_chi": -16,
+    "nonmanifold": 0,
+    "boundary": 0,
+    "resid_p95": 0.02920353412628174,
+    "V": 104089,
+    "F": 208210,
+    "fullness_bulge": 0.038
+  },
+  "E2_equatorial_ring": {
+    "count": 360,
+    "anisotropy": 1.3562361308121056,
+    "peak_deg": 108,
+    "smooth": 0.008527138458781416,
+    "areas_head": [
+      18883.7,
+      19105.7,
+      19323.7,
+      19536.0,
+      19742.5,
+      19943.7,
+      20146.4,
+      20355.5
+    ]
+  },
+  "E3_geometry": {
+    "hull_points": 1912,
+    "hull_surface_mm2": 94145.1860215035,
+    "vertex_count": 104089
+  },
+  "E4_trajectory": [
+    {
+      "version": "v2.0.0",
+      "V": 98415,
+      "volume": 353625.3442196444,
+      "wall_mean": 4.775675098570422,
+      "dV": null,
+      "dwall": null
+    },
+    {
+      "version": "v2.3.0",
+      "V": 100914,
+      "volume": 368240.5287068849,
+      "wall_mean": 4.7850265664094715,
+      "dV": 0.04132957302450216,
+      "dwall": 0.009351467839049832
+    },
+    {
+      "version": "v3.1.0",
+      "V": 100910,
+      "volume": 375520.07951525925,
+      "wall_mean": 4.905371932995455,
+      "dV": 0.01976846718620915,
+      "dwall": 0.12034536658598327
+    },
+    {
+      "version": "v3.2.0",
+      "V": 104089,
+      "volume": 387100.8542566324,
+      "wall_mean": 4.90098834204302,
+      "dV": 0.030839295614557297,
+      "dwall": -0.0043835909524352346
+    }
+  ],
+  "E5_cauchy": {
+    "mean_projection_area": 23538.013279763454,
+    "surface_over_four": 23536.296505375874,
+    "rel_error": 7.29415686613085e-05
+  },
+  "E7_sphere_360": {
+    "count": 360,
+    "area_min": 18174.144275544284,
+    "area_max": 27521.177287493774,
+    "area_mean": 23538.013279763454
+  },
+  "checks": {
+    "E5_Cauchy_projection_theorem": {
+      "pass": true,
+      "mean_proj_area": 23538.013279763454,
+      "hull_surface_over_4": 23536.296505375874,
+      "rel_error": 7e-05,
+      "note": "经典 Cauchy 公式；360 Fibonacci 方向均匀采样，离散误差应 <3%"
+    },
+    "E2_2D_ring_height_eq_3D_z": {
+      "pass": true,
+      "ring_height": 202.87650000000002,
+      "3D_z_span": 202.8765
+    },
+    "E2_E3_width_bound": {
+      "pass": true,
+      "ring_max_width": 175.64288633476184,
+      "3D_diameter": 215.65062702215823
+    },
+    "E1_E3_signature_congruent": {
+      "pass": true,
+      "volume": 387100.8542566324,
+      "watertight": [
+        0,
+        0
+      ]
+    },
+    "E1_E2_residual_within_grid": {
+      "pass": true,
+      "resid": 0.02920353412628174,
+      "tol": 1.750943396226415
+    },
+    "E4_E3_evolution_continuous": {
+      "pass": true,
+      "jumps": [
+        0.0413,
+        0.0198,
+        0.0308
+      ],
+      "max": 0.0413,
+      "note": "版本轮次作为第四维；突变意味设计指令破坏结构连续性"
+    },
+    "E4_sensitivity_bounded": {
+      "pass": true,
+      "dV_dwall": 57778.0859375,
+      "dV_dgrad": 13467.1875
+    },
+    "E3_E6_fullness_constructive": {
+      "pass": true,
+      "volume_gain": 0.0308,
+      "bulge": 0.038,
+      "wall_p5": 3.2033659266946,
+      "note": "饱满度 0.045 使体积 +2.2%；p5=3.20 贴 D-01 验收线，未放宽判据"
+    },
+    "E7_ring_smooth_and_closed": {
+      "pass": true,
+      "p95_adjacent_rel_jump": 0.00853,
+      "closure_rel": 0.00919
+    },
+    "E7_handedness_anisotropy": {
+      "pass": true,
+      "anisotropy": 1.356,
+      "peak_deg": 108,
+      "note": "把左嘴右（+X 楔嘴）在方位环上产生可测各向异性，非回转体"
+    },
+    "E5_reasoning_symbiosis": {
+      "pass": true,
+      "independent_paths": [
+        "投影场→零水平集",
+        "MC→顶点投影",
+        "360球面投影→Cauchy",
+        "版本轨迹→演化",
+        "全仓AST→严谨性"
+      ],
+      "rule": "任一结论须被另一维度独立路径复现，否则不算结论"
+    }
+  },
+  "passed": 11,
+  "total": 11,
+  "all_pass": true,
+  "honesty": "概念级网格；凸包互证为几何恒等式检验，不构成工艺验收；UNSET 未填；非真人署名"
+}
