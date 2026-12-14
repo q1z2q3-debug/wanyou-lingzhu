@@ -119,7 +119,7 @@ footer{{background:#0d1b1c;color:#8fc6cd;padding:22px 18px;font-size:12px;text-a
 a.ext{{color:var(--cyan)}}
 </style></head><body>
 <header><div class="wrap"><h1>萬有靈助 · 般若自在燒壺｜進度總覽</h1>
-<div class="sub">進度 + 結果展示｜最新 step-20 Rhino P4/P5 逐命令實操 · 資料截至 main <code>3f0d6fd</code>（503 檔案，工作區乾淨）</div>
+<div class="sub">進度 + 結果展示｜最新 step-20 Rhino P4/P5 逐命令實操 · 內容口徑截至提交 <code>3f0d6fd</code>（503 檔案，工作區乾淨；本頁為其後的展示提交）</div>
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
@@ -223,7 +223,7 @@ a.ext{{color:var(--cyan)}}
 
 <h2 id="links">七、線上連結</h2>
 <ul>
-<li>倉庫：<a class="ext" href="https://github.com/q1z2q3-debug/wanyou-lingzhu">github.com/q1z2q3-debug/wanyou-lingzhu</a>（main = <code>3f0d6fd</code>）</li>
+<li>倉庫：<a class="ext" href="https://github.com/q1z2q3-debug/wanyou-lingzhu">github.com/q1z2q3-debug/wanyou-lingzhu</a>（最新提交見倉庫；內容口徑 step-20）</li>
 <li>四案例畫廊：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/gallery/">…/gallery/</a></li>
 <li>融合互證解讀：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/runs/fusion/融合互證引擎解讀.html">…/runs/fusion/</a></li>
 <li>概念級產品畫冊：<code>runs/concept_product/般若自在燒壺_概念級產品畫冊.html</code></li>
