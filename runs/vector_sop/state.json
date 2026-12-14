@@ -166,30 +166,30 @@
         },
         "Z1-2 軸傾角對齊（上/下緣均值）": {
           "pass": true,
-          "axis_deg": 43.3,
-          "top_deg": 25.58,
-          "bot_deg": 61.02,
+          "axis_deg": 43.34,
+          "top_deg": 25.7,
+          "bot_deg": 60.99,
           "declared": 46,
           "truth_axis_est": 46.6,
           "note": "圆形断面锥台：轴倾角=(上缘+下缘)/2；真源上下缘 31°/62° → 轴约 46.6°"
         },
         "Z1-3 楔形收斂": {
           "pass": true,
-          "bot_deg": 61.02,
-          "top_deg": 25.58,
+          "bot_deg": 60.99,
+          "top_deg": 25.7,
           "truth_bot_deg": 58.1,
           "note": "方向對；實測 58.1° 與本版 38.1° 差距如實記錄"
         },
         "Z1-4 俯視收斂": {
           "pass": true,
-          "hy_root": 18.0,
+          "hy_root": 13.333,
           "hy_tip": 8.0,
           "truth_deg": -33.6
         },
         "Z1-5 根部V匯聚": {
           "pass": true,
-          "root_gap": 0.424,
-          "section_gap": 4.243,
+          "root_gap": 0.373,
+          "section_gap": 3.727,
           "ratio": 0.1,
           "note": "源環間距 = 斷面間距 × 0.1 → 根部密集；真源密度 115 > 65"
         },
@@ -285,7 +285,7 @@
         },
         "Z1-18 俯視收斂方向": {
           "pass": true,
-          "ours_ratio": 0.444,
+          "ours_ratio": 0.6,
           "truth_ratio": 0.221,
           "note": "方向一致但幅度未貼合（我方 0.714 vs 真源 0.221），如實記入誠實邊界"
         },
@@ -332,6 +332,11 @@
     "A2_交界處": "腋窩V匯聚+連續彎折+共面嵌入",
     "A3_整體拓樸走向": "24主經線貫穿+緯線斷面+側視消失"
   },
+  "z1_ellipse": [
+    8,
+    8
+  ],
+  "z1_junction_form": "ellipse_contact",
   "z1_3d_cognition": "8/8",
   "z1_3d_form": "circular_section_sweep",
   "z2_gate": "13/13",

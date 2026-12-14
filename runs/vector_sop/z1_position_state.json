@@ -12,9 +12,9 @@
     "P2 根部跨度對齊（偏小修正）": {
       "pass": true,
       "truth": 0.3325,
-      "ours": 0.3333,
-      "delta": 0.0008,
-      "r0": 18.0,
+      "ours": 0.3325,
+      "delta": 0.0,
+      "r0": 13.333,
       "note": "0.2199 → 0.3333，放大 1.51 倍，命中真源 0.3325"
     },
     "P3 口部中心對齊": {
@@ -50,8 +50,8 @@
       "pass": true,
       "form": "circular_section_sweep",
       "root_ring_vertical": true,
-      "all_rings_circular": true,
-      "note": "仍为圆形断面扫掠锥台；根部环与 +X 棱面共面竖直，断面平面沿轴渐变仍是真圆"
+      "ellipse_gradient_to_circle": true,
+      "note": "step-08：仍为圆形断面扫掠锥台；根部椭圆接触面（正视定长/俯视定宽），沿轴渐变回圆"
     },
     "P8 既有門未破壞": {
       "pass": true,
@@ -95,9 +95,9 @@
         "P2 根部跨度對齊（偏小修正）": {
           "pass": true,
           "truth": 0.3325,
-          "ours": 0.3333,
-          "delta": 0.0008,
-          "r0": 18.0,
+          "ours": 0.3325,
+          "delta": 0.0,
+          "r0": 13.333,
           "note": "0.2199 → 0.3333，放大 1.51 倍，命中真源 0.3325"
         },
         "P3 口部中心對齊": {
@@ -133,8 +133,8 @@
           "pass": true,
           "form": "circular_section_sweep",
           "root_ring_vertical": true,
-          "all_rings_circular": true,
-          "note": "仍为圆形断面扫掠锥台；根部环与 +X 棱面共面竖直，断面平面沿轴渐变仍是真圆"
+          "ellipse_gradient_to_circle": true,
+          "note": "step-08：仍为圆形断面扫掠锥台；根部椭圆接触面（正视定长/俯视定宽），沿轴渐变回圆"
         },
         "P8 既有門未破壞": {
           "pass": true,

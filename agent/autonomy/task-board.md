@@ -35,6 +35,7 @@
 | TASK-031 | 回灌 | 把「輪廓可辨性」寫進審計第 1 項附屬 | 抽檢條目落盤 | P2 | ✅ 已閉環 |
 | TASK-033 | **P0 用戶糾正** | 壺嘴與壺體連接狀態完整復刻 | 楔形嘴 + 共面嵌入 + 斜切橢圓口 + 三格式重導 | **P0** | ✅ 已閉環（v0.9.7，98/100） |
 | TASK-034 | 回灌 | 連接規則入技能與審計抽檢 | `spout-body-junction/SKILL.md` + 連接抽檢 | P2 | ✅ 已閉環 |
+| TASK-084 | G-42 第八步 | Z1 椭圆接触面：正视定长/俯视定宽/两视合定位置，8/8 门 | `z1_ellipse_measurement.json`、`z1_ellipse_state.json`、三张重出 SVG+PNG | P1 | ✅ 已閉環（椭圆接触面） |
 | TASK-083 | G-41 第七步 | Z1 位置/尺度校准：真源反哺 + 竖直环精化 + 8/8 门 | `z1_position_measurement.json`、`z1_position_state.json`、三张重出 SVG+PNG | P1 | ✅ 已閉環（位置尺度） |
 | TASK-082 | G-40 第六步 | Z1 三维认知复门：环形交界+圆形断面+单一三维源投影，8/8 门 | `z1_3d_cognition_measurement.json`、`z1_3d_cognition_state.json`、三张重出 SVG+PNG | P1 | ✅ 已閉環（三维认知） |
 | TASK-081 | G-39 第五步 | Z2 提梁核心区：三审核面测量 + 表现层/几何层分工 + 13/13 门，放行 Z3 | `z2_aspects_measurement.json`、`z2_state.json`、三张迭代 SVG+PNG | P1 | ✅ 已閉環（Z2 区） |

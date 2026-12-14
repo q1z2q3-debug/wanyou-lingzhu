@@ -71,14 +71,14 @@
       "note": "真源俯视口部为圆形开口 + 同心圆环（管壁/内腔），非方形或楔形口",
       "param_circularity": {
         "cos_elev_deg": 0.6947,
-        "hy_root": 18.0,
-        "hh_root": 18.0,
-        "hh_root_predicted_by_circle": 12.504,
-        "hh_root_err": 5.496,
+        "hy_root": 13.333,
+        "hh_root": 17.953,
+        "hh_root_predicted_by_circle": 9.262,
+        "hh_root_err": 8.691,
         "hy_tip": 8.0,
-        "hh_tip": 5.6,
+        "hh_tip": 8.0,
         "hh_tip_predicted_by_circle": 5.557,
-        "hh_tip_err": 0.043,
+        "hh_tip_err": 2.443,
         "conclusion": "hh ≈ hy·cos(仰角) → 现有 hy/hh 本就是**圆形断面**在 Y / Z 两方向的读数；R36 将其误读为『四棱台半宽/半高』，属参数层 ↔ 三维认知层静默矛盾"
       },
       "param_circular_consistent": false

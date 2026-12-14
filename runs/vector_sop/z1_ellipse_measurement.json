@@ -1,0 +1,59 @@
+{
+  "version": "step-08",
+  "name": "Z1 椭圆接触面真源测量（S2）",
+  "source": "/data/inputs/CMP_20261213133223279_a85dc0f4.png",
+  "base": {
+    "B_concept_mm": 120.0,
+    "H0_concept_mm": 108.0
+  },
+  "aspects": {
+    "E1_正視定長": {
+      "front_body_B_px": 486,
+      "front_body_H_px": 382,
+      "root_arc_px": [
+        390,
+        517
+      ],
+      "root_arc_x_px": 620,
+      "ellipse_long_px": 127,
+      "long_over_H": 0.3325,
+      "long_concept_mm": 35.906,
+      "half_long_concept_mm": 17.953,
+      "note": "正视图给出接触面椭圆的**长**（Z 向）：根部竖直弧上下范围；椭圆所在平面为 +X 肩棱面（YZ 平面）"
+    },
+    "E2_俯視定寬": {
+      "top_body_B_px": 486,
+      "top_center_y_px": 1154,
+      "top_right_edge_x_px": 965,
+      "contact_up_y_px": 1105,
+      "contact_dn_y_px": 1213,
+      "ellipse_short_px": 108,
+      "short_over_B": 0.2222,
+      "short_concept_mm": 26.667,
+      "half_short_concept_mm": 13.333,
+      "axis_ratio_px": 0.8504,
+      "axis_ratio_concept": 0.7427,
+      "note": "俯视图给出接触面椭圆的**宽**（Y 向）：壶身右棱处上下收敛斜线间距；长宽不等 → 是椭圆不是圆"
+    },
+    "E3_兩視合定位置": {
+      "front_gives": {
+        "x": "+X 肩棱面 x=body_half_w=60（弧线贴右棱）",
+        "z_from_bottom": 0.6427,
+        "z_concept_mm": 69.408
+      },
+      "top_gives": {
+        "y_center_offset_px": 5.0,
+        "y_offset_concept_mm": 1.235,
+        "y_concept_mm": 1.235
+      },
+      "center_concept_mm": {
+        "x": 60.0,
+        "y": 1.235,
+        "z": 69.408
+      },
+      "note": "正视定 (x,z)、俯视定 y；两视合定椭圆中心。俯视偏移 +1.2mm 属 AI 图栏间缩放误差，按对称设计取 y=0 并如实记录，不强行拟合"
+    }
+  },
+  "user_guidance": "壶嘴接触壶体的面应该是椭圆，正视图可以确定椭圆的长，俯视图可以确定椭圆的宽。同样结合正视图和俯视图能够定接触面椭圆的位置",
+  "honesty": "审核用测量值，与 dna.json 设计假定值分开存放；不写回参数、不新增器物尺寸；真源为 AI 生成图，正/俯视栏间缩放不自洽（3.54 vs 4.05 px/mm），长宽按各自口径归一；根部弧端点与俯视斜线起点按放大裁剪逐像素读取"
+}

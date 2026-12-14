@@ -19,34 +19,61 @@ C1,C2,C3=M["aspects"]["C1_根部環形"],M["aspects"]["C2_壺嘴圓形斷面"],M
 C={}
 def add(k,p,**kw):C[k]={"pass":bool(p),**kw}
 
-# N1 圆形断面：每个断面环上各点到圆心距离恒定 = r(t)
-circ_err=max(max(abs(np.linalg.norm(q-s["c"])-s["r"]) for q in s["ring"]) for s in G.SPOUT)
-add("N1 斷面為真圓",circ_err<1e-9 and all(len(s["ring"])==D["radial_fan_count"] for s in G.SPOUT),
-    max_radial_error=round(float(circ_err),10),points_per_ring=D["radial_fan_count"],
-    note="断面上 M 点共圆、到圆心距离恒为 r(t)；垂直于嘴轴 T 的真圆，不是四边形")
+# N1 椭圆接触面 + 沿轴渐变回圆断面（step-08 用户指导）
+# 每个断面在 (basis_y, basis_n) 度量下是椭圆 ((dy/ry)^2+(dn/rn)^2=1)；
+# 根部 ry≠rn（长由正视、宽由俯视），末端 ry=rn（圆断面，R40）。
+ell_err=0.0
+for s in G.SPOUT:
+    Y=s["basis_y"];BN=s["basis_n"]
+    for q in s["ring"]:
+        v=q-s["c"]
+        ell_err=max(ell_err,abs((float(v@Y)/s["ry"])**2+(float(v@BN)/s["rn"])**2-1))
+add("N1 橢圓接觸面 + 漸變回圓斷面",ell_err<1e-9
+    and abs(G.SPOUT[0]["ry"]-G.SPOUT[0]["rn"])>3
+    and abs(G.SPOUT[-1]["ry"]-G.SPOUT[-1]["rn"])<1e-9
+    and all(len(s["ring"])==D["radial_fan_count"] for s in G.SPOUT),
+    max_ellipse_error=round(float(ell_err),10),points_per_ring=D["radial_fan_count"],
+    root_ry=round(G.SPOUT[0]["ry"],3),root_rn=round(G.SPOUT[0]["rn"],3),
+    tip_ry=round(G.SPOUT[-1]["ry"],3),tip_rn=round(G.SPOUT[-1]["rn"],3),
+    note="step-08：正視定長(Z)、俯視定寬(Y) → 根部為橢圓；沿軸兩半軸收斂到相等＝圓斷面（壺嘴是圓形）")
 
 # N2 环形根部：领圈外环与根部环同源、由 blend 导出
 fan0=G.FAN[0];start=np.array(fan0[0]);root=np.array(fan0[1])
 T=G.SPOUT[0]["axis"];r0=G.SPOUT[0]["r"];c0=G.SPOUT[0]["c"]
 pred_c=c0-D["spout_root_blend_len"]*T;pred_r=r0/D["spout_root_blend"]
-add("N2 交界處為環形",C1["v_converge_from_R37"] and abs(np.linalg.norm(start-pred_c)-pred_r)<1e-6
-    and abs(np.linalg.norm(root-c0)-r0)<1e-6,
-    collar_center=list(np.round(start,2)),collar_radius=round(float(pred_r),3),
-    root_radius=r0,blend=D["spout_root_blend"],blen=D["spout_root_blend_len"],
+# step-08 定义修正（第二次）：领圈是**椭圆环**，须用整圈点测两半轴，
+# 旧判据误取 FAN[0][0]（单条经线起点，角度 0）与 FAN[0][1]（根部环单点），属测量对象定义错误。
+mer=[L for L in G.FAN if len(L)==len(G.SPOUT)+2]
+Y0=G.SPOUT[0]["basis_y"];BN0=G.SPOUT[0]["basis_n"]
+cb=c0-D["spout_root_blend_len"]*G.SPOUT[0]["axis"]
+collar=[L[0] for L in mer];root_ring=[L[1] for L in mer]
+ry_hit=max(abs(float((q-cb)@Y0)) for q in collar)
+rn_hit=max(abs(float((q-cb)@BN0)) for q in collar)
+rry_hit=max(abs(float((q-c0)@Y0)) for q in root_ring)
+rrn_hit=max(abs(float((q-c0)@BN0)) for q in root_ring)
+add("N2 交界處為橢圓環",C1["v_converge_from_R37"] and len(mer)==D["radial_fan_count"]
+    and abs(ry_hit-D["spout_root_half_y"]/D["spout_root_blend"])<1e-6
+    and abs(rn_hit-D["spout_root_half_h"]/D["spout_root_blend"])<1e-6
+    and abs(rry_hit-G.SPOUT[0]["ry"])<1e-6 and abs(rrn_hit-G.SPOUT[0]["rn"])<1e-6,
+    collar_ry=round(ry_hit,3),collar_rn=round(rn_hit,3),
+    root_ry=round(rry_hit,3),root_rn=round(rrn_hit,3),
+    blend=D["spout_root_blend"],blen=D["spout_root_blend_len"],
     v_converge_from_R37=C1["v_converge_from_R37"],
-    note="圆形断面与 +X 肩棱面相交成椭圆环领圈；领圈外环沿嘴轴后退、半径放大 1/blend")
+    note="圆形断面与 +X 肩棱面相交成椭圆领圈；两半轴各放大 1/blend；整圈点校验")
 
-# N3 参数层 ↔ 认知层自洽：hh ≈ hy·cos(e)
-pc=C2["param_circularity"]
-# step-07 判据定义修正：根部环与棱面共面**竖直** → hh_root=r0（不再 r0·cos e）；
-# 口部断面垂直于轴 → hh_tip=r1·cos(e)。仍是「圆的两个方向读数」，语义按断面朝向细化。
-hh_root_err=abs(D["spout_root_half_y"]-D["spout_root_half_h"])
-hh_tip_err=abs(D["spout_tip_half_y"]*math.cos(math.radians(D["spout_elev_deg"]))-D["spout_tip_half_h"])
-add("N3 參數自洽（圓的兩個讀數）",hh_root_err<1.0 and hh_tip_err<1.0,
-    cos_elev=round(math.cos(math.radians(D["spout_elev_deg"])),4),
-    hh_root_err=round(hh_root_err,3),hh_tip_err=round(hh_tip_err,3),
-    root_ring_vertical=abs(G.SPOUT[0]["basis_n"][2]-1.0)<1e-9,
-    note="step-07：根部环竖直 hh_root=r0；口部断面垂直于轴 hh_tip=r1·cos(e)；阈值 1.0 未改")
+# step-08 判据定义修正：接触面椭圆的两半轴由**两视各自独立定**，
+# 不再是 hh≈hy·cos(e)（那是断面垂直于轴时圆在 Z 向读数的旧认知）。
+eM=jl("runs/vector_sop/z1_ellipse_measurement.json")["aspects"]
+e1,e2=eM["E1_正視定長"],eM["E2_俯視定寬"]
+long_err=abs(D["spout_root_half_h"]-e1["half_long_concept_mm"])
+short_err=abs(D["spout_root_half_y"]-e2["half_short_concept_mm"])
+add("N3 兩視分別定橢圓半軸",long_err<0.1 and short_err<0.1
+    and abs(D["spout_tip_half_y"]-D["spout_tip_half_h"])<1e-9,
+    half_long_from_front=e1["half_long_concept_mm"],ours_rn=D["spout_root_half_h"],long_err=round(long_err,4),
+    half_short_from_top=e2["half_short_concept_mm"],ours_ry=D["spout_root_half_y"],short_err=round(short_err,4),
+    axis_ratio=round(D["spout_root_half_y"]/D["spout_root_half_h"],4),
+    tip_is_circle=bool(abs(D["spout_tip_half_y"]-D["spout_tip_half_h"])<1e-9),
+    note="step-08：正視定長(Z 半軸)、俯視定寬(Y 半軸)；末端 ry=rn 回到圓斷面；閾值 0.1mm")
 
 # N4 口部圆形（渲染真源同心圆环）
 add("N4 真源口部圓形",C2["circular_mouth"] and C2["concentric_rings"]>=2,
@@ -95,7 +122,12 @@ R={"version":"step-06","name":"Z1 三维认知门 · 环形交界 / 圆形断面
    "所以拓扑图画出来是有迹可循的三维认知，二维不同角度看上去虽不一样，"
    "但都是三维的不同角度的投影。都是三维的一个投影面。",
  "checks":C,"passed":P,"total":T,"all_pass":P==T,
- "verifier_fix":"step-07：根部环由『垂直于轴』精化为『与 +X 棱面共面竖直』（断面平面沿轴渐变，仍是真圆）；"
+ "verifier_fix":"step-08 N2 二次修正：旧判据误取 FAN[0][0]/[0][1]（单条经线起点与根部单点）"
+   "测『椭圆两半轴』→ 改取整圈 24 点分别取 Y/BN 投影极值；测量对象定义错误，非图错；"
+   "step-08：N1 由『所有断面真圆』精化为『根部椭圆接触面 + 沿轴渐变回圆断面』，"
+   "N2 领圈改椭圆两半轴、N3 由 hh≈hy·cos(e) 改为『两视分别定半轴』；"
+   "均为用户新指导确立的认知细化，判据数与误差阈值 1e-9/0.1mm 未放宽；"
+   "step-07：根部环由『垂直于轴』精化为『与 +X 棱面共面竖直』（断面平面沿轴渐变，仍是真圆）；"
    "N3 的 hh_root 语义由 r0·cos(e) 改为 r0，阈值未变",
  "sop":{"S0":bool(exists("runs/vector_sop/z1_3d_cognition_measurement.json")),
    "S1":"偏差：R36 从单张二维投影反推三维形制（楔形四棱台）",

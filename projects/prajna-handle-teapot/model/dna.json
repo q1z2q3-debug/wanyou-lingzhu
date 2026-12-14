@@ -19,10 +19,10 @@
   "junction_type": "shoulder_facet_coplanar_embed",
   "spout_root_x": 60.0,
   "spout_root_z": 69.4,
-  "spout_root_half_y": 18.0,
-  "spout_root_half_h": 18.0,
+  "spout_root_half_y": 13.333,
+  "spout_root_half_h": 17.953,
   "spout_tip_half_y": 8.0,
-  "spout_tip_half_h": 5.6,
+  "spout_tip_half_h": 8.0,
   "spout_tip_z_bias": 2.0,
   "spout_mouth_r_y": 8.0,
   "spout_mouth_r_h": 5.0,
@@ -64,6 +64,7 @@
   "vector_lug_leaf_ratio": 2.3,
   "vector_layer_note": "step-05 表现层/几何层分工：grip_rings=8 属 3D 网格（MC 步长 Nyquist 限制）；vector_grip_rings / vector_grip_arc_* / vector_lug_leaf_ratio 属矢量线描表现层，由真源测量反哺，非器物尺寸；两者分工不同，不构成文字层矛盾",
   "spout_form_3d": "circular_section_sweep",
-  "spout_3d_cognition_note": "step-06 三维认知：壶嘴本体为**圆形断面**沿嘴轴扫掠的锥台；根部与 +X 肩棱面相交成**椭圆环领圈**（环形交界）；斜切平面切圆管得椭圆口。三视只是同一三维体的不同投影面，不得从单张二维投影反推形制。hh ≈ hy·cos(spout_elev_deg) 即圆形断面在 Z 向的读数，hy/hh 非四棱台半宽/半高。 [step-07 安装参数由真源反哺，形制不变]",
-  "spout_mount_measurement_note": "step-07 位置/尺度由用户新三视图正视图测量反哺：改的是安装位置、轴倾角、断面尺度与收敛比；**形制不变**——仍为圆形断面扫掠锥台 + 环形交界 + 斜切椭圆口，三视仍共用同一三维几何（R40）。所有键为已有键，非新增器物尺寸。 [step-07 交付前自查：根部环与棱面共面竖直，断面平面沿轴渐变；仍为真圆，形制不变] [交付前二次校准：根部环竖直后 r0 由 26 改为 18，使 Z 跨度命中真源 0.3325]"
+  "spout_3d_cognition_note": "step-06 三维认知：壶嘴本体为**圆形断面**沿嘴轴扫掠的锥台；根部与 +X 肩棱面相交成**椭圆环领圈**（环形交界）；斜切平面切圆管得椭圆口。三视只是同一三维体的不同投影面，不得从单张二维投影反推形制。hh ≈ hy·cos(spout_elev_deg) 是断面垂直于轴时圆在 Z 向的读数；step-08 精化：接触面椭圆的两半轴由正视/俯视各自独立定，沿轴渐变回圆断面。 [step-07 安装参数由真源反哺，形制不变]",
+  "spout_mount_measurement_note": "step-07 位置/尺度由用户新三视图正视图测量反哺：改的是安装位置、轴倾角、断面尺度与收敛比；**形制不变**——仍为圆形断面扫掠锥台 + 环形交界 + 斜切椭圆口，三视仍共用同一三维几何（R40）。所有键为已有键，非新增器物尺寸。 [step-07 交付前自查：根部环与棱面共面竖直，断面平面沿轴渐变；仍为真圆，形制不变] [交付前二次校准：根部环竖直后 r0 由 26 改为 18，使 Z 跨度命中真源 0.3325] [step-08：根部精化为椭圆接触面，长/宽/位置三审核面由两视合定]",
+  "junction_ellipse_note": "step-08 接触面椭圆：长(Z 半轴)=spout_root_half_h 由正视图根部弧定；宽(Y 半轴)=spout_root_half_y 由俯视图接触面斜线间距定；椭圆中心由正视 (x,z) + 俯视 (y) 合定；断面沿轴由椭圆渐变回圆（壶嘴是圆形，R40），口部斜切平面切圆管得椭圆口。两半轴不再满足 hy·cos(e)，而是**两视各自独立定**。"
 }

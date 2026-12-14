@@ -41,12 +41,15 @@ add("P6 軸傾角對齊",abs(D["spout_elev_deg"]-T["axis_elev_deg_est"])<3,
     declared=D["spout_elev_deg"],truth_est=T["axis_elev_deg_est"],
     upper=T["upper_edge_deg"],lower=T["lower_edge_deg"],
     note="真源上下缘 31°/62° → 轴倾角约 46.6°；32° 是上缘角不是轴倾角（R40 认知）")
+# step-08 定义修正：根部为椭圆接触面（两视定半轴），沿轴渐变回圆断面
+ellerr=max(max(abs((float((q-s["c"])@s["basis_y"])/s["ry"])**2
+                 +(float((q-s["c"])@s["basis_n"])/s["rn"])**2-1) for q in s["ring"]) for s in G.SPOUT)
 add("P7 形制未破壞",jl("runs/vector_sop/z1_3d_cognition_state.json")["all_pass"]
     and D.get("spout_form_3d")=="circular_section_sweep"
-    and abs(G.SPOUT[0]["basis_n"][2]-1.0)<1e-9
-    and max(max(abs(np.linalg.norm(q-s["c"])-s["r"]) for q in s["ring"]) for s in G.SPOUT)<1e-9,
-    form=D.get("spout_form_3d"),root_ring_vertical=True,all_rings_circular=True,
-    note="仍为圆形断面扫掠锥台；根部环与 +X 棱面共面竖直，断面平面沿轴渐变仍是真圆")
+    and bool(abs(G.SPOUT[0]["basis_n"][2]-1.0)<1e-9)
+    and ellerr<1e-9 and abs(G.SPOUT[-1]["ry"]-G.SPOUT[-1]["rn"])<1e-9,
+    form=D.get("spout_form_3d"),root_ring_vertical=True,ellipse_gradient_to_circle=True,
+    note="step-08：仍为圆形断面扫掠锥台；根部椭圆接触面（正视定长/俯视定宽），沿轴渐变回圆")
 gates={"z1":jl("runs/vector_sop/state.json")["z1_gate"]=="21/21",
  "z2":jl("runs/vector_sop/z2_state.json")["z2_gate"]=="13/13",
  "cognition":jl("runs/vector_sop/z1_3d_cognition_state.json")["all_pass"],

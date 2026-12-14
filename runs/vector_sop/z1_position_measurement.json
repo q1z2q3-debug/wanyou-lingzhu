@@ -83,11 +83,11 @@
     "body_B_px": 193.05,
     "body_H_px": 167.4,
     "spout_root_center_from_bottom": 0.6426,
-    "spout_root_span_over_H": 0.3333,
+    "spout_root_span_over_H": 0.3325,
     "spout_mouth_center_from_bottom": 0.8409,
     "spout_protrude_over_B": 0.1785,
     "spout_mouth_width_over_B": 0.0924,
-    "spout_bbox_area_over_body": 0.082,
+    "spout_bbox_area_over_body": 0.0819,
     "declared_elev_deg": 46,
     "row_peaks": [
       [
@@ -113,8 +113,8 @@
     },
     "spout_root_span_over_H": {
       "truth": 0.3325,
-      "ours": 0.3333,
-      "delta": 0.0008
+      "ours": 0.3325,
+      "delta": 0.0
     },
     "spout_mouth_center_from_bottom": {
       "truth": 0.8508,
@@ -133,8 +133,8 @@
     },
     "spout_bbox_area_over_body": {
       "truth": 0.1779,
-      "ours": 0.082,
-      "delta": -0.0959
+      "ours": 0.0819,
+      "delta": -0.096
     }
   },
   "verdict": "用户『偏下偏小』对应：根部中心/口部中心从底算偏低（数值小于真源）即图上偏下；根部跨度与嘴体 bbox 面积占比小于真源即偏小；凸出过长说明细长化",

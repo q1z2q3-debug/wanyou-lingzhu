@@ -39,6 +39,15 @@
 可跑证据：`scripts/vector_sop_gate.py`、`runs/vector_sop/state.json`、`scripts/prajna_3d_views.py`、
 `runs/wireframe/prajna_fit_100.json`、`runs/wireframe/prajna_step02_gate.json`。
 
+## 椭圆接触面抽检（第八步 · G-42）
+接触面/交界环为**椭圆**：正视定长(Z 半轴)、俯视定宽(Y 半轴)、两视合定中心 (x,y,z)；
+不得两半轴共用一个半径。两视缩放不自洽则各自归一 (B,H) 并把误差写进诚实边界、不强行拟合；
+本体其余部分守 R40 形制（两半轴沿轴渐变回圆断面）；领圈与拓扑线束同步用椭圆两半轴。
+**测半轴须取整圈点取投影极值，不能取单条经线起点**。门间依赖仍守 R41 无回指。
+可跑证据：`scripts/z1_ellipse_measure.py`、`runs/vector_sop/z1_ellipse_measurement.json`、
+`scripts/z1_ellipse_gate.py`、`runs/vector_sop/z1_ellipse_state.json`、
+`docs/自在燒壺_第八步_橢圓接觸面兩視合定.md`。
+
 ## 位置/尺度抽检（第七步 · G-41）
 用户指出「偏下/偏小」时须先量后改：同一像素口径量真源与成图、归一 (B,H) 出对照表；
 由真源反哺 `dna.json` **已有键**的安装参数，**形制声明不动**、三视同一几何（R40）。
