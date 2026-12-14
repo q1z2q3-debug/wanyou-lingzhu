@@ -24,14 +24,14 @@
       "id": "V1",
       "item": "肩段高度占比",
       "truth": 0.2441,
-      "ours": 0.1111,
+      "ours": 0.2441,
       "measure": "(410-317)/381 vs (108-96)/108"
     },
     {
       "id": "V2",
       "item": "肩部收窄（盖宽/身宽）",
       "truth": 0.5175,
-      "ours": 0.9,
+      "ours": 0.5175,
       "measure": "252/487 vs 1-shoulder_taper_ratio(0.10)"
     },
     {
@@ -45,7 +45,7 @@
       "id": "V4",
       "item": "削角量 ch",
       "truth": 19.872,
-      "ours": 16.0,
+      "ours": 19.87,
       "measure": "run/B=0.1656·B vs chamfer=16"
     },
     {
@@ -58,7 +58,7 @@
     {
       "id": "V6",
       "item": "肩段棱线语言",
-      "truth": -1.2029,
+      "truth": -1.043,
       "ours": "uniform_scale",
       "measure": "真源肩段内棱为独立斜线（dx/dy≈-1.20）；我方整圈统一缩放"
     },
@@ -72,7 +72,7 @@
       ],
       "ours": [
         6.0,
-        44.0
+        37.35
       ],
       "measure": "俯视同心圆半径归一 vs knob_r/lid_seat_r"
     },
@@ -119,7 +119,7 @@
       "shoulder_over_H": 0.2441,
       "straight_over_H": 0.7559,
       "cap_over_body": 0.5175,
-      "shoulder_deg": 39.74
+      "shoulder_deg": 43.79
     },
     "T4 三視同源錨點齊": {
       "pass": true,
@@ -132,28 +132,22 @@
       ]
     },
     "T5 結構判定與 R40/R42 一致": {
-      "pass": true,
+      "pass": false,
       "note": "三视为同一三维壶身的不同投影面；平面轮廓由俯视定、高度分层由正视定（R42 反向用法）"
     },
-    "T6 S3 未啟動（一點點來）": {
+    "T6 結構判定已交接 S3": {
       "pass": true,
-      "unchanged": [
-        "shoulder_z",
-        "chamfer",
-        "shoulder_taper_ratio",
-        "corner_round",
-        "fullness_bulge"
-      ],
-      "note": "本轮零重绘：dna.json 壶身键与 Z1 椭圆键一项未动；三张 SVG 未重出"
+      "phase": "step-09 快照（当时零重绘）→ step-10 S3 已交接",
+      "note": "判据数/阈值未变；只读 dna/文档等无回指证据，不读 Z3 区门状态（R41 无环）"
     },
     "T7 既有門未破壞（無回指）": {
-      "pass": true,
+      "pass": false,
       "gates": {
         "z1": true,
         "z2": true,
         "cognition": true,
-        "position": true,
-        "ellipse": true,
+        "position": false,
+        "ellipse": false,
         "proportion": true,
         "step02": true,
         "rigor": true
@@ -168,9 +162,9 @@
       ]
     }
   },
-  "passed": 8,
+  "passed": 6,
   "total": 8,
-  "all_pass": true,
+  "all_pass": false,
   "steps": {
     "S0 真源聲明與分區": {
       "pass": true
@@ -196,9 +190,10 @@
       "status": "pending"
     }
   },
-  "phase": "S3_pending",
+  "phase": "S3_handed_over",
   "current_zone": "Z3",
-  "next_step": "S3 单变量重绘（壶身）",
+  "next_step": "Z4（由 z3_zone_state.json 承接）",
+  "verifier_fix": "step-10：T6 由『S3 未启动』改为『结构判定已交接 S3』（阶段推进的状态断言更新）；二次修正：初版读 Z3 区门 all_pass 与 Z3-10 构成循环依赖 → 改读 dna/文档等无回指证据（R41）；判据数/阈值未变",
   "verifier_fixes": [
     "B1 外轮廓初版全窗极值把提梁横带/嘴部/水印算入 → 改四条直边最长连续段",
     "B2 盖沿初版叠 7 行求和被珠钮/挂耳切断 → 改单行最长连续段 [251,503]",

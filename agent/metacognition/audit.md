@@ -39,6 +39,16 @@
 可跑证据：`scripts/vector_sop_gate.py`、`runs/vector_sop/state.json`、`scripts/prajna_3d_views.py`、
 `runs/wireframe/prajna_fit_100.json`、`runs/wireframe/prajna_step02_gate.json`。
 
+## Z3 重绘抽检（第十步 · G-44）
+S3 必须是**单变量**：只改本区参数与几何函数，冻结区参数逐项比对不变、B/H0 基准不动；
+「声明即须使用」须由**产物层**证明（轮廓点数 = 8·(n_edge+n_corner)、圆角中点对角点有偏离量），
+不能只靠注释。肩段斜棱面对照须与 V1/V2 **同口径**（轮廓极值），内棱口径差异写进诚实边界、不冒充闭环。
+阶段门的「未启动」断言在 S3 交接后须更新，且**不得读取会回指自身的区门状态**（R41 无环）。
+历史脚本中的静态注释（轮廓点数、假设值）须随几何同步，防文字层静默矛盾。
+可跑证据：`scripts/z3_body_measure.py`、`runs/vector_sop/z3_body_measurement.json`、
+`scripts/z3_zone_gate.py`、`runs/vector_sop/z3_zone_state.json`、
+`docs/自在燒壺_第十步_壺身單變量重繪.md`。
+
 ## 壶身结构抽检（第九步 · G-43）
 用户要求「先把结构确定」时，按 SOP 只走 S0/S1/S2 并**独立交付结构判定，不重绘**；
 偏差清单每条必须带 `measure`（不许写「不太像」）；三审核面各绑可跑证据。

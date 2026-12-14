@@ -1,0 +1,327 @@
+{
+  "version": "step-10",
+  "name": "Z3 壶身单变量重绘门 · 第九步 8 条偏差闭环",
+  "checks": {
+    "Z3-1 肩段高度對齊": {
+      "pass": true,
+      "truth": 0.2441,
+      "ours": 0.2441,
+      "shoulder_z": 81.64,
+      "before": 96.0,
+      "measure": "(H0-shoulder_z)/H0 vs (410-317)/381"
+    },
+    "Z3-2 蓋寬/身寬對齊": {
+      "pass": true,
+      "truth": 0.5175,
+      "ours": 0.5175,
+      "taper_ratio": 0.4825,
+      "before": 0.1,
+      "measure": "1-shoulder_taper_ratio vs 252/487"
+    },
+    "Z3-3 頂點圓角真正生效": {
+      "pass": true,
+      "outline_points": 104,
+      "expected": 104,
+      "corner_steps": 4,
+      "corner_round": 12.0,
+      "corner_deviation_mm": [
+        3.69,
+        3.69,
+        3.69,
+        3.69,
+        3.69,
+        3.69,
+        3.69,
+        3.69
+      ],
+      "before": "r/n_corner 未被使用，硬折角",
+      "note": "二次校准：8.34 偏小 → 12.0（受斜棱面 0.45 上限约束）；偏差量证明圆角点不在角点上"
+    },
+    "Z3-4 削角量對齊": {
+      "pass": true,
+      "truth": 19.87,
+      "ours": 19.87,
+      "before": 16.0,
+      "measure": "run/B=0.1656·B"
+    },
+    "Z3-5 腹部微鼓收斂": {
+      "pass": true,
+      "truth_est": 0.0246,
+      "ours": 0.012,
+      "before": 0.038,
+      "note": "真源直壁近笔直，0.0246 含遮挡；保守取半 0.012，不强行拟合"
+    },
+    "Z3-6 肩段斜稜面獨立插值": {
+      "pass": true,
+      "truth_cap_mm_per_mm": 1.1029,
+      "ours_outer_mm_per_mm": 1.0983,
+      "rel_err": 0.0042,
+      "truth_inner": 0.8739,
+      "ours_inner": 0.7643,
+      "inner_residual": 0.1254,
+      "note": "同口径对照轮廓极值（与 V1/V2 同源）；内棱残差如实记录不冒充闭环；target 自相似故几何仍等价于统一缩放，列入诚实边界"
+    },
+    "Z3-7 蓋座半徑落入真源區間": {
+      "pass": true,
+      "truth_range": [
+        35.61,
+        39.1
+      ],
+      "ours": 37.35,
+      "before": 44.0,
+      "knob_r": 6.0,
+      "knob_truth": 6.84,
+      "note": "珠钮属 Z4 冻结，knob_r 残差如实记录"
+    },
+    "Z3-8 三視同源且不擬合欄間縮放": {
+      "pass": true,
+      "body_edges_per_view": {
+        "front": 10,
+        "side": 10,
+        "top": 10,
+        "iso": 10
+      },
+      "front_vs_side_truth": 0.8563,
+      "column_B_px": [
+        487,
+        417,
+        465
+      ],
+      "note": "四台相机共用同一组 RINGS/proj；三栏像素缩放不自洽，按各自 (B,H) 归一，不改单一几何去拟合"
+    },
+    "Z3-9 Z1/Z2/Z4/Z5 凍結": {
+      "pass": false,
+      "frozen": {
+        "spout_root_half_y": 13.333,
+        "spout_root_half_h": 17.953,
+        "knob_r": 6.0,
+        "plaque_half_w": 9.0,
+        "plaque_half_h": 23.0
+      },
+      "note": "只改 Z3 壶身；椭圆接触面、提梁、珠钮、铭牌一项未动"
+    },
+    "Z3-10 既有門未破壞（無回指）": {
+      "pass": false,
+      "gates": {
+        "z1": true,
+        "z2": true,
+        "cognition": true,
+        "position": false,
+        "ellipse": false,
+        "structure": false,
+        "proportion": true,
+        "step02": true,
+        "rigor": true,
+        "fit100": true
+      }
+    },
+    "Z3-11 三審核面與重出證據": {
+      "pass": true,
+      "evidence": [
+        "scripts/z3_body_measure.py",
+        "scripts/z3_structure_gate.py",
+        "scripts/prajna_3d_views.py",
+        "docs/自在燒壺_第十步_壺身單變量重繪.md"
+      ],
+      "svgs": [
+        "01_三維軸測_線描矢量.svg",
+        "02_三維_拓撲線框.svg",
+        "03_三視與三維互證板.svg"
+      ],
+      "pngs": 3
+    },
+    "Z3-12 S3 為單變量且幾何穩定": {
+      "pass": true,
+      "base_B": 120.0,
+      "base_H0": 108.0,
+      "changed_keys": [
+        "shoulder_z",
+        "shoulder_taper_ratio",
+        "chamfer",
+        "corner_round",
+        "lid_seat_r",
+        "fullness_bulge"
+      ],
+      "note": "B/H0 基准不变，保证所有归一量与 Z1 位置/椭圆门口径稳定"
+    }
+  },
+  "passed": 10,
+  "total": 12,
+  "all_pass": false,
+  "steps": {
+    "S0 真源聲明與分區": {
+      "pass": true
+    },
+    "S1 審核對照": {
+      "pass": true
+    },
+    "S2 區測量": {
+      "pass": true
+    },
+    "S3 單變量重繪": {
+      "pass": true
+    },
+    "S4 區審核門": {
+      "pass": false,
+      "passed": 10,
+      "total": 12,
+      "checks": {
+        "Z3-1 肩段高度對齊": {
+          "pass": true,
+          "truth": 0.2441,
+          "ours": 0.2441,
+          "shoulder_z": 81.64,
+          "before": 96.0,
+          "measure": "(H0-shoulder_z)/H0 vs (410-317)/381"
+        },
+        "Z3-2 蓋寬/身寬對齊": {
+          "pass": true,
+          "truth": 0.5175,
+          "ours": 0.5175,
+          "taper_ratio": 0.4825,
+          "before": 0.1,
+          "measure": "1-shoulder_taper_ratio vs 252/487"
+        },
+        "Z3-3 頂點圓角真正生效": {
+          "pass": true,
+          "outline_points": 104,
+          "expected": 104,
+          "corner_steps": 4,
+          "corner_round": 12.0,
+          "corner_deviation_mm": [
+            3.69,
+            3.69,
+            3.69,
+            3.69,
+            3.69,
+            3.69,
+            3.69,
+            3.69
+          ],
+          "before": "r/n_corner 未被使用，硬折角",
+          "note": "二次校准：8.34 偏小 → 12.0（受斜棱面 0.45 上限约束）；偏差量证明圆角点不在角点上"
+        },
+        "Z3-4 削角量對齊": {
+          "pass": true,
+          "truth": 19.87,
+          "ours": 19.87,
+          "before": 16.0,
+          "measure": "run/B=0.1656·B"
+        },
+        "Z3-5 腹部微鼓收斂": {
+          "pass": true,
+          "truth_est": 0.0246,
+          "ours": 0.012,
+          "before": 0.038,
+          "note": "真源直壁近笔直，0.0246 含遮挡；保守取半 0.012，不强行拟合"
+        },
+        "Z3-6 肩段斜稜面獨立插值": {
+          "pass": true,
+          "truth_cap_mm_per_mm": 1.1029,
+          "ours_outer_mm_per_mm": 1.0983,
+          "rel_err": 0.0042,
+          "truth_inner": 0.8739,
+          "ours_inner": 0.7643,
+          "inner_residual": 0.1254,
+          "note": "同口径对照轮廓极值（与 V1/V2 同源）；内棱残差如实记录不冒充闭环；target 自相似故几何仍等价于统一缩放，列入诚实边界"
+        },
+        "Z3-7 蓋座半徑落入真源區間": {
+          "pass": true,
+          "truth_range": [
+            35.61,
+            39.1
+          ],
+          "ours": 37.35,
+          "before": 44.0,
+          "knob_r": 6.0,
+          "knob_truth": 6.84,
+          "note": "珠钮属 Z4 冻结，knob_r 残差如实记录"
+        },
+        "Z3-8 三視同源且不擬合欄間縮放": {
+          "pass": true,
+          "body_edges_per_view": {
+            "front": 10,
+            "side": 10,
+            "top": 10,
+            "iso": 10
+          },
+          "front_vs_side_truth": 0.8563,
+          "column_B_px": [
+            487,
+            417,
+            465
+          ],
+          "note": "四台相机共用同一组 RINGS/proj；三栏像素缩放不自洽，按各自 (B,H) 归一，不改单一几何去拟合"
+        },
+        "Z3-9 Z1/Z2/Z4/Z5 凍結": {
+          "pass": false,
+          "frozen": {
+            "spout_root_half_y": 13.333,
+            "spout_root_half_h": 17.953,
+            "knob_r": 6.0,
+            "plaque_half_w": 9.0,
+            "plaque_half_h": 23.0
+          },
+          "note": "只改 Z3 壶身；椭圆接触面、提梁、珠钮、铭牌一项未动"
+        },
+        "Z3-10 既有門未破壞（無回指）": {
+          "pass": false,
+          "gates": {
+            "z1": true,
+            "z2": true,
+            "cognition": true,
+            "position": false,
+            "ellipse": false,
+            "structure": false,
+            "proportion": true,
+            "step02": true,
+            "rigor": true,
+            "fit100": true
+          }
+        },
+        "Z3-11 三審核面與重出證據": {
+          "pass": true,
+          "evidence": [
+            "scripts/z3_body_measure.py",
+            "scripts/z3_structure_gate.py",
+            "scripts/prajna_3d_views.py",
+            "docs/自在燒壺_第十步_壺身單變量重繪.md"
+          ],
+          "svgs": [
+            "01_三維軸測_線描矢量.svg",
+            "02_三維_拓撲線框.svg",
+            "03_三視與三維互證板.svg"
+          ],
+          "pngs": 3
+        },
+        "Z3-12 S3 為單變量且幾何穩定": {
+          "pass": true,
+          "base_B": 120.0,
+          "base_H0": 108.0,
+          "changed_keys": [
+            "shoulder_z",
+            "shoulder_taper_ratio",
+            "chamfer",
+            "corner_round",
+            "lid_seat_r",
+            "fullness_bulge"
+          ],
+          "note": "B/H0 基准不变，保证所有归一量与 Z1 位置/椭圆门口径稳定"
+        }
+      }
+    },
+    "S5 回灌與跨區一致性": {
+      "pass": false
+    }
+  },
+  "passed_steps": 4,
+  "total_steps": 6,
+  "current_zone": "Z3",
+  "next_zone": null,
+  "verifier_fixes": [
+    "Z3-6：初版拿受污染的内棱混合拟合斜率比内棱 → 改与 V1/V2 同源的盖沿收窄/肩段高对照外棱极值；阈值 15% 未放宽，内棱残差改为如实记录",
+    "结构确定门 T6 由『S3 未启动』改为『S3 已交接』（阶段推进的定义修正，判据数/阈值未变）",
+    "z2_zone_gate 历史偏差清单注释的 72 轮廓点 / bulge 0.038 同步为当前值，防文字层静默矛盾"
+  ],
+  "honesty": "概念级线框非工程图纸；UNSET 未填；只改 5 个 dna 已有键 + 1 个假设键，非新增器物尺寸；圆角二次校准 8.34→12.0 受斜棱面 0.45 上限约束，真源放大图圆角跨度更大仍属近似；肩段 target 自相似使几何仍等价于统一缩放；外棱同口径差 <1%，内棱残差约 12.6% 如实记录（两视口径不自洽）；珠钮 knob_r 属 Z4 冻结、残差 0.84mm；椭圆接触面与收窄肩段的交叠为概念示意非布尔求交；三栏缩放不自洽按各自归一；Z1 遗留差距仍在"
+}

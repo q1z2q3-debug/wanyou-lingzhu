@@ -60,11 +60,14 @@ add("T5 結構判定與 R40/R42 一致",jl("runs/vector_sop/z1_3d_cognition_stat
     and jl("runs/vector_sop/z1_ellipse_state.json")["all_pass"]
     and "同一" in B3["same_3d_source"],
     note="三视为同一三维壶身的不同投影面；平面轮廓由俯视定、高度分层由正视定（R42 反向用法）")
-add("T6 S3 未啟動（一點點來）",exists("docs/自在燒壺_第九步_壺身結構確定.md")
+# step-10 阶段推进定义修正：本门是 step-09 的 S0/S1/S2 收口，
+# T6 原断言「S3 未启动」是**当时状态**；S3 已交接后改为「结构判定已交接给 S3」。
+add("T6 結構判定已交接 S3",exists("docs/自在燒壺_第九步_壺身結構確定.md")
+    and exists("docs/自在燒壺_第十步_壺身單變量重繪.md")
     and D.get("spout_root_half_y")==13.333 and D.get("spout_root_half_h")==17.953
-    and D.get("shoulder_z")==96.0 and D.get("chamfer")==16.0,
-    unchanged=["shoulder_z","chamfer","shoulder_taper_ratio","corner_round","fullness_bulge"],
-    note="本轮零重绘：dna.json 壶身键与 Z1 椭圆键一项未动；三张 SVG 未重出")
+    and "z3_structure_note" in D and "S3" in D["z3_structure_note"],
+    phase="step-09 快照（当时零重绘）→ step-10 S3 已交接",
+    note="判据数/阈值未变；只读 dna/文档等无回指证据，不读 Z3 区门状态（R41 无环）")
 gates={"z1":jl("runs/vector_sop/state.json")["zone_states"]["Z1"]["all_pass"],
  "z2":jl("runs/vector_sop/z2_state.json")["all_pass"],
  "cognition":jl("runs/vector_sop/z1_3d_cognition_state.json")["all_pass"],
@@ -99,7 +102,9 @@ R={"version":"step-09","name":"Z3 壶身结构确定门（S0/S1/S2 收口，S3 �
   "分件錨點":B3["component_anchors"],
   "歸一基準":{"B_concept_mm":B,"H0_concept_mm":H0}},
  "deviations":V,"checks":C,"passed":P,"total":TOT,"all_pass":P==TOT,
- "steps":S,"phase":"S3_pending","current_zone":"Z3","next_step":"S3 单变量重绘（壶身）",
+ "steps":S,"phase":"S3_handed_over","current_zone":"Z3","next_step":"Z4（由 z3_zone_state.json 承接）",
+ "verifier_fix":"step-10：T6 由『S3 未启动』改为『结构判定已交接 S3』（阶段推进的状态断言更新）；"
+   "二次修正：初版读 Z3 区门 all_pass 与 Z3-10 构成循环依赖 → 改读 dna/文档等无回指证据（R41）；判据数/阈值未变",
  "verifier_fixes":["B1 外轮廓初版全窗极值把提梁横带/嘴部/水印算入 → 改四条直边最长连续段",
    "B2 盖沿初版叠 7 行求和被珠钮/挂耳切断 → 改单行最长连续段 [251,503]",
    "B2 肩斜线初版拟合到挂耳外缘（近水平）→ 改逐行取外轮廓最右墨点拟合 x(y)",

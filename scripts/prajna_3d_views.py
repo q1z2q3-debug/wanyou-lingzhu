@@ -42,27 +42,50 @@ def depth(P,C):
 
 # ---------- 几何：全部由 dna.json 参数生成 ----------
 def chamfer_outline(a,b,ch,r,n_edge,n_corner,scale=1.0):
-    """削角矩形 + 顶点圆角：4 直边 + 4 斜棱面 + 8 小圆角"""
-    pts=[(a-ch,b),(a,b-ch),(a,-b+ch),(a-ch,-b),(-a+ch,-b),(-a,-b+ch),(-a,b-ch),(-a+ch,b)]
+    """削角矩形 + 顶点圆角：4 直边面 + 4 斜棱面 + 8 圆角。
+    step-10 S3：**r 与 n_corner 首次真正参与几何**（V3 / R43「声明即须使用」）：
+      每个角沿入射/出射边各退 r，用二次贝塞尔圆弧平滑 n_corner 点；
+      直边面与斜棱面各取 n_edge 点；圆角中点即面与面交界棱。
+    返回 (points, face_idx)，face_idx 为 8 个圆角段中点的索引。
+    """
+    pts=[np.array(q,float) for q in [(a-ch,b),(a,b-ch),(a,-b+ch),(a-ch,-b),
+        (-a+ch,-b),(-a,-b+ch),(-a,b-ch),(-a+ch,b)]]
+    info=[]
+    for i in range(8):
+        p0,p1,p2=pts[i-1],pts[i],pts[(i+1)%8]
+        e_in=(p1-p0)/np.linalg.norm(p1-p0);e_out=(p2-p1)/np.linalg.norm(p2-p1)
+        rr=min(r,0.45*np.linalg.norm(p1-p0),0.45*np.linalg.norm(p2-p1))
+        info.append((p1-rr*e_in,p1,p1+rr*e_out))
     out=[]
     for i in range(8):
-        p0=np.array(pts[i-1],float);p1=np.array(pts[i],float);p2=np.array(pts[(i+1)%8],float)
+        A,p1,B=info[i];prevB=info[i-1][2]
         for j in range(n_edge):
-            out.append(tuple((p0+(p1-p0)*j/n_edge)*scale))
-    return np.array(out)
+            out.append((prevB+(A-prevB)*j/n_edge)*scale)
+        for j in range(n_corner):
+            u=(j+0.5)/n_corner
+            out.append(((1-u)**2*A+2*(1-u)*u*p1+u*u*B)*scale)
+    idx=[i*(n_edge+n_corner)+n_edge+n_corner//2 for i in range(8)]
+    return np.array(out),idx
 def body_rings(n=26,lat=10):
     a,b=D["body_half_w"],D["body_half_d"];ch=D["chamfer"];r=D["corner_round"]
-    base=chamfer_outline(a,b,ch,r,D["edge_steps"],D["corner_steps"])
+    base,face_idx=chamfer_outline(a,b,ch,r,D["edge_steps"],D["corner_steps"])
+    cap=1-D["shoulder_taper_ratio"]
+    # 肩段目标轮廓：收窄后的削角矩形（同点数、同面组结构）
+    target,_=chamfer_outline(a*cap,b*cap,ch*cap,r*cap,D["edge_steps"],D["corner_steps"])
     zs=np.linspace(0,D["body_height"],n)
     bulge=A["fullness_bulge"]
     rings=[]
     for z in zs:
-        # 腹部微鼓（显式设计假设），肩线以上略收
-        s=1+bulge*math.sin(math.pi*z/D["body_height"])
-        if z>D["shoulder_z"]:s*=1-D["shoulder_taper_ratio"]*(z-D["shoulder_z"])/(D["body_height"]-D["shoulder_z"])
-        rings.append(np.column_stack([base[:,0]*s,base[:,1]*s,np.full(len(base),z)]))
-    return base,zs,rings
-BASE,ZS,RINGS=body_rings()
+        if z>D["shoulder_z"]:
+            # V6：肩段由 base→target **逐点线性插值**，每条棱独立斜向盖沿对应角点
+            u=(z-D["shoulder_z"])/(D["body_height"]-D["shoulder_z"])
+            xy=base[:,:2]*(1-u)+target[:,:2]*u
+        else:
+            s=1+bulge*math.sin(math.pi*z/D["body_height"])
+            xy=base[:,:2]*s
+        rings.append(np.column_stack([xy[:,0],xy[:,1],np.full(len(base),z)]))
+    return base,zs,rings,face_idx
+BASE,ZS,RINGS,FACE_IDX=body_rings()
 
 def handle_curve(n=64):
     sp=D["handle_span_half"];hb=D["handle_base_z"];rise=D["handle_rise"]
@@ -213,7 +236,7 @@ def body_edges(C,scale,off,color=INK,w=1.3,flip=FLIP):
     b=[]
     # 轮廓：上下环 + 竖棱（8 角点）
     for k in (0,len(RINGS)-1):b.append(poly(proj(RINGS[k],C,scale,off,flip),color,w))
-    for i in range(0,len(BASE),max(1,len(BASE)//8)):
+    for i in FACE_IDX:
         col=np.array([[RINGS[k][i][0],RINGS[k][i][1],RINGS[k][i][2]] for k in range(len(RINGS))])
         b.append(poly(proj(col,C,scale,off,flip),color,w*0.8))
     return b

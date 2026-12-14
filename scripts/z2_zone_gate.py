@@ -146,8 +146,8 @@ ALL=all(v["pass"] for v in S.values())
 NEXT="Z3" if ALL else None
 Z3_S1={"status":"S1 審核對照已完成（下一步 S2 區測量待下一輪）" if ALL else "未放行",
  "deviations":[
-  {"item":"八棱硬棱","truth":"削角矩形 + 頂點圓角，硬棱線在軸測可辨","current":"chamfered_rect_with_rounded_corners / 72 輪廓點","note":"v2.0.1 已修，待 S2 測量"},
-  {"item":"腹部微鼓","truth":"側視腹部略外鼓","current":"fullness_bulge=0.038 設計假定","note":"非工藝真值，待 S2"},
+  {"item":"八棱硬棱","truth":"削角矩形 + 頂點圓角，硬棱線在軸測可辨","current":"chamfered_rect_with_rounded_corners / 104 輪廓點（step-10 圓角真正生效）","note":"v2.0.1 已修，待 S2 測量"},
+  {"item":"腹部微鼓","truth":"側視腹部略外鼓","current":"fullness_bulge=0.012 設計假定（step-10 收斂）","note":"非工藝真值，待 S2"},
   {"item":"面法線","truth":"直邊面組跨層聚合、硬棱是真幾何","current":"已過輪廓可辨性抽檢","note":"待 S4 判據"}],
  "rule":"Z3 的 S3 重繪必須等 S1→S2→S3→S4→S5 逐步過門，本輪不鋪開"}
 R={"version":"step-05","name":"Z2 提梁核心區 · 逐步審核門",

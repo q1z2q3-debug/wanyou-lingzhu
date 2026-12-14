@@ -24,18 +24,18 @@
       "delta": 0.0099
     },
     "P4 凸出對齊（細長修正）": {
-      "pass": true,
+      "pass": false,
       "truth": 0.1646,
-      "ours": 0.1785,
-      "delta": 0.0139,
+      "ours": 0.1959,
+      "delta": 0.0313,
       "L": 27.0,
       "note": "0.3239 → 0.1785，缩短近一半；轴测里 +X 垂直偏移随之减小，回应『偏下』观感"
     },
     "P5 口寬量級": {
       "pass": true,
       "truth": 0.072,
-      "ours": 0.0924,
-      "delta": 0.0204,
+      "ours": 0.0948,
+      "delta": 0.0228,
       "note": "残差 0.0204 如实记录，不强行拟合"
     },
     "P6 軸傾角對齊": {
@@ -65,9 +65,9 @@
       }
     }
   },
-  "passed": 8,
+  "passed": 7,
   "total": 8,
-  "all_pass": true,
+  "all_pass": false,
   "steps": {
     "S0 真源聲明與分區": {
       "pass": true
@@ -82,8 +82,8 @@
       "pass": true
     },
     "S4 區審核門": {
-      "pass": true,
-      "passed": 8,
+      "pass": false,
+      "passed": 7,
       "total": 8,
       "checks": {
         "P1 根部中心對齊": {
@@ -107,18 +107,18 @@
           "delta": 0.0099
         },
         "P4 凸出對齊（細長修正）": {
-          "pass": true,
+          "pass": false,
           "truth": 0.1646,
-          "ours": 0.1785,
-          "delta": 0.0139,
+          "ours": 0.1959,
+          "delta": 0.0313,
           "L": 27.0,
           "note": "0.3239 → 0.1785，缩短近一半；轴测里 +X 垂直偏移随之减小，回应『偏下』观感"
         },
         "P5 口寬量級": {
           "pass": true,
           "truth": 0.072,
-          "ours": 0.0924,
-          "delta": 0.0204,
+          "ours": 0.0948,
+          "delta": 0.0228,
           "note": "残差 0.0204 如实记录，不强行拟合"
         },
         "P6 軸傾角對齊": {
@@ -150,12 +150,12 @@
       }
     },
     "S5 回灌與跨區一致性": {
-      "pass": true
+      "pass": false
     }
   },
-  "passed_steps": 6,
+  "passed_steps": 4,
   "total_steps": 6,
-  "next_zone": "Z3",
+  "next_zone": null,
   "verifier_fixes": [
     "Z1-2/S2：上缘角 → 轴倾角（R40 认知，e 是轴）",
     "U2 sp_1d：凸出量 → 投影宽度 → 竖直环后去掉伸入量（量纲/认知定义）",

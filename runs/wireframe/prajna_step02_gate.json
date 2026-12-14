@@ -78,13 +78,13 @@
     },
     "正视俯视X对齐": {
       "pass": true,
-      "front_w": 141.0313,
-      "top_w": 141.0313
+      "front_w": 139.4744,
+      "top_w": 139.4744
     },
     "侧视俯视Y对齐": {
       "pass": true,
-      "side_w": 124.551,
-      "top_d": 124.551
+      "side_w": 121.4372,
+      "top_d": 121.4372
     },
     "提梁三态": {
       "pass": true,
@@ -103,13 +103,13 @@
     },
     "轴测无镜像自对称": {
       "pass": true,
-      "mirror_self_corr": 0.0127,
+      "mirror_self_corr": 0.0151,
       "note": "轴测图与水平镜像版相关低 → 手性可辨"
     },
     "拓扑层密度达标": {
       "pass": true,
       "geometry": {
-        "body_outline_points": 72,
+        "body_outline_points": 104,
         "body_sections": 26,
         "handle_samples": 64,
         "spout_sections": 8,
@@ -144,9 +144,9 @@
   "all_pass": true,
   "pass_percent": 100.0,
   "metrics": {
-    "front_w": 141.03,
-    "side_w": 124.55,
-    "top_w": 141.03,
+    "front_w": 139.47,
+    "side_w": 121.44,
+    "top_w": 139.47,
     "three_view_h": [
       189.99,
       189.99
@@ -156,7 +156,7 @@
       "side": 10.0,
       "top": 100.0
     },
-    "mirror_self_corr": 0.0127
+    "mirror_self_corr": 0.0151
   },
   "verifier_fix": "提梁三态侧视项初测中心线零宽 → 判据定义错误（部件含管径）；改计入 2·handle_tube_r，几何层与阈值均未改",
   "honesty": "概念级线框非工程图纸；3 张为适量不铺开；数值全部同源未新增；UNSET 未填；不宣称与任一网格逐面相同"

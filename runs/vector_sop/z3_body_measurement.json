@@ -179,13 +179,36 @@
       "shoulder_height_over_H": 0.2441,
       "straight_wall_height_over_H": 0.7559,
       "shoulder_slope": {
-        "dx_per_dy": -1.2029,
-        "deg_from_horizontal": 39.74,
-        "n": 21,
-        "x_at_lid_edge": 274.0,
-        "x_at_shoulder_line": 162.1,
-        "cap_left_px": 251,
-        "shoulder_left_px": 133
+        "outer_line_px": [
+          [
+            133,
+            410
+          ],
+          [
+            230,
+            317
+          ]
+        ],
+        "inner_line_px": [
+          [
+            166.5,
+            410
+          ],
+          [
+            260,
+            317
+          ]
+        ],
+        "outer_dx_dy": -1.043,
+        "inner_dx_dy": -1.0054,
+        "outer_mm_per_mm": 0.9067,
+        "inner_mm_per_mm": 0.8739,
+        "cap_narrowing_px": 118,
+        "cap_height_px": 93,
+        "cap_mm_per_mm": 1.1029,
+        "dx_per_dy": -1.043,
+        "deg_from_horizontal": 43.79,
+        "note": "锚点式测量：外轮廓斜线/内棱斜线/盖沿收窄三者口径不同（斜棱面过渡 22px），与 V1/V2 同源的 cap_mm_per_mm 用于区门对照；内棱差写进诚实边界"
       },
       "inner_edge_x": [
         166.5,

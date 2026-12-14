@@ -44,7 +44,7 @@
     "#a4763f"
   ],
   "geometry": {
-    "body_outline_points": 72,
+    "body_outline_points": 104,
     "body_sections": 26,
     "handle_samples": 64,
     "spout_sections": 8,

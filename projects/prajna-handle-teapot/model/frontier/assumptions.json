@@ -26,7 +26,7 @@
     ]
   ],
   "wall_gradient_scale": 1.0,
-  "fullness_bulge": 0.038,
+  "fullness_bulge": 0.012,
   "root_fillet_R": 3.0,
   "root_inner_blend_k": 1.5,
   "lid_clearance": 0.8,
@@ -49,5 +49,6 @@
     "Nxy": 160,
     "Nz": 210
   },
-  "unit": "concept mm (design assumptions)"
+  "unit": "concept mm (design assumptions)",
+  "fullness_note": "step-10 S3：真源直壁近笔直（估 0.0246 含遮挡），由 0.038 收敛到 0.012，不强行拟合；仍为显式设计假设"
 }

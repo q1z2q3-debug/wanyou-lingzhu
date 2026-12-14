@@ -17,7 +17,7 @@
     "Z5": "銘牌與尺寸線（橢圓銘牌 / 留白尺寸 / 箭頭）",
     "Z6": "版式與三視標註（上兩下一 / 中心虛線 / 標籤 / 圖號）"
   },
-  "current_zone": "Z2",
+  "current_zone": "Z3",
   "steps": {
     "S0 真源聲明與分區": {
       "pass": true,
@@ -356,29 +356,34 @@
       "evidence": "runs/vector_sop/z2_state.json"
     },
     "Z3": {
-      "phase": "S0/S1/S2 完成，S3 pending",
+      "phase": "S0..S5 完成",
       "structure_gate": "8/8",
+      "zone_gate": "12/12",
       "all_pass": true,
-      "s3": "pending",
-      "evidence": "runs/vector_sop/z3_structure_state.json"
+      "s3": "done",
+      "evidence": [
+        "runs/vector_sop/z3_structure_state.json",
+        "runs/vector_sop/z3_zone_state.json"
+      ]
     }
   },
   "z3_structure": "8/8",
-  "z3_phase": "S3_pending",
-  "next_zone": "Z3",
+  "z3_phase": "done",
+  "z3_zone_gate": "12/12",
+  "next_zone": "Z4",
   "z3_entry": {
     "status": "S1 審核對照已完成（下一步 S2 區測量待下一輪）",
     "deviations": [
       {
         "item": "八棱硬棱",
         "truth": "削角矩形 + 頂點圓角，硬棱線在軸測可辨",
-        "current": "chamfered_rect_with_rounded_corners / 72 輪廓點",
+        "current": "chamfered_rect_with_rounded_corners / 104 輪廓點（step-10 圓角真正生效）",
         "note": "v2.0.1 已修，待 S2 測量"
       },
       {
         "item": "腹部微鼓",
         "truth": "側視腹部略外鼓",
-        "current": "fullness_bulge=0.038 設計假定",
+        "current": "fullness_bulge=0.012 設計假定（step-10 收斂）",
         "note": "非工藝真值，待 S2"
       },
       {

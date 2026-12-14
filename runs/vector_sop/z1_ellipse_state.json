@@ -67,21 +67,21 @@
       "note": "椭圆的长/宽/位置都定义在同一三维几何上，正视与俯视各看到一个半轴，不是两张各自画的图"
     },
     "Q8 既有門未破壞（無回指）": {
-      "pass": true,
+      "pass": false,
       "gates": {
         "z1": true,
         "z2": true,
         "cognition": true,
-        "position": true,
+        "position": false,
         "proportion": true,
         "step02": true,
         "rigor": true
       }
     }
   },
-  "passed": 8,
+  "passed": 7,
   "total": 8,
-  "all_pass": true,
+  "all_pass": false,
   "steps": {
     "S0 真源聲明與分區": {
       "pass": true
@@ -96,8 +96,8 @@
       "pass": true
     },
     "S4 區審核門": {
-      "pass": true,
-      "passed": 8,
+      "pass": false,
+      "passed": 7,
       "total": 8,
       "checks": {
         "Q1 長由正視圖定": {
@@ -164,12 +164,12 @@
           "note": "椭圆的长/宽/位置都定义在同一三维几何上，正视与俯视各看到一个半轴，不是两张各自画的图"
         },
         "Q8 既有門未破壞（無回指）": {
-          "pass": true,
+          "pass": false,
           "gates": {
             "z1": true,
             "z2": true,
             "cognition": true,
-            "position": true,
+            "position": false,
             "proportion": true,
             "step02": true,
             "rigor": true
@@ -178,12 +178,12 @@
       }
     },
     "S5 回灌與跨區一致性": {
-      "pass": true
+      "pass": false
     }
   },
-  "passed_steps": 6,
+  "passed_steps": 4,
   "total_steps": 6,
-  "next_zone": "Z3",
+  "next_zone": null,
   "verifier_fixes": [
     "认知门 N1：所有断面真圆 → 根部椭圆 + 沿轴渐变回圆",
     "认知门 N2：领圈改椭圆两半轴；二次修正误取单条经线起点 → 整圈 24 点取投影极值",

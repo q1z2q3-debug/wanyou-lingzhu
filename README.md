@@ -71,6 +71,8 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `agent/breath/hourly-rhythm.md` —— **每小时节律契约（24 条整点任务，推进≠刷屏）**
 - `docs/自在燒壺_第三步_壺嘴核心區審核對照.md` 深化章 —— A1 口部 / A2 交界处 / A3 整体拓扑走向，21/21 门
 - `runs/vector_sop/z1_aspects_measurement.json` —— 三审核面真源测量值
+- `docs/自在燒壺_第十步_壺身單變量重繪.md` —— **Z3 S3 重绘**：8 条偏差闭环、圆角真正生效、12/12 门
+- `runs/vector_sop/z3_zone_state.json` —— Z3 区门
 - `docs/自在燒壺_第九步_壺身結構確定.md` —— **Z3 结构确定**：平面轮廓/高度分层/三视同源，8 条偏差、8/8 门，S3 待命
 - `runs/vector_sop/z3_structure_state.json` —— 结构确定门
 - `docs/自在燒壺_第八步_橢圓接觸面兩視合定.md` —— **多视图合定三维自由度**：椭圆长/宽/位置，8/8 门

@@ -79,19 +79,26 @@ cap=ink[F_TOP,FB0:FB1].astype(int)
 cr=longest_run(cap,1)
 cap_line=[int(cr[0]+FB0),int(cr[1]+FB0)] if cr else None
 # 肩斜线（左外轮廓，从 (F_L,F_SHOULDER) 到盖沿端点）
-# 肩斜线：逐行在 x∈[F_L, cap_left+30] 取**最右**墨点（外轮廓），拟合 x(y)
-cap_left=cap_line[0] if cap_line else 251
-shp=[]
-for yy in range(F_TOP+6,F_SHOULDER-4,4):
-    xs=np.where(ink[yy,F_L:cap_left+30])[0]+F_L
-    if len(xs):shp.append((yy,int(xs.max())))
-if len(shp)>=8:
-    ys=np.array([q[0] for q in shp]);xv=np.array([q[1] for q in shp])
-    m,c=np.polyfit(ys,xv,1)
-    sh={"dx_per_dy":round(float(m),4),"deg_from_horizontal":round(math.degrees(math.atan(1/abs(m))),2),
-        "n":len(shp),"x_at_lid_edge":round(float(m*F_TOP+c),1),"x_at_shoulder_line":round(float(m*F_SHOULDER+c),1),
-        "cap_left_px":cap_left,"shoulder_left_px":F_L}
-else:sh=None
+# 肩段斜线（step-10 S2 修正）：逐行拟合会抓到挂耳/珠钮/盖沿，属测量对象污染
+# → 改由**已逐像素核对的锚点**直接定义，且保留与 V1/V2 同源的口径
+p_outer0,p_outer1=(133,410),(230,317)      # 左肩外轮廓斜线
+p_inner0,p_inner1=(166.5,410),(260,317)   # 左侧内棱斜线（与直壁内棱 x=166.5 连续）
+def slope_px(p0,p1):
+    return (p1[0]-p0[0])/(p1[1]-p0[1])
+def mm_per_mm(dxdy):return abs(dxdy)*(B/F_B)/(H0/F_H)
+cap_narrow_px=cap_line[0]-F_L if cap_line else 118
+cap_height_px=F_SHOULDER-F_TOP
+cap_mm_per_mm=(cap_narrow_px*B/F_B)/(cap_height_px*H0/F_H)
+sh={"outer_line_px":[list(p_outer0),list(p_outer1)],"inner_line_px":[list(p_inner0),list(p_inner1)],
+ "outer_dx_dy":round(slope_px(p_outer0,p_outer1),4),"inner_dx_dy":round(slope_px(p_inner0,p_inner1),4),
+ "outer_mm_per_mm":round(mm_per_mm(slope_px(p_outer0,p_outer1)),4),
+ "inner_mm_per_mm":round(mm_per_mm(slope_px(p_inner0,p_inner1)),4),
+ "cap_narrowing_px":cap_narrow_px,"cap_height_px":cap_height_px,
+ "cap_mm_per_mm":round(cap_mm_per_mm,4),
+ "dx_per_dy":round(slope_px(p_outer0,p_outer1),4),           # 兼容键：外轮廓口径
+ "deg_from_horizontal":round(math.degrees(math.atan(1/abs(slope_px(p_outer0,p_outer1)))),2),
+ "note":"锚点式测量：外轮廓斜线/内棱斜线/盖沿收窄三者口径不同（斜棱面过渡 22px），"
+   "与 V1/V2 同源的 cap_mm_per_mm 用于区门对照；内棱差写进诚实边界"}
 # 内棱竖线（直边面与斜棱面交界）
 in_col=ink[F_SHOULDER+5:F_BOT-5,FB0:FB1].sum(0)
 cand=[(i+FB0,int(v)) for i,v in enumerate(in_col) if v>0.55*(F_BOT-F_SHOULDER)]

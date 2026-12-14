@@ -1,15 +1,15 @@
 {
   "profile_type": "chamfered_rect_with_rounded_corners",
-  "chamfer": 16.0,
-  "corner_round": 3.2,
+  "chamfer": 19.87,
+  "corner_round": 12.0,
   "edge_steps": 9,
   "corner_steps": 4,
   "body_half_w": 60.0,
   "body_half_d": 60.0,
   "body_height": 108.0,
-  "shoulder_z": 96.0,
+  "shoulder_z": 81.64,
   "lid_seat_z": 108.0,
-  "lid_seat_r": 44.0,
+  "lid_seat_r": 37.35,
   "lid_top_z": 113.5,
   "knob_r": 6.0,
   "knob_z": 116.0,
@@ -54,7 +54,7 @@
   "plaque_half_h": 23.0,
   "handedness": "spout = +X, no side handle, handle plane = Y0 (front-back symmetry plane)",
   "unit": "concept mm (NOT engineering dimension)",
-  "shoulder_taper_ratio": 0.1,
+  "shoulder_taper_ratio": 0.4825,
   "lid_top_ratio": 0.82,
   "grip_ring_flatten": 0.25,
   "ratio_registry_note": "step-04 比例口径统一：三项形态比例系数登记入唯一参数源，脚本不得私藏",
@@ -66,5 +66,6 @@
   "spout_form_3d": "circular_section_sweep",
   "spout_3d_cognition_note": "step-06 三维认知：壶嘴本体为**圆形断面**沿嘴轴扫掠的锥台；根部与 +X 肩棱面相交成**椭圆环领圈**（环形交界）；斜切平面切圆管得椭圆口。三视只是同一三维体的不同投影面，不得从单张二维投影反推形制。hh ≈ hy·cos(spout_elev_deg) 是断面垂直于轴时圆在 Z 向的读数；step-08 精化：接触面椭圆的两半轴由正视/俯视各自独立定，沿轴渐变回圆断面。 [step-07 安装参数由真源反哺，形制不变]",
   "spout_mount_measurement_note": "step-07 位置/尺度由用户新三视图正视图测量反哺：改的是安装位置、轴倾角、断面尺度与收敛比；**形制不变**——仍为圆形断面扫掠锥台 + 环形交界 + 斜切椭圆口，三视仍共用同一三维几何（R40）。所有键为已有键，非新增器物尺寸。 [step-07 交付前自查：根部环与棱面共面竖直，断面平面沿轴渐变；仍为真圆，形制不变] [交付前二次校准：根部环竖直后 r0 由 26 改为 18，使 Z 跨度命中真源 0.3325] [step-08：根部精化为椭圆接触面，长/宽/位置三审核面由两视合定]",
-  "junction_ellipse_note": "step-08 接触面椭圆：长(Z 半轴)=spout_root_half_h 由正视图根部弧定；宽(Y 半轴)=spout_root_half_y 由俯视图接触面斜线间距定；椭圆中心由正视 (x,z) + 俯视 (y) 合定；断面沿轴由椭圆渐变回圆（壶嘴是圆形，R40），口部斜切平面切圆管得椭圆口。两半轴不再满足 hy·cos(e)，而是**两视各自独立定**。"
+  "junction_ellipse_note": "step-08 接触面椭圆：长(Z 半轴)=spout_root_half_h 由正视图根部弧定；宽(Y 半轴)=spout_root_half_y 由俯视图接触面斜线间距定；椭圆中心由正视 (x,z) + 俯视 (y) 合定；断面沿轴由椭圆渐变回圆（壶嘴是圆形，R40），口部斜切平面切圆管得椭圆口。两半轴不再满足 hy·cos(e)，而是**两视各自独立定**。",
+  "z3_structure_note": "step-10 S3 壶身单变量重绘：由第九步结构测量反哺 5 个已有键(shoulder_z/shoulder_taper_ratio/chamfer/corner_round/lid_seat_r)；chamfer_outline 首次真正使用 r 与 n_corner 生成顶点圆弧；肩段由 base→target 逐点线性插值成独立斜棱面（非整圈统一缩放）；Z1 椭圆接触面 / Z2 提梁 / Z4 珠钮 / Z5 铭牌全部冻结。 [交付前自查：真源俯视四角为大圆弧，8.34 偏小 → 二次校准 12.0（受斜棱面 0.45 上限约束）]"
 }

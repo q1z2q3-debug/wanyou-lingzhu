@@ -80,23 +80,23 @@
     "note": "口部在盖沿之下约 (374-317)=57px；根部弧自 390 延伸至 517，为环形交界与棱面相交的椭圆弧"
   },
   "ours": {
-    "body_B_px": 193.05,
+    "body_B_px": 188.23,
     "body_H_px": 167.4,
     "spout_root_center_from_bottom": 0.6426,
     "spout_root_span_over_H": 0.3325,
     "spout_mouth_center_from_bottom": 0.8409,
-    "spout_protrude_over_B": 0.1785,
-    "spout_mouth_width_over_B": 0.0924,
-    "spout_bbox_area_over_body": 0.0819,
+    "spout_protrude_over_B": 0.1959,
+    "spout_mouth_width_over_B": 0.0948,
+    "spout_bbox_area_over_body": 0.084,
     "declared_elev_deg": 46,
     "row_peaks": [
       [
         223,
-        120
+        102
       ],
       [
         232,
-        170
+        124
       ],
       [
         400,
@@ -123,18 +123,18 @@
     },
     "spout_protrude_over_B": {
       "truth": 0.1646,
-      "ours": 0.1785,
-      "delta": 0.0139
+      "ours": 0.1959,
+      "delta": 0.0313
     },
     "spout_mouth_width_over_B": {
       "truth": 0.072,
-      "ours": 0.0924,
-      "delta": 0.0204
+      "ours": 0.0948,
+      "delta": 0.0228
     },
     "spout_bbox_area_over_body": {
       "truth": 0.1779,
-      "ours": 0.0819,
-      "delta": -0.096
+      "ours": 0.084,
+      "delta": -0.0939
     }
   },
   "verdict": "用户『偏下偏小』对应：根部中心/口部中心从底算偏低（数值小于真源）即图上偏下；根部跨度与嘴体 bbox 面积占比小于真源即偏小；凸出过长说明细长化",
