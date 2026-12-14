@@ -1,0 +1,86 @@
+{
+  "version": "step-06",
+  "name": "Z1 三维认知门 · 环形交界 / 圆形断面 / 单一三维源投影",
+  "user_guidance": "三维认知壶嘴的形制，然后映射到交界处的形状是环形，壶嘴是圆形。所以拓扑图画出来是有迹可循的三维认知，二维不同角度看上去虽不一样，但都是三维的不同角度的投影。都是三维的一个投影面。",
+  "checks": {
+    "N1 斷面為真圓": {
+      "pass": true,
+      "max_radial_error": 0.0,
+      "points_per_ring": 24,
+      "note": "断面上 M 点共圆、到圆心距离恒为 r(t)；垂直于嘴轴 T 的真圆，不是四边形"
+    },
+    "N2 交界處為環形": {
+      "pass": true,
+      "collar_center": [
+        58.98,
+        17.5,
+        79.36
+      ],
+      "collar_radius": 17.5,
+      "root_radius": 14.0,
+      "blend": 0.8,
+      "blen": 1.2,
+      "v_converge_from_R37": true,
+      "note": "圆形断面与 +X 肩棱面相交成椭圆环领圈；领圈外环沿嘴轴后退、半径放大 1/blend"
+    },
+    "N3 參數自洽（圓的兩個讀數）": {
+      "pass": true,
+      "cos_elev": 0.848,
+      "hh_root_err": 0.127,
+      "hh_tip_err": 0.52,
+      "note": "hy/hh 本就是圆形断面在 Y/Z 向的读数；R36 误读为四棱台半宽/半高"
+    },
+    "N4 真源口部圓形": {
+      "pass": true,
+      "angular_coverage": 0.833,
+      "concentric_rings": 6,
+      "note": "真源俯视口部圆形开口 + 同心圆环（管壁/内腔），非方形/楔形口"
+    },
+    "N5 同一三維源 · 三投影面": {
+      "pass": true,
+      "visible_line_counts": {
+        "front": 24,
+        "top": 24,
+        "iso": 24
+      },
+      "side_lines": 0,
+      "single_source": "四台相机共用同一 SPOUT 几何 + 同一 proj；无分支私画",
+      "note": "正视/俯视/轴测外轮廓不同，但都是同一圆形断面几何的投影；侧视沿轴被壶身遮挡而消失"
+    },
+    "N6 放射拓撲可循跡": {
+      "pass": true,
+      "meridians": 24,
+      "points_per_meridian": 10,
+      "latitude_rings": 8,
+      "latitude_closed": true,
+      "note": "每条经线：领圈外环 → 根部环 → 8 断面圆环 → 斜切椭圆口环；纬线是闭合圆环非四边形"
+    },
+    "N7 不為投影擬合改形制": {
+      "pass": true,
+      "truth_2d_gap": 0.206,
+      "note": "二维对照差距如实保留进诚实边界；不把圆形本体削成棱台去凑二维图，也不改参数拟合"
+    },
+    "N8 既有門未破壞": {
+      "pass": true,
+      "gates": {
+        "z1_sop": true,
+        "z2": true,
+        "step02": true,
+        "proportion": true,
+        "rigor": true
+      }
+    }
+  },
+  "passed": 8,
+  "total": 8,
+  "all_pass": true,
+  "sop": {
+    "S0": true,
+    "S1": "偏差：R36 从单张二维投影反推三维形制（楔形四棱台）",
+    "S2": "三审核面 C1/C2/C3 真源测量（本文件同源）",
+    "S3": "只改 spout_points / spout_fan / junction_through_lines / spout_lines + dna 认知口径登记",
+    "S4": "8/8",
+    "S5": "全门复跑 + 回灌"
+  },
+  "honesty": "概念级线框非工程图纸；UNSET 未填；未新增器物尺寸；真源渲染图口部半径峰为边缘统计估计；圆形断面使正视外轮廓角度/占比与真源 AI 图的差距如实保留，不用二维拟合改写三维形制；斜切椭圆口是斜切平面切圆管的结果，不破坏断面圆形"
+}

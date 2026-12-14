@@ -39,6 +39,16 @@
 可跑证据：`scripts/vector_sop_gate.py`、`runs/vector_sop/state.json`、`scripts/prajna_3d_views.py`、
 `runs/wireframe/prajna_fit_100.json`、`runs/wireframe/prajna_step02_gate.json`。
 
+## 三维认知抽检（第六步 · G-40）
+出/迭代矢量图前须**先声明三维本体形制**：断面族显式给出（如垂直于轴的真圆 + 两正交基、
+`hh≈hy·cos(仰角)` 自洽）、交界处声明环形（与棱面相交成椭圆领圈）、经线从领圈外环贯穿到口环且
+纬线为闭合圆环；三视共用同一几何与 proj，侧视消失是遮挡结果。
+**禁止从单张二维投影反推三维形制**（圆锥台/方棱台单视轮廓不可区分）；二维对照差距只记录进诚实边界，
+不为拟合二维图改三维参数；认知口径登记进 `dna.json` 并同步文字标注。
+可跑证据：`scripts/z1_3d_cognition_measure.py`、`runs/vector_sop/z1_3d_cognition_measurement.json`、
+`scripts/z1_3d_cognition_gate.py`、`runs/vector_sop/z1_3d_cognition_state.json`、
+`docs/自在燒壺_第六步_三維認知壺嘴形制.md`。
+
 ## Z2 提梁区抽检（第五步 · G-39）
 提梁须按三审核面走：B1 拱型三态（正視拱環/側視豎桿/俯視橫帶，不改已达标项）、
 B2 藤编握段（密集叠环、覆盖弧段、两端束口、三态同源）、

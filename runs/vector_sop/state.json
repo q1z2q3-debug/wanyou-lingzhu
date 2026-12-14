@@ -165,13 +165,13 @@
         },
         "Z1-2 上緣仰角對齊32度": {
           "pass": true,
-          "top_deg": 34.16,
+          "top_deg": 33.74,
           "declared": 32.0
         },
         "Z1-3 楔形收斂": {
           "pass": true,
-          "bot_deg": 45.0,
-          "top_deg": 34.16,
+          "bot_deg": 40.36,
+          "top_deg": 33.74,
           "truth_bot_deg": 58.1,
           "note": "方向對；實測 58.1° 與本版 38.1° 差距如實記錄"
         },
@@ -183,8 +183,8 @@
         },
         "Z1-5 根部V匯聚": {
           "pass": true,
-          "root_gap": 0.433,
-          "section_gap": 4.333,
+          "root_gap": 0.33,
+          "section_gap": 3.3,
           "ratio": 0.1,
           "note": "源環間距 = 斷面間距 × 0.1 → 根部密集；真源密度 115 > 65"
         },
@@ -203,9 +203,9 @@
         "Z1-8 三視可見": {
           "pass": true,
           "visible_line_counts": {
-            "front": 19,
-            "top": 19,
-            "iso": 19
+            "front": 24,
+            "top": 24,
+            "iso": 24
           }
         },
         "Z1-9 放射拓樸": {
@@ -221,7 +221,7 @@
         "Z1-11 真矢量與配色": {
           "pass": true,
           "svg_count": 3,
-          "polylines": 601,
+          "polylines": 621,
           "palette": [
             "#3f3e3a",
             "#7fa8a8",
@@ -253,7 +253,7 @@
         "Z1-14 交界帶V匯聚": {
           "pass": true,
           "fold_lines": 8,
-          "start_x": 57.6,
+          "start_x": 48.69,
           "root_x": 60.0,
           "root_density": 182,
           "mid_density": 48,
@@ -268,7 +268,7 @@
         },
         "Z1-16 主經線貫穿": {
           "pass": true,
-          "start_x": 58.8,
+          "start_x": 58.98,
           "points": 10,
           "note": "同一條 polyline 起於壺身棱面、經根部環與各斷面、止於斜切口環"
         },
@@ -327,6 +327,8 @@
     "A2_交界處": "腋窩V匯聚+連續彎折+共面嵌入",
     "A3_整體拓樸走向": "24主經線貫穿+緯線斷面+側視消失"
   },
+  "z1_3d_cognition": "8/8",
+  "z1_3d_form": "circular_section_sweep",
   "z2_gate": "13/13",
   "z2_aspects": {
     "B1_拱型與三態": "三態保持不改",

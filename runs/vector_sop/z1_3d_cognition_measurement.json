@@ -1,0 +1,99 @@
+{
+  "version": "step-06",
+  "name": "Z1 三维认知真源测量（S2）",
+  "sources": [
+    "projects/prajna-handle-teapot/refs/05-spout-render.png",
+    "projects/prajna-handle-teapot/refs/04-spout-wire.png"
+  ],
+  "aspects": {
+    "C1_根部環形": {
+      "junction_band_px": [
+        600,
+        670
+      ],
+      "density_profile": [
+        0,
+        0,
+        36,
+        44,
+        14,
+        12,
+        10,
+        13,
+        10,
+        9,
+        6,
+        9,
+        8,
+        8
+      ],
+      "root_density": 341,
+      "v_converge_from_R37": true,
+      "root_density_R37": 182,
+      "mid_density_R37": 48,
+      "ring_root": "圆形断面与 +X 肩棱面相交 → 椭圆环领圈（spout_root_blend=0.8 导出放大比）；根部环 24 采样点与断面环同源，交界处形制为**环形**而非四角",
+      "note": "腋窝 V 形汇聚已证；本轮认知增量是「环形根部 → 圆形断面」的连续映射"
+    },
+    "C2_壺嘴圓形斷面": {
+      "render_mouth_center": [
+        1008.2,
+        1142.4
+      ],
+      "radius_peaks_px": [
+        [
+          33.8,
+          144
+        ],
+        [
+          35.2,
+          142
+        ],
+        [
+          45.8,
+          137
+        ],
+        [
+          44.2,
+          127
+        ],
+        [
+          50.2,
+          127
+        ],
+        [
+          32.2,
+          126
+        ]
+      ],
+      "angular_coverage_12_sectors": 0.833,
+      "circular_mouth": true,
+      "concentric_rings": 6,
+      "note": "真源俯视口部为圆形开口 + 同心圆环（管壁/内腔），非方形或楔形口",
+      "param_circularity": {
+        "cos_elev_deg": 0.848,
+        "hy_root": 14.0,
+        "hh_root": 12.0,
+        "hh_root_predicted_by_circle": 11.873,
+        "hh_root_err": 0.127,
+        "hy_tip": 10.0,
+        "hh_tip": 9.0,
+        "hh_tip_predicted_by_circle": 8.48,
+        "hh_tip_err": 0.52,
+        "conclusion": "hh ≈ hy·cos(仰角) → 现有 hy/hh 本就是**圆形断面**在 Y / Z 两方向的读数；R36 将其误读为『四棱台半宽/半高』，属参数层 ↔ 三维认知层静默矛盾"
+      },
+      "param_circular_consistent": true
+    },
+    "C3_三視同源投影": {
+      "projection_ambiguity": "圆形锥台与方形棱台在单一正视/俯视投影下外轮廓同为两条收敛斜线 → **不可从单张二维投影反推三维形制**（R36 的认知错误根源）",
+      "front_top_deg": 31.8,
+      "front_bot_deg": 58.1,
+      "declared_elev_deg": 32.0,
+      "top_view_converge_ratio": 0.221,
+      "side_view_spout_visible": false,
+      "single_3d_source": "四台相机共用同一几何 + 同一 proj 函数；三视是同一三维体的不同投影面，非三张各自画的图",
+      "traceable_topology": "根部环 → 各断面圆环 → 斜切椭圆口，24 经线贯穿，轨迹连续可循"
+    }
+  },
+  "verifier_fix": "C1 初用 prof[40:]（实为嘴中段+口部密度回升区）当『外部』比 V 汇聚 → 判 false；改引用 R37 已过门的 A2 实测（182>48），本轮 C1 只验环形根部；测量对象定义错误，非图错",
+  "honesty": "审核用测量值，与 dna.json 设计假定值分开存放；不写回参数、不新增器物尺寸；渲染真源口部半径峰为边缘像素统计估计值；真源为 AI 生成图"
+}

@@ -62,5 +62,7 @@
   "vector_grip_arc_t0": 0.28,
   "vector_grip_arc_t1": 0.72,
   "vector_lug_leaf_ratio": 2.3,
-  "vector_layer_note": "step-05 表现层/几何层分工：grip_rings=8 属 3D 网格（MC 步长 Nyquist 限制）；vector_grip_rings / vector_grip_arc_* / vector_lug_leaf_ratio 属矢量线描表现层，由真源测量反哺，非器物尺寸；两者分工不同，不构成文字层矛盾"
+  "vector_layer_note": "step-05 表现层/几何层分工：grip_rings=8 属 3D 网格（MC 步长 Nyquist 限制）；vector_grip_rings / vector_grip_arc_* / vector_lug_leaf_ratio 属矢量线描表现层，由真源测量反哺，非器物尺寸；两者分工不同，不构成文字层矛盾",
+  "spout_form_3d": "circular_section_sweep",
+  "spout_3d_cognition_note": "step-06 三维认知：壶嘴本体为**圆形断面**沿嘴轴扫掠的锥台；根部与 +X 肩棱面相交成**椭圆环领圈**（环形交界）；斜切平面切圆管得椭圆口。三视只是同一三维体的不同投影面，不得从单张二维投影反推形制。hh ≈ hy·cos(spout_elev_deg) 即圆形断面在 Z 向的读数，hy/hh 非四棱台半宽/半高。"
 }

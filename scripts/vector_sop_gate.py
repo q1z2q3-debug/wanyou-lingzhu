@@ -189,6 +189,7 @@ S["S5 回灌與跨區一致性"]={"pass":S["S4 區審核門"]["pass"] and all(ga
 Z1_ALL=all(v["pass"] for v in S.values())
 # 多区总状态：Z1 为历史快照，Z2 由独立门脚本产出；两区都全过才算总门过
 Z2=jl("runs/vector_sop/z2_state.json") if exists("runs/vector_sop/z2_state.json") else None
+Z3C=jl("runs/vector_sop/z1_3d_cognition_state.json") if exists("runs/vector_sop/z1_3d_cognition_state.json") else None
 Z2OK=bool(Z2 and Z2["all_pass"])
 ALL=Z1_ALL and Z2OK
 # S6 门控放行：只有当前区六步全过才写 next_zone
@@ -199,6 +200,8 @@ R={"version":"step-05","name":"矢量圖製作全流程 · 多區逐步審核門
  "passed_steps":sum(1 for v in S.values() if v["pass"]),"total_steps":len(S),
  "z1_gate":f"{S['S4 區審核門']['passed']}/{S['S4 區審核門']['total']}",
  "z1_aspects":{"A1_口部":"口面內網格","A2_交界處":"腋窩V匯聚+連續彎折+共面嵌入","A3_整體拓樸走向":"24主經線貫穿+緯線斷面+側視消失"},
+ "z1_3d_cognition":(Z3C["checks"] and f"{Z3C['passed']}/{Z3C['total']}") if Z3C else None,
+ "z1_3d_form":jl("projects/prajna-handle-teapot/model/dna.json").get("spout_form_3d"),
  "z2_gate":Z2["z2_gate"] if Z2 else None,
  "z2_aspects":Z2["aspects"] if Z2 else None,
  "zone_states":{"Z1":{"gate":f"{S['S4 區審核門']['passed']}/{S['S4 區審核門']['total']}","all_pass":Z1_ALL},

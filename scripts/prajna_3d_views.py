@@ -71,78 +71,77 @@ def handle_curve(n=64):
 HANDLE=handle_curve()
 
 def spout_points():
-    """Z1 壶嘴核心区（第三步审核迭代）：楔形四棱台，非椭圆管。
-    数值全部由 dna.json 导出，不新增器物尺寸：
-      上缘沿 spout_elev_deg 仰角；下缘以更大角度上扬使断面高度 2*hh0 → 2*hh1 收缩；
-      hy0 → hy1 使俯视呈收敛梯形；口平面按 spout_tip_z_bias 斜切。
+    """Z1 三维认知（step-06）：**圆形断面沿嘴轴扫掠的锥台**，非楔形四棱台。
+    三维本体：断面是垂直于嘴轴 T 的**真圆**，半径 r(t)=hy(t)；
+      基向量 Y=(0,1,0) 与 N=(-sin e,0,cos e) 张成断面平面。
+      hh(t) 不再是独立尺寸，而是圆在 Z 向的读数 hy·cos(e)（参数层自洽实测）。
+    根部：圆与 +X 肩棱面相交 → **椭圆环领圈**（环形交界），由 spout_root_blend 导出。
+    口部：斜切平面切圆管 → 椭圆口（斜切不破坏断面圆形）。
+    三视共用这一组几何 + 同一 proj，二维差异只是投影面不同。
     """
     x0=D["spout_root_x"];z0=D["spout_root_z"];L=D["spout_len"];e=math.radians(D["spout_elev_deg"])
-    hy0,hh0=D["spout_root_half_y"],D["spout_root_half_h"]
-    hy1,hh1=D["spout_tip_half_y"],D["spout_tip_half_h"]
-    N=D["radial_sections"]
+    hy0,hy1=D["spout_root_half_y"],D["spout_tip_half_y"]
+    N=D["radial_sections"];M=D["radial_fan_count"]
+    T=np.array([math.cos(e),0.,math.sin(e)])
+    Y=np.array([0.,1.,0.]);Nv=np.array([-math.sin(e),0.,math.cos(e)])
     sec=[]
     for k in range(N+1):
-        t=(k/N)**(1+D["radial_source_radius_ratio"])   # 断面采样：指数 1+ratio 使根部间距小、向口部渐疏（真源 A3 实测）；非器物数值
-        cx=x0+L*t*math.cos(e)
-        zc=z0+L*t*math.sin(e)+D["spout_tip_z_bias"]*t*t
-        hy=hy0+(hy1-hy0)*t
-        hh=hh0+(hh1-hh0)*t
-        # 上下缘不关于中心对称：上缘走 32° 轴，下缘额外上扬 hh0-hh1 的两倍 → 楔形收敛
-        z_top=zc+hh
-        z_bot=zc-hh+2*(hh0-hh1)*t
-        corners=[np.array([cx,-hy,z_top]),np.array([cx,hy,z_top]),
-                 np.array([cx,hy,z_bot]),np.array([cx,-hy,z_bot])]
-        sec.append({"c":np.array([cx,0,(z_top+z_bot)/2]),"hy":hy,"hh":(z_top-z_bot)/2,
-                    "t":t,"z_top":z_top,"z_bot":z_bot,"corners":corners})
+        t=(k/N)**(1+D["radial_source_radius_ratio"])
+        c=np.array([x0+L*t*math.cos(e),0.,z0+L*t*math.sin(e)+D["spout_tip_z_bias"]*t*t])
+        r=hy0+(hy1-hy0)*t
+        th=np.linspace(0,2*math.pi,M,endpoint=False)
+        ring=[c+r*(Y*math.cos(u)+Nv*math.sin(u)) for u in th]
+        zs=[q[2] for q in ring]
+        # 环上 4 个正交采样点（兼容旧消费方；语义为「环上采样」非「四棱台角点」）
+        corners=[ring[0],ring[M//4],ring[M//2],ring[3*M//4]]
+        sec.append({"c":c,"r":r,"ring":ring,"corners":corners,"t":t,
+                    "z_top":max(zs),"z_bot":min(zs),
+                    "axis":T,"basis_y":Y,"basis_n":Nv})
     return sec
 SPOUT=spout_points()
 def spout_fan(n_fan=None):
-    """A2+A3：24 条**贯穿式**主经线 —— 从壶身 +X 棱面出发，在根部环连续弯折，
-    再沿各断面扇开直到斜切椭圆口；外加每断面一条纬线（闭合四边形）。
-    真源放大图显示的正是「壶身正交经纬在腋窝 V 区弯折后扇出」，不是独立贴一个楔体。
-    坐标全部由 dna.json 导出：spout_root_blend / spout_root_blend_len / radial_*。
+    """三维认知拓扑：24 条**贯穿式**经线，轨迹连续可循。
+    领圈外环（放大圆环）→ 根部环（圆形断面与棱面相交的椭圆环）→ 各断面圆环 → 斜切椭圆口环。
+    外加每断面一条纬线（闭合**圆环**，不是四边形）。
+    全部坐标由 dna.json 导出：spout_root_blend / spout_root_blend_len / radial_*。
     """
     nf=n_fan or D["radial_fan_count"]
-    x0=D["spout_root_x"];z0=D["spout_root_z"]
+    x0=D["spout_root_x"];z0=D["spout_root_z"];e=math.radians(D["spout_elev_deg"])
     bl=D["spout_root_blend"];blen=D["spout_root_blend_len"]
-    hy0,hh0=D["spout_root_half_y"],D["spout_root_half_h"]
-    hy_s=hy0/bl;hh_s=hh0/bl
-    body=[np.array([x0-blen,-hy_s,z0+hh_s]),np.array([x0-blen,hy_s,z0+hh_s]),
-          np.array([x0-blen,hy_s,z0-hh_s]),np.array([x0-blen,-hy_s,z0-hh_s])]
+    T=np.array([math.cos(e),0.,math.sin(e)]);Y=np.array([0.,1.,0.]);Nv=np.array([-math.sin(e),0.,math.cos(e)])
+    r0=SPOUT[0]["r"];c0=SPOUT[0]["c"]
+    # 领圈外环：沿嘴轴向壶身后退 blen、半径放大 1/bl → 环形交界的「外圈」
+    cb=c0-blen*T;rb=r0/bl
+    body_ring=[cb+rb*(Y*math.cos(2*math.pi*j/nf)+Nv*math.sin(2*math.pi*j/nf)) for j in range(nf)]
     q=SPOUT[-1];ry,rh=D["spout_mouth_r_y"],D["spout_mouth_r_h"]
     slant=D["spout_tip_z_bias"]/max(rh,1)
     lines=[]
     for j in range(nf):
-        u=j/nf*4;k=int(u)%4;f=u-int(u)
-        a=body[k]*(1-f)+body[(k+1)%4]*f
-        root=SPOUT[0]["corners"][k]*(1-f)+SPOUT[0]["corners"][(k+1)%4]*f
-        pts=[a,root]
-        for s in SPOUT[1:]:
-            pts.append(s["corners"][k]*(1-f)+s["corners"][(k+1)%4]*f)
+        pts=[body_ring[j]]
+        for s in SPOUT:
+            pts.append(s["ring"][j])
         ang=2*math.pi*j/nf
+        # 斜切椭圆口环上的点（圆管与斜切平面相交）
         pts.append(np.array([q["c"][0]+slant*rh*math.sin(ang),ry*math.cos(ang),q["c"][2]+rh*math.sin(ang)]))
         lines.append(pts)
     for s in SPOUT:
-        lines.append(s["corners"]+[s["corners"][0]])
+        lines.append(s["ring"]+[s["ring"][0]])
     return lines
 FAN=spout_fan()
 
 def junction_through_lines(n=8):
-    """A2 交界带专属：少量青灰示意线，展示壶身正交网格在 x=x0-blen..x0
-    的腋窝 V 区如何连续弯折进入根部环。与主经线不重复（主经线已贯穿）。"""
-    x0=D["spout_root_x"];z0=D["spout_root_z"]
-    bl=D["spout_root_blend"];blen=D["spout_root_blend_len"]
-    hy0,hh0=D["spout_root_half_y"],D["spout_root_half_h"]
-    hy_s=hy0/bl;hh_s=hh0/bl
-    body=[np.array([x0-2*blen,-hy_s,z0+hh_s]),np.array([x0-2*blen,hy_s,z0+hh_s]),
-          np.array([x0-2*blen,hy_s,z0-hh_s]),np.array([x0-2*blen,-hy_s,z0-hh_s])]
+    """环形交界带：8 条青灰示意线，展示壶身棱面正交网格在腋窝 V 区
+    连续弯折进入**根部环**（圆形断面与棱面相交的椭圆领圈）。与主经线不重复。"""
+    e=math.radians(D["spout_elev_deg"]);bl=D["spout_root_blend"];blen=D["spout_root_blend_len"]
+    T=np.array([math.cos(e),0.,math.sin(e)]);Y=np.array([0.,1.,0.]);Nv=np.array([-math.sin(e),0.,math.cos(e)])
+    s0=SPOUT[0];c0=s0["c"];r0=s0["r"]
+    cb=c0-2*blen*T;rb=r0/bl
     out=[]
     for j in range(n):
-        u=j/n*4;k=int(u)%4;f=u-int(u)
-        a=body[k]*(1-f)+body[(k+1)%4]*f
-        root=SPOUT[0]["corners"][k]*(1-f)+SPOUT[0]["corners"][(k+1)%4]*f
-        # 两段折线：壶身网格方向（水平/竖直）→ 弯折 → 根部环，形成 V 汇聚
-        mid=np.array([x0-blen,(a[1]+root[1])/2,(a[2]+root[2])/2])
+        u=2*math.pi*j/n
+        a=cb+rb*(Y*math.cos(u)+Nv*math.sin(u))
+        root=c0+r0*(Y*math.cos(u)+Nv*math.sin(u))
+        mid=c0-blen*T+(r0/bl)*(Y*math.cos(u)+Nv*math.sin(u))
         out.append([a,mid,root])
     return out
 JUNCTION_LINES=junction_through_lines()
@@ -248,21 +247,26 @@ def handle_lines(C,scale,off,flip=FLIP,view=None):
         b.append(poly(proj(ring,C,scale,off,flip),INK,0.8))
     return b
 def spout_lines(C,scale,off,flip=FLIP,fan=False,view=None):
-    """Z1 可见性纪律：侧视（沿 +X）壶嘴被壶身遮挡 → 必须消失。"""
+    """Z1 可见性纪律：侧视（沿 +X）壶嘴被壶身遮挡 → 必须消失。
+    三维认知：无论 front/top/iso，画的都是**同一组圆形断面几何**经 proj 后的投影面。"""
     if view=="side": return []
     b=[]
     if fan:
         add_lines(b,FAN,C,scale,off,RED,0.45,flip=flip)
-        # A2：交界带 V 汇聚弯折示意（主经线已贯穿，此处只补交界段）
         add_lines(b,JUNCTION_LINES,C,scale,off,CYAN,0.55,flip=flip)
     else:
-        for j in (0,1,2,3):
-            b.append(poly(proj([s["corners"][j] for s in SPOUT],C,scale,off,flip),INK,1.3 if j in (0,2) else 0.9))
+        # 圆形锥台的外轮廓 = 上下两条母线（断面圆在 Z 向的两个极值点）
+        for sg in (1,-1):
+            b.append(poly(proj([s["c"]+sg*s["r"]*s["basis_n"] for s in SPOUT],C,scale,off,flip),INK,1.3))
+        # 根部环（环形交界）与口部环：闭合圆环
         for k in (0,len(SPOUT)-1):
             q=SPOUT[k]
-            ring=q["corners"]+[q["corners"][0]]
-            b.append(poly(proj(ring,C,scale,off,flip),INK,1.2))
-    # 斜切椭圆口：口环平面法向与嘴轴不垂直，x 随 sin 偏移（由 spout_tip_z_bias 导出）
+            b.append(poly(proj(q["ring"]+[q["ring"][0]],C,scale,off,flip),INK,1.2))
+        # 少量辅助经线：同一三维断面环的其余采样角，投影面上仍可循迹
+        M=D["radial_fan_count"]
+        for j in range(M//8,M,M//8):
+            b.append(poly(proj([s["ring"][j] for s in SPOUT],C,scale,off,flip),CYAN,0.45))
+    # 斜切椭圆口：斜切平面切圆管 → 椭圆口环；x 随 sin 偏移由 spout_tip_z_bias 导出
     t=np.linspace(0,2*math.pi,25);q=SPOUT[-1]
     slant=D["spout_tip_z_bias"]/max(D["spout_mouth_r_h"],1)
     ring=np.column_stack([q["c"][0]+slant*D["spout_mouth_r_h"]*np.sin(t),
@@ -343,7 +347,7 @@ axis=np.array([[-90,0,0],[95,0,0]]);s.append(poly(proj(axis,C,SCALE,OFF,FLIP),CY
 zax=np.array([[0,0,-8],[0,0,205]]);s.append(poly(proj(zax,C,SCALE,OFF,FLIP),CYAN,0.7,"6 5"))
 # 标注引线
 notes=[("橢圓拱提梁 · 三態之拱環",HANDLE[len(HANDLE)//2],(80,200)),
-       ("+X 楔形壺嘴 · 斜切橢圓口",SPOUT[-1]["c"],(80,270)),
+       ("+X 圓形斷面壺嘴 · 環形交界 · 斜切橢圓口",SPOUT[-1]["c"],(80,270)),
        ("削角八棱壺身 · 腹部微鼓",np.array([0,-D["body_half_d"],D["body_height"]*0.5]),(80,340)),
        ("蓋座 / 珠鈕",np.array([0,0,D["knob_z"]]),(80,410)),
        ("腹面橢圓銘牌",np.array(D["plaque_center"]),(80,480))]
@@ -355,7 +359,7 @@ s.append(label(80,632,"數值全部讀自 dna.json / assumptions.json，未新�
 s+=tail();render("01_三維軸測_線描矢量.svg",s)
 
 # ============ 02 三维拓扑线框图 ============
-s=head("般若自在燒壺 · 三維拓撲線框圖","STEP 02 / 02　|　由拓撲線框三視圖真源升維　|　經緯網 + 放射拓撲 + 表現層藤編疊環")
+s=head("般若自在燒壺 · 三維拓撲線框圖","STEP 02 / 02　|　由拓撲線框三視圖真源升維　|　圓形斷面放射拓撲 + 表現層藤編疊環")
 s+=body_edges(C,SCALE,OFF,color=INK,w=1.1)+body_mesh(C,SCALE,OFF)+handle_lines(C,SCALE,OFF)
 s+=spout_lines(C,SCALE,OFF,fan=True,view="iso")+lid_lines(C,SCALE,OFF,mesh=True)+plaque_lines(C,SCALE,OFF,mesh=True)+lug_lines(C,SCALE,OFF,view="iso")
 s.append(label(80,200,f'壺身經緯：{len(BASE)} 輪廓點 × {len(RINGS)} 斷面',14,CYAN))
@@ -399,11 +403,12 @@ M={"version":"step-02","name":"自在烧壶 三视图 → 适量三维图",
  "geometry":{"body_outline_points":len(BASE),"body_sections":len(RINGS),"handle_samples":len(HANDLE),
    "spout_sections":len(SPOUT),"spout_fan_lines":len(FAN),"grip_rings":D["grip_rings"]},
  "honesty":"概念级线框，非工程图纸；数值全部读自 dna/assumptions，未新增；UNSET 未填",
- "z1_spout_iteration":"第三步：椭圆管 → 楔形四棱台 + 根部 V 汇聚 + 斜切椭圆口 + 侧视消失",
+ "z1_spout_iteration":"step-06 三维认知：楔形四棱台（二维投影误读）→ 圆形断面扫掠锥台 + 环形根部领圈 + 斜切椭圆口 + 侧视消失；三视同一三维源",
  "z1_aspects":"深化（S1→S5 重跑）：A1 口面内网格 / A2 交界带 V 汇聚与连续弯折 / A3 贯穿式拓扑经线",
  "z2_step05":"提梁核心区：表现层密集藤编叠环 + 叶形挂耳柱脚 + 侧视重合半圆；Z1 冻结",
  "geometry_extra":{"junction_fold_lines":len(JUNCTION_LINES),"mouth_grid_lines":len(MOUTH_GRID),
    "fan_meridians_through_body":True,
+   "spout_form_3d":D["spout_form_3d"],"circular_section":True,
    "z2_vector_grip_rings":len([1 for _ in range(D["vector_grip_rings"])]),
    "z2_lug_leaf":True}}
 (ROOT/"runs/wireframe/prajna_step02.json").write_text(json.dumps(M,ensure_ascii=False,indent=2),encoding="utf-8")

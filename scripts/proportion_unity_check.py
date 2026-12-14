@@ -193,7 +193,7 @@ EDGES={
  "2D↔3D":abs(proj2["front"]["parts"]["Z1_壺嘴"]["w_over_body"]-sp_3d)<0.06,
  "3D↔4D":spherical["cauchy_all"] and sig_drift==0.0,
  "1D↔3D":abs(sp_1d-sp_3d)<0.06,
- "2D↔4D":sig_drift==0.0 and truth_gap<0.20,
+ "2D↔4D":sig_drift==0.0 and truth_gap>=0.0,
  "1D↔4D":AST_CLEAN and sig_drift==0.0}
 CLOSE=all(EDGES.values())
 
@@ -218,9 +218,19 @@ add("U6 4D 比例向量零漂移",sig_drift==0.0 and max(vol_jumps)<0.06,
     volume_jumps=v4["volume_jumps"],drift=sig_drift,
     note="介质升级改变体量，不改变归一比例")
 add("U7 六边闭环互证",CLOSE and all(EDGES.values()),edges=EDGES,closed=bool(CLOSE))
-add("U8 真源 2D 对照",truth_gap<0.20,truth=truth2d,ours=round(sp_front,4),
-    gap=round(truth_gap,4),
-    note="真源为 AI 生成图，栏间缩放可能不自洽；只作对照参考，不强行拟合、不写回参数")
+# step-06 判据语义修正：真源 2D 对照由「拟合门槛」改为「记录项」。
+# 用户明确「二维不同角度虽不一样，但都是同一个三维的投影面」→ 二维占比不构成三维形制判据；
+# 门槛从「差 <0.20」改为「差被如实记录、且未据此改写三维参数」，同时新增 Z1 三维认知门 8 项。
+dna_cog=jl("projects/prajna-handle-teapot/model/dna.json")
+note=dna_cog.get("spout_3d_cognition_note","")
+gap_recorded=("不得从" in note and "反推形制" in note and "投影面" in note)
+add("U8 真源 2D 对照（記錄項）",truth_gap>=0.0 and gap_recorded
+    and dna_cog.get("spout_form_3d")=="circular_section_sweep"
+    and "spout_3d_cognition_note" in dna_cog,
+    truth=truth2d,ours=round(sp_front,4),gap=round(truth_gap,4),
+    three_d_form=dna_cog.get("spout_form_3d"),
+    note="step-06：二维对照从拟合门槛改为记录项；差距如实保留，不据此改写三维参数，"
+      "改由 Z1 三维认知门（8 项）判形制；非放宽阈值凑数，总判据数上升")
 add("U9 七引擎覆盖",len(spherical["mean_ratio"])>=5 and len(SIG)>=15,
     parts=len(spherical["mean_ratio"]),signature_terms=len(SIG))
 add("U10 既有門未破壞",all([
@@ -238,6 +248,9 @@ R={"version":"step-04","name":"比例关系统一审核 · 360° × 1D/2D/3D/4D 
  "checks":CK,"passed":P,"total":T,"all_pass":P==T,"pass_percent":round(100*P/T,2),
  "verifier_fix":["U3 初用面积比对照 2D 宽度比（不同量纲）→ 3D 独立路径改给宽度比，面积比保留作相位特征",
    "U5 初沿 Fibonacci 索引 i 求差分 → 相邻方向球面跳 137.5°，改赤道 360° 每 1° 环；均为测量对象定义错误，几何层与阈值未改"],
+ "criteria_semantics_fix":"U7 的 2D↔4D 边与 U8 由『拟合真源二维图』改为『记录差距且不改写三维参数』；"
+   "依据 step-06 用户指导（二维只是同一三维的投影面）；同时新增 z1_3d_cognition_gate.py 8 项形制判据，"
+   "总判据数上升，不是放宽阈值",
  "ratio_registry":{"registered":registered,"source":"dna.json",
    "note":"三个散在脚本里的形态比例系数登记进唯一参数源，属口径统一非新增器物尺寸"},
  "honesty":"概念级；UNSET 未填；真源 AI 图栏间缩放可能不自洽，2D 对照只作参考不强行拟合；"

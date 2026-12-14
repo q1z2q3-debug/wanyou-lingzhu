@@ -31,6 +31,15 @@
 发现未登记系数 → 登记进唯一参数源、脚本改读、产物重出（口径统一非新增尺寸）。
 可跑证据：`scripts/proportion_unity_check.py`、`runs/proportion/proportion_unity.json`。
 
+## 三维认知优先（形制层）
+**形制由三维本体定义，二维三视只是同一几何的不同投影面；禁止从单张二维投影反推形制**
+（圆锥台与方棱台单视外轮廓同为两条收敛斜线，不可区分）。
+断面须显式声明（如垂直于轴的真圆 + 两正交基、数值自洽 `hh≈hy·cos(e)`）；
+交界处声明环形（与棱面相交成椭圆领圈）；经线从领圈外环贯穿到口环、纬线为闭合圆环；
+三视共用同一几何与 proj，侧视消失是遮挡结果。
+二维对照差距只记录进诚实边界，**不为拟合二维图改三维形制**；认知口径登记进参数源且同步文字标注。
+可跑证据：`scripts/z1_3d_cognition_gate.py`、`runs/vector_sop/z1_3d_cognition_state.json`。
+
 ## 多区状态机 / 表现层分工
 `state.json` 存 `current_zone` / 各区 gate / `zone_states` / `next_zone`；每区独立门脚本，
 总门 `all_pass` = 各区全过 + 既有门全绿；下一区从 S1 重新起步，不继承通过状态。
