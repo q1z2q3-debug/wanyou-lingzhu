@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## step-24 — 只管回转体：等宽 ≠ 回转对称
+- 承接「先只管回旋体，去仓库看看」+ 外部项目调研。GitHub 检索命中最相关
+  `zmzxy/suyuan-cad`（Apache-2.0，二维刀具图纸 → STEP AP214，5% 对称性闸门明确拒建不适回转的图纸）。
+  **只借鉴口径，独立实现；其源码未 clone、未复制、未运行**。
+- **自查结论**：本地 `specs/washer_rotational.json` 标 `symmetry: rotational`，但通用通道的
+  `rotational` 分支走 `chamfer_profile`（削角矩形，圆角近圆）。正视/侧视等宽使反算门 5/5 全过，
+  却是**必要条件冒充充分条件**：绕 Z 每 1° 投影宽度起伏 **0.292893**，45° 达 169.71（=120√2）。
+- **重建**：新增 `circle_profile(r, n=32)`，母线 (z,r) 绕 Z 回转出真圆断面；`build()` 的
+  `rotational` 分支与内壁同时切换。`spec` 一行未改，仍是 **4 分件 / 1024 面 / 3072 顶点**，四格式重出。
+- **适用性闸门** `rotational_applicability()`：360 方位宽度起伏 ≤5%、同 z 断面按半径分簇后的
+  簇内圆度 ≤5%、方位等角比 ≤1.2。实测 **0.292893 → 0.004604**（32 边形离散）、
+  **6.9993 → 1.0000**、圆度 **0.0**、`applicable False → True`；旧网格用同一闸门回测判 `false`。
+- **判据落地**：`reverse_projection_check.py` 的 rotational 类增 3 项（azimuth_invariance_360 /
+  section_roundness / width_rule_2maxr），**23/23 → 26/26**；`manifest.json` 增 `rotational_invariance`。
+- **文字层对齐**：`skills/asset-to-mesh` 的「削角矩形（圆角近圆）」改为「真圆断面 circle_profile」，
+  补「等宽只是回转的必要条件」与 step-24 实证段（R19 家族：分类名 ↔ 技能表 ↔ 几何实现）。
+- **交付**：`scripts/rotational_rebuild_gate.py` **12/12**、`design/07_回轉體重建_等寬與對稱.svg/.png`
+  （360 曲线新旧对照 / 俯视同心圆 / 轴测线框 / 判据表）、`runs/rotational_rebuild_gate.json`。
+- **交付前 3 次自查**：断面半径极差把空心壁厚误算成不圆（9.09%）→ 改按半径分簇；
+  分簇后旧网格簇内圆度近 0 仍抓不到 → 补方位等角比；门 R-10 硬编码技能数 22（实为 23）
+  → 改与 HEAD 追踪集合逐项比对。均为判据/门定义错误，阈值与几何未放宽。
+- **防膨胀**：引擎仍 **7**、技能仍 **23**、增长形态总数未增，本轮只修既有分支与门。
+- **诚实**：32 边形离散使起伏非严格 0；概念级网格、非 B-Rep/STEP；工艺常数 UNSET 未填；
+  元素表「宽 200 / 高 250」与 spec「宽 120 / 高 108」两套口径仍并存未强行拟合。
+
+
 ## step-23 — 优秀项保持同步，差项继续迭代
 - 用户「优秀可以同步，差的要继续迭代」→ 按 R56 自评三条差项逐条落地，优秀项（双形制引擎、29 门全绿、7 引擎）不回滚
 - **差项① 自审体系结构性盲区（原 B−）**：建 `dimension_registry.py` 量纲/语义登记与「同名异物」机检 ——

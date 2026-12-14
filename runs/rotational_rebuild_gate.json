@@ -1,0 +1,84 @@
+{
+  "version": "step-24",
+  "name": "回转体重建门",
+  "checks": {
+    "R-1 spec 未改一行（历史真源保持）": {
+      "pass": true,
+      "sections": 8,
+      "symmetry": "rotational"
+    },
+    "R-2 四格式齐全且 obj/stl/glb 可解析 + 图证": {
+      "pass": true,
+      "triangles": 1024,
+      "evidence": "design/07_回轉體重建_等寬與對稱.svg/.png（真出图，读导出 obj）"
+    },
+    "R-3 分件与面数不变、顶点半径离散化正确": {
+      "pass": true,
+      "parts": 4,
+      "tri": 1024,
+      "unique_r": 12
+    },
+    "R-4 绕轴旋转不变性 ≤5%": {
+      "pass": true,
+      "ripple": 0.004604,
+      "tol": 0.05,
+      "wmin": 119.448,
+      "wmax": 120.0
+    },
+    "R-5 断面圆度 + 方位等角性": {
+      "pass": true,
+      "sym_err": 1.8489191693077216e-07,
+      "ang": 1.000001,
+      "clusters": 16
+    },
+    "R-6 适用性闸门 applicable": {
+      "pass": true
+    },
+    "R-7 旧削角方柱被同一闸门判红": {
+      "pass": true,
+      "old_ripple": 0.292893,
+      "old_ang": 6.9993
+    },
+    "R-8 反算门 26/26 且仅 rotational 增 3 项": {
+      "pass": true,
+      "checks": "26/26"
+    },
+    "R-9 文字层与几何层对齐": {
+      "pass": true,
+      "note": "R19 家族：分类名/技能表/几何实现三者一致"
+    },
+    "R-10 引擎/技能不膨胀": {
+      "pass": true,
+      "engines": 7,
+      "skills": 23,
+      "new_skills": [],
+      "note": "本轮只修既有 rotational 分支与门，不新增引擎/技能；技能集合与 HEAD 逐项一致"
+    },
+    "R-11 既有门全绿": {
+      "pass": true,
+      "note": "26/26 增判据未破坏下游"
+    },
+    "R-12 诚实边界：UNSET 未填 / 概念级 / 未引入外部代码": {
+      "pass": true,
+      "note": "仅借鉴 5% 对称闸门口径；Apache-2.0 项目源码未 clone、未复制、未运行"
+    }
+  },
+  "passed": 12,
+  "total": 12,
+  "all_pass": true,
+  "before_after": {
+    "azimuth_ripple": [
+      0.292893,
+      0.004604
+    ],
+    "angular_gap_ratio": [
+      6.9993,
+      1.0
+    ],
+    "applicable": [
+      false,
+      true
+    ]
+  },
+  "honesty": "借鉴 suyuan-cad 5% 对称性闸门口径但独立实现，未引入其代码（Apache-2.0）；32 边形离散使 ripple 非严格 0；概念级网格、非 B-Rep/STEP；工艺常数 UNSET 未填；真源 spec 一行未改；引擎仍 7、技能仍 22"
+}

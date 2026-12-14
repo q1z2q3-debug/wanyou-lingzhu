@@ -25,5 +25,23 @@
     "width_rule": "正视宽 = 侧视宽 = 2·max(radius)（回转体等宽）",
     "handedness": "N/A（回转体无左右手性；须显式标注 N/A，不可留空）"
   },
-  "honesty": "概念级网格；工艺常数 UNSET 不填；非经工艺确认的生产模型"
+  "honesty": "概念级网格；工艺常数 UNSET 不填；非经工艺确认的生产模型",
+  "rotational_invariance": {
+    "width_min": 119.44754244612176,
+    "width_max": 120.000008849603,
+    "azimuth_ripple": 0.004603886356155674,
+    "max_section_spread": 1.8489191693077216e-07,
+    "symmetry_error": 1.8489191693077216e-07,
+    "max_angular_gap_ratio": 1.0000007111247895,
+    "angular_gap_limit": 1.2,
+    "tolerance": 0.05,
+    "applicable": true,
+    "azimuth_samples": 360,
+    "sections_measured": 9,
+    "radius_clusters": 16,
+    "cluster_gap_ratio": 0.02,
+    "method": "网格顶点 → 360 方位投影宽度 + 同 z 断面按半径分簇后的簇内极差（不读中间数据结构）",
+    "note": "azimuth_ripple 为回转性主判据（绕轴旋转不变性）；symmetry_error 是簇内半径极差，max_angular_gap_ratio 区分「整圈等角圆」与「仅对角成簇的削角方柱」——后者簇内圆度也近 0，单靠半径极差抓不到。同心层按 2%·max(r) 间隙分簇，避免把空心壁厚误判为不圆"
+  },
+  "profile_type": "circle_profile（真圆断面绕 Z 轴回转；step-24）"
 }

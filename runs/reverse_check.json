@@ -8,19 +8,19 @@
       "symmetry": "rotational",
       "triangles": 1024,
       "metrics": {
-        "front_width_x": 120.00000000000001,
+        "front_width_x": 120.0,
         "front_height_z": 108.0,
-        "side_width_y": 120.00000000000001,
+        "side_width_y": 120.0,
         "side_height_z": 108.0,
-        "top_width_x": 120.00000000000001,
-        "top_depth_y": 120.00000000000001,
-        "x_min": -60.00000000000001,
-        "x_max": 60.00000000000001,
-        "y_min": -60.00000000000001,
-        "y_max": 60.00000000000001,
+        "top_width_x": 120.0,
+        "top_depth_y": 120.0,
+        "x_min": -60.0,
+        "x_max": 60.0,
+        "y_min": -60.0,
+        "y_max": 60.0,
         "centroid_xy": [
-          0.0,
-          0.0
+          -1.5126788710517758e-15,
+          1.4802973661668753e-16
         ]
       },
       "declared_width_rule": "正视宽 = 侧视宽 = 2·max(radius)（回转体等宽）",
@@ -43,11 +43,48 @@
         },
         "handedness_NA_explicit": {
           "pass": true
+        },
+        "azimuth_invariance_360": {
+          "pass": true,
+          "ripple": 0.004603886356155674,
+          "tolerance": 0.05,
+          "width_min": 119.44754244612176,
+          "width_max": 120.000008849603,
+          "note": "绕 Z 每 1° 投影宽度相对起伏；旧削角方柱实测 0.292893 应被判红"
+        },
+        "section_roundness": {
+          "pass": true,
+          "symmetry_error": 1.8489191693077216e-07,
+          "angular_gap_ratio": 1.0000007111247895,
+          "clusters": 16,
+          "note": "簇内圆度 + 方位等角性；后者区分整圈圆与仅对角成簇的削角方柱"
+        },
+        "width_rule_2maxr": {
+          "pass": true,
+          "expected": 120,
+          "actual": 120.0
         }
       },
+      "rotational_invariance": {
+        "width_min": 119.44754244612176,
+        "width_max": 120.000008849603,
+        "azimuth_ripple": 0.004603886356155674,
+        "max_section_spread": 1.8489191693077216e-07,
+        "symmetry_error": 1.8489191693077216e-07,
+        "max_angular_gap_ratio": 1.0000007111247895,
+        "angular_gap_limit": 1.2,
+        "tolerance": 0.05,
+        "applicable": true,
+        "azimuth_samples": 360,
+        "sections_measured": 9,
+        "radius_clusters": 16,
+        "cluster_gap_ratio": 0.02,
+        "method": "网格顶点 → 360 方位投影宽度 + 同 z 断面按半径分簇后的簇内极差（不读中间数据结构）",
+        "note": "azimuth_ripple 为回转性主判据（绕轴旋转不变性）；symmetry_error 是簇内半径极差，max_angular_gap_ratio 区分「整圈等角圆」与「仅对角成簇的削角方柱」——后者簇内圆度也近 0，单靠半径极差抓不到。同心层按 2%·max(r) 间隙分簇，避免把空心壁厚误判为不圆"
+      },
       "all_pass": true,
-      "passed": 5,
-      "total": 5
+      "passed": 8,
+      "total": 8
     },
     "prajna_spout_handle": {
       "spec": "prajna_spout_handle",
@@ -209,6 +246,6 @@
     }
   },
   "all_pass": true,
-  "total_checks": 23,
-  "passed_checks": 23
+  "total_checks": 26,
+  "passed_checks": 26
 }

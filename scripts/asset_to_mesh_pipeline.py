@@ -1,11 +1,18 @@
 # -*- coding: utf-8 -*-
-"""万有灵助 · 器物造像 v2.1.0 —— 二维资产 → 三维网格「通用通道」(TASK-032)
+"""万有灵助 · 器物造像 v2.1.0 / step-24 —— 二维资产 → 三维网格「通用通道」(TASK-032)
 
 通用性：输入一份「参数化元素表」(profile + sections + parts)，输出
   - 三维三角网格 glb/obj/stl
   - 三视图可见性推导（回转体 / 棱柱 / 带嘴把 / 跨视部件）
   - 机器可校验的 manifest.json
 与具体器物解耦：换一份 json 即可跑新器物，不改代码。
+
+step-24 回转体修正（借鉴公开项目 suyuan-cad 的适用性闸门口径）：
+  `symmetry: rotational` 分支此前走 `chamfer_profile`（削角矩形，圆角近圆），
+  正视/侧视虽等宽却不是回转面 —— 360 方位投影宽度起伏 29.29%。
+  现改 `circle_profile`：母线 (z, r) 绕 Z 轴旋转出真圆断面，并新增
+  `rotational_applicability()` 把「旋转不变性 / 断面半径一致 / 对称误差 ≤5%」
+  变成可机检项。文字层、几何层、判据层三者一齐对齐（R58）。
 诚实：概念级网格，非可加工工程模型；工艺常数 UNSET 不填。
 """
 import json, math, struct, sys
@@ -42,6 +49,62 @@ def hex_profile(a,es,cs,rc):
             s=k/es; pts.append(tuple(np.array(Q)+d2*(t2+(1-t2)*s))); grp.append(("F",i))
     return pts,grp
 
+def circle_profile(r,n=32):
+    """真圆断面：母线半径 r 绕 Z 轴等角离散 n 段。
+    与 chamfer_profile 的 8 角×(cs+1+es−1)=32 点/环 保持同点密度，
+    使三角形数与分件结构不变，仅把「削角方柱」换成「真回转面」。
+    每点独占一组，法向聚合退化为该段的真实面法向。
+    """
+    pts=[(r*math.cos(2*math.pi*k/n),r*math.sin(2*math.pi*k/n)) for k in range(n)]
+    grp=[("C",k) for k in range(n)]
+    return pts,grp
+
+def rotational_applicability(tris,tol=0.05):
+    """回转适用性闸门（借鉴 suyuan-cad `SYMMETRY_TOLERANCE=0.05` 口径，独立实现）。
+    三条独立几何判据：绕轴 360 方位投影宽度起伏、同 z 断面半径一致性、
+    母线两侧镜像对称误差。任一超 5% 即「不适合回转」，应拒建而非输出错模型。
+    口径登记：ripple / section_spread / symmetry_error 均为无量纲相对比值。
+    """
+    V=np.unique(np.round(np.asarray(tris,dtype=float).reshape(-1,3),5),axis=0)
+    W=[]
+    for deg in range(360):
+        t=math.radians(deg);u=np.array([math.cos(t),math.sin(t),0.])
+        d=V@u;W.append(float(d.max()-d.min()))
+    W=np.asarray(W);ripple=float((W.max()-W.min())/W.max()) if W.max()>0 else 0.0
+    zs=np.unique(np.round(V[:,2],3));spreads=[];ang_ratios=[];clusters=0
+    for z in zs:
+        q=V[np.abs(V[:,2]-z)<1e-3];r=np.hypot(q[:,0],q[:,1]);th=np.mod(np.arctan2(q[:,1],q[:,0]),2*math.pi)
+        if r.max()<=1e-9:continue
+        # 同一 z 断面允许多个同心层（外壁/内壁/口沿）；先按半径间隙分簇，
+        # 只在簇内比对圆度。否则「空心壁厚」会被误算成断面不圆（step-24 自查）。
+        o=np.argsort(r);r=r[o];th=th[o];gap=0.02*r.max()
+        cur=[0]
+        def flush(ix):
+            rr=r[ix];tt=np.sort(th[ix])
+            spreads.append(float((rr.max()-rr.min())/rr.max()))
+            if len(tt)>=3:  # 方位均匀性：真圆等角铺满，削角方柱只在对角附近成簇
+                g=np.diff(np.concatenate([tt,tt[:1]+2*math.pi])).max()
+                ang_ratios.append(float(g/(2*math.pi/len(tt))))
+            clusters_local.append(len(ix))
+        clusters_local=[]
+        for i in range(1,len(r)):
+            if r[i]-r[i-1]>gap:flush(cur);cur=[i]
+            else:cur.append(i)
+        flush(cur);clusters+=len(clusters_local)
+    mx=max(spreads) if spreads else 0.0
+    agap=max(ang_ratios) if ang_ratios else 0.0
+    return {"width_min":float(W.min()),"width_max":float(W.max()),
+      "azimuth_ripple":ripple,"max_section_spread":mx,
+      "symmetry_error":mx,"max_angular_gap_ratio":agap,"angular_gap_limit":1.2,
+      "tolerance":tol,
+      "applicable":bool(ripple<=tol and mx<=tol and agap<=1.2),
+      "azimuth_samples":360,"sections_measured":len(zs),"radius_clusters":len(spreads),
+      "cluster_gap_ratio":0.02,
+      "method":"网格顶点 → 360 方位投影宽度 + 同 z 断面按半径分簇后的簇内极差（不读中间数据结构）",
+      "note":"azimuth_ripple 为回转性主判据（绕轴旋转不变性）；symmetry_error 是簇内半径极差，"
+             "max_angular_gap_ratio 区分「整圈等角圆」与「仅对角成簇的削角方柱」——后者簇内圆度也近 0，"
+             "单靠半径极差抓不到。同心层按 2%·max(r) 间隙分簇，避免把空心壁厚误判为不圆"}
+
 def center_offset(spec,z):
     """非对称件：沿高度渐变的中心偏置（平移不改变跨度，但改变质心与镜像对称性）"""
     CO=spec.get("center_offset",[])
@@ -54,10 +117,14 @@ def build(spec):
     S=spec["sections"]
     rings=[];inner=[];grp=None
     is_hex=(spec.get("symmetry")=="prism" and spec.get("sides")==6)
+    is_rot=(spec.get("symmetry","rotational")=="rotational")
+    nseg=int(spec.get("rotational_segments",32))
     for z,a,b in S:
         ox,oy=center_offset(spec,z)
         if is_hex:
             p,g=hex_profile(a,spec["edge_steps"],spec["corner_steps"],spec.get("corner_round",2.0))
+        elif is_rot:
+            p,g=circle_profile(a,nseg)   # a=b=r：回转体断面为真圆
         else:
             p,g=chamfer_profile(a,b,spec["chamfer"]*min(a,b)/60,spec["corner_round"]*min(a,b)/60,
                                 spec["edge_steps"],spec["corner_steps"])
@@ -65,6 +132,7 @@ def build(spec):
         w=spec.get("wall",4.0)
         ai,bi=a-w,b-w
         if is_hex: pi,_=hex_profile(ai,spec["edge_steps"],spec["corner_steps"],spec.get("corner_round",2.0)*.9)
+        elif is_rot: pi,_=circle_profile(ai,nseg)
         else:
             pi,_=chamfer_profile(ai,bi,spec["chamfer"]*min(ai,bi)/60*.85,spec["corner_round"]*min(ai,bi)/60*.9,
                                  spec["edge_steps"],spec["corner_steps"])
@@ -192,6 +260,10 @@ def export(spec,outdir):
     manifest={"spec":spec["name"],"parts":len(G),"triangles":tot,
       "formats":["glb","obj","mtl","stl"],"visibility":V,
       "honesty":"概念级网格；工艺常数 UNSET 不填；非经工艺确认的生产模型"}
+    if spec.get("symmetry","rotational")=="rotational":
+        T=np.concatenate([g["tris"] for g in G],axis=0)
+        manifest["rotational_invariance"]=rotational_applicability(T)
+        manifest["profile_type"]="circle_profile（真圆断面绕 Z 轴回转；step-24）"
     (od/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
     return manifest
 

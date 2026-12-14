@@ -11,7 +11,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/"scripts"))
-from asset_to_mesh_pipeline import build, visibility
+from asset_to_mesh_pipeline import build, visibility, rotational_applicability
 
 def project_metrics(tris):
     V=tris.reshape(-1,3)
@@ -48,6 +48,20 @@ def check(name):
         c["front_eq_side"]={"pass":abs(M["front_width_x"]-M["side_width_y"])/M["front_width_x"]<1e-6,
           "rel_diff":abs(M["front_width_x"]-M["side_width_y"])/M["front_width_x"]}
         c["handedness_NA_explicit"]={"pass":"N/A" in V["handedness"]}
+        # step-24：等宽不等于回转对称。补「绕轴旋转不变性」三项机检
+        # （借鉴 suyuan-cad 5% 对称性闸门口径，独立实现，见 asset_to_mesh_pipeline）
+        A=rotational_applicability(T);r["rotational_invariance"]=A
+        c["azimuth_invariance_360"]={"pass":A["azimuth_ripple"]<=A["tolerance"],
+          "ripple":A["azimuth_ripple"],"tolerance":A["tolerance"],
+          "width_min":A["width_min"],"width_max":A["width_max"],
+          "note":"绕 Z 每 1° 投影宽度相对起伏；旧削角方柱实测 0.292893 应被判红"}
+        c["section_roundness"]={"pass":A["max_section_spread"]<=A["tolerance"]
+          and A["max_angular_gap_ratio"]<=A["angular_gap_limit"],
+          "symmetry_error":A["symmetry_error"],"angular_gap_ratio":A["max_angular_gap_ratio"],
+          "clusters":A["radius_clusters"],
+          "note":"簇内圆度 + 方位等角性；后者区分整圈圆与仅对角成簇的削角方柱"}
+        c["width_rule_2maxr"]={"pass":abs(M["front_width_x"]-2*max(a for _,a,_ in spec["sections"]))<1e-6,
+          "expected":2*max(a for _,a,_ in spec["sections"]),"actual":M["front_width_x"]}
     elif spec["symmetry"]=="prism":
         ratio=M["front_width_x"]/M["side_width_y"]; exp=2/math.sqrt(3)
         c["prism_ratio_2_over_sqrt3"]={"pass":abs(ratio-exp)<0.02,"actual":float(ratio),"expected":exp,

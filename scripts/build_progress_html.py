@@ -24,6 +24,8 @@ IMGS=[
   "暖白瓷 / 白模线框 / 黑陶铁釉"),
  ("穹顶/全球视角复刻创造对照板","runs/dome_global/穹頂全球_復刻創造對照板.png",
   "9 复刻锚点 / 8 创造自由度，平衡系数 0.5294、镜像版仅 0.324"),
+ ("回转体重建对照板：360 方位曲线 / 同心圆 / 轴测线框（step-24 真出图）","design/07_回轉體重建_等寬與對稱.png",
+  "起伏 0.292893 → 0.004604、方位等角比 6.9993 → 1.0000、适用性 False → True"),
  ("迭代成果板：量纲机检 / B 网格 / 独立复算（step-23 真出图）","design/06_迭代成果_量綱與B網格.png",
   "7 窗口：0.221 三种量纲 collision、B 网格 watertight V32/E90/F60、独立反算逐位吻合"),
  ("完美设计双形制对照板（step-22 真出图）","design/05_完美設計_雙形制對照板.png",
@@ -66,6 +68,7 @@ GATES=[
  ("设计本身增量门","12/12","step-21：实测反算、真出图、可导入曲线数据"),
  ("完美设计门","14/14","step-22：量纲澄清、双形制可切换引擎、真出对照板"),
  ("差项迭代门","14/14","step-23：量纲机检、B 网格、独立复算"),
+ ("回转体重建门","12/12","step-24：真圆断面、5% 适用性闸门、文字层对齐"),
  ("概念级产品门","10/10","画册 + 主视觉 + 名义规格表"),
  ("复刻创作平衡门","11/11","9 复刻锚点 / 8 创造自由度"),
  ("严谨性全仓扫描","11/11","AST 声明即须用 / Nyquist"),
@@ -94,7 +97,7 @@ for title,p,desc in IMGS:
 HTML=f"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>萬有靈助 · 般若自在燒壺｜進度與結果展示（step-23）</title>
+<title>萬有靈助 · 般若自在燒壺｜進度與結果展示（step-24）</title>
 <style>
 :root{{--ink:#1d2b2a;--cyan:#1f7a86;--gold:#a8792c;--paper:#f7f4ec;--line:#d9d2c2}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);
@@ -128,7 +131,7 @@ footer{{background:#0d1b1c;color:#8fc6cd;padding:22px 18px;font-size:12px;text-a
 a.ext{{color:var(--cyan)}}
 </style></head><body>
 <header><div class="wrap"><h1>萬有靈助 · 般若自在燒壺｜進度總覽</h1>
-<div class="sub">進度 + 結果展示｜最新 step-23 優秀項同步、差項迭代：量綱機檢 + B 封閉網格 + 獨立複算 · 內容口徑截至提交 <code>5474e56</code>（531 檔案，工作區乾淨；本頁為其後的展示提交）</div>
+<div class="sub">進度 + 結果展示｜最新 step-24 只管回轉體：真圓斷面重建 + 5% 適用性閘門 + 文字層對齊 · 內容口徑截至提交 <code>__HASH__</code>（__N__ 檔案，工作區乾淨；本頁為其後的展示提交）</div>
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
@@ -139,24 +142,24 @@ a.ext{{color:var(--cyan)}}
 <h2 id="now">一、當前狀態</h2>
 <div class="cards">
 <div class="card"><b>INTEGRATION</b><span>階段：六區全閉環，換擋整合審核</span></div>
-<div class="card"><b>step-23</b><span>差項迭代輪，14/14 門</span></div>
-<div class="card"><b>30 門全綠</b><span>含 3 Rhino 門 + 3 設計門，既有門未破壞</span></div>
+<div class="card"><b>step-24</b><span>回轉體重建輪，12/12 門</span></div>
+<div class="card"><b>31 門全綠</b><span>含 3 Rhino 門 + 4 設計門，既有門未破壞</span></div>
 <div class="card"><b>7 引擎</b><span>1D/2D/3D/4D + 融合/升維/360 認知環</span></div>
 <div class="card"><b>503+ 檔案</b><span>本地/遠端一致，已同步 GitHub</span></div>
 <div class="card"><b>98 / 100</b><span>按當前判據置信度，不宣稱完美</span></div>
 </div>
 
-<h3>最近一輪（step-23）做了什麼 · 優秀同步、差項迭代</h3>
+<h3>最近一輪（step-24）做了什麼 · 只管回轉體</h3>
 <ul>
-<li><b>差項① 自審盲區</b>：量綱/語義登記機检 —— 7 類量綱、8 條聲明帶
-<code>kind + source + measure</code>；機检出 0.221 的 3 種量綱 collision、T1→T3 抄寫鏈 alias、
-全庫 41 檔案<b>未標註量綱 0</b>。規則寫死：禁止靜默混用 / 取平均 / 抄寫不標。</li>
-<li><b>差項② 工程落地</b>：B 分支從 104 行點列升級為<b>真封閉網格</b> ——
-<code>V32 / E90 / F60 / χ=2</code>、邊界邊 0、非流形邊 0、watertight，obj / stl / glb 三格式。</li>
-<li><b>差項③ 自產自銷</b>：只讀導出 CSV 的<b>獨立路徑</b>反算 31.843/60.38°、軸 46.111°、
-俯視跨度 26.666→5.8932 比 0.221，與 <code>perfect_design.json</code> 逐位吻合；圖證再走第三路徑（讀 obj 出圖）。</li>
-<li><b>交付前 3 次自查</b>：斷面數實為 8 非 9、Euler 有向 key 當 E（χ 誤 −88）、門 I-9 寬鬆 or 分支
-→ <b>收緊為只查主體代碼</b>。優秀項（雙形制引擎 / 29 門 / 7 引擎）一項未回滾。</li>
+<li><b>等寬 ≠ 回轉對稱</b>：<code>rotational</code> 分支此前走削角矩形，正/側視等寬使反算門 5/5 全過，
+卻是必要條件冒充充分條件 —— 繞 Z 每 1° 投影寬度起伏 <b>0.292893</b>，45° 達 169.71。</li>
+<li><b>真圓斷面重建</b>：新增 <code>circle_profile</code>，母線 (z,r) 繞 Z 回轉；spec 一行未改，
+仍是 4 分件 / 1024 面 / 3072 頂點，四格式重出。起伏 <b>0.004604</b>、方位等角比 <b>1.0000</b>、
+斷面圓度 <b>0.0</b>、適用性 <b>True</b>；舊網格用同一閘門回測判 <b>False</b>。</li>
+<li><b>借鑒而不引入</b>：口徑來自公開項目 <code>zmzxy/suyuan-cad</code> 的 5% 對稱性閘門（Apache-2.0），
+<code>rotational_applicability()</code> 獨立實現；其源碼未 clone、未複製、未運行。</li>
+<li><b>判據與文字層</b>：反算門 23/23 → <b>26/26</b>（+3 項）、技能表改「真圓斷面」、
+12/12 重建門、真出對照板；<b>引擎仍 7、技能仍 23</b>，優秀項一項未回滾。</li>
 </ul>
 <div class="note">本頁由 <code>scripts/build_progress_html.py</code> 可復跑生成；{len(IMGS)} 張圖全部 base64 內嵌（約 {round(total_kb)} KB），
 雙擊即完整顯示、不依賴任何外部檔案。生成腳本末尾做外鏈資源斷言，結果 <code>external_resource_refs: 0</code>。</div>
@@ -215,6 +218,7 @@ a.ext{{color:var(--cyan)}}
  ("設計本身增量","12/12","step-21：實測反算校正、真出圖、可導入曲線數據"),
  ("突破：雙形制引擎","14/14","step-22：量綱澄清、A/B 可切換、完美設計對照板"),
  ("差項迭代","14/14","step-23：量綱機檢、B 網格、獨立複算"),
+ ("回轉體重建","12/12","step-24：真圓斷面、適用性閘門、文字層對齊"),
 ],3)}</tbody></table>
 
 <h2 id="gates">三、全門狀態（可復跑證據）</h2>
@@ -238,7 +242,7 @@ a.ext{{color:var(--cyan)}}
 <li><b>v3.0.0</b> 判據自審 922/1000 → <b>v3.1.0</b> 四令導 933 → <b>v3.2.0</b> 七引擎相位互證 9360/10000 → <b>v3.3.0</b> 穹頂/全球視角 → <b>v3.4.0</b> 概念級產品</li>
 <li><b>v3.5.0</b> 三視圖線框 100% 適配；其後 step-08 ~ step-20 為 <code>main</code> 增量（tag 未重打，指向各自版本快照）</li>
 <li><b>step-18</b> Rhino P0→P9 手冊 → <b>step-19</b> P2/P3 逐命令 → <b>step-20</b> P4/P5 逐命令（模板第 5 條落地）
-→ <b>step-21</b> 回到設計本身 → <b>step-22</b> 突破 → <b>step-23</b> 優秀同步、差項迭代</li>
+→ <b>step-21</b> 回到設計本身 → <b>step-22</b> 突破 → <b>step-23</b> 優秀同步、差項迭代 → <b>step-24</b> 只管回轉體</li>
 <li>引擎第十至十六種增長：判據自審 / 指令驅動設計 / 相位對齊 / 產品收斂 / 真源回歸 / 區級 SOP / 跨區整合 / 複合量反噬檢測</li>
 </ul>
 
@@ -252,6 +256,8 @@ a.ext{{color:var(--cyan)}}
 <li>Rhino 工业级建模指导（P0→P9）：<a class="ext" href="rhino_guide.html">rhino_guide.html</a></li>
 <li>P2 开孔 + P3 壶嘴逐命令实操：<a class="ext" href="rhino_p2p3.html">rhino_p2p3.html</a></li>
 <li>P4 壶把 + P5 壶盖/钮/气孔实操：<a class="ext" href="rhino_p4p5.html">rhino_p4p5.html</a></li>
+<li>step-24 回转体重建：<code>design/07_回轉體重建_等寬與對稱.svg / .png</code>、
+<code>runs/washer_rotational/</code>（四格式 + 适用性 manifest）、<code>runs/rotational_rebuild_gate.json</code></li>
 <li>step-23 迭代成果板：<code>design/06_迭代成果_量綱與B網格.svg / .png</code>、
 <code>design/dimension_registry.json</code>、<code>design/B_mesh/</code>（obj/stl/glb）</li>
 <li>step-22 完美设计对照板：<code>design/05_完美設計_雙形制對照板.svg / .png</code>、
@@ -266,6 +272,8 @@ a.ext{{color:var(--cyan)}}
 <li>新真源與歷史真源覆蓋差 0.0814 / 0.2771，均為 AI 生成圖；仲裁是<b>複刻紀律</b>，非圖像真實性判斷。</li>
 <li>俯視 408/419 的 2.7% 差異按用戶點名歸一，屬概念口徑；環數為列能量峰估計、非逐圈計數。</li>
 <li>側視 U 環 / 葉形 / 圓口與俯視直帶為<b>視圖專屬表現層</b>，非三維本體投影；三欄縮放不自洽按各自歸一。</li>
+<li>step-24 為 32 邊形離散網格（起伏非嚴格 0）、<b>非 B-Rep / STEP</b>；
+元素表「寬 200 / 高 250」與 spec「寬 120 / 高 108」兩套口徑仍並存未強行擬合；UNSET 未填。</li>
 <li>step-23 仍<b>無 NURBS 曲面、未重跑 SDF/工程殼體、無實測/真人評審</b>；
 獨立路徑弱化同源自證但不等于外部驗證；凸出 approx 0.2285 為不同量綱、不冒充 0.221；UNSET 未填。</li>
 <li>「完美設計」= <b>設計空間閉合</b>（兩形制可產出/切換/檢驗/導出），非字面 100% 工程複刻；

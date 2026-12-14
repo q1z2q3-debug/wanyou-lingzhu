@@ -43,6 +43,7 @@
 | TASK-090 | G-48 第十四步 | 整合审核手把复门：侧视竖杆/圆盘/圆座、俯视弧带/38圈/涡卷，四张实物图交叉验证，12/12 门 | `integration_handle_state.json`、十张对照放大图、三张重出 SVG+PNG | P1 | ✅ 已閉環 |
 | TASK-091 | G-49 第十五步 | 引擎第十六种增长落地：真源仲裁规则 + 复合量反噬检测，推广到全部建模脚本（候选） | `engine.md` §4.2l、SOP §二补十二、`integration_z1_residual_gate.py` | P2 | ✅ 已登記（推廣全倉為下一輪候選） |
 | TASK-092 | G-50 第十六步 | 手把升级轮：R49 仲裁首次实战、藤编 0.44→0.7975 / 32→48 圈 / 分段管径、拱顶入格，12/12 门 | `integration_handle_upgrade_state.json`、改前改后对照图、三张重出 SVG+PNG | P1 | ✅ 已閉環 |
+| TASK-101 | G-58 第二十四步 | 只管回转体：真圆断面重建 + 5% 适用性闸门 + 文字层对齐（12/12 门） | `scripts/asset_to_mesh_pipeline.py`（circle_profile / rotational_applicability）、`runs/washer_rotational/`、`scripts/reverse_projection_check.py`、`scripts/rotational_rebuild_gate.py`、`design/07_回轉體重建_等寬與對稱.svg/.png` | P1 | ✅ 已交付（借鉴 suyuan-cad 口径，独立实现） |
 | TASK-100 | G-57 第二十三步 | 差项迭代：量纲机检补自审盲区、B 点列→封闭网格、独立复算（14/14 门） | `design/dimension_registry.json`、`design/B_mesh/`、`design/06_迭代成果_量綱與B網格.svg/.png`、`runs/step23_gate.json` | P1 | ✅ 已交付（优秀项保持同步） |
 | TASK-099 | G-56 第二十二步 | 突破：量纲澄清 + 双形制可切换设计引擎 + 完美设计对照板（14/14 门） | `design/perfect_design.json`、`design/05_完美設計_雙形制對照板.svg/.png`、`design/curve_points_B.csv`、`runs/perfect_design_gate.json` | P1 | ✅ 已交付（A/B 不裁决） |
 | TASK-098 | G-55 第二十一步 | 回到设计本身：实测反算校正两处过期声明、真出细部图、落盘可导入曲线数据 | `design/`、`scripts/design_step21.py`、`runs/design_step21_gate.json` | P1 | ✅ 已交付（12/12；未裁 TASK-093） |

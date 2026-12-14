@@ -4,7 +4,7 @@
   "checks": {
     "all_scripts_parse": {
       "pass": true,
-      "count": 76,
+      "count": 78,
       "bad": []
     },
     "declared_constants_used": {
@@ -135,7 +135,7 @@
         "构造网格反算门": {
           "source": "runs/reverse_check.json",
           "all_pass": true,
-          "checks": "23/23"
+          "checks": "26/26"
         },
         "SDF 端到端门": {
           "source": "runs/sdf_reverse_check.json",
