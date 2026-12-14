@@ -166,17 +166,17 @@
         },
         "Z1-2 軸傾角對齊（上/下緣均值）": {
           "pass": true,
-          "axis_deg": 43.34,
-          "top_deg": 25.7,
-          "bot_deg": 60.99,
+          "axis_deg": 46.0,
+          "top_deg": 26.56,
+          "bot_deg": 65.44,
           "declared": 46,
           "truth_axis_est": 46.6,
           "note": "圆形断面锥台：轴倾角=(上缘+下缘)/2；真源上下缘 31°/62° → 轴约 46.6°"
         },
         "Z1-3 楔形收斂": {
           "pass": true,
-          "bot_deg": 60.99,
-          "top_deg": 25.7,
+          "bot_deg": 65.44,
+          "top_deg": 26.56,
           "truth_bot_deg": 58.1,
           "note": "方向對；實測 58.1° 與本版 38.1° 差距如實記錄"
         },
@@ -195,7 +195,7 @@
         },
         "Z1-6 斜切橢圓口": {
           "pass": true,
-          "slant": 0.4,
+          "slant": 0.906,
           "mouth_y": 8.0,
           "mouth_h": 5.0,
           "note": "口環 x 隨 sin 偏移 → 口平面不垂直嘴軸；由 spout_tip_z_bias 導出，未新增數值"
@@ -395,7 +395,9 @@
     "handle_review": "12/12",
     "all_pass": true,
     "phase": "INTEGRATION",
-    "evidence": "runs/integration/integration_handle_state.json"
+    "evidence": "runs/integration/integration_handle_state.json",
+    "z1_residual_review": "12/12",
+    "engine_growth": "第十六种增长：真源仲裁与复合量反噬检测"
   },
   "z6_layout": {
     "layout": "上兩下一 + ISO 互證收口格",

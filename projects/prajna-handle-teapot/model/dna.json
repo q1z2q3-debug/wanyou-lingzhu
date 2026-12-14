@@ -23,13 +23,13 @@
   "spout_root_half_h": 17.953,
   "spout_tip_half_y": 8.0,
   "spout_tip_half_h": 8.0,
-  "spout_tip_z_bias": 2.0,
+  "spout_tip_z_bias": 4.5314,
   "spout_mouth_r_y": 8.0,
   "spout_mouth_r_h": 5.0,
   "spout_root_blend": 0.8,
   "spout_root_blend_len": 1.2,
   "spout_elev_deg": 46,
-  "spout_len": 27.0,
+  "spout_len": 21.1325,
   "spout_topology": "radial_fan_grid_from_junction_to_mouth",
   "radial_fan_count": 24,
   "radial_source_radius_ratio": 0.1,
@@ -89,5 +89,6 @@
   "vector_handle_top_grip_frac": 0.884,
   "vector_lug_top_curl_scale": 1.7,
   "vector_view_layer_note": "step-14 整合审核 Z2 复门：用户指出手把只参考正视图、侧/俯视不对，须再参考实物设计图。新增 11 个**视图专属表现层键**（side/top 二视绘制参数，由线描真源 H1/H2 像素测量反哺、四张实物图作形制交叉验证），非器物尺寸、不写入 3D 几何；HANDLE 三维本体与其他区参数一项未动。侧视圆盘/圆座、俯视弧带为各视真源语言，与严格正交投影不完全自洽（AI 图内在矛盾），如实记录不冒充三维自洽。 [交付前二次校准：藤编覆盖分母改俯视挂耳跨 430px（0.57→0.884）；",
-  "vector_handle_top_belt_offset": 10.84
+  "vector_handle_top_belt_offset": 10.84,
+  "spout_residual_review_note": "step-15 整合审核第二轮 TASK-087 复门：按双真源口径仲裁，以用户最近点名的 step-07 新三视图为当前有效真源（凸出/身宽 0.1643），统一概念口径 B=120 下目标凸出 19.713mm；原 spout_len=27 得 23.792mm（0.1983）、残差 0.034>0.02，数值求解改单变量 spout_len=21.1325，实测 0.1643 过线。倾角/偏置/两半轴/根部位置/环数/手性全不动；step-07 位置门仍读历史快照（R44），本轮新门独立验证（R45 交接链）。 [交付前二次校准：单变量 L 缩短使几何派生的『上/下缘均值轴倾角』由 46.6 漂到 40.87（Z1-2 判红，复合量反噬）； 数值求解最小联合变量组第 2 项 tip_z_bias 2→4.5314，轴倾角回 46.0、凸出不变，因 bias 只加 z 不加 x 与 L 解耦。]"
 }

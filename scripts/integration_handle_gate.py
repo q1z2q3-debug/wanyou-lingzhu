@@ -91,10 +91,16 @@ allowed={"vector_side_rod_halfw","vector_side_collar_r","vector_side_collar_abov
  "vector_handle_top_sag","vector_handle_top_belt_half","vector_handle_top_rings",
  "vector_handle_top_grip_frac","vector_handle_top_belt_offset",
  "vector_lug_top_curl_scale","vector_view_layer_note"}
-add("I-5 變更面僅視圖表現層鍵",changed==allowed and len(changed)==len(allowed)
+# step-15 交接链延续（R45 阶段快照）：step-14 基线 6a6b475 之后，
+# TASK-087 复门合法改动 2 个 Z1 安装参数 + 1 个说明键，移入 handed_over_to_step15 仍逐项比对。
+handed15={"spout_len":21.1325,"spout_tip_z_bias":4.5314}
+add("I-5 變更面僅視圖表現層鍵",(changed-allowed)==set(handed15)|{"spout_residual_review_note"}
+    and (allowed-changed)==set() and len(changed)==len(allowed)+len(handed15)+1
+    and all(abs(D[k]-v)<1e-6 for k,v in handed15.items())
     and all(D["body_half_w"]==60 and H0==108 and len(G.BASE)==104 for _ in [0]),
     changed=sorted(changed),count=len(changed),
-    forbidden_changed=sorted(changed-allowed),
+    forbidden_changed=sorted(changed-allowed-set(handed15)-{"spout_residual_review_note"}),
+    handed_over_to_step15=handed15,
     note="与 step-13 基线 6a6b475 逐键比对；13 个键全为 vector_* 表现层/说明，"
       "器物尺寸与其余区参数一项未动")
 # ---- 实物图交叉验证 ----
@@ -165,14 +171,18 @@ R={"version":"step-14","name":"整合审核 · Z2 手把侧/俯视复门",
  "deviations":V,"checks":C,"passed":P,"total":TOT,"all_pass":P==TOT,
  "steps":S,"passed_steps":sum(1 for v in S.values() if v["pass"]),"total_steps":len(S),
  "phase":"INTEGRATION","current_zone":"Z6（分区链已闭环）",
- "verifier_fixes":["I-4 期望值：front/iso polylines 应为 36（2 杆 + 32 圈 + 2 束口），初版写 34；"
+ "verifier_fixes":["step-15 交接链延续：I-5 由『与 step-13 基线逐键比、只增 vector_*』"
+   "改为『step-14 阶段快照 + handed_over_to_step15 三项仍逐项比对』，判据数 12/阈值未放宽；"
+   "新门 integration_z1_residual_gate.py 独立验证变更面",
+   "I-4 期望值：front/iso polylines 应为 36（2 杆 + 32 圈 + 2 束口），初版写 34；"
    "I-10 字段名：改读 z2_state.json 的 step14_review_fix 交接留痕；均为门自身定义修正，非图错",
    "H3 实物图：初版把渲染阴影/背景暗区当成藤编带与圆盘，得 arc_sag 79.5/138/-75.5/204、"
    "side_collar_max_width 275~299 → 改窄窗 + 形制存在性判据，数值只记范围；测量对象定义修正，非图错",
    "H2 藤编覆盖分母：初版用 2·376.5px 正视派生量 → 改俯视两挂耳中心跨 430px；"
    "并补测带中心/珠钮圆中心，得带上移 42px（10.84mm）",
    "Z2-6/Z2-9 按 R45 阶段快照 + 交接链更新（step-05 把圆座误认成叠环/挂耳半圆），判据数 13/阈值未放宽"],
- "honesty":"概念级线框非工程图纸；UNSET 未填；13 个变更键全为 vector_* 视图专属表现层，"
+ "honesty":"概念级线框非工程图纸；UNSET 未填；step-14 的 13 个变更键全为 vector_* 视图专属表现层，"
+   "step-15 的 3 项由 TASK-087 复门合法交接（R45），"
    "由线描真源像素测量反哺、四张实物设计图作形制交叉验证，非器物尺寸、不写入 3D 几何；"
    "俯视弧带与侧视直杆在严格正交投影下不自洽（AI 图内在矛盾），按各视真源语言分别复刻，不改 HANDLE 本体；"
    "侧视圆盘/圆座 z 为伪三维屏幕对位，受 AI 图缩放影响属估计；"

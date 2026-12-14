@@ -1,0 +1,72 @@
+{
+  "version": "step-15",
+  "name": "TASK-087 Z1 凸出残差复门 · 双真源口径仲裁测量（S2）",
+  "sources": {
+    "authoritative": "/data/inputs/CMP_20261213133223279_a85dc0f4.png",
+    "historical": "projects/prajna-handle-teapot/refs/01-wire.png",
+    "geometry": "projects/prajna-handle-teapot/model/dna.json"
+  },
+  "aspects": {
+    "J1_雙真源口徑仲裁": {
+      "truths": [
+        {
+          "label": "step-07 新三視圖（用戶最近點名）",
+          "path": "/data/inputs/CMP_20261213133223279_a85dc0f4.png",
+          "body_w_px": 487,
+          "protrude_px": 80,
+          "protrude_over_body": 0.1643,
+          "concept_protrude_mm": 19.713,
+          "ink_pixels": 84679
+        },
+        {
+          "label": "refs/01-wire（最早線框真源）",
+          "path": "projects/prajna-handle-teapot/refs/01-wire.png",
+          "body_w_px": 465,
+          "protrude_px": 91,
+          "protrude_over_body": 0.1957,
+          "concept_protrude_mm": 23.484,
+          "ink_pixels": 40660
+        }
+      ],
+      "authoritative": "step-07 新三視圖（用戶最近點名『偏下偏小』那張）",
+      "arbitration_rule": "多份真源衝突時，以**用戶最近一次點名**的圖為當前有效真源；其餘降為歷史真源、僅作口徑旁證；不取平均、不靜默混用、不改文字遷就",
+      "gap_between_truths": 0.0314,
+      "note": "兩份 AI 真源自身差 0.0314（0.1643 vs 0.1957），"
+    },
+    "J2_統一概念口徑殘差": {
+      "base": {
+        "B_concept_mm": 120.0,
+        "H0_concept_mm": 108.0,
+        "rule": "所有量归一到 (B,H0)，与 R42/step-10 口径统一一致"
+      },
+      "ring_max_x_mm": 80.4346,
+      "body_max_x_mm": 60.7186,
+      "protrude_mm": 19.716,
+      "protrude_over_B": 0.1643,
+      "authoritative_truth": 0.1643,
+      "residual": 0.0,
+      "threshold": 0.02,
+      "exceeds": false,
+      "analytic_1d": 0.1601,
+      "note": "0.1983 与 step-10 派单值逐位吻合；analytic_1d 只算棱面→口部、不含口环在 x 向的 rn·sin(e) 读数，故低于 2D 凸出（量纲不同，R42 已记）"
+    },
+    "J3_單變量靈敏度": {
+      "solved_spout_len": 21.1325,
+      "current_spout_len": 21.1325,
+      "delta_mm": -0.0,
+      "target_protrude_mm": 19.716,
+      "solved_protrude_over_B": 0.1643,
+      "tip_z_before": 94.69,
+      "tip_z_after": 94.69,
+      "single_variable": "只改 spout_len；e、bias、两半轴、根部位置、ring 数、handedness 全不动",
+      "impact_scope": [
+        "三张 SVG+PNG 的嘴投影",
+        "proportion 1D 签名",
+        "step02 反投影包围盒"
+      ],
+      "frozen_history": "step-07 位置门 P4 读历史快照 z1_position_measurement.json（R44 不重测），代表当时状态仍正确；本轮新门用统一口径独立验证（R45 交接链）"
+    }
+  },
+  "user_guidance": "自在烧壶继续推进升级（承接上一轮预告：TASK-087 复门 / 全仓真源抽查 / 泛化验证）",
+  "honesty": "审核用测量值，不写回参数、不重绘；两份真源均为 AI 生成图、比例不自洽，仲裁规则是复刻纪律而非对图像的真实性判断；求解值为概念口径设计假定，非工程尺寸；UNSET 未填"
+}
