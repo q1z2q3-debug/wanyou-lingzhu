@@ -133,5 +133,5 @@
 <text x="80.0" y="600.0" font-size="14" fill="#a4634f" text-anchor="start">手性：spout = +X，提梁平面 Y0（前後對稱）</text>
 <text x="80.0" y="632.0" font-size="13" fill="#a4763f" text-anchor="start">數值全部讀自 dna.json / assumptions.json，未新增任何尺寸</text>
 
-<text x="42" y="1066" font-size="13" fill="#a4763f">萬有靈助 · 器物造像 · 第二步　|　概念級線框 · 非工程圖紙 · UNSET 未填</text>
+<text x="1358" y="1086" font-size="13" fill="#a4763f" text-anchor="end">萬有靈助 · 器物造像 · 第二步　|　概念級線框 · 非工程圖紙 · UNSET 未填</text>
 </g></svg>

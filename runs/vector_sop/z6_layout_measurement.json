@@ -1,0 +1,155 @@
+{
+  "version": "step-13",
+  "name": "Z6 版式与三视标注真源测量（S0/S1/S2）",
+  "source": "/data/inputs/CMP_20261213133223279_a85dc0f4.png",
+  "image_size": [
+    1440,
+    1470
+  ],
+  "aspects": {
+    "Q1_上兩下一佈局與標籤": {
+      "layout": "上兩下一：正視/側視並排上排，俯視居下排中央",
+      "front_bbox": [
+        133,
+        317,
+        620,
+        698
+      ],
+      "side_bbox": [
+        880,
+        317,
+        1297,
+        698
+      ],
+      "top_bbox": [
+        500,
+        904,
+        965,
+        1390
+      ],
+      "centers_px": {
+        "front": [
+          376.5,
+          507.5
+        ],
+        "side": [
+          1088.5,
+          507.5
+        ],
+        "top": [
+          732.5,
+          1147.0
+        ]
+      },
+      "front_center_x": 376.5,
+      "side_center_x": 1088.5,
+      "top_center": [
+        732.5,
+        1147.0
+      ],
+      "upper_row_y": [
+        317,
+        698
+      ],
+      "lower_row_y": [
+        904,
+        1390
+      ],
+      "front_label_band_y": [
+        788,
+        825
+      ],
+      "side_label_band_y": [
+        788,
+        825
+      ],
+      "top_label_band_y": null,
+      "labels": [
+        "正視圖",
+        "側視圖",
+        "俯視圖"
+      ],
+      "label_alignment": "視圖下方居中、深墨宋體/明體，無格框、無英文副名",
+      "frame": "真源無每視矩形格框、無題頭、無頁腳署名（紙面留白）",
+      "note": "上排兩視等高、下排俯視中心與上排兩視中心連線中點對齊"
+    },
+    "Q2_中心虛線": {
+      "front_vdash_x": 376.5,
+      "side_vdash_x": 1082.5,
+      "top_vdash_x": 729,
+      "top_hdash_y": 1154,
+      "front_vdash": {
+        "segments": 49,
+        "mean_on_px": 10.16,
+        "mean_gap_px": 4.94,
+        "period_px": 15.1,
+        "span": [
+          20,
+          754
+        ]
+      },
+      "side_vdash": {
+        "segments": 46,
+        "mean_on_px": 6.11,
+        "mean_gap_px": 10.02,
+        "period_px": 16.13,
+        "span": [
+          23,
+          754
+        ]
+      },
+      "top_vdash": {
+        "segments": 45,
+        "mean_on_px": 7.51,
+        "mean_gap_px": 5.02,
+        "period_px": 12.53,
+        "span": [
+          871,
+          1429
+        ]
+      },
+      "top_hdash": {
+        "segments": 45,
+        "mean_on_px": 6.13,
+        "mean_gap_px": 6.41,
+        "period_px": 12.54,
+        "span": [
+          470,
+          1027
+        ]
+      },
+      "center_offset_check": {
+        "upper_mid": 732.5,
+        "top_center_x": 732.5,
+        "delta_px": 0.0
+      },
+      "note": "竖直虚线贯穿各视中心（含视图外留白）、俯视另加水平虚线；虚线为细灰短划，非实线"
+    },
+    "Q3_留白尺寸線與圖號": {
+      "front_h_dim_y": 753.5,
+      "front_h_dim_span": [
+        136,
+        621
+      ],
+      "front_h_dim_arrow_bands_y": [
+        750,
+        755
+      ],
+      "front_v_dim_x": 710,
+      "front_v_dim_span": [
+        364,
+        699
+      ],
+      "dimension_lines": "兩組留白尺寸線：正視下方水平（帶兩端箭頭、無數值）、正視右側豎直（帶上下箭頭、無數值）；箭頭為短斜線/三角，數值位置留白",
+      "top_45_dash": "俯視四條 45° 斜虛線（棱面折線投影，屬 Z3 語言，本區僅記版式位置）",
+      "figure_number": null,
+      "footer": null,
+      "watermark": "右下角『元宝 AI生成』水印（真源自帶，復刻時清除不寫入）",
+      "note": "無圖號、無頁腳、無題頭；紙面米色留白；尺寸線數值一律留白（用戶未點名，凍結項）",
+      "verifier_fix": "初版深墨 g<150 且猜 y=760/x=703 → 尺寸线为浅灰细线，改 g<215 长段扫描得 y=753.5/x=710；标签带窄窗排除尺寸线；侧视虚线 x=1082.5 与 bbox 中心 1088.5 差 6px 属 AI 图误差"
+    }
+  },
+  "user_guidance": "可以，继续复刻，推进（Z6 版式与三视标注，最后一区）",
+  "sop_phase": "S0 真源声明与分区 / S1 审核对照 / S2 真源测量 → S3 单变量重绘（版式层）",
+  "honesty": "审核用测量值，不写回参数、不重绘；真源为 AI 生成图，水印与 AI 字形不写入复刻；虚线周期/箭头为像素估计，非工程制图测量；UNSET 未填"
+}

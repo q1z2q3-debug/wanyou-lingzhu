@@ -232,7 +232,8 @@ def head(title,sub):
       f'<text x="44" y="84" font-size="14" fill="{CYAN}" letter-spacing="1">{sub}</text>',
       f'<line x1="42" y1="98" x2="{W-42}" y2="98" stroke="{SAND}" stroke-width="1"/>']
 def tail(extra=""):
-    return [extra,f'<text x="42" y="{H-34}" font-size="13" fill="{GOLD}">萬有靈助 · 器物造像 · 第二步　|　概念級線框 · 非工程圖紙 · UNSET 未填</text>',
+    # Z6 交付前自查：左下尾注与俯视格下方标签重叠 → 改右下对齐（三张版式统一）
+    return [extra,f'<text x="{W-42}" y="{H-14}" font-size="13" fill="{GOLD}" text-anchor="end">萬有靈助 · 器物造像 · 第二步　|　概念級線框 · 非工程圖紙 · UNSET 未填</text>',
       '</g></svg>']
 def poly(q,color=INK,w=1.0,dash=None,close=False,op=1.0):
     s=f'<polyline points="'+" ".join(f"{x:.1f},{y:.1f}" for x,y in q)+f'" fill="none" stroke="{color}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" opacity="{op}"'
@@ -452,15 +453,45 @@ s.append(label(80,264,f'藤編：線描 {D["vector_grip_rings"]} 圈 / 網格 {D
 s.append(label(80,296,"提梁三態：正視拱環 / 側視豎桿 / 俯視橫帶",14,INK))
 s+=tail();render("02_三維_拓撲線框.svg",s)
 
+# ---------- Z6 版式层（step-13 S3）：真源标注系统，几何层冻结 ----------
+# 由 z6_layout_measurement.json 反哺：中心虚线周期 15.1px（俯视 12.54）、
+# 水平尺寸线 y=753.5 / 竖直 x=710（真源 1440 画布）；按 03 板 (W=1400, sc=1.55) 折算。
+def center_dashes(ox,oy,key):
+    """Q2：每格竖直中心虚线贯穿视图与留白；俯视另加水平中心虚线。"""
+    # 交付前自查：初版 oy-235..oy+225 贯穿整页、上排与下排连成一条 →
+    # 收紧到「单视 + 紧邻留白」，俯视水平虚线也不跨中缝
+    out=[poly([(ox,oy-215),(ox,oy+150)],CYAN,0.8,dash="10,5",op=0.75)]
+    if key=="top":
+        out.append(poly([(ox-230,oy+40),(ox+230,oy+40)],CYAN,0.8,dash="8,5",op=0.75))
+    return out
+def dimension_lines(ox,oy,sc=1.55):
+    """Q3：正视格下方水平 + 右侧竖直两组留白尺寸线，两端短斜箭头，数值留白。"""
+    b=D["body_half_w"];ybot=oy+40;hw=b*sc
+    yh=ybot+round(55/381*D["body_height"]*sc)   # 真源 55px/381·H0·sc = 24
+    x0,x1=ox-hw,ox+hw
+    out=[poly([(x0,yh),(x1,yh)],CYAN,0.9,op=0.8)]   # 自查：SAND 过淡几乎不可辨
+    for xx,sgn in ((x0,1),(x1,-1)):
+        out.append(poly([(xx+sgn*7,yh-4),(xx,yh),(xx+sgn*7,yh+4)],CYAN,0.9,op=0.8))
+    xv=x1+round(90/487*(2*b)*sc)                 # 真源 x=710 相对中心 +333.5px/487·B·sc
+    ytop=ybot-D["body_height"]*sc
+    out.append(poly([(xv,ytop),(xv,ybot)],CYAN,0.9,op=0.8))
+    for yy,sgn in ((ytop,1),(ybot,-1)):
+        out.append(poly([(xv-4,yy+sgn*7),(xv,yy),(xv+4,yy+sgn*7)],CYAN,0.9,op=0.8))
+    return out
+
 # ============ 03 三视 ↔ 三维互证板 ============
 s=head("般若自在燒壺 · 三視與三維互證板","STEP 02 / 03　|　同一幾何 · 四台正交相機 · 收口互證（不舖開渲染 / 材質 / 工程圖）")
-cells=[("正視 FRONT","front",(340,360)),("側視 SIDE","side",(1040,360)),
-       ("俯視 TOP","top",(340,850)),("三維軸測 ISO","iso",(1040,850))]
+cells=[("正視圖","front",(340,360)),("側視圖","side",(1040,360)),
+       ("俯視圖","top",(690,850)),("三維軸測","iso",(1040,850))]
 for title,key,(ox,oy) in cells:
     sc=1.55 if key!="iso" else 1.62
     cv=VIEWS[key]
-    s.append(f'<rect x="{ox-300}" y="{oy-235}" width="600" height="470" fill="none" stroke="{SAND}" stroke-width="1"/>')
-    s.append(label(ox-286,oy-208,title,18,GOLD))
+    # Z6 S3：真源无每视格框；标签改深墨「正視圖」等，移到视图下方居中（Q1）
+    s+=center_dashes(ox,oy,key)
+    if key=="front":s+=dimension_lines(ox,oy,sc)
+    # 第三处自查：ISO 收口格标签在右下与 tail 尾注重叠 → 该格标签移格上方居中
+    # （真源三栏标签仍在下方居中；ISO 是项目互证收口格，作为约定差异）
+    s.append(label(ox,oy-245 if key=="iso" else oy+205,title,20,INK,anchor="middle"))
     fl=True
     for L in body_edges(cv,sc,(ox,oy+40),w=1.0,flip=fl):s.append(L)
     for L in handle_lines(cv,sc,(ox,oy+40),flip=fl,view=key):s.append(L)
@@ -474,7 +505,7 @@ for title,key,(ox,oy) in cells:
     for p in KP:
         q=proj([p],cv,sc,(ox,oy+40),fl)[0];s.append(dot(*q,r=2.6))
 # 数值口径（由门读出后写入，此处仅标文字）
-s.append(label(42,1020,"四台相機共用同一組 dna.json 幾何；反投影包圍盒、三視等高、提梁三態與手性由 step02_gate.py 逐項校驗",13,CYAN))
+s.append(label(42,1020,"四台相機共用同一組 dna.json 幾何；中心虛線 · 留白尺寸線 · 三欄標籤按真源版式復刻（Z6）",13,CYAN))
 s+=tail();render("03_三視與三維互證板.svg",s)
 
 M={"version":"step-02","name":"自在烧壶 三视图 → 适量三维图",
@@ -489,7 +520,9 @@ M={"version":"step-02","name":"自在烧壶 三视图 → 适量三维图",
    "spout_sections":len(SPOUT),"spout_fan_lines":len(FAN),"grip_rings":D["grip_rings"]},
  "honesty":"概念级线框，非工程图纸；数值全部读自 dna/assumptions，未新增；UNSET 未填",
  "z4_lid":"四環蓋板 + 整球珠鈕 + 側視雙孔（step-11 Z4 S3）",
-   "z5_plaque":{"shape":"capsule","text":D["plaque_text"],"char_pitch":D["plaque_char_pitch"],
+   "z6_layout":{"layout":"上兩下一 + ISO 互證收口格","labels":["正視圖","側視圖","俯視圖","三維軸測"],
+   "center_dash":True,"dimension_lines":"留白無數值","frame":False,"figure_number":None},
+ "z5_plaque":{"shape":"capsule","text":D["plaque_text"],"char_pitch":D["plaque_char_pitch"],
    "half_w":D["plaque_half_w"],"half_h":D["plaque_half_h"],"center":D["plaque_center"],
    "visibility":{"front":True,"side":False,"top":False,"iso":True}},
  "z1_spout_iteration":"step-08 椭圆接触面（正視定長/俯視定寬/兩視合定位置，沿軸漸變回圓斷面）→ step-06 三维认知：楔形四棱台（二维投影误读）→ 圆形断面扫掠锥台 + 环形根部领圈 + 斜切椭圆口 + 侧视消失；三视同一三维源",

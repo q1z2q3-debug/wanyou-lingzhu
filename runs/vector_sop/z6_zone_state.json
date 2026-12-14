@@ -1,0 +1,425 @@
+{
+  "version": "step-13",
+  "name": "Z6 版式与三视标注核心区门 · 分区链收口",
+  "deviations": [
+    {
+      "id": "Y1",
+      "item": "下排俯视未居中",
+      "truth": "上兩下一：正視/側視並排上排，俯視居下排中央",
+      "before": "俯視在左下 (340,850)",
+      "ours": "俯視 (690,850) = 上排兩視中心中點",
+      "measure": "center_offset_check.delta_px=0.0"
+    },
+    {
+      "id": "Y2",
+      "item": "每视矩形格框",
+      "truth": "真源無每視矩形格框、無題頭、無頁腳署名（紙面留白）",
+      "before": true,
+      "ours": false,
+      "measure": "真源無格框/題頭/頁腳；03 板去掉 4 個 SAND rect"
+    },
+    {
+      "id": "Y3",
+      "item": "标签文字与位置",
+      "truth": [
+        "正視圖",
+        "側視圖",
+        "俯視圖",
+        "視圖下方居中、深墨宋體/明體，無格框、無英文副名"
+      ],
+      "before": [
+        "正視 FRONT",
+        "側視 SIDE",
+        "俯視 TOP",
+        "三維軸測 ISO"
+      ],
+      "ours": [
+        "正視圖",
+        "側視圖",
+        "俯視圖",
+        "三維軸測"
+      ],
+      "measure": "標籤帶 y=[788, 825]；視圖下方居中、深墨、無英文副名"
+    },
+    {
+      "id": "Y4",
+      "item": "中心虚线缺失",
+      "truth": "每視豎直 + 俯視水平",
+      "before": false,
+      "ours": true,
+      "measure": "週期 15.1 / 12.54px，段數 49/45"
+    },
+    {
+      "id": "Y5",
+      "item": "留白尺寸线缺失",
+      "truth": "兩組留白尺寸線：正視下方水平（帶兩端箭頭、無數值）、正視右側豎直（帶上下箭頭、無數值）；箭頭為短斜線/三角，數值位置留白",
+      "before": false,
+      "ours": true,
+      "measure": "水平 y=753.5 span [136, 621]；豎直 x=710 span [364, 699]"
+    },
+    {
+      "id": "Y6",
+      "item": "图号/水印/数值",
+      "truth": "figure_number=None, footer=None, 數值留白",
+      "before": "tail 無圖號；水印未寫入",
+      "ours": "不新增圖號/數值/水印",
+      "measure": "真源右下角水印為 AI 圖自帶，復刻清除不寫入"
+    },
+    {
+      "id": "Y7",
+      "item": "题头尾注约定差异",
+      "truth": "真源無題頭/頁腳",
+      "before": "head/tail 保留且 tail 在左下",
+      "ours": "head/tail 保留（項目交付錨點），tail 改右下",
+      "measure": "PP-014 復刻創作平衡：交付錨點屬約定差異，寫進誠實邊界不冒充逐像素同版"
+    },
+    {
+      "id": "Y8",
+      "item": "虚线/尺寸线视觉自查",
+      "truth": "單視範圍、可辨、不重疊",
+      "before": "oy-235..oy+225 貫穿整頁 / SAND 過淡 / ISO 標籤與尾注重疊",
+      "ours": "oy-215..oy+150 / CYAN / ISO 標籤移格上方 / tail 右下",
+      "measure": "三次交付前看圖自查（見第十三步文檔 §三）"
+    }
+  ],
+  "checks": {
+    "Z6-1 偏差清單每條可測": {
+      "pass": true,
+      "count": 8,
+      "ids": [
+        "Y1",
+        "Y2",
+        "Y3",
+        "Y4",
+        "Y5",
+        "Y6",
+        "Y7",
+        "Y8"
+      ]
+    },
+    "Z6-2 上兩下一與下排居中": {
+      "pass": true,
+      "positions": {
+        "front": [
+          340,
+          360
+        ],
+        "side": [
+          1040,
+          360
+        ],
+        "top": [
+          690,
+          850
+        ],
+        "iso": [
+          1040,
+          850
+        ]
+      },
+      "upper_mid": 690.0,
+      "top_center": 690,
+      "truth_offset_px": 0.0,
+      "note": "真源上排兩視中心中點 = 下排俯視中心（delta 0px）；ISO 為項目互證收口格，放右下"
+    },
+    "Z6-3 三欄標籤文字與位置": {
+      "pass": true,
+      "labels": [
+        "正視圖",
+        "側視圖",
+        "俯視圖"
+      ],
+      "label_band_y": [
+        788,
+        825
+      ],
+      "note": "真源三栏标签在视图下方居中；ISO 收口格标签移格上方避让尾注（约定差异）"
+    },
+    "Z6-4 中心虛線由產物層證明": {
+      "pass": true,
+      "dash_elements": 5,
+      "front_period_px": 15.1,
+      "top_h_period_px": 12.54,
+      "span_px": [
+        -215,
+        150
+      ],
+      "note": "每格竖直 1 + 俯视水平 1；周期由真源测量反哺；单视范围不贯穿整页"
+    },
+    "Z6-5 留白尺寸線與箭頭": {
+      "pass": true,
+      "h_dim_y": 753.5,
+      "h_span_px": [
+        136,
+        621
+      ],
+      "v_dim_x": 710,
+      "v_span_px": [
+        364,
+        699
+      ],
+      "polylines": 366,
+      "values_blank": true,
+      "note": "水平/竖直两组 + 4 组短斜箭头；数值一律留白（用户未点名冻结项）"
+    },
+    "Z6-6 無格框/無圖號/無水印": {
+      "pass": true,
+      "frame_rects": 0,
+      "figure_number": null,
+      "watermark": "右下角『元宝 AI生成』水印（真源自帶，復刻時清除不寫入）",
+      "note": "真源无格框/图号/页脚；水印为 AI 图自带，复刻清除不写入"
+    },
+    "Z6-7 題頭尾注約定差異承接": {
+      "pass": true,
+      "truth": "真源無題頭/頁腳",
+      "project_anchors": [
+        "head 題頭",
+        "tail 尾注（右下）"
+      ],
+      "note": "tail 由左下改右下避让俯视标签；PP-014 复刻创作平衡，约定差异写进诚实边界"
+    },
+    "Z6-8 幾何層完全凍結": {
+      "pass": true,
+      "plaque_half_w": 6.53,
+      "shoulder_z": 81.64,
+      "outline_points": 104,
+      "knob_r": 6.491,
+      "note": "Z6 为版式层：dna.json 与几何函数一项未动；只改 03 板版式代码 + tail + 两个版式辅助函数"
+    },
+    "Z6-9 既有門未破壞（無回指）": {
+      "pass": true,
+      "gates": {
+        "z1": true,
+        "z2": true,
+        "z3": true,
+        "z4": true,
+        "z5": true,
+        "cognition": true,
+        "position": true,
+        "ellipse": true,
+        "structure": true,
+        "proportion": true,
+        "step02": true,
+        "rigor": true
+      }
+    },
+    "Z6-10 三審核面與重出證據": {
+      "pass": true,
+      "evidence": [
+        "scripts/z6_layout_measure.py",
+        "scripts/prajna_3d_views.py",
+        "docs/自在燒壺_第十三步_版式與三視標註.md"
+      ],
+      "svgs": 3,
+      "pngs": 3
+    },
+    "Z6-11 S3 單變量且基準穩定": {
+      "pass": true,
+      "base_B": 120.0,
+      "base_H0": 108.0,
+      "svg_count": 3,
+      "note": "3 张恰好不铺开（防膨胀纪律）、viewBox 一致；B/H0 与所有归一量口径稳定"
+    },
+    "Z6-12 分區鏈完成與整合審核交接": {
+      "pass": true,
+      "zones_done": [
+        "Z1",
+        "Z2",
+        "Z3",
+        "Z4",
+        "Z5",
+        "Z6"
+      ],
+      "next_phase": "INTEGRATION：整合审核 / TASK-087 Z1 凸出残差复门 / 工艺 UNSET 待外部输入",
+      "note": "分区表最后一区；按『满意即换挡』转入整合审核，不宣称元认知完美（R9）"
+    }
+  },
+  "passed": 12,
+  "total": 12,
+  "all_pass": true,
+  "steps": {
+    "S0 真源聲明與分區": {
+      "pass": true
+    },
+    "S1 審核對照": {
+      "pass": true
+    },
+    "S2 區測量": {
+      "pass": true
+    },
+    "S3 單變量重繪": {
+      "pass": true
+    },
+    "S4 區審核門": {
+      "pass": true,
+      "passed": 12,
+      "total": 12,
+      "checks": {
+        "Z6-1 偏差清單每條可測": {
+          "pass": true,
+          "count": 8,
+          "ids": [
+            "Y1",
+            "Y2",
+            "Y3",
+            "Y4",
+            "Y5",
+            "Y6",
+            "Y7",
+            "Y8"
+          ]
+        },
+        "Z6-2 上兩下一與下排居中": {
+          "pass": true,
+          "positions": {
+            "front": [
+              340,
+              360
+            ],
+            "side": [
+              1040,
+              360
+            ],
+            "top": [
+              690,
+              850
+            ],
+            "iso": [
+              1040,
+              850
+            ]
+          },
+          "upper_mid": 690.0,
+          "top_center": 690,
+          "truth_offset_px": 0.0,
+          "note": "真源上排兩視中心中點 = 下排俯視中心（delta 0px）；ISO 為項目互證收口格，放右下"
+        },
+        "Z6-3 三欄標籤文字與位置": {
+          "pass": true,
+          "labels": [
+            "正視圖",
+            "側視圖",
+            "俯視圖"
+          ],
+          "label_band_y": [
+            788,
+            825
+          ],
+          "note": "真源三栏标签在视图下方居中；ISO 收口格标签移格上方避让尾注（约定差异）"
+        },
+        "Z6-4 中心虛線由產物層證明": {
+          "pass": true,
+          "dash_elements": 5,
+          "front_period_px": 15.1,
+          "top_h_period_px": 12.54,
+          "span_px": [
+            -215,
+            150
+          ],
+          "note": "每格竖直 1 + 俯视水平 1；周期由真源测量反哺；单视范围不贯穿整页"
+        },
+        "Z6-5 留白尺寸線與箭頭": {
+          "pass": true,
+          "h_dim_y": 753.5,
+          "h_span_px": [
+            136,
+            621
+          ],
+          "v_dim_x": 710,
+          "v_span_px": [
+            364,
+            699
+          ],
+          "polylines": 366,
+          "values_blank": true,
+          "note": "水平/竖直两组 + 4 组短斜箭头；数值一律留白（用户未点名冻结项）"
+        },
+        "Z6-6 無格框/無圖號/無水印": {
+          "pass": true,
+          "frame_rects": 0,
+          "figure_number": null,
+          "watermark": "右下角『元宝 AI生成』水印（真源自帶，復刻時清除不寫入）",
+          "note": "真源无格框/图号/页脚；水印为 AI 图自带，复刻清除不写入"
+        },
+        "Z6-7 題頭尾注約定差異承接": {
+          "pass": true,
+          "truth": "真源無題頭/頁腳",
+          "project_anchors": [
+            "head 題頭",
+            "tail 尾注（右下）"
+          ],
+          "note": "tail 由左下改右下避让俯视标签；PP-014 复刻创作平衡，约定差异写进诚实边界"
+        },
+        "Z6-8 幾何層完全凍結": {
+          "pass": true,
+          "plaque_half_w": 6.53,
+          "shoulder_z": 81.64,
+          "outline_points": 104,
+          "knob_r": 6.491,
+          "note": "Z6 为版式层：dna.json 与几何函数一项未动；只改 03 板版式代码 + tail + 两个版式辅助函数"
+        },
+        "Z6-9 既有門未破壞（無回指）": {
+          "pass": true,
+          "gates": {
+            "z1": true,
+            "z2": true,
+            "z3": true,
+            "z4": true,
+            "z5": true,
+            "cognition": true,
+            "position": true,
+            "ellipse": true,
+            "structure": true,
+            "proportion": true,
+            "step02": true,
+            "rigor": true
+          }
+        },
+        "Z6-10 三審核面與重出證據": {
+          "pass": true,
+          "evidence": [
+            "scripts/z6_layout_measure.py",
+            "scripts/prajna_3d_views.py",
+            "docs/自在燒壺_第十三步_版式與三視標註.md"
+          ],
+          "svgs": 3,
+          "pngs": 3
+        },
+        "Z6-11 S3 單變量且基準穩定": {
+          "pass": true,
+          "base_B": 120.0,
+          "base_H0": 108.0,
+          "svg_count": 3,
+          "note": "3 张恰好不铺开（防膨胀纪律）、viewBox 一致；B/H0 与所有归一量口径稳定"
+        },
+        "Z6-12 分區鏈完成與整合審核交接": {
+          "pass": true,
+          "zones_done": [
+            "Z1",
+            "Z2",
+            "Z3",
+            "Z4",
+            "Z5",
+            "Z6"
+          ],
+          "next_phase": "INTEGRATION：整合审核 / TASK-087 Z1 凸出残差复门 / 工艺 UNSET 待外部输入",
+          "note": "分区表最后一区；按『满意即换挡』转入整合审核，不宣称元认知完美（R9）"
+        }
+      }
+    },
+    "S5 回灌與跨區一致性": {
+      "pass": true
+    }
+  },
+  "passed_steps": 6,
+  "total_steps": 6,
+  "current_zone": "Z6",
+  "next_zone": "INTEGRATION",
+  "verifier_fixes": [
+    "Z6-6 判据定义：'fill=none stroke=' 是 polyline 固有前缀（366 处）→ 改数带 stroke 的 <rect>；测量对象错误非图错",
+    "Q3 尺寸线：初版深墨 g<150 且猜 y=760/x=703 找不到 → 改浅灰 g<215 逐行/逐列长段扫描，实测水平 y=753.5 / 竖直 x=710",
+    "Q1 标签带：初版宽窗把尺寸线算进文字带 → 改窄窗 300..470 / 1020..1180 且限定 y780..830",
+    "侧视中心虚线 x=1082.5 与 bbox 中心 1088.5 差 6px 属 AI 图误差，按实测虚线位置登记"
+  ],
+  "honesty": "概念级线框非工程图纸；UNSET 未填；版式常量由真源测量反哺但**未写入 dna.json**（版式层，非器物尺寸）；真源纸面无题头/页脚/图号，项目三张矢量图保留 head/tail 作为交付锚点，属约定差异（PP-014）；ISO 互证收口格与标签上方布置是真源没有的项目机制；尺寸线数值一律留白、水印清除不写入；虚线周期/箭头为像素估计非工程制图测量；三栏缩放不自洽按各自归一；TASK-087 Z1 凸出残差仍挂起、Z1..Z5 遗留差距与工艺 UNSET 未闭环，不宣称元认知满意"
+}

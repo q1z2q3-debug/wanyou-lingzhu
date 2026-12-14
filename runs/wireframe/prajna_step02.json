@@ -53,6 +53,19 @@
   },
   "honesty": "概念级线框，非工程图纸；数值全部读自 dna/assumptions，未新增；UNSET 未填",
   "z4_lid": "四環蓋板 + 整球珠鈕 + 側視雙孔（step-11 Z4 S3）",
+  "z6_layout": {
+    "layout": "上兩下一 + ISO 互證收口格",
+    "labels": [
+      "正視圖",
+      "側視圖",
+      "俯視圖",
+      "三維軸測"
+    ],
+    "center_dash": true,
+    "dimension_lines": "留白無數值",
+    "frame": false,
+    "figure_number": null
+  },
   "z5_plaque": {
     "shape": "capsule",
     "text": "般若自在烧壶",

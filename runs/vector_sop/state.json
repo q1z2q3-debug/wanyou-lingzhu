@@ -17,7 +17,7 @@
     "Z5": "銘牌（膠囊形 / 豎排六字 / -Y貼面可見性；尺寸線留白屬用戶未點名凍結項）",
     "Z6": "版式與三視標註（上兩下一 / 中心虛線 / 標籤 / 圖號）"
   },
-  "current_zone": "Z5",
+  "current_zone": "Z6",
   "steps": {
     "S0 真源聲明與分區": {
       "pass": true,
@@ -226,7 +226,7 @@
         "Z1-11 真矢量與配色": {
           "pass": true,
           "svg_count": 3,
-          "polylines": 639,
+          "polylines": 650,
           "palette": [
             "#3f3e3a",
             "#7fa8a8",
@@ -377,6 +377,12 @@
       "zone_gate": "12/12",
       "all_pass": true,
       "evidence": "runs/vector_sop/z5_zone_state.json"
+    },
+    "Z6": {
+      "phase": "S1..S5 完成",
+      "zone_gate": "12/12",
+      "all_pass": true,
+      "evidence": "runs/vector_sop/z6_zone_state.json"
     }
   },
   "z3_structure": "8/8",
@@ -384,12 +390,19 @@
   "z3_zone_gate": "12/12",
   "z4_zone_gate": "12/12",
   "z5_zone_gate": "12/12",
+  "z6_zone_gate": "12/12",
+  "z6_layout": {
+    "layout": "上兩下一 + ISO 互證收口格",
+    "center_dash": true,
+    "dimension_lines": "留白無數值",
+    "figure_number": null
+  },
   "z5_plaque": {
     "shape": "capsule",
     "text": "般若自在烧壶",
     "capsule": true
   },
-  "next_zone": "Z6",
+  "next_zone": "INTEGRATION",
   "z3_entry": {
     "status": "S1 審核對照已完成（下一步 S2 區測量待下一輪）",
     "deviations": [

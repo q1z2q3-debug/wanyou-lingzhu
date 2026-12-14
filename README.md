@@ -73,6 +73,8 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `runs/vector_sop/z1_aspects_measurement.json` —— 三审核面真源测量值
 - `docs/自在燒壺_第十一步_蓋座珠鈕核心區.md` —— **Z4**：四环盖板、整球珠钮、侧视双孔，12/12 门
 - `runs/vector_sop/z4_zone_state.json` —— Z4 区门
+- `docs/自在燒壺_第十三步_版式與三視標註.md` —— **Z6 收口**：上两下一下排居中、中心虚线、留白尺寸线，12/12 门
+- `runs/vector_sop/z6_zone_state.json` —— Z6 区门（分区链 Z1..Z6 全闭环）
 - `docs/自在燒壺_第十二步_銘牌核心區.md` —— **Z5 铭牌**：胶囊形 + 竖排六字 + 三视可见性，12/12 门
 - `runs/vector_sop/z5_zone_state.json` —— Z5 区门
 - `docs/自在燒壺_第十步_壺身單變量重繪.md` —— **Z3 S3 重绘**：8 条偏差闭环、圆角真正生效、12/12 门
