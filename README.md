@@ -71,6 +71,8 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `agent/breath/hourly-rhythm.md` —— **每小时节律契约（24 条整点任务，推进≠刷屏）**
 - `docs/自在燒壺_第三步_壺嘴核心區審核對照.md` 深化章 —— A1 口部 / A2 交界处 / A3 整体拓扑走向，21/21 门
 - `runs/vector_sop/z1_aspects_measurement.json` —— 三审核面真源测量值
+- `docs/自在燒壺_第四步_比例關系統一審核.md` —— **跨区整合审核**：360°×1D/2D/3D/4D 融合互证、10/10 门
+- `runs/proportion/比例統一審核解讀.html` —— 单文件零外链解读页
 - `docs/矢量圖製作全流程.md` —— **通用六步 SOP**：每步审核通过才放行下一个核心区
 - `docs/自在燒壺_第三步_壺嘴核心區審核對照.md` —— Z1 六条偏差、真源测量、12/12 门与诚实边界
 - `skills/vector-sop/SKILL.md` —— 逐步审核门技能

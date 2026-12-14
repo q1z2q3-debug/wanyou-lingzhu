@@ -59,7 +59,7 @@ def body_rings(n=26,lat=10):
     for z in zs:
         # 腹部微鼓（显式设计假设），肩线以上略收
         s=1+bulge*math.sin(math.pi*z/D["body_height"])
-        if z>D["shoulder_z"]:s*=1-0.10*(z-D["shoulder_z"])/(D["body_height"]-D["shoulder_z"])
+        if z>D["shoulder_z"]:s*=1-D["shoulder_taper_ratio"]*(z-D["shoulder_z"])/(D["body_height"]-D["shoulder_z"])
         rings.append(np.column_stack([base[:,0]*s,base[:,1]*s,np.full(len(base),z)]))
     return base,zs,rings
 BASE,ZS,RINGS=body_rings()
@@ -168,7 +168,7 @@ MOUTH_GRID=mouth_grid_lines()
 def circles(z,r,n=64,cy=0):
     t=np.linspace(0,2*math.pi,n+1)
     return np.column_stack([r*np.cos(t),r*np.sin(t)+cy,np.full(n+1,z)])
-CIRCLES=[circles(D["lid_seat_z"],D["lid_seat_r"]),circles(D["lid_top_z"],D["lid_seat_r"]*0.82)]
+CIRCLES=[circles(D["lid_seat_z"],D["lid_seat_r"]),circles(D["lid_top_z"],D["lid_seat_r"]*D["lid_top_ratio"])]
 def knob_lines(n=12):
     kr=D["knob_r"];z0=D["lid_top_z"];z1=D["knob_z"]+kr
     out=[]
@@ -234,7 +234,7 @@ def handle_lines(C,scale,off,flip=FLIP):
         t=t0+(t1-t0)*j/(D["grip_rings"]-1);k=int(t*(len(HANDLE)-1));p=HANDLE[k]
         rr=D["grip_tube_r"]
         th=np.linspace(0,2*math.pi,20)
-        ring=np.column_stack([p[0]+rr*np.cos(th)*0.25,np.full(20,0)+rr*np.sin(th),p[2]+rr*np.cos(th)*0.0])
+        ring=np.column_stack([p[0]+rr*np.cos(th)*D["grip_ring_flatten"],np.full(20,0)+rr*np.sin(th),p[2]+rr*np.cos(th)*0.0])
         b.append(poly(proj(ring,C,scale,off,flip),GOLD,0.5))
     return b
 def spout_lines(C,scale,off,flip=FLIP,fan=False,view=None):

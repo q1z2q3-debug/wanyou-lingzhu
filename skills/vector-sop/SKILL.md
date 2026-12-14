@@ -24,6 +24,13 @@
 **任一 aspect 未过，整区不算过**，停在 S4；aspect 证据路径须写进审核表。
 用户说「除了看 X，还要看 Y / 整体走向」时，按 aspect 重开该区 S1→S5，不跳下一区。
 
+## 跨区整合审核（区级全过之后）
+区级全过 ≠ 全图比例统一。以主体为基准 (B,H0) 归一所有部件，跑 360° × 1D/2D/3D/4D 融合互证：
+1D 签名+AST 查私藏系数 → 2D 三视占比 → 3D 360 球面凸包面积比 + 各部件 Cauchy 自证 →
+4D 版本轨迹零漂移 → 6 条相邻维互证边+闭环。Fibonacci 方向用于均值/覆盖，赤道每 1° 环用于连续性。
+发现未登记系数 → 登记进唯一参数源、脚本改读、产物重出（口径统一非新增尺寸）。
+可跑证据：`scripts/proportion_unity_check.py`、`runs/proportion/proportion_unity.json`。
+
 ## 输出
 `runs/vector_sop/state.json`（steps / z1_gate / next_zone / honesty）、
 `runs/vector_sop/z1_aspects_measurement.json`（各 aspect 测量值）、迭代后的 SVG+PNG、

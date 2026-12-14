@@ -39,6 +39,14 @@
 可跑证据：`scripts/vector_sop_gate.py`、`runs/vector_sop/state.json`、`scripts/prajna_3d_views.py`、
 `runs/wireframe/prajna_fit_100.json`、`runs/wireframe/prajna_step02_gate.json`。
 
+## 跨区整合抽检（第四步 · G-38）
+区级全过后须做整合审核：以 (B,H0) 归一所有部件，跑 360° × 1D/2D/3D/4D 融合互证
+（1D 签名 + AST 查私藏系数 → 2D 三视占比 → 3D 360 球面凸包面积比 + 各部件 Cauchy 自证 →
+4D 版本零漂移 → 6 条相邻维互证边 + 闭环）。Fibonacci 方向用于均值/覆盖，赤道每 1° 环用于连续性；
+未登记比例系数须登记进 `dna.json` 并重出全部产物（口径统一非新增尺寸）。
+可跑证据：`scripts/proportion_unity_check.py`、`runs/proportion/proportion_unity.json`、
+`runs/proportion/比例統一審核解讀.html`（外链断言 0）。
+
 ## 三视升维抽检（第二步 · G-35）
 从二维真源出三维图时：须声明数值唯一源与相机族、三维与三视共用同一几何；
 「适量」自决但不得铺开渲染/材质/工程图；提梁三态按**部件**（含管径）而非中心线测量；

@@ -53,5 +53,9 @@
   "plaque_half_w": 9.0,
   "plaque_half_h": 23.0,
   "handedness": "spout = +X, no side handle, handle plane = Y0 (front-back symmetry plane)",
-  "unit": "concept mm (NOT engineering dimension)"
+  "unit": "concept mm (NOT engineering dimension)",
+  "shoulder_taper_ratio": 0.1,
+  "lid_top_ratio": 0.82,
+  "grip_ring_flatten": 0.25,
+  "ratio_registry_note": "step-04 比例口径统一：三项形态比例系数登记入唯一参数源，脚本不得私藏"
 }
