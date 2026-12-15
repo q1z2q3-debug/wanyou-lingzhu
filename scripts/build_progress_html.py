@@ -143,7 +143,7 @@ footer{{background:#0d1b1c;color:#8fc6cd;padding:22px 18px;font-size:12px;text-a
 a.ext{{color:var(--cyan)}}
 </style></head><body>
 <header><div class="wrap"><h1>萬有靈助 · 般若自在燒壺｜進度總覽</h1>
-<div class="sub">進度 + 結果展示｜最新 step-29 已有項目升級：四案例回灌線分布律 · 舊檔一字未改 · 內容口徑截至提交 <code>__HASH5__</code>（__N5__ 檔案，工作區乾淨；本頁為其後的展示提交）</div>
+<div class="sub">進度 + 結果展示｜最新 step-29 已有項目升級：四案例回灌線分布律 · 舊檔一字未改 · 內容口徑截至提交 <code>d2e73b1</code>（589 檔案，工作區乾淨；本頁為其後的展示提交）</div>
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
