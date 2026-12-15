@@ -146,7 +146,7 @@ footer{{background:#0d1b1c;color:#8fc6cd;padding:22px 18px;font-size:12px;text-a
 a.ext{{color:var(--cyan)}}
 </style></head><body>
 <header><div class="wrap"><h1>萬有靈助 · 般若自在燒壺｜進度總覽</h1>
-<div class="sub">進度 + 結果展示｜最新 step-30 升級後的水洗 3D 可旋轉 · 認知做成手上能玩的東西 · 內容口徑截至提交 <code>__HASH6__</code>（__N6__ 檔案，工作區乾淨；本頁為其後的展示提交）</div>
+<div class="sub">進度 + 結果展示｜最新 step-30 升級後的水洗 3D 可旋轉 · 認知做成手上能玩的東西 · 內容口徑截至提交 <code>1cbee12</code>（597 檔案，工作區乾淨；本頁為其後的展示提交）</div>
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
