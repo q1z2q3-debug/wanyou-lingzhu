@@ -24,6 +24,8 @@ IMGS=[
   "暖白瓷 / 白模线框 / 黑陶铁釉"),
  ("穹顶/全球视角复刻创造对照板","runs/dome_global/穹頂全球_復刻創造對照板.png",
   "9 复刻锚点 / 8 创造自由度，平衡系数 0.5294、镜像版仅 0.324"),
+ ("水洗 3D 可旋转静态预览（step-30 交互产物图证）","design/12_水洗3D可旋轉_靜態預覽.png",
+  "512 顶点 / 1024 面 / 16 环 / 32 等角线段；拖拽旋转、n 滑块 6~48、单文件零外链"),
  ("已有项目升级总板：四案例回灌线分布律（step-29 真出图）","design/11_已有項目升級_四案例線譜系.png",
   "旧档一字未改、只新增 line_profile；n=16/32/6/24；六棱 2a vs √3a 命中 n=6"),
  ("线分布律驱动设计板：圆=线取极限，用起来（step-28 真出图）","design/10_線分布律驅動設計板.png",
@@ -81,6 +83,7 @@ GATES=[
  ("已知案例双分析门","14/14","step-26：無礙壺 × 水洗、轴向/球面分工、真源矛盾登记"),
  ("用起来门","14/14","step-28：零圆原语、n 可调、双密度、五项机检"),
  ("已有项目升级门","16/16","step-29：四案例回灌、清单仅追加、矛盾只登记"),
+ ("水洗3D可旋转门","14/14","step-30：零外链、手写投影、n 滑块、无头真跑"),
  ("概念级产品门","10/10","画册 + 主视觉 + 名义规格表"),
  ("复刻创作平衡门","11/11","9 复刻锚点 / 8 创造自由度"),
  ("严谨性全仓扫描","11/11","AST 声明即须用 / Nyquist"),
@@ -109,7 +112,7 @@ for title,p,desc in IMGS:
 HTML=f"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>萬有靈助 · 般若自在燒壺｜進度與結果展示（step-29）</title>
+<title>萬有靈助 · 般若自在燒壺｜進度與結果展示（step-30）</title>
 <style>
 :root{{--ink:#1d2b2a;--cyan:#1f7a86;--gold:#a8792c;--paper:#f7f4ec;--line:#d9d2c2}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);
@@ -143,7 +146,7 @@ footer{{background:#0d1b1c;color:#8fc6cd;padding:22px 18px;font-size:12px;text-a
 a.ext{{color:var(--cyan)}}
 </style></head><body>
 <header><div class="wrap"><h1>萬有靈助 · 般若自在燒壺｜進度總覽</h1>
-<div class="sub">進度 + 結果展示｜最新 step-29 已有項目升級：四案例回灌線分布律 · 舊檔一字未改 · 內容口徑截至提交 <code>d2e73b1</code>（589 檔案，工作區乾淨；本頁為其後的展示提交）</div>
+<div class="sub">進度 + 結果展示｜最新 step-30 升級後的水洗 3D 可旋轉 · 認知做成手上能玩的東西 · 內容口徑截至提交 <code>__HASH6__</code>（__N6__ 檔案，工作區乾淨；本頁為其後的展示提交）</div>
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
@@ -154,24 +157,25 @@ a.ext{{color:var(--cyan)}}
 <h2 id="now">一、當前狀態</h2>
 <div class="cards">
 <div class="card"><b>INTEGRATION</b><span>階段：六區全閉環，換擋整合審核</span></div>
-<div class="card"><b>step-29</b><span>升級輪，16/16 門</span></div>
-<div class="card"><b>35 門全綠</b><span>含 3 Rhino 門 + 8 設計門，既有門未破壞</span></div>
+<div class="card"><b>step-30</b><span>交互產物輪，14/14 門</span></div>
+<div class="card"><b>36 門全綠</b><span>含 3 Rhino 門 + 9 設計門，既有門未破壞</span></div>
 <div class="card"><b>7 引擎</b><span>1D/2D/3D/4D + 融合/升維/360 認知環</span></div>
 <div class="card"><b>503+ 檔案</b><span>本地/遠端一致，已同步 GitHub</span></div>
 <div class="card"><b>98 / 100</b><span>按當前判據置信度，不宣稱完美</span></div>
 </div>
 
-<h3>最近一輪（step-29）做了什麼 · 已有項目升級</h3>
+<h3>最近一輪（step-30）做了什麼 · 可交互產物</h3>
 <ul>
-<li><b>把口徑裝回老資產</b>：四個已歸檔案例各新增 <code>line_profile/</code>
-（線檔案 + 純線段視圖，零圓/橢圓原語），案例清單<b>只追加章節</b>、原表格一字不動，共 <b>12 項新增資產、0 舊檔被覆蓋</b>。</li>
-<li><b>四案例線密度坐標</b>：無礙壺 <b>n=16</b>（0.018373）、水洗 <b>n=32</b>（0.004604）、
-六稜容器 <b>n=6</b>（0.133975）、自在燒壺 <b>n=24</b>（0.007454，讀 <code>radial_fan_count</code>）。</li>
-<li><b>頭條發現</b>：六稜案例單獨記著的「正視 2a / 側視 √3·a 不等寬」= 1−√3/2 = <b>0.133975</b>，
-正是 n=6 等角線譜系讀數（差 4.0e−07）—— 四個案例的規則第一次歸到同一根軸，且沒改任何舊數字。</li>
-<li><b>升級 ≠ 修正</b>：三條真源矛盾只做台賬不擅修；門 U-3 用 <code>git show HEAD:清單</code>
-做前綴比對，把「一字未改」變成機檢項。<b>引擎仍 7、技能不增、增長形態仍 15</b>，
-dna / spec / 2D 真源 / wire6 / 既有網格 / 閾值逐項核過未動。</li>
+<li><b>升級後的水洗 3D 可旋轉 HTML</b>：<code>washer_3d.html</code> 單文件零外鏈，
+從 <code>mesh.obj</code> 只讀導出 <b>512 頂點 / 1024 面 / 16 環 / 每環 32 條等角線段</b>；
+Canvas 手寫旋轉矩陣 + 正交投影 + 深度排序，<b>無 3D 庫、無 CDN、無圓/橢圓原語</b>。</li>
+<li><b>真能玩</b>：滑鼠/觸控拖拽、滾輪與雙指縮放、自動旋轉、重置、三模式（線框/譜系高亮/實體）、
+<b>線密度 n 滑塊 6~48</b> —— 拖到 n=6 出六折角、拉到 n=48 被讀成圓。</li>
+<li><b>無頭真跑</b>：<code>washer_3d_runtime.js</code> 用 vm 跑內嵌 JS、mock DOM/Canvas，
+模擬拖拽使 <b>yaw 28→83</b>、滑塊給出 <b>n=6 · 0.133975</b>（正是 step-29 六稜頭條讀數）；
+模式徽章、Canvas 操作、線段數隨 n 單調（155→1212）全過，<b>14/14 門</b>。</li>
+<li><b>兩處幾何層自查找圖抓出</b>：Z 軸被寫進 yaw 致預覽斷成兩截；腹段 z=10→70 缺經線
+→ 改跨 z 層半徑鏈配對。<b>引擎仍 7、技能不增、增長形態仍 15</b>，舊檔未改、UNSET 未填。</li>
 </ul>
 <div class="note">本頁由 <code>scripts/build_progress_html.py</code> 可復跑生成；{len(IMGS)} 張圖全部 base64 內嵌（約 {round(total_kb)} KB），
 雙擊即完整顯示、不依賴任何外部檔案。生成腳本末尾做外鏈資源斷言，結果 <code>external_resource_refs: 0</code>。</div>
@@ -235,6 +239,7 @@ dna / spec / 2D 真源 / wire6 / 既有網格 / 閾值逐項核過未動。</li>
  ("已知案例雙分析","14/14","step-26：無礙壺 × 水洗、軸向/球面分工"),
  ("用起來","14/14","step-28：零圓原語、n 可調、雙密度"),
  ("已有項目升級","16/16","step-29：四案例回灌、清單僅追加"),
+ ("水洗3D可旋轉","14/14","step-30：零外鏈、手寫投影、無頭真跑"),
 ],3)}</tbody></table>
 
 <h2 id="gates">三、全門狀態（可復跑證據）</h2>
@@ -258,20 +263,24 @@ dna / spec / 2D 真源 / wire6 / 既有網格 / 閾值逐項核過未動。</li>
 <li><b>v3.0.0</b> 判據自審 922/1000 → <b>v3.1.0</b> 四令導 933 → <b>v3.2.0</b> 七引擎相位互證 9360/10000 → <b>v3.3.0</b> 穹頂/全球視角 → <b>v3.4.0</b> 概念級產品</li>
 <li><b>v3.5.0</b> 三視圖線框 100% 適配；其後 step-08 ~ step-20 為 <code>main</code> 增量（tag 未重打，指向各自版本快照）</li>
 <li><b>step-18</b> Rhino P0→P9 手冊 → <b>step-19</b> P2/P3 逐命令 → <b>step-20</b> P4/P5 逐命令（模板第 5 條落地）
-→ <b>step-21</b> 回到設計本身 → <b>step-22</b> 突破 → <b>step-23</b> 優秀同步、差項迭代 → <b>step-24</b> 只管回轉體 → <b>step-25</b> 雙實驗深化技能 → <b>step-26</b> 已知案例雙分析 → <b>step-27</b> 認知歸一 → <b>step-28</b> 用起來 → <b>step-29</b> 已有項目升級</li>
+→ <b>step-21</b> 回到設計本身 → <b>step-22</b> 突破 → <b>step-23</b> 優秀同步、差項迭代 → <b>step-24</b> 只管回轉體 → <b>step-25</b> 雙實驗深化技能 → <b>step-26</b> 已知案例雙分析 → <b>step-27</b> 認知歸一 → <b>step-28</b> 用起來 → <b>step-29</b> 已有項目升級 → <b>step-30</b> 水洗 3D 可旋轉</li>
 <li>引擎第十至十六種增長：判據自審 / 指令驅動設計 / 相位對齊 / 產品收斂 / 真源回歸 / 區級 SOP / 跨區整合 / 複合量反噬檢測</li>
 </ul>
 
 <h2 id="links">七、線上連結</h2>
 <ul>
-<li>倉庫：<a class="ext" href="https://github.com/q1z2q3-debug/wanyou-lingzhu">github.com/q1z2q3-debug/wanyou-lingzhu</a>（最新提交見倉庫；內容口徑 step-20）</li>
+<li>倉庫：<a class="ext" href="https://github.com/q1z2q3-debug/wanyou-lingzhu">github.com/q1z2q3-debug/wanyou-lingzhu</a>（最新提交見倉庫；內容口徑 step-30）</li>
 <li>四案例畫廊：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/gallery/">…/gallery/</a></li>
 <li>融合互證解讀：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/runs/fusion/融合互證引擎解讀.html">…/runs/fusion/</a></li>
 <li>概念級產品畫冊：<code>runs/concept_product/般若自在燒壺_概念級產品畫冊.html</code></li>
 <li>本頁：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/progress.html">…/progress.html</a></li>
 <li>Rhino 工业级建模指导（P0→P9）：<a class="ext" href="rhino_guide.html">rhino_guide.html</a></li>
 <li>P2 开孔 + P3 壶嘴逐命令实操：<a class="ext" href="rhino_p2p3.html">rhino_p2p3.html</a></li>
+<li>水洗 3D 可旋轉（step-30 · 拖拽旋轉 / n 滑塊 6~48）：<a class="ext" href="washer_3d.html">washer_3d.html</a></li>
 <li>P4 壶把 + P5 壶盖/钮/气孔实操：<a class="ext" href="rhino_p4p5.html">rhino_p4p5.html</a></li>
+<li>step-30 水洗 3D 可旋转：<code>washer_3d.html</code>、
+<code>design/12_水洗3D可旋轉_靜態預覽.png</code>、<code>runs/washer_3d_data.json</code>、
+<code>runs/washer_3d_runtime.json</code>、<code>runs/washer_3d_gate.json</code></li>
 <li>step-29 升级已有项目：各案例 <code>line_profile/</code>、
 <code>design/11_已有項目升級_四案例線譜系.svg / .png</code>、<code>project_upgrade_result.html</code>、
 <code>runs/project_upgrade/upgrade.json</code> / <code>known_conflicts.json</code> /
@@ -301,6 +310,8 @@ dna / spec / 2D 真源 / wire6 / 既有網格 / 閾值逐項核過未動。</li>
 <li>新真源與歷史真源覆蓋差 0.0814 / 0.2771，均為 AI 生成圖；仲裁是<b>複刻紀律</b>，非圖像真實性判斷。</li>
 <li>俯視 408/419 的 2.7% 差異按用戶點名歸一，屬概念口徑；環數為列能量峰估計、非逐圈計數。</li>
 <li>側視 U 環 / 葉形 / 圓口與俯視直帶為<b>視圖專屬表現層</b>，非三維本體投影；三欄縮放不自洽按各自歸一。</li>
+<li>step-30 n 滑塊為顯示層等角重採樣示意、不改網格/spec/真源；
+Canvas 為正交投影 + 深度排序、非透視渲染；無頭驗證為 mock DOM/Canvas 的語義級真跑，非瀏覽器截圖。</li>
 <li>step-29 視圖是平面等角線示意、<b>非各案例真實三維輪廓復刻</b>；
 三條矛盾只登記不擅修；舊檔一字未改由門 U-3 機檢。</li>
 <li>step-28 低/高密度是同一幾何的呈現切換、<b>非兩把壺</b>；解析 1−cos(π/n) 是連續方位上界，

@@ -1,0 +1,110 @@
+{
+  "version": "step-30",
+  "name": "升级后水洗 3D 可旋转 HTML 门",
+  "checks": {
+    "W-1 单文件交付物齐全": {
+      "pass": true,
+      "html_bytes": 48899,
+      "preview": true
+    },
+    "W-2 零外链 / 零 3D 库": {
+      "pass": true,
+      "external_refs": 0,
+      "note": "判据定义修正：检查真实外部引用语句，而非『说明文字里是否出现 CDN 字样』；同时禁 fetch / XHR / script src，比原判据更严"
+    },
+    "W-3 内嵌数据同源 mesh.obj": {
+      "pass": true,
+      "vertices": 512,
+      "faces": 1024,
+      "rings": 16
+    },
+    "W-4 顶点与 obj 逐项可溯": {
+      "pass": true,
+      "obj_v_lines": 3072,
+      "embedded_first_vertex": "[-60.0,0.0,10.0]",
+      "note": "判据定义修正：内嵌 JSON 为紧凑格式，原用 Python repr（带空格）比对必然失败；改紧凑串"
+    },
+    "W-5 step-29 升级口径逐项一致": {
+      "pass": true,
+      "n": 32,
+      "ripple": 0.004604,
+      "analytic": 0.004815
+    },
+    "W-6 spec 断面同源": {
+      "pass": true
+    },
+    "W-7 真可旋转（7 类事件 + 无头真跑）": {
+      "pass": true,
+      "events": [
+        "mousedown",
+        "mousemove",
+        "mouseup",
+        "wheel",
+        "touchstart",
+        "touchmove",
+        "touchend"
+      ],
+      "yaw_readout": [
+        28,
+        83
+      ],
+      "segments_n32": 808,
+      "slider": "n=6 · 0.133975",
+      "note": "不只看字符串：用 vm 跑内嵌 JS、mock DOM/Canvas，模拟拖拽与滑块，从 HUD/badge 文本黑盒断言；比原字符串检查更严"
+    },
+    "W-8 手写旋转矩阵 + 正交投影": {
+      "pass": true,
+      "note": "z 为竖直高度轴、yaw 绕 z；此前把 z 卷进 yaw 导致预览断成两截，已修几何层"
+    },
+    "W-9 三种模式 + 自动旋转 + 重置": {
+      "pass": true
+    },
+    "W-10 线密度 n 滑块 6~48 且读谱系": {
+      "pass": true,
+      "n_range": [
+        6,
+        48
+      ],
+      "default": 32
+    },
+    "W-11 零圆/椭圆原语（产物层）": {
+      "pass": true,
+      "note": "Canvas 全由线段画成，没有圆/弧原语，也没有 3D 库的 mesh 原语"
+    },
+    "W-12 预览图与 HTML 同投影口径": {
+      "pass": true,
+      "note": "静态预览与 JS 用同一旋转矩阵 / 同一跨 z 层半径链配对"
+    },
+    "W-13 旧档未改且体系不膨胀": {
+      "pass": true,
+      "engines": 7,
+      "skills": 23,
+      "growth_forms": 15,
+      "forbidden": []
+    },
+    "W-14 既有门全绿且诚实边界完整": {
+      "pass": true,
+      "note": "n 滑块为显示重采样示意，不改网格/spec/真源"
+    }
+  },
+  "passed": 14,
+  "total": 14,
+  "all_pass": true,
+  "key_numbers": {
+    "html_bytes": 48899,
+    "vertices": 512,
+    "faces": 1024,
+    "rings": 16,
+    "segments_per_ring": 32,
+    "n_range": [
+      6,
+      48
+    ],
+    "n_default": 32,
+    "ripple": 0.004604,
+    "analytic": 0.004815,
+    "turn_deg": 11.25,
+    "external_refs": 0
+  },
+  "honesty": "几何只读导出自 mesh.obj；n 滑块为显示层等角重采样示意、不改网格；Canvas 手写投影、正交、深度排序，非透视渲染；预览为静态投影图证；UNSET 未填；概念级非工程图纸；引擎 7、技能不增、增长形态 15"
+}
