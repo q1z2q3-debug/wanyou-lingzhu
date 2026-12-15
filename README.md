@@ -73,6 +73,8 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `runs/vector_sop/z1_aspects_measurement.json` —— 三审核面真源测量值
 - `docs/自在燒壺_第十一步_蓋座珠鈕核心區.md` —— **Z4**：四环盖板、整球珠钮、侧视双孔，12/12 门
 - `runs/vector_sop/z4_zone_state.json` —— Z4 区门
+- `design/10_線分布律驅動設計板.svg/.png`、`design/line_points.csv`、`line_density_result.html` —— **step-28**：
+  「用起来」：圆=线取极限落到纯线段设计产出（零圆原语、n 可调、双密度）、14/14 门
 - `runs/case_dual_analysis/`、`design/09_已知案例雙分析_無礙壺與水洗.svg/.png`、`case_dual_result.html` —— **step-26**：
   無礙壺 × 水洗已知案例双分析（轴向/球面分工、真源矛盾登记）、14/14 门、只读分析
 - `runs/two_body_experiments/`、`design/08_雙實驗_球體與正方體.svg/.png`、`two_body_result.html` —— **step-25**：

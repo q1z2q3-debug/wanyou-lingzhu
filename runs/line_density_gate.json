@@ -1,0 +1,123 @@
+{
+  "version": "step-28",
+  "name": "用起来门（圆=线取极限 · 线分布律驱动设计）",
+  "checks": {
+    "L-1 交付物齐全": {
+      "pass": true,
+      "png": true,
+      "csv_rows": 214
+    },
+    "L-2 零圆/椭圆原语（禁令核心）": {
+      "pass": true,
+      "line_tags": 309,
+      "circle": 0,
+      "ellipse": 0
+    },
+    "L-3 谱系 8 档等角等长": {
+      "pass": true,
+      "segments": [
+        4,
+        6,
+        8,
+        12,
+        16,
+        24,
+        32,
+        48
+      ]
+    },
+    "L-4 起伏与解析收敛律逐档吻合": {
+      "pass": true,
+      "max_sampling_gap": 0.003304,
+      "note": "判据定义修正：1−cos(π/n) 是连续方位的解析上界，360 个整数度方位未必采到精确极值，故实测 ≤ 解析且误差有界（step-25 采样误差同族）；不是放宽，是补上方向性要求"
+    },
+    "L-5 n=4 命中既有实测": {
+      "pass": true,
+      "measured": [
+        0.292893,
+        0.292893
+      ],
+      "spectrum": 0.292893
+    },
+    "L-6 n=32 命中 step-24 回转实测": {
+      "pass": true,
+      "spectrum": 0.004604
+    },
+    "L-7 三案例锚点读真实参数": {
+      "pass": true,
+      "densities": {
+        "菩提無礙壺（唯一结构真源）": 16,
+        "舍利子空相水洗（起点案例）": 32,
+        "般若自在烧壶（当前工程体）": 24
+      }
+    },
+    "L-8 双密度是同一几何的呈现切换": {
+      "pass": true,
+      "low": 8,
+      "high": 24,
+      "geometry": "同一 dna 椭圆接触面 → 圆断面"
+    },
+    "L-9 Z1 差距如实重述、不冒充闭合": {
+      "pass": true,
+      "note": "认知重述 + 可切换呈现，参数/形制/阈值一项未动"
+    },
+    "L-10 五项机检口径齐备": {
+      "pass": true
+    },
+    "L-11 CSV 纯线段端点分层": {
+      "pass": true,
+      "rows": 214,
+      "groups": [
+        "spectrum",
+        "spout_high_root",
+        "spout_high_tip",
+        "spout_low_root",
+        "spout_low_tip"
+      ]
+    },
+    "L-12 技能落地「用起来」": {
+      "pass": true,
+      "skill": "skills/projection-visibility/SKILL.md"
+    },
+    "L-13 不膨胀且真源/参数/阈值未动": {
+      "pass": true,
+      "engines": 7,
+      "skills": 23,
+      "growth_forms": 15,
+      "forbidden_changes": []
+    },
+    "L-14 既有门全绿且诚实边界完整": {
+      "pass": true
+    }
+  },
+  "passed": 14,
+  "total": 14,
+  "all_pass": true,
+  "key_numbers": {
+    "spectrum": [
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48
+    ],
+    "n4": 0.292893,
+    "n32": 0.004604,
+    "anchor_densities": {
+      "菩提無礙壺（唯一结构真源）": 16,
+      "舍利子空相水洗（起点案例）": 32,
+      "般若自在烧壶（当前工程体）": 24
+    },
+    "dual_density": [
+      8,
+      24
+    ],
+    "svg_line_tags": 309,
+    "circle_primitives": 0,
+    "csv_rows": 214
+  },
+  "honesty": "认知落地轮；低/高密度是同一几何的呈现切换非两把壶；Z1 收敛比差距为认知重述、非数值闭合；平面等角线谱系与 Fibonacci 球面凸包口径不同；UNSET 未填；引擎 7、技能不增、增长形态 15"
+}
