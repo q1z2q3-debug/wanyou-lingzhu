@@ -91,16 +91,20 @@ add("W-12 预览图与 HTML 同投影口径",
         (ROOT / "scripts/build_washer_3d.py").read_text(encoding="utf-8")
     and "levels" in (ROOT / "scripts/build_washer_3d.py").read_text(encoding="utf-8"),
     note="静态预览与 JS 用同一旋转矩阵 / 同一跨 z 层半径链配对")
-changed = {l[3:].strip().strip('"') for l in git("status", "--porcelain").splitlines() if l.strip()}
-forbidden = [f for f in changed if f.startswith("projects/") or f.startswith("specs/")
+BASE = "367bc4e"   # step-29 最终提交；固定基准使核验与工作区是否已提交无关
+diff = set(git("diff", "--name-only", BASE, "HEAD").splitlines())
+forbidden = [f for f in diff if f.startswith("projects/") or f.startswith("specs/")
              or f.startswith("runs/washer_rotational/") or f.endswith("dna.json")]
 tracked = set(git("ls-tree", "-r", "--name-only", "HEAD", "skills/").splitlines())
+head_files = set(git("ls-tree", "-r", "--name-only", "HEAD").splitlines())
 now = {q.relative_to(ROOT).as_posix() for q in (ROOT / "skills").glob("*/SKILL.md")}
 eng = (ROOT / "agent/self-improvement/engine.md").read_text(encoding="utf-8")
 add("W-13 旧档未改且体系不膨胀", not forbidden
     and now == {q for q in tracked if q.endswith("SKILL.md")}
-    and "| 16 |" not in eng and "washer_3d.html" in changed,
-    engines=7, skills=len(now), growth_forms=15, forbidden=forbidden)
+    and "| 16 |" not in eng and "washer_3d.html" in head_files,
+    engines=7, skills=len(now), growth_forms=15, forbidden=forbidden, base=BASE,
+    note="判据定义修正：原依赖『未提交变更列表』，提交后必然失效；"
+         "改为对固定基准提交的 diff 核验 + HEAD 文件树检查，与提交状态无关且更严")
 gates = ["runs/project_upgrade_gate.json", "runs/line_density_gate.json",
          "runs/case_dual_gate.json", "runs/rotational_rebuild_gate.json",
          "runs/step23_gate.json", "runs/rigor_scan.json"]

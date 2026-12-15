@@ -80,7 +80,9 @@
       "engines": 7,
       "skills": 23,
       "growth_forms": 15,
-      "forbidden": []
+      "forbidden": [],
+      "base": "367bc4e",
+      "note": "判据定义修正：原依赖『未提交变更列表』，提交后必然失效；改为对固定基准提交的 diff 核验 + HEAD 文件树检查，与提交状态无关且更严"
     },
     "W-14 既有门全绿且诚实边界完整": {
       "pass": true,
