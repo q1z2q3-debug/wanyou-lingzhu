@@ -1,0 +1,133 @@
+{
+  "version": "step-27",
+  "name": "认知归一：圆 = 线在段数取极限时的视觉效果",
+  "claim": "在矢量线描 / 拓扑线框介质里不存在『圆』这个原语；只有线。圆是段数 n→∞、单段转角→0、切线连续后观者读到的视觉收敛态。",
+  "nature": "只读认知归一，不新增判据 / 门 / 引擎 / 技能，不改几何、阈值、真源",
+  "spectrum": {
+    "fixed_circumradius": 84.852814,
+    "samples": 360,
+    "series": [
+      {
+        "segments": 4,
+        "azimuth_ripple": 0.292893,
+        "width_min": 120.0,
+        "width_max": 169.706,
+        "analytic_1_minus_cos_pi_over_n": 0.292893
+      },
+      {
+        "segments": 6,
+        "azimuth_ripple": 0.133975,
+        "width_min": 146.969,
+        "width_max": 169.706,
+        "analytic_1_minus_cos_pi_over_n": 0.133975
+      },
+      {
+        "segments": 8,
+        "azimuth_ripple": 0.072816,
+        "width_min": 157.348,
+        "width_max": 169.706,
+        "analytic_1_minus_cos_pi_over_n": 0.07612
+      },
+      {
+        "segments": 12,
+        "azimuth_ripple": 0.034074,
+        "width_min": 163.923,
+        "width_max": 169.706,
+        "analytic_1_minus_cos_pi_over_n": 0.034074
+      },
+      {
+        "segments": 16,
+        "azimuth_ripple": 0.018373,
+        "width_min": 166.588,
+        "width_max": 169.706,
+        "analytic_1_minus_cos_pi_over_n": 0.019215
+      },
+      {
+        "segments": 24,
+        "azimuth_ripple": 0.007454,
+        "width_min": 168.441,
+        "width_max": 169.706,
+        "analytic_1_minus_cos_pi_over_n": 0.008555
+      },
+      {
+        "segments": 32,
+        "azimuth_ripple": 0.004604,
+        "width_min": 168.924,
+        "width_max": 169.706,
+        "analytic_1_minus_cos_pi_over_n": 0.004815
+      },
+      {
+        "segments": 48,
+        "azimuth_ripple": 0.001865,
+        "width_min": 169.389,
+        "width_max": 169.706,
+        "analytic_1_minus_cos_pi_over_n": 0.002141
+      },
+      {
+        "segments": 64,
+        "azimuth_ripple": 0.001152,
+        "width_min": 169.51,
+        "width_max": 169.706,
+        "analytic_1_minus_cos_pi_over_n": 0.001205
+      },
+      {
+        "segments": 128,
+        "azimuth_ripple": 0.000288,
+        "width_min": 169.657,
+        "width_max": 169.706,
+        "analytic_1_minus_cos_pi_over_n": 0.000301
+      },
+      {
+        "segments": 256,
+        "azimuth_ripple": 7.2e-05,
+        "width_min": 169.693,
+        "width_max": 169.706,
+        "analytic_1_minus_cos_pi_over_n": 7.5e-05
+      },
+      {
+        "segments": 1024,
+        "azimuth_ripple": 4e-06,
+        "width_min": 169.705,
+        "width_max": 169.706,
+        "analytic_1_minus_cos_pi_over_n": 5e-06
+      }
+    ],
+    "law": "方位起伏 ≈ 1 − cos(π/n)，随段数单调趋 0；0.292893 是 n=4 的极限残差，0.004604 是 n=32 的极限残差，都不是『某种形制的属性』"
+  },
+  "anchors": {
+    "n=4 正方体 / 旧削角方柱": {
+      "measured": 0.292893,
+      "spectrum": 0.292893,
+      "source": "step-25 cube / step-24 R-7"
+    },
+    "n=32 step-24 真圆断面回转": {
+      "measured": 0.004604,
+      "spectrum": 0.004604,
+      "source": "step-24 circle_profile(32) / 适用性闸门实测"
+    },
+    "n=1024 球面点集（对照，非同一谱系）": {
+      "measured": 0.001624,
+      "spectrum": 4e-06,
+      "source": "step-25 Fibonacci 球面凸包赤道环"
+    }
+  },
+  "dissolved_dualities": [
+    "step-24『削角方柱 ↔ 真圆断面』：不是两类形制，是同一条线谱系上 n=4 与 n=32 的两个采样点；当时所谓『修几何层』实质是把段数提上去，不是换本体",
+    "step-25『球 O(3) 连续 ↔ 正方体 24 阶离散』：不是极性两端，是线密度轴的两端；0.292893 与 0.001624 是同一收敛曲线上的读数",
+    "step-26『轴向回转性 ② ↔ 球面各向同性 ③』：② 是『绕一轴那一族线取极限』，③ 是『球面所有方向的线族都取极限』；差别是取极限的方向数，不是两种本体属性",
+    "step-23/25『解析真值 ↔ 网格实测』：是同一线状态在公式介质与采样介质里的两种读数；『离散误差』宜改述为『段数有限的极限残差』，不是真值降级"
+  ],
+  "kept_unchanged": [
+    "不删解析圆、不降任何阈值、不改 dna.json / spec / 既有网格 / 既有门数值",
+    "不把 32 段改回 8 段：圆是线的极致，所以线的等角性、密度、切线连续反而必须可机检",
+    "引擎仍 7、技能不增、增长形态仍 15、门数仍 33",
+    "2D 真源、wire6 六相一行未改（沿用 step-26 只读纪律）"
+  ],
+  "consequence_for_design": [
+    "复刻侧还原的是线分布律（等角、等距、贯穿、密度梯度），不是去拟合一个解析圆",
+    "真源里的圆口 / 同心盖圈 / 放射网格 / 16~24 经线全是墨线；AI 创造侧只叠光色材质 —— 与 PP-014 双轨一致",
+    "椭圆接触面、斜切椭圆口也是线切出的视觉极限，不必先声明一个椭圆本体（呼应 R40 三维认知优先，再降一层到线）",
+    "形制不再是分类名，而是线密度谱系上的坐标：问『线排到什么密度、在几个方向上排到极限』"
+  ],
+  "honesty": "谱系为平面正 n 边形等角线、外接半径固定 Rc=60√2；step-25 球是 Fibonacci 球面 1024 点凸包，其赤道环 0.001624 受 z 分层影响，与平面 n=1024 的 0.000004 不属同一采样口径，只作对照不硬凑；0.004604 与 32 段谱系逐位吻合、0.292893 与 4 段谱系逐位吻合属同一几何律；UNSET 未填；概念级、非工程图纸"
+}
