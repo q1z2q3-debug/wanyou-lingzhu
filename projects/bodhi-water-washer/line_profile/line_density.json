@@ -1,0 +1,28 @@
+{
+  "case": "舍利子空相水洗",
+  "project": "projects/bodhi-water-washer/",
+  "upgrade": "step-29 已有项目升级：线分布律回灌",
+  "claim": "在矢量线描 / 拓扑线框介质里不存在『圆』这个原语；只有线。圆是段数 n→∞、单段转角→0、切线连续后观者读到的视觉收敛态。",
+  "line_density": 32,
+  "spectrum_coordinate": {
+    "azimuth_ripple": 0.004604,
+    "analytic_upper_bound": 0.004815,
+    "turn_angle_deg": 11.25,
+    "segment_length": 0.196034281,
+    "length_spread": 0.0,
+    "sampling_semantics": "1−cos(π/n) 为连续方位解析上界；360 整数度方位未必采到精确极值，实测 ≤ 解析且差值有界"
+  },
+  "line_basis": "step-24 circle_profile(32)：32 条等角线段绕 Z 排成断面环",
+  "source": "scripts/asset_to_mesh_pipeline.py · runs/washer_rotational/manifest.json",
+  "legacy_rule": "只标内径 200mm 的尺寸纪律；口沿内收→上腹外撇→腹中出腰线→下腹收锥→矮圈足",
+  "reinterpretation": "既有规则不再作为孤立的形制属性登记，而是线密度谱系上 n=32 的坐标读数；形制 = 线排到什么密度、在几个方向上排到极限",
+  "role": "起点案例，确立灵魂卡→元素表→母版",
+  "known_conflict": "元素表宽 200/高 250 与 spec 宽 120/高 108 两套口径并存；wire6 六相图像为菩提壺造型却挂在水洗案例名下",
+  "conflict_policy": "只登记，不擅自修正：不重画真源图、不改名、不改元素表/清单原有内容/spec/dna",
+  "new_assets": [
+    "projects/bodhi-water-washer/line_profile/line_density.json",
+    "projects/bodhi-water-washer/line_profile/line_view.svg",
+    "projects/bodhi-water-washer/line_profile/line_view.png"
+  ],
+  "primitives": "视图零 circle / ellipse 标签，全部由 line 线段构成"
+}

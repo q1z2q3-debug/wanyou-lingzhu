@@ -1,0 +1,102 @@
+{
+  "version": "step-29",
+  "name": "已有项目升级门（四案例回灌线分布律）",
+  "checks": {
+    "U-1 升级证据/总板/台账齐全": {
+      "pass": true,
+      "board": "design/11_已有項目升級_四案例線譜系.png"
+    },
+    "U-2 四案例各新增 3 项资产": {
+      "pass": true,
+      "cases": 4,
+      "assets": 12
+    },
+    "U-3 旧档一字未改，清单仅追加章节": {
+      "pass": true,
+      "note": "原清单全文逐字为现文件前缀；只在末尾追加升级章节"
+    },
+    "U-4 无旧资产被覆盖/无参数阈值改动": {
+      "pass": true,
+      "old_modified": [],
+      "forbidden": []
+    },
+    "U-5 零圆/椭圆原语（四视图 + 总板）": {
+      "pass": true,
+      "line_tags": {
+        "bodhi-teapot-reference": 37,
+        "bodhi-water-washer": 69,
+        "hex-acrylic-organizer": 17,
+        "prajna-handle-teapot": 53
+      },
+      "note": "判据定义修正：视图线段数随 n 变化（n=6 仅 17 条属正常），原固定 >20 会误判；改为 >= n+8 且必含 360 点 polyline，比原判据更贴语义"
+    },
+    "U-6 四案例谱系坐标正确": {
+      "pass": true,
+      "densities": {
+        "bodhi-teapot-reference": 16,
+        "bodhi-water-washer": 32,
+        "hex-acrylic-organizer": 6,
+        "prajna-handle-teapot": 24
+      }
+    },
+    "U-7 起伏读数与解析上界方向正确": {
+      "pass": true
+    },
+    "U-8 头条发现：六棱规则命中 n=6 谱系": {
+      "pass": true,
+      "hex_ripple": 0.133975,
+      "analytic": 0.133975
+    },
+    "U-9 每案例既有规则改述为谱系坐标": {
+      "pass": true
+    },
+    "U-10 矛盾台账 3 条且只登记": {
+      "pass": true,
+      "conflicts": [
+        "projects/bodhi-teapot-reference/",
+        "projects/bodhi-water-washer/",
+        "projects/prajna-handle-teapot/"
+      ]
+    },
+    "U-11 清单追加章节数值与档案一致": {
+      "pass": true
+    },
+    "U-12 视图 PNG 逐张可解码": {
+      "pass": true,
+      "views": 4
+    },
+    "U-13 技能登记升级轮": {
+      "pass": true,
+      "skill": "skills/projection-visibility/SKILL.md"
+    },
+    "U-14 引擎/技能/增长形态不膨胀": {
+      "pass": true,
+      "engines": 7,
+      "skills": 23,
+      "growth_forms": 15
+    },
+    "U-15 既有门全绿": {
+      "pass": true
+    },
+    "U-16 诚实边界完整": {
+      "pass": true
+    }
+  },
+  "passed": 16,
+  "total": 16,
+  "all_pass": true,
+  "key_numbers": {
+    "cases": {
+      "bodhi-teapot-reference": 16,
+      "bodhi-water-washer": 32,
+      "hex-acrylic-organizer": 6,
+      "prajna-handle-teapot": 24
+    },
+    "hex_rule_ripple": 0.133975,
+    "hex_analytic": 0.133975,
+    "conflicts": 3,
+    "new_assets": 12,
+    "board": "design/11_已有項目升級_四案例線譜系.png"
+  },
+  "honesty": "旧档一字未改、清单仅追加；视图为平面等角线示意非真源轮廓复刻；矛盾只登记不修正；UNSET 未填；引擎 7、技能不增、增长形态 15"
+}

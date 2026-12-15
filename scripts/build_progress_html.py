@@ -24,6 +24,8 @@ IMGS=[
   "暖白瓷 / 白模线框 / 黑陶铁釉"),
  ("穹顶/全球视角复刻创造对照板","runs/dome_global/穹頂全球_復刻創造對照板.png",
   "9 复刻锚点 / 8 创造自由度，平衡系数 0.5294、镜像版仅 0.324"),
+ ("已有项目升级总板：四案例回灌线分布律（step-29 真出图）","design/11_已有項目升級_四案例線譜系.png",
+  "旧档一字未改、只新增 line_profile；n=16/32/6/24；六棱 2a vs √3a 命中 n=6"),
  ("线分布律驱动设计板：圆=线取极限，用起来（step-28 真出图）","design/10_線分布律驅動設計板.png",
   "309 条线段 / 0 个圆椭圆原语；n=4→0.292893、n=32→0.004604；双密度可切换"),
  ("已知案例双分析对照板：無礙壺 × 水洗（step-26 真出图）","design/09_已知案例雙分析_無礙壺與水洗.png",
@@ -78,6 +80,7 @@ GATES=[
  ("双实验门","14/14","step-25：球 × 正方体、360 视角、1D2D3D4D 映射、技能深化"),
  ("已知案例双分析门","14/14","step-26：無礙壺 × 水洗、轴向/球面分工、真源矛盾登记"),
  ("用起来门","14/14","step-28：零圆原语、n 可调、双密度、五项机检"),
+ ("已有项目升级门","16/16","step-29：四案例回灌、清单仅追加、矛盾只登记"),
  ("概念级产品门","10/10","画册 + 主视觉 + 名义规格表"),
  ("复刻创作平衡门","11/11","9 复刻锚点 / 8 创造自由度"),
  ("严谨性全仓扫描","11/11","AST 声明即须用 / Nyquist"),
@@ -106,7 +109,7 @@ for title,p,desc in IMGS:
 HTML=f"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>萬有靈助 · 般若自在燒壺｜進度與結果展示（step-28）</title>
+<title>萬有靈助 · 般若自在燒壺｜進度與結果展示（step-29）</title>
 <style>
 :root{{--ink:#1d2b2a;--cyan:#1f7a86;--gold:#a8792c;--paper:#f7f4ec;--line:#d9d2c2}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);
@@ -140,7 +143,7 @@ footer{{background:#0d1b1c;color:#8fc6cd;padding:22px 18px;font-size:12px;text-a
 a.ext{{color:var(--cyan)}}
 </style></head><body>
 <header><div class="wrap"><h1>萬有靈助 · 般若自在燒壺｜進度總覽</h1>
-<div class="sub">進度 + 結果展示｜最新 step-28 用起來：圓 = 線取極限 · 線分布律驅動設計 · 零圓原語 · 內容口徑截至提交 <code>861d1b4</code>（568 檔案，工作區乾淨；本頁為其後的展示提交）</div>
+<div class="sub">進度 + 結果展示｜最新 step-29 已有項目升級：四案例回灌線分布律 · 舊檔一字未改 · 內容口徑截至提交 <code>__HASH5__</code>（__N5__ 檔案，工作區乾淨；本頁為其後的展示提交）</div>
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
@@ -151,26 +154,24 @@ a.ext{{color:var(--cyan)}}
 <h2 id="now">一、當前狀態</h2>
 <div class="cards">
 <div class="card"><b>INTEGRATION</b><span>階段：六區全閉環，換擋整合審核</span></div>
-<div class="card"><b>step-28</b><span>認知落地輪，14/14 門</span></div>
-<div class="card"><b>34 門全綠</b><span>含 3 Rhino 門 + 7 設計門，既有門未破壞</span></div>
+<div class="card"><b>step-29</b><span>升級輪，16/16 門</span></div>
+<div class="card"><b>35 門全綠</b><span>含 3 Rhino 門 + 8 設計門，既有門未破壞</span></div>
 <div class="card"><b>7 引擎</b><span>1D/2D/3D/4D + 融合/升維/360 認知環</span></div>
 <div class="card"><b>503+ 檔案</b><span>本地/遠端一致，已同步 GitHub</span></div>
 <div class="card"><b>98 / 100</b><span>按當前判據置信度，不宣稱完美</span></div>
 </div>
 
-<h3>最近一輪（step-28）做了什麼 · 認知用起來</h3>
+<h3>最近一輪（step-29）做了什麼 · 已有項目升級</h3>
 <ul>
-<li><b>減法輪之後落到產物</b>：交付 SVG 內 <code>&lt;circle&gt;</code>/<code>&lt;ellipse&gt;</code> 標籤數 <b>0</b>，
-全部由 <b>309 條線段</b> 構成；圓口、同心蓋圈、放射網格、經線、斷面環一律等角線段生成。</li>
-<li><b>段數 n 成為可調設計參數</b>：8 檔譜系（4~48）+ <code>design/line_points.csv</code> <b>214 行純線段端點</b>；
-n=4→<b>0.292893</b>、n=32→<b>0.004604</b> 與既有實測逐位吻合。
-三案例坐標：無礙壺 16 / 水洗 32 / 自在燒壺 24（讀 <code>radial_fan_count</code>）。</li>
-<li><b>同一幾何 · 兩種線密度</b>：俯視口部只切 8 / 24 段，半軸一項未動；
-Z1 遺留 0.221 vs 0.714 改述為<b>線密度不同的視覺讀數</b>——認知重述與可切換呈現，
-<b>不是數值閉合</b>，不改參數 / 形制 / 閾值。</li>
-<li><b>減本體反而更嚴</b>：等角性 / 密度梯度 / 切線連續 / 跨視貫穿 / 零圓原語五項機檢；
-復刻還原線分布律、創造只疊光色材質（PP-014）。<b>引擎仍 7、技能不增、增長形態仍 15</b>，
-dna / spec / 真源 / wire6 / 既有網格逐項核過未改。</li>
+<li><b>把口徑裝回老資產</b>：四個已歸檔案例各新增 <code>line_profile/</code>
+（線檔案 + 純線段視圖，零圓/橢圓原語），案例清單<b>只追加章節</b>、原表格一字不動，共 <b>12 項新增資產、0 舊檔被覆蓋</b>。</li>
+<li><b>四案例線密度坐標</b>：無礙壺 <b>n=16</b>（0.018373）、水洗 <b>n=32</b>（0.004604）、
+六稜容器 <b>n=6</b>（0.133975）、自在燒壺 <b>n=24</b>（0.007454，讀 <code>radial_fan_count</code>）。</li>
+<li><b>頭條發現</b>：六稜案例單獨記著的「正視 2a / 側視 √3·a 不等寬」= 1−√3/2 = <b>0.133975</b>，
+正是 n=6 等角線譜系讀數（差 4.0e−07）—— 四個案例的規則第一次歸到同一根軸，且沒改任何舊數字。</li>
+<li><b>升級 ≠ 修正</b>：三條真源矛盾只做台賬不擅修；門 U-3 用 <code>git show HEAD:清單</code>
+做前綴比對，把「一字未改」變成機檢項。<b>引擎仍 7、技能不增、增長形態仍 15</b>，
+dna / spec / 2D 真源 / wire6 / 既有網格 / 閾值逐項核過未動。</li>
 </ul>
 <div class="note">本頁由 <code>scripts/build_progress_html.py</code> 可復跑生成；{len(IMGS)} 張圖全部 base64 內嵌（約 {round(total_kb)} KB），
 雙擊即完整顯示、不依賴任何外部檔案。生成腳本末尾做外鏈資源斷言，結果 <code>external_resource_refs: 0</code>。</div>
@@ -233,6 +234,7 @@ dna / spec / 真源 / wire6 / 既有網格逐項核過未改。</li>
  ("雙實驗","14/14","step-25：球 × 正方體、360 視角、四維映射"),
  ("已知案例雙分析","14/14","step-26：無礙壺 × 水洗、軸向/球面分工"),
  ("用起來","14/14","step-28：零圓原語、n 可調、雙密度"),
+ ("已有項目升級","16/16","step-29：四案例回灌、清單僅追加"),
 ],3)}</tbody></table>
 
 <h2 id="gates">三、全門狀態（可復跑證據）</h2>
@@ -256,7 +258,7 @@ dna / spec / 真源 / wire6 / 既有網格逐項核過未改。</li>
 <li><b>v3.0.0</b> 判據自審 922/1000 → <b>v3.1.0</b> 四令導 933 → <b>v3.2.0</b> 七引擎相位互證 9360/10000 → <b>v3.3.0</b> 穹頂/全球視角 → <b>v3.4.0</b> 概念級產品</li>
 <li><b>v3.5.0</b> 三視圖線框 100% 適配；其後 step-08 ~ step-20 為 <code>main</code> 增量（tag 未重打，指向各自版本快照）</li>
 <li><b>step-18</b> Rhino P0→P9 手冊 → <b>step-19</b> P2/P3 逐命令 → <b>step-20</b> P4/P5 逐命令（模板第 5 條落地）
-→ <b>step-21</b> 回到設計本身 → <b>step-22</b> 突破 → <b>step-23</b> 優秀同步、差項迭代 → <b>step-24</b> 只管回轉體 → <b>step-25</b> 雙實驗深化技能 → <b>step-26</b> 已知案例雙分析 → <b>step-27</b> 認知歸一 → <b>step-28</b> 用起來</li>
+→ <b>step-21</b> 回到設計本身 → <b>step-22</b> 突破 → <b>step-23</b> 優秀同步、差項迭代 → <b>step-24</b> 只管回轉體 → <b>step-25</b> 雙實驗深化技能 → <b>step-26</b> 已知案例雙分析 → <b>step-27</b> 認知歸一 → <b>step-28</b> 用起來 → <b>step-29</b> 已有項目升級</li>
 <li>引擎第十至十六種增長：判據自審 / 指令驅動設計 / 相位對齊 / 產品收斂 / 真源回歸 / 區級 SOP / 跨區整合 / 複合量反噬檢測</li>
 </ul>
 
@@ -270,6 +272,10 @@ dna / spec / 真源 / wire6 / 既有網格逐項核過未改。</li>
 <li>Rhino 工业级建模指导（P0→P9）：<a class="ext" href="rhino_guide.html">rhino_guide.html</a></li>
 <li>P2 开孔 + P3 壶嘴逐命令实操：<a class="ext" href="rhino_p2p3.html">rhino_p2p3.html</a></li>
 <li>P4 壶把 + P5 壶盖/钮/气孔实操：<a class="ext" href="rhino_p4p5.html">rhino_p4p5.html</a></li>
+<li>step-29 升级已有项目：各案例 <code>line_profile/</code>、
+<code>design/11_已有項目升級_四案例線譜系.svg / .png</code>、<code>project_upgrade_result.html</code>、
+<code>runs/project_upgrade/upgrade.json</code> / <code>known_conflicts.json</code> /
+<code>runs/project_upgrade_gate.json</code></li>
 <li>step-28 用起来：<code>design/10_線分布律驅動設計板.svg / .png</code>、
 <code>design/line_points.csv</code>（214 行纯线段端点）、<code>line_density_result.html</code>、
 <code>runs/line_density_design/experiments.json</code>、<code>runs/line_density_gate.json</code></li>
@@ -295,6 +301,8 @@ dna / spec / 真源 / wire6 / 既有網格逐項核過未改。</li>
 <li>新真源與歷史真源覆蓋差 0.0814 / 0.2771，均為 AI 生成圖；仲裁是<b>複刻紀律</b>，非圖像真實性判斷。</li>
 <li>俯視 408/419 的 2.7% 差異按用戶點名歸一，屬概念口徑；環數為列能量峰估計、非逐圈計數。</li>
 <li>側視 U 環 / 葉形 / 圓口與俯視直帶為<b>視圖專屬表現層</b>，非三維本體投影；三欄縮放不自洽按各自歸一。</li>
+<li>step-29 視圖是平面等角線示意、<b>非各案例真實三維輪廓復刻</b>；
+三條矛盾只登記不擅修；舊檔一字未改由門 U-3 機檢。</li>
 <li>step-28 低/高密度是同一幾何的呈現切換、<b>非兩把壺</b>；解析 1−cos(π/n) 是連續方位上界，
 360 整數度方位採樣誤差有界（最大 0.003304）；Z1 收斂比差距為認知重述、非數值閉合；UNSET 未填。</li>
 <li>step-26 為<b>只讀分析</b>：2D 真源 / wire6 / spec / dna / 既有網格一行未改；

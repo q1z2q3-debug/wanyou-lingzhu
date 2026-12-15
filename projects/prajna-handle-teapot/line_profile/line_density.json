@@ -1,0 +1,28 @@
+{
+  "case": "般若自在烧壶（提梁壶）",
+  "project": "projects/prajna-handle-teapot/",
+  "upgrade": "step-29 已有项目升级：线分布律回灌",
+  "claim": "在矢量线描 / 拓扑线框介质里不存在『圆』这个原语；只有线。圆是段数 n→∞、单段转角→0、切线连续后观者读到的视觉收敛态。",
+  "line_density": 24,
+  "spectrum_coordinate": {
+    "azimuth_ripple": 0.007454,
+    "analytic_upper_bound": 0.008555,
+    "turn_angle_deg": 15.0,
+    "segment_length": 0.261052384,
+    "length_spread": 0.0,
+    "sampling_semantics": "1−cos(π/n) 为连续方位解析上界；360 整数度方位未必采到精确极值，实测 ≤ 解析且差值有界"
+  },
+  "line_basis": "dna.json radial_fan_count=24 经线贯穿 + n/a 环线描藤编（网格 8 环，Nyquist 分工）",
+  "source": "projects/prajna-handle-teapot/model/dna.json",
+  "legacy_rule": "三视等高 / 左右对齐 / 提梁三态 / 24 经线从根部环贯穿至斜切口环",
+  "reinterpretation": "既有规则不再作为孤立的形制属性登记，而是线密度谱系上 n=24 的坐标读数；形制 = 线排到什么密度、在几个方向上排到极限",
+  "role": "主战场工程体，watertight 0/0、analysis.json 可复测",
+  "known_conflict": "Z1 俯视收敛比 0.221 vs 0.714 遗留差距（step-28 已改述为线密度读数，非数值闭合）",
+  "conflict_policy": "只登记，不擅自修正：不重画真源图、不改名、不改元素表/清单原有内容/spec/dna",
+  "new_assets": [
+    "projects/prajna-handle-teapot/line_profile/line_density.json",
+    "projects/prajna-handle-teapot/line_profile/line_view.svg",
+    "projects/prajna-handle-teapot/line_profile/line_view.png"
+  ],
+  "primitives": "视图零 circle / ellipse 标签，全部由 line 线段构成"
+}

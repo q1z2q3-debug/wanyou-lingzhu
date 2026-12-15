@@ -1,0 +1,28 @@
+{
+  "version": "step-29",
+  "policy": "只登记不擅修（R45 真源仲裁 / step-26 只读纪律）",
+  "count": 3,
+  "items": [
+    {
+      "project": "projects/bodhi-teapot-reference/",
+      "case": "菩提無礙壺 · 校正母版",
+      "conflict": "题头 A=120.0mm（图纸基准）与概念 B=120 数值同名异物",
+      "policy": "只登记；不重画、不改名、不改元素表/清单原内容/spec/dna",
+      "source": "step-26 已知案例双分析 + step-29 逐案例复核"
+    },
+    {
+      "project": "projects/bodhi-water-washer/",
+      "case": "舍利子空相水洗",
+      "conflict": "元素表宽 200/高 250 与 spec 宽 120/高 108 两套口径并存；wire6 六相图像为菩提壺造型却挂在水洗案例名下",
+      "policy": "只登记；不重画、不改名、不改元素表/清单原内容/spec/dna",
+      "source": "step-26 已知案例双分析 + step-29 逐案例复核"
+    },
+    {
+      "project": "projects/prajna-handle-teapot/",
+      "case": "般若自在烧壶（提梁壶）",
+      "conflict": "Z1 俯视收敛比 0.221 vs 0.714 遗留差距（step-28 已改述为线密度读数，非数值闭合）",
+      "policy": "只登记；不重画、不改名、不改元素表/清单原内容/spec/dna",
+      "source": "step-26 已知案例双分析 + step-29 逐案例复核"
+    }
+  ]
+}

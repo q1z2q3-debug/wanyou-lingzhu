@@ -1,0 +1,28 @@
+{
+  "case": "六棱分格亚克力容器",
+  "project": "projects/hex-acrylic-organizer/",
+  "upgrade": "step-29 已有项目升级：线分布律回灌",
+  "claim": "在矢量线描 / 拓扑线框介质里不存在『圆』这个原语；只有线。圆是段数 n→∞、单段转角→0、切线连续后观者读到的视觉收敛态。",
+  "line_density": 6,
+  "spectrum_coordinate": {
+    "azimuth_ripple": 0.133975,
+    "analytic_upper_bound": 0.133975,
+    "turn_angle_deg": 60.0,
+    "segment_length": 1.0,
+    "length_spread": 0.0,
+    "sampling_semantics": "1−cos(π/n) 为连续方位解析上界；360 整数度方位未必采到精确极值，实测 ≤ 解析且差值有界"
+  },
+  "line_basis": "正六棱柱：6 条等角等长边线，外接圆上 60° 分段",
+  "source": "案例清單.md · 在項目中的角色 / element-sheet.md",
+  "legacy_rule": "正视 2a、侧视 √3·a 不等宽；仅俯视见六格隔板",
+  "reinterpretation": "既有规则不再作为孤立的形制属性登记，而是线密度谱系上 n=6 的坐标读数；形制 = 线排到什么密度、在几个方向上排到极限",
+  "role": "抽象出正六棱柱投影规则",
+  "known_conflict": null,
+  "conflict_policy": "只登记，不擅自修正：不重画真源图、不改名、不改元素表/清单原有内容/spec/dna",
+  "new_assets": [
+    "projects/hex-acrylic-organizer/line_profile/line_density.json",
+    "projects/hex-acrylic-organizer/line_profile/line_view.svg",
+    "projects/hex-acrylic-organizer/line_profile/line_view.png"
+  ],
+  "primitives": "视图零 circle / ellipse 标签，全部由 line 线段构成"
+}
