@@ -1,5 +1,40 @@
 # CHANGELOG
 
+## step-35 — 吃一堑长一智 · 学即行：悬置声明落实链（机制轮）
+- 用户「吃一堑长一智。学即行」。把 R68 那一堑抽象成**可机检规则**：
+  任何「只登记 / 只作旁证 / 不取平均 / 冲突只登记 / 降历史旁证 / UNSET 未填 /
+  非工程 / 名义标注」等**悬置声明**，必须带 `disposition`（生效层 + 明确不生效层）
+  并绑定产物字段与门项；声明与几何/产物脱开即判红。
+- **判据对象定义（本轮最值钱）**：全库 1336 次悬置措辞主要分布在 CHANGELOG /
+  retro / progress / 结果页，是**叙述回响**不是待办债。只收 87 个**权威声明位点**
+  （spec.status / measurements.honesty / 台账 rules / gate.honesty / audit.md / SKILL.md）；
+  回响只计数不绑定。若全扫 1336 条即 R63 同族的检测对象定义错。
+- **学即行 · 当场抓到一条活断裂**：落实链接上后立刻发现
+  `runs/washer_ratio_truth/measurements.json` 的 honesty 仍写
+  「彼此不自洽（0.567 / 0.780）」—— grabCut 修正前的旧读数，
+  与产物实测 A=0.5664 / B=0.6494 脱开。改 `scripts/washer_ratio_measure.py`
+  绑定 `A_axon_wire` / `B_render_product` 栏位名（**不硬编码数值以免再次过期**），
+  复跑整条链与门；未改几何 / 阈值 / 真源 / 旧档。
+- **反事实测试（不是文档）**：`claim_chain_gate.py` 在内存注入三个「堑重放」变体——
+  V1 抽掉一条 disposition、V2 把 0.7143/250 回流到 v2 几何层、
+  V3 把 R68 交付前那句过期 honesty 原样放回 —— **三个全部判红，实际版判绿**。
+  不写盘、不改任何产物。
+- **产物**：`scripts/claim_chain.py` → `runs/claim_chain/registry.json`
+  （87 节点 / 12 生效层证据 / 75 不生效层节点 / 8 类机检 / 显式排除计数）；
+  `scripts/claim_chain_gate.py` **20/20**；`design/17_落實鏈_吃一塹長一智.svg/.png`；
+  `claim_chain_result.html`；`scripts/build_claim_chain_board.py`、
+  `scripts/build_claim_chain_html.py`。
+- **挂进复跑链**：`claim_chain_gate` 列入每轮全门清单；`agent/metacognition/audit.md`
+  新增落实链抽检条目；`skills/expert-panel`、`skills/projection-visibility` 各补一节。
+  **学不是写在纸上，是接进可跑链。**
+- **自查**：evaluate 证据解包（dict vs tuple）、ACTIVE 正则误收否定语境、
+  `checks.` 键名含小数点被当路径分隔符、nodes_nontrivial 从「含 deferred 三态」
+  改「只许已处置两态 + 数量下限」（更严）、结果页机检表读 dict 恒真、对照板三元组解包 ——
+  共 6 处判据/实现定义修正，**阈值与产物数值一项未动**（R63 第六次）。
+- **诚实**：87 节点为权威位点收敛、非穷尽全库字面；反事实仅内存注入；
+  机制轮未改任何器物数值；UNSET 未填、概念级非工程图纸；引擎 7、技能不增、增长形态 15。
+
+
 ## step-34 — 水洗长高比升级（有效真源 0.6049 校正，几何修正轮）
 - 用户「长高比也不对，深入思考后升级」，附两张图：
   `CMP_20261212002108696_659d0b76.png`（轴测线框，step-31 四真源之一，重申）、

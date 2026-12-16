@@ -1,0 +1,2139 @@
+{
+  "version": "step-35",
+  "name": "懸置聲明落實鏈（吃一塹長一智 / 學即行）",
+  "rule": "任何『只登記 / 只作旁證 / 不取平均 / 衝突只登記 / 降歷史旁證 / UNSET 未填 / 非工程 / 名義標註』聲明，必須帶 disposition（生效層 + 明確不生效層）並綁定產物欄位與門項；聲明與幾何/產物脫開即判紅",
+  "scope": {
+    "authoritative": "specs/*.json、runs/**/measurements.json、runs/**/upgrade.json、runs/**/*gate.json、projects/**/ratio_profile/*.json、audit.md、skills/*/SKILL.md",
+    "echo_only": "CHANGELOG / retro / progress / 結果頁 / README 的歷史複述只計數不綁定",
+    "why": "全庫 1022 次措辭絕大多數是敘述回響；若全掃即判據對象定義錯（R63 同族）"
+  },
+  "checks_spec": [
+    "未綁定節點 = 0",
+    "生效層證據逐條實讀一致",
+    "不生效層反噬檢查",
+    "文本層讀數與產物層實測一致",
+    "回響與權威位點分離",
+    "節點數與種類非平凡"
+  ],
+  "nodes": [
+    {
+      "id": "C001",
+      "file": "projects/bodhi-water-washer/ratio_profile/washer_ratio_profile.json",
+      "locator": "rules[]",
+      "text": "名義標註 ≠ 工程尺寸：350/250/200 只登記，與像素實測衝突三條不取平均",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C002",
+      "file": "projects/bodhi-water-washer/ratio_profile/washer_ratio_profile.json",
+      "locator": "closed_note",
+      "text": "step-32 掛起項『0.0495 同名異物（待量綱標籤推廣）』在本輪以推廣到水洗 25 個節點三元组的方式關閉；不改任何數值/幾何/閾值",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "ratio_profile 四元組（標籤推廣）",
+        "inert_layer": "數值 / 幾何 / 閾值層（明確不改）",
+        "evidence": [
+          {
+            "file": "projects/bodhi-water-washer/ratio_profile/washer_ratio_profile.json",
+            "field": "dispatch_closed",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_upgrade_gate U-7"
+      }
+    },
+    {
+      "id": "C003",
+      "file": "projects/bodhi-water-washer/ratio_profile/washer_ratio_v2.json",
+      "locator": "kind",
+      "text": "長高比口徑顯式分層：名義標註 / 有效正投影真源 / 軸測旁證 / 幾何尺度",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "v2 幾何尺度層（nominal_scale ≠ geometry_scale）",
+        "evidence": [
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "nominal_scale.height",
+            "expect": 250.0
+          },
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H",
+            "expect": 211.715
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-10"
+      }
+    },
+    {
+      "id": "C004",
+      "file": "projects/bodhi-water-washer/ratio_profile/washer_ratio_v2.json",
+      "locator": "rules[]",
+      "text": "四類長高比口徑不可互判：名義標註 / 有效正投影 / 軸測旁證 / 幾何尺度（R55 量綱紀律）",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "v2 幾何尺度層（nominal_scale ≠ geometry_scale）",
+        "evidence": [
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "nominal_scale.height",
+            "expect": 250.0
+          },
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H",
+            "expect": 211.715
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-10"
+      }
+    },
+    {
+      "id": "C005",
+      "file": "projects/bodhi-water-washer/ratio_profile/washer_ratio_v2.json",
+      "locator": "rules[]",
+      "text": "只登記的標註↔像素衝突必須聲明在哪層產物生效：本輪 V04 明確不生效於 v2 幾何，V03 生效",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "v2 幾何門（washer_ratio_gate R-8 / R-10）",
+        "inert_layer": "",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "all_pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C006",
+      "file": "projects/bodhi-water-washer/ratio_profile/washer_ratio_v2.json",
+      "locator": "rules[]",
+      "text": "軸測與產品視角圖只作形制旁證，不出正投影複刻數值（step-14 紀律）",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "正投影復刻數值層（不取平均、不回填幾何）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "measurements.C_orthographic.height_over_equator",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-3"
+      }
+    },
+    {
+      "id": "C007",
+      "file": "projects/bodhi-water-washer/ratio_profile/washer_ratio_v2.json",
+      "locator": "rules[]",
+      "text": "不取平均、不靜默混用：三份讀數 0.5664 / 0.6494 / 0.6049 並列登記",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C008",
+      "file": "projects/bodhi-water-washer/ratio_profile/washer_ratio_v2.json",
+      "locator": "rules[]",
+      "text": "整體尺度類比值須進幾何門驗收項（本輪新門）",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "washer_ratio_gate R-8",
+        "inert_layer": "",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-8 v2 H/D = 0.6049 且 H=211.715.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C009",
+      "file": "projects/bodhi-water-washer/ratio_profile/washer_ratio_v2.json",
+      "locator": "honesty",
+      "text": "H_new 為概念口徑設計值，非工程尺寸；軸測/產品視角讀數彼此不自洽仍只登記；舊 spec 與舊網格降歷史旁證、不刪不改名；UNSET 未填；概念級非工程圖紙",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "舊檔（一字未改，固定基準 diff）",
+        "evidence": [
+          {
+            "file": "runs/washer_upgrade_gate.json",
+            "field": "checks.U-5 基准 diff 内旧档零变更.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-14"
+      }
+    },
+    {
+      "id": "C010",
+      "file": "runs/case_dual_gate.json",
+      "locator": "honesty",
+      "text": "只读分析；2D 像素测量含噪声；无碍壶 3D 代理不是真源重建；wire6 内容与案例名矛盾只登记；Fibonacci 360 方向为采样；UNSET 未填；引擎 7、技能不增、增长形态 15",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C011",
+      "file": "runs/claim_chain_gate.json",
+      "locator": "honesty",
+      "text": "机制轮：不改几何/阈值/真源/旧档；只新增扫描与门，并把一条仍活着的文字层↔产物层断裂修到实测口径；反事实仅内存注入不写盘；UNSET 未填；概念级非工程图纸",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C012",
+      "file": "runs/concept_product/concept_product_gate.json",
+      "locator": "honesty",
+      "text": "概念级产品 = 完整可评审提案，非生产模型；UNSET 未填；AI 图不进工程验收；铭牌文字与楔嘴为 AI 近似",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C013",
+      "file": "runs/dome_global/balance_gate.json",
+      "locator": "honesty",
+      "text": "相关系数不证明精确复刻；AI 图不进工程验收；UNSET 未填；概念级非生产模型；方法学锚非真人署名",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C014",
+      "file": "runs/expert_audit_gate.json",
+      "locator": "honesty",
+      "text": "全仓 622 文件 / 383 文本；台账 25 节点为关键声明登记非穷尽全库字面；专家为方法学锚点非真人署名；审核轮未改真源/spec/dna/阈值；UNSET 未填；概念级非工程图纸；引擎 7、技能不增、增长形态 15",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C015",
+      "file": "runs/line_density_gate.json",
+      "locator": "honesty",
+      "text": "认知落地轮；低/高密度是同一几何的呈现切换非两把壶；Z1 收敛比差距为认知重述、非数值闭合；平面等角线谱系与 Fibonacci 球面凸包口径不同；UNSET 未填；引擎 7、技能不增、增长形态 15",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C016",
+      "file": "runs/project_upgrade/upgrade.json",
+      "locator": "honesty",
+      "text": "视图为平面等角 n 段线、单位外接半径，非各案例真实三维轮廓的复刻；解析 1−cos(π/n) 是连续方位上界、360 整数度采样误差有界；案例清单只追加不覆盖；矛盾只登记不修正；UNSET 未填；概念级非工程图纸",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C017",
+      "file": "runs/project_upgrade_gate.json",
+      "locator": "honesty",
+      "text": "旧档一字未改、清单仅追加；视图为平面等角线示意非真源轮廓复刻；矛盾只登记不修正；UNSET 未填；引擎 7、技能不增、增长形态 15",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C018",
+      "file": "runs/rhino_p2p3_gate.json",
+      "locator": "honesty",
+      "text": "概念推定非工程尺寸；气孔直径/止口间隙/收缩率 UNSET 未填；A/B 形制不裁决（TASK-093）；菜单名与选项随 Rhino 版本差异均标需试错验证；本轮交付的是指导口径，非可加工 NURBS 工程曲面",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C019",
+      "file": "runs/rhino_p4p5_gate.json",
+      "locator": "honesty",
+      "text": "概念推定非工程尺寸；止口间隙/收缩率/烧成公差 UNSET 未填；嵌入式/覆盖式不裁决；TASK-093 A/B 形制仍待点名；菜单名与选项随 Rhino 版本差异均标需试错验证；本轮交付指导口径，非可加工 NURBS 工程曲面",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C020",
+      "file": "runs/rotational_rebuild_gate.json",
+      "locator": "honesty",
+      "text": "借鉴 suyuan-cad 5% 对称性闸门口径但独立实现，未引入其代码（Apache-2.0）；32 边形离散使 ripple 非严格 0；概念级网格、非 B-Rep/STEP；工艺常数 UNSET 未填；真源 spec 一行未改；引擎仍 7、技能仍 22",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C021",
+      "file": "runs/step23_gate.json",
+      "locator": "honesty",
+      "text": "本轮补自审盲区（量纲机检）、B 点列→封闭网格、独立复算；仍无 NURBS/SDF 重跑/实测/真人评审，UNSET 未填；独立路径弱化同源自证但不等于外部验证；A/B 不裁决",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C022",
+      "file": "runs/two_body_gate.json",
+      "locator": "checks.T-14 诚实边界.note",
+      "text": "球为 1024 点离散凸包；对称群阶为群论结论非网格实算；UNSET 未填",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C023",
+      "file": "runs/two_body_gate.json",
+      "locator": "honesty",
+      "text": "概念级凸包网格；球为 1024 点离散近似；Fibonacci 360 方向为采样非严格积分；解析真值与网格实测分别判定；对称群阶为经典群论结论；UNSET 未填；只深化既有 projection-visibility 技能，引擎仍 7、技能不增、增长形态仍 15",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C024",
+      "file": "runs/washer_3d_gate.json",
+      "locator": "honesty",
+      "text": "几何只读导出自 mesh.obj；n 滑块为显示层等角重采样示意、不改网格；Canvas 手写投影、正交、深度排序，非透视渲染；预览为静态投影图证；UNSET 未填；概念级非工程图纸；引擎 7、技能不增、增长形态 15",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C025",
+      "file": "runs/washer_form_gate.json",
+      "locator": "honesty",
+      "text": "AI 真源为微椭圆、环半径方向起伏 ~7%，标注与像素不自洽已逐条登记；形制按像素实测比例建模、不取标注平均；新网格为概念级回转网格非 NURBS；旧 spec 降历史旁证不删不改名；wire6 等既有矛盾只登记；UNSET 未填；引擎 7、技能不增、增长形态 15",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "舊檔（一字未改，固定基準 diff）",
+        "evidence": [
+          {
+            "file": "runs/washer_upgrade_gate.json",
+            "field": "checks.U-5 基准 diff 内旧档零变更.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-14"
+      }
+    },
+    {
+      "id": "C026",
+      "file": "runs/washer_form_truth/measurements.json",
+      "locator": "arbitration.rule",
+      "text": "R49 真源仲裁：以用户最近一次点名的图为当前有效真源，其余降历史旁证；不取平均、不静默混用",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C027",
+      "file": "runs/washer_form_truth/measurements.json",
+      "locator": "nominal_dimensions.status",
+      "text": "名義口徑聲明，非工程尺寸；UNSET 未填",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C028",
+      "file": "runs/washer_ratio_gate.json",
+      "locator": "checks.R-14 旧档降旁证且一字未改.note",
+      "text": "判据定义修正：mode 写繁体「不刪不改名」，原查简体字面必然失败",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "舊檔（一字未改，固定基準 diff）",
+        "evidence": [
+          {
+            "file": "runs/washer_upgrade_gate.json",
+            "field": "checks.U-5 基准 diff 内旧档零变更.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-14"
+      }
+    },
+    {
+      "id": "C029",
+      "file": "runs/washer_ratio_gate.json",
+      "locator": "honesty",
+      "text": "旧版 H 沿用名义标注；轴测/产品视角读数含俯角与阴影、彼此不自洽只作旁证；v2 为概念级网格非工程壳体；UNSET 未填；引擎 7、技能不增、增长形态 15",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C030",
+      "file": "runs/washer_ratio_truth/measurements.json",
+      "locator": "arbitration.rule",
+      "text": "R49：有效真源的正投影读数出复刻数值；轴测/产品视角图只作形制旁证，不出复刻数值；三份读数并列登记，不取平均、不静默混用",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "正投影復刻數值層（不取平均、不回填幾何）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "measurements.C_orthographic.height_over_equator",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-3"
+      }
+    },
+    {
+      "id": "C031",
+      "file": "runs/washer_ratio_truth/measurements.json",
+      "locator": "measurements.A_axon_wire.role",
+      "text": "形制旁证（轴测，含俯角与口面展开），不出正投影复刻数值",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "正投影復刻數值層（不取平均、不回填幾何）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "measurements.C_orthographic.height_over_equator",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-3"
+      }
+    },
+    {
+      "id": "C032",
+      "file": "runs/washer_ratio_truth/measurements.json",
+      "locator": "measurements.B_render_product.role",
+      "text": "形制旁证（产品展示视角，含俯角、口面椭圆与接地阴影），不出正投影复刻数值",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "正投影復刻數值層（不取平均、不回填幾何）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "measurements.C_orthographic.height_over_equator",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-3"
+      }
+    },
+    {
+      "id": "C033",
+      "file": "runs/washer_ratio_truth/measurements.json",
+      "locator": "honesty",
+      "text": "A/B 的视高/视宽为轴测与产品视角读数，含俯角、口面展开与投影阴影，彼此不自洽，实测口径绑定 measurements.A_axon_wire.view_height_over_width 与 measurements.B_render_product.view_height_over_width（逐字段实读，不硬编码数值以免过期）；不与正投影读数取平均；像素检测有阈值与窗口设定；UNSET 未填；概念级非工程图纸",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C034",
+      "file": "runs/washer_ratio_upgrade/upgrade.json",
+      "locator": "mode",
+      "text": "幾何修正輪：舊檔降歷史旁證不刪不改名，新建 v2 幾何/展示/台賬/門",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "舊檔（一字未改，固定基準 diff）",
+        "evidence": [
+          {
+            "file": "runs/washer_upgrade_gate.json",
+            "field": "checks.U-5 基准 diff 内旧档零变更.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-14"
+      }
+    },
+    {
+      "id": "C035",
+      "file": "runs/washer_ratio_upgrade/upgrade.json",
+      "locator": "three_questions.invariants[]",
+      "text": "舊 spec / 舊網格 / 舊 3D 頁（降旁證不刪不改名）",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "舊檔（一字未改，固定基準 diff）",
+        "evidence": [
+          {
+            "file": "runs/washer_upgrade_gate.json",
+            "field": "checks.U-5 基准 diff 内旧档零变更.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-14"
+      }
+    },
+    {
+      "id": "C036",
+      "file": "runs/washer_ratio_upgrade/upgrade.json",
+      "locator": "honesty",
+      "text": "舊版 H=250 沿用名義標註，本輪按有效正投影真源校正；軸測/產品視角讀數含俯角與陰影、彼此不自洽，只作形制旁證；v2 仍為概念級網格、非 NURBS/工程殼體；UNSET 未填；引擎 7、技能不增、增長形態 15",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "正投影復刻數值層（不取平均、不回填幾何）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "measurements.C_orthographic.height_over_equator",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-3"
+      }
+    },
+    {
+      "id": "C037",
+      "file": "runs/washer_upgrade/upgrade.json",
+      "locator": "honesty",
+      "text": "升級只發生在認知/表現層，不改變器物形制或任何數值；25 節點為水洗關鍵聲明登記、非窮盡全庫字面；AI 真源為微橢圓、名義標註與像素不自洽仍只登記；概念級非工程圖紙、UNSET 未填；引擎 7、技能不增、增長形態 15",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C038",
+      "file": "runs/washer_upgrade_gate.json",
+      "locator": "honesty",
+      "text": "升级只发生在认知/表现层；几何 hash 逐字节一致；25 节点为关键声明登记非穷尽全库字面；AI 真源微椭圆、名義标注与像素不自洽仍只登记；UNSET 未填；概念级非工程图纸；引擎 7、技能不增、增长形态 15",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C039",
+      "file": "runs/wireframe/prajna_step02_gate.json",
+      "locator": "honesty",
+      "text": "概念级线框非工程图纸；3 张为适量不铺开；数值全部同源未新增；UNSET 未填；不宣称与任一网格逐面相同",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C040",
+      "file": "specs/washer_biconical_truth.json",
+      "locator": "nominal_scale.status",
+      "text": "名義尺度声明，非工程尺寸；足径按真源像素实测 0.5393 导出，与标注 200 不自洽（已登记，不取平均）；UNSET 未填",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C041",
+      "file": "specs/washer_biconical_v2_truth.json",
+      "locator": "form_truth",
+      "text": "step-34：双锥菱形回转体；整体 H/D 由有效正投影真源 0.6049 校正（旧版 0.7143 沿用名义标注，偏高 18.09%）",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "v2 幾何尺度層（nominal_scale ≠ geometry_scale）",
+        "evidence": [
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "nominal_scale.height",
+            "expect": 250.0
+          },
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H",
+            "expect": 211.715
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-10"
+      }
+    },
+    {
+      "id": "C042",
+      "file": "specs/washer_biconical_v2_truth.json",
+      "locator": "nominal_scale.status",
+      "text": "名義標註聲明，非工程尺寸、非 v2 幾何 H；標註 250/350=0.7143 與有效真源 0.6049 衝突，本輪已按像素校正 H 到 211.715；足徑 188.754 與標註 200 不自洽仍只登記；UNSET 未填",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "v2 幾何層（specs/washer_biconical_v2_truth.json）",
+        "inert_layer": "",
+        "evidence": [
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H_over_D",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C043",
+      "file": "specs/washer_biconical_v2_truth.json",
+      "locator": "inherited",
+      "text": "沿用 step-31 spec 的全部 r 值、wall/wall_bottom/edge_steps/corner_steps/rotational_segments=32、8 断面、symmetry=rotational；只把 z 按 0.84686 竖向缩放，保持口/腰 0.6279、足/腰 0.5393、赤道 0.523·H 与 D=350 不变。旧 spec 降历史旁证，不删不改名。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "舊檔（一字未改，固定基準 diff）",
+        "evidence": [
+          {
+            "file": "runs/washer_upgrade_gate.json",
+            "field": "checks.U-5 基准 diff 内旧档零变更.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-14"
+      }
+    },
+    {
+      "id": "C044",
+      "file": "specs/washer_biconical_v2_truth.json",
+      "locator": "geometry_scale.status",
+      "text": "概念级几何尺度；H 由像素比导出，不是名義標註 250",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "v2 幾何層（geometry_scale.H / H_over_D）",
+        "evidence": [
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H_over_D",
+            "expect": 0.6049
+          },
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H",
+            "expect": 211.715
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-10"
+      }
+    },
+    {
+      "id": "C045",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L86",
+      "text": "以用户最近一次点名的图为当前有效真源，其余降历史旁证，**不取平均、不静默混用**。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C046",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L227",
+      "text": "九锚点由几何真源图承担、八自由度由 Prompt 承担；AI 图不进工程验收、form-lock 九项与手性未动、UNSET 未填；",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C047",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L235",
+      "text": "form-lock 九项与手性未动、UNSET 未填。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C048",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L248",
+      "text": "UNSET 未填、无凭证落盘、HTML 零外链资源；findings 如实列出而非清空。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C049",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L321",
+      "text": "名義標註與像素衝突只登記不取平均、俯視長寬為準時全部豎向鍵凍結。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C050",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L322",
+      "text": "0.0495 同名異物（S_over_V ↔ 弧垂比）為量綱標籤推廣派單，**不改任何數值/幾何/閾值**。",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "ratio_profile 四元組（標籤推廣）",
+        "inert_layer": "數值 / 幾何 / 閾值層（明確不改）",
+        "evidence": [
+          {
+            "file": "projects/bodhi-water-washer/ratio_profile/washer_ratio_profile.json",
+            "field": "dispatch_closed",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_upgrade_gate U-7"
+      }
+    },
+    {
+      "id": "C051",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L327",
+      "text": "全綠 ≠ 元認知滿意；專家為方法學錨點非真人署名；UNSET 未填；引擎 7、技能不增、增長形態 15。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C052",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L331",
+      "text": "進入「升級 / 派單落地 / 量綱標籤推廣」語義時：",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "washer_upgrade_result.html / ratio_profile",
+        "inert_layer": "",
+        "evidence": [
+          {
+            "file": "runs/washer_upgrade_gate.json",
+            "field": "all_pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_upgrade_gate U-7"
+      }
+    },
+    {
+      "id": "C053",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L339",
+      "text": "名義 350/250/200 衝突 3 條仍只登記、不取平均、不回填幾何。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C054",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L344",
+      "text": "UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C055",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L351",
+      "text": "**不取平均、不靜默混用**。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C056",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L352",
+      "text": "`specs/washer_biconical_v2_truth.json` 須顯式分層 `nominal_scale`（名義標註）",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "v2 幾何尺度層（nominal_scale ≠ geometry_scale）",
+        "evidence": [
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "nominal_scale.height",
+            "expect": 250.0
+          },
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H",
+            "expect": 211.715
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-10"
+      }
+    },
+    {
+      "id": "C057",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L353",
+      "text": "與 `geometry_scale`（幾何尺度）；整體 H/D 須進幾何門驗收項",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "washer_ratio_gate R-8（整體 H/D 驗收項）",
+        "inert_layer": "",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-8 v2 H/D = 0.6049 且 H=211.715.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C058",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L355",
+      "text": "**只登記的標註↔像素衝突須聲明在哪層產物生效或明確不生效**；",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "v2 幾何門（washer_ratio_gate R-8 / R-10）",
+        "inert_layer": "",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "all_pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C059",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L358",
+      "text": "舊檔降歷史旁證、不刪不改名；v2 網格 1024 面與旋轉不變性 True；",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "舊檔（一字未改，固定基準 diff）",
+        "evidence": [
+          {
+            "file": "runs/washer_upgrade_gate.json",
+            "field": "checks.U-5 基准 diff 内旧档零变更.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-14"
+      }
+    },
+    {
+      "id": "C060",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L363",
+      "text": "UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C061",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L367",
+      "text": "進入「只登記 / 只作旁證 / 不取平均 / 衝突 / 降歷史旁證 / UNSET 未填 / 名義標註」",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C062",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L374",
+      "text": "**只登記的衝突須聲明在哪層產物生效或明確不生效**；",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "v2 幾何門（washer_ratio_gate R-8 / R-10）",
+        "inert_layer": "",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "all_pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C063",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L380",
+      "text": "UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C064",
+      "file": "skills/expert-panel/SKILL.md",
+      "locator": "L75",
+      "text": "4 位小数重合、量纲不同；step-23 量纲登记只覆盖 0.221 一组。**只登记派单，不改数值**。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "幾何層（衝突只登記，已由 R-8 校正）",
+        "evidence": [
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H_over_D",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C065",
+      "file": "skills/expert-panel/SKILL.md",
+      "locator": "L86",
+      "text": "> 全绿 ≠ 元认知满意；UNSET 未填；引擎 7、技能不增、增长形态 15。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C066",
+      "file": "skills/expert-panel/SKILL.md",
+      "locator": "L89",
+      "text": "## 派单落地：升级水洗（step-33 · G-67）",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "washer_upgrade_result.html / ratio_profile",
+        "inert_layer": "",
+        "evidence": [
+          {
+            "file": "runs/washer_upgrade_gate.json",
+            "field": "all_pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_upgrade_gate U-7"
+      }
+    },
+    {
+      "id": "C067",
+      "file": "skills/expert-panel/SKILL.md",
+      "locator": "L102",
+      "text": "> UNSET 未填、阈值/判据数不放宽、引擎 7、技能不增、增长形态 15。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C068",
+      "file": "skills/expert-panel/SKILL.md",
+      "locator": "L109",
+      "text": "并列登记、不取平均，A/B 只作形制旁证。旧几何 0.7143 沿用名义标注、偏高 18.09%。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "正投影復刻數值層（不取平均、不回填幾何）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "measurements.C_orthographic.height_over_equator",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-3"
+      }
+    },
+    {
+      "id": "C069",
+      "file": "skills/expert-panel/SKILL.md",
+      "locator": "L111",
+      "text": "冲突只登记未落几何层；step-32/33 的审核与量纲面板也未让它生效。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "幾何層（衝突只登記，已由 R-8 校正）",
+        "evidence": [
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H_over_D",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C070",
+      "file": "skills/expert-panel/SKILL.md",
+      "locator": "L113",
+      "text": "旧档降历史旁证不删不改名；`washer_ratio_gate.py` 20/20。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "舊檔（一字未改，固定基準 diff）",
+        "evidence": [
+          {
+            "file": "runs/washer_upgrade_gate.json",
+            "field": "checks.U-5 基准 diff 内旧档零变更.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-14"
+      }
+    },
+    {
+      "id": "C071",
+      "file": "skills/expert-panel/SKILL.md",
+      "locator": "L114",
+      "text": "**新规则**：只登记的冲突须声明在哪层产物生效；整体尺度比值进几何门。",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "v2 幾何門（washer_ratio_gate R-8 / R-10）",
+        "inert_layer": "",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "all_pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C072",
+      "file": "skills/expert-panel/SKILL.md",
+      "locator": "L120",
+      "text": "`scripts/claim_chain.py` 把「只登记 / 只作旁证 / 不取平均 / 冲突 / 降历史旁证 /",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C073",
+      "file": "skills/expert-panel/SKILL.md",
+      "locator": "L121",
+      "text": "UNSET 未填 / 名义标注」统一为悬置声明，每条必须带",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C074",
+      "file": "skills/expert-panel/SKILL.md",
+      "locator": "L127",
+      "text": "每轮全门清单固定带此 gate；引擎 7、技能不增、增长形态 15、UNSET 未填。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C075",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L124",
+      "text": "口径不同，只登记不互判；用代理网格的「等宽」去证明真源回转性就是 R58 再犯。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "幾何層（衝突只登記，已由 R-8 校正）",
+        "evidence": [
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H_over_D",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C076",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L125",
+      "text": "2. **真源同名异物登记，不静默混用**：题头 `A=120.0mm`（图纸基准，配 U=10mm 网格）",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C077",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L128",
+      "text": "3. **历史资产矛盾只登记、不擅自修**：`wire6` 六相确为同版式（两两相关 0.833~0.949），",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "幾何層（衝突只登記，已由 R-8 校正）",
+        "evidence": [
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H_over_D",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C078",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L135",
+      "text": "> UNSET 未填；引擎仍 7、技能不增、增长形态仍 15。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C079",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L198",
+      "text": "> 不改 `dna.json` / spec / 2D 真源 / wire6 / 既有网格 / 阈值；UNSET 未填，概念级非工程图纸。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C080",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L220",
+      "text": "wire6 造型挂错名）**只登记不擅修**；清单原全文逐字为现文件前缀，由门机检。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "幾何層（衝突只登記，已由 R-8 校正）",
+        "evidence": [
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H_over_D",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C081",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L224",
+      "text": "> UNSET 未填，概念级非工程图纸。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C082",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L236",
+      "text": "三处案例矛盾只登记不擅修；UNSET 未填。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C083",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L244",
+      "text": "用户点名 4 张水洗真源图 → 按 **R49** 成为当前有效真源，旧 `specs/washer_rotational.json` 降历史旁证。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "舊檔（一字未改，固定基準 diff）",
+        "evidence": [
+          {
+            "file": "runs/washer_upgrade_gate.json",
+            "field": "checks.U-5 基准 diff 内旧档零变更.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-14"
+      }
+    },
+    {
+      "id": "C084",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L254",
+      "text": "350 标为竖直线），按 R49 不取平均、不改文字迁就，形制比例全由实测导出（足径 188.754 而非 200）。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C085",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L255",
+      "text": "旧档不删不改名、wire6 等既有矛盾只登记；名義尺寸不构成工程尺寸、UNSET 未填。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "舊檔（一字未改，固定基準 diff）",
+        "evidence": [
+          {
+            "file": "runs/washer_upgrade_gate.json",
+            "field": "checks.U-5 基准 diff 内旧档零变更.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-14"
+      }
+    },
+    {
+      "id": "C086",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L273",
+      "text": "## 水洗长宽比量纲标签（step-33 · 派单落地）",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "washer_upgrade_result.html / ratio_profile",
+        "inert_layer": "",
+        "evidence": [
+          {
+            "file": "runs/washer_upgrade_gate.json",
+            "field": "all_pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_upgrade_gate U-7"
+      }
+    },
+    {
+      "id": "C087",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L281",
+      "text": "名义 350/250/200 与像素冲突 3 条仍只登记、不取平均、不回填几何。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C088",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L287",
+      "text": "A 轴测线框 0.5664、B 渲染实物 0.6494（皆含俯角/口面展开/接地阴影，**只作形制旁证**）、",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "正投影復刻數值層（不取平均、不回填幾何）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "measurements.C_orthographic.height_over_equator",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-3"
+      }
+    },
+    {
+      "id": "C089",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L288",
+      "text": "C 有效正投影 0.6049（唯一可出复刻数值）；名义标注 0.7143 不生效于 v2 几何。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "v2 幾何尺度層（nominal_scale ≠ geometry_scale）",
+        "evidence": [
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "nominal_scale.height",
+            "expect": 250.0
+          },
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H",
+            "expect": 211.715
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-10"
+      }
+    },
+    {
+      "id": "C090",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L290",
+      "text": "整体 H 却沿用标注，冲突只登记在 `label_vs_pixel_conflicts` 未落几何层。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "幾何層（衝突只登記，已由 R-8 校正）",
+        "evidence": [
+          {
+            "file": "specs/washer_biconical_v2_truth.json",
+            "field": "geometry_scale.H_over_D",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C091",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L291",
+      "text": "**规则**：只登记的标注↔像素冲突须声明在哪层产物生效；整体尺度比值须进几何门；",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "v2 幾何門（washer_ratio_gate R-8 / R-10）",
+        "inert_layer": "",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "all_pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C092",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L292",
+      "text": "`nominal_scale` 与 `geometry_scale` 在 spec 层显式分开；轴测/产品视角不取平均。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C093",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L298",
+      "text": "只登记的冲突必须声明在哪层产物生效或明确不生效；整体尺度类比值须进几何门；",
+      "disposition": {
+        "kind": "active",
+        "active_layer": "v2 幾何門（washer_ratio_gate R-8 / R-10）",
+        "inert_layer": "",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "all_pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-8"
+      }
+    },
+    {
+      "id": "C094",
+      "file": "skills/vector-sop/SKILL.md",
+      "locator": "L53",
+      "text": "另一份真源，冲突不得沿用；实物/渲染图只作形制旁证不出复刻数值。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "正投影復刻數值層（不取平均、不回填幾何）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "measurements.C_orthographic.height_over_equator",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-3"
+      }
+    },
+    {
+      "id": "C095",
+      "file": "skills/vector-sop/SKILL.md",
+      "locator": "L64",
+      "text": "其余降历史旁证，不取平均、不静默混用、不改文字迁就。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    }
+  ],
+  "echoes": {
+    "CHANGELOG.md": 76,
+    "case_dual_result.html": 4,
+    "claim_chain_result.html": 12,
+    "expert_audit_result.html": 6,
+    "line_density_result.html": 2,
+    "progress.html": 22,
+    "project_upgrade_result.html": 6,
+    "rhino_guide.html": 1,
+    "rhino_p2p3.html": 1,
+    "rhino_p4p5.html": 3,
+    "two_body_result.html": 1,
+    "washer_3d.html": 8,
+    "washer_3d_upgraded.html": 17,
+    "washer_3d_v2.html": 44,
+    "washer_form_result.html": 10,
+    "washer_ratio_result.html": 21,
+    "washer_upgrade_result.html": 13,
+    "design/04_壺嘴設計細部圖.svg": 4,
+    "design/05_完美設計_雙形制對照板.svg": 5,
+    "design/06_迭代成果_量綱與B網格.svg": 5,
+    "design/07_回轉體重建_等寬與對稱.svg": 1,
+    "design/08_雙實驗_球體與正方體.svg": 1,
+    "design/09_已知案例雙分析_無礙壺與水洗.svg": 4,
+    "design/10_線分布律驅動設計板.svg": 1,
+    "design/11_已有項目升級_四案例線譜系.svg": 6,
+    "design/13_水写真源形制_對照板.svg": 7,
+    "design/14_專家組隊全倉審核_長寬比專題.svg": 8,
+    "design/15_水洗升級_審核結論落地.svg": 3,
+    "design/16_水洗長高比升級_對照板.svg": 8,
+    "design/17_落實鏈_吃一塹長一智.svg": 6,
+    "design/README.md": 1,
+    "design/design_truth.json": 1,
+    "design/dimension_registry.json": 1,
+    "design/rhino_import.py": 1,
+    "docs/Rhino_P2P3_實操口徑.md": 2,
+    "docs/Rhino_P4P5_實操口徑.md": 2,
+    "docs/Rhino_工業級茶壺建模指導.md": 2,
+    "docs/v2.3.0_SDF端到端推進報告.md": 1,
+    "docs/v3.4.0_概念級產品報告.md": 1,
+    "docs/v3.5.0_三視圖線框適配報告.md": 1,
+    "docs/引擎矩陣.md": 1,
+    "docs/畫廊與Pages.md": 1,
+    "docs/矢量圖製作全流程.md": 4,
+    "docs/穹頂全球視角設計.md": 1,
+    "docs/自在燒壺_第一步_三視圖真源基線.md": 1,
+    "docs/自在燒壺_第七步_壺嘴位置與尺度校準.md": 1,
+    "docs/自在燒壺_第三步_壺嘴核心區審核對照.md": 2,
+    "docs/自在燒壺_第九步_壺身結構確定.md": 1,
+    "docs/自在燒壺_第二步_三視升維適量三維圖.md": 1,
+    "docs/自在燒壺_第五步_提梁核心區審核對照.md": 1,
+    "docs/自在燒壺_第八步_橢圓接觸面兩視合定.md": 1,
+    "docs/自在燒壺_第六步_三維認知壺嘴形制.md": 1,
+    "docs/自在燒壺_第十一步_蓋座珠鈕核心區.md": 2,
+    "docs/自在燒壺_第十七步_新真源全面升級.md": 2,
+    "docs/自在燒壺_第十三步_版式與三視標註.md": 1,
+    "docs/自在燒壺_第十二步_銘牌核心區.md": 1,
+    "docs/自在燒壺_第十五步_Z1殘差復門與真源仲裁.md": 9,
+    "docs/自在燒壺_第十六步_手把升級.md": 4,
+    "docs/自在燒壺_第十四步_手把側俯視復門.md": 1,
+    "docs/自在燒壺_第十步_壺身單變量重繪.md": 1,
+    "docs/自在燒壺_第四步_比例關系統一審核.md": 1,
+    "gallery/index.html": 1,
+    "runs/case_dual_gate.json": 2,
+    "runs/claim_chain_gate.json": 1,
+    "runs/expert_audit_gate.json": 3,
+    "runs/line_density_gate.json": 1,
+    "runs/line_limit_cognition.json": 1,
+    "runs/maturity_999.json": 1,
+    "runs/maturity_9999.json": 1,
+    "runs/perfect_design_gate.json": 1,
+    "runs/project_upgrade_gate.json": 3,
+    "runs/rhino_p2p3_gate.json": 2,
+    "runs/rhino_p4p5_gate.json": 2,
+    "runs/rigor_scan.json": 1,
+    "runs/rotational_rebuild_gate.json": 2,
+    "runs/sdf_reverse_check.json": 1,
+    "runs/step23_gate.json": 2,
+    "runs/two_body_gate.json": 2,
+    "runs/washer_3d_data.json": 3,
+    "runs/washer_3d_gate.json": 1,
+    "runs/washer_3d_v2_data.json": 20,
+    "runs/washer_form_gate.json": 6,
+    "runs/washer_ratio_gate.json": 6,
+    "runs/washer_upgrade_gate.json": 2,
+    "scripts/build_3d_model.py": 2,
+    "scripts/build_case_dual_board.py": 4,
+    "scripts/build_case_dual_html.py": 4,
+    "scripts/build_claim_chain_board.py": 6,
+    "scripts/build_claim_chain_html.py": 9,
+    "scripts/build_expert_audit_board.py": 7,
+    "scripts/build_expert_audit_html.py": 3,
+    "scripts/build_gallery.py": 1,
+    "scripts/build_line_density_board.py": 1,
+    "scripts/build_line_density_html.py": 2,
+    "scripts/build_progress_html.py": 22,
+    "scripts/build_project_upgrade_html.py": 4,
+    "scripts/build_proportion_html.py": 2,
+    "scripts/build_rhino_guide.py": 2,
+    "scripts/build_rhino_p2p3_guide.py": 3,
+    "scripts/build_rhino_p4p5_guide.py": 5,
+    "scripts/build_rotational_board.py": 1,
+    "scripts/build_step23_board.py": 3,
+    "scripts/build_two_body_board.py": 1,
+    "scripts/build_two_body_html.py": 1,
+    "scripts/build_washer_3d.py": 8,
+    "scripts/build_washer_3d_v2.py": 3,
+    "scripts/build_washer_form_board.py": 5,
+    "scripts/build_washer_form_html.py": 8,
+    "scripts/build_washer_ratio_board.py": 9,
+    "scripts/build_washer_ratio_html.py": 8,
+    "scripts/build_washer_upgrade_board.py": 3,
+    "scripts/build_washer_upgrade_html.py": 4,
+    "scripts/build_washer_upgraded_3d.py": 3,
+    "scripts/case_dual_analysis.py": 4,
+    "scripts/case_dual_gate.py": 2,
+    "scripts/claim_chain.py": 53,
+    "scripts/claim_chain_gate.py": 3,
+    "scripts/concept_product_gate.py": 3,
+    "scripts/creation_balance_gate.py": 2,
+    "scripts/design_step21.py": 5,
+    "scripts/design_step22.py": 3,
+    "scripts/dimension_registry.py": 1,
+    "scripts/dome_global_view.py": 3,
+    "scripts/expert_panel_audit.py": 13,
+    "scripts/expert_panel_gate.py": 5,
+    "scripts/fusion_matrix.py": 1,
+    "scripts/integration_handle_gate.py": 2,
+    "scripts/integration_handle_upgrade_gate.py": 4,
+    "scripts/integration_step17_upgrade_gate.py": 4,
+    "scripts/integration_z1_residual_gate.py": 6,
+    "scripts/line_density_design.py": 1,
+    "scripts/line_density_gate.py": 1,
+    "scripts/line_limit_cognition.py": 1,
+    "scripts/maturity_999.py": 1,
+    "scripts/maturity_9999.py": 1,
+    "scripts/perfect_design_gate.py": 1,
+    "scripts/prajna_3d_views.py": 4,
+    "scripts/prajna_step02_gate.py": 1,
+    "scripts/prajna_wireframe_gate.py": 1,
+    "scripts/project_upgrade.py": 14,
+    "scripts/project_upgrade_gate.py": 6,
+    "scripts/proportion_unity_check.py": 2,
+    "scripts/rhino_p2p3_gate.py": 2,
+    "scripts/rhino_p4p5_gate.py": 2,
+    "scripts/rigor_scan.py": 1,
+    "scripts/rotational_rebuild_gate.py": 2,
+    "scripts/sdf_reverse_projection_check.py": 1,
+    "scripts/spout_form_B_mesh.py": 1,
+    "scripts/step17_new_truth_measure.py": 2,
+    "scripts/step23_gate.py": 2,
+    "scripts/topology_pipeline.py": 2,
+    "scripts/two_body_experiments.py": 1,
+    "scripts/two_body_gate.py": 2,
+    "scripts/vector_drafting.py": 1,
+    "scripts/vector_sop_gate.py": 3,
+    "scripts/washer_3d_gate.py": 2,
+    "scripts/washer_form_gate.py": 11,
+    "scripts/washer_form_truth.py": 15,
+    "scripts/washer_ratio_gate.py": 17,
+    "scripts/washer_ratio_measure.py": 15,
+    "scripts/washer_ratio_upgrade.py": 35,
+    "scripts/washer_upgrade.py": 18,
+    "scripts/washer_upgrade_gate.py": 5,
+    "scripts/z1_3d_cognition_gate.py": 1,
+    "scripts/z1_ellipse_gate.py": 1,
+    "scripts/z1_position_gate.py": 1,
+    "scripts/z1_residual_measure.py": 4,
+    "scripts/z2_handle_review_measure.py": 1,
+    "scripts/z2_handle_upgrade_measure.py": 1,
+    "scripts/z2_zone_gate.py": 4,
+    "scripts/z3_body_measure.py": 1,
+    "scripts/z3_structure_gate.py": 1,
+    "scripts/z3_zone_gate.py": 1,
+    "scripts/z4_lid_measure.py": 1,
+    "scripts/z4_zone_gate.py": 2,
+    "scripts/z5_plaque_measure.py": 1,
+    "scripts/z5_zone_gate.py": 2,
+    "scripts/z6_layout_measure.py": 1,
+    "scripts/z6_zone_gate.py": 1,
+    "specs/washer_biconical_truth.json": 3,
+    "specs/washer_biconical_v2_truth.json": 9,
+    "agent/guidance/ledger.md": 9,
+    "agent/guidance/retro.md": 51,
+    "agent/metacognition/audit.md": 31,
+    "agent/self-improvement/engine.md": 3,
+    "design/B_mesh/B_mesh_report.json": 1,
+    "projects/bodhi-teapot-reference/案例清單.md": 3,
+    "projects/bodhi-water-washer/案例清單.md": 22,
+    "projects/hex-acrylic-organizer/案例清單.md": 3,
+    "projects/prajna-handle-teapot/audit-TASK-025.md": 1,
+    "projects/prajna-handle-teapot/三形態解讀.html": 2,
+    "projects/prajna-handle-teapot/三維解讀.html": 3,
+    "projects/prajna-handle-teapot/案例清單.md": 3,
+    "projects/bodhi-teapot-reference/line_profile/line_density.json": 1,
+    "projects/bodhi-teapot-reference/line_profile/line_view.svg": 1,
+    "projects/bodhi-water-washer/form_truth/form_truth.json": 10,
+    "projects/bodhi-water-washer/line_profile/line_density.json": 1,
+    "projects/bodhi-water-washer/line_profile/line_view.svg": 1,
+    "projects/bodhi-water-washer/ratio_profile/washer_ratio_profile.json": 13,
+    "projects/bodhi-water-washer/ratio_profile/washer_ratio_v2.json": 14,
+    "projects/hex-acrylic-organizer/line_profile/line_density.json": 1,
+    "projects/hex-acrylic-organizer/line_profile/line_view.svg": 1,
+    "projects/prajna-handle-teapot/line_profile/line_density.json": 1,
+    "projects/prajna-handle-teapot/line_profile/line_view.svg": 1,
+    "projects/prajna-handle-teapot/model/audit-TASK-027.md": 1,
+    "projects/prajna-handle-teapot/model/dna.json": 2,
+    "projects/prajna-handle-teapot/model/三維解讀.html": 3,
+    "projects/prajna-handle-teapot/model/壺型DNA參數表.md": 1,
+    "projects/prajna-handle-teapot/topology/般若自在烧壶_拓扑三维.html": 1,
+    "projects/prajna-handle-teapot/topology/般若自在烧壶_拓扑线框三视图.svg": 1,
+    "projects/prajna-handle-teapot/vector/般若自在烧壶_分件明细_矢量附页.svg": 1,
+    "projects/prajna-handle-teapot/model/engineering/工程化解讀.html": 1,
+    "projects/prajna-handle-teapot/model/frontier/audit-TASK-041.md": 1,
+    "projects/prajna-handle-teapot/model/step02/01_三維軸測_線描矢量.svg": 2,
+    "projects/prajna-handle-teapot/model/step02/02_三維_拓撲線框.svg": 2,
+    "projects/prajna-handle-teapot/model/step02/03_三視與三維互證板.svg": 2,
+    "runs/case_dual_analysis/experiments.json": 4,
+    "runs/claim_chain/registry.json": 158,
+    "runs/concept_product/concept_product_gate.json": 1,
+    "runs/dome_global/balance_gate.json": 1,
+    "runs/dome_global/geometry_truth.json": 1,
+    "runs/expert_audit/ratio_registry.json": 1,
+    "runs/expert_audit/report.json": 10,
+    "runs/fusion/fusion_matrix.json": 1,
+    "runs/integration/integration_handle_state.json": 3,
+    "runs/integration/integration_handle_upgrade_state.json": 6,
+    "runs/integration/integration_step17_upgrade_state.json": 5,
+    "runs/integration/integration_z1_residual_state.json": 8,
+    "runs/integration/step17_new_truth_measurement.json": 1,
+    "runs/integration/z1_residual_measurement.json": 4,
+    "runs/integration/z2_handle_review_measurement.json": 1,
+    "runs/integration/z2_handle_upgrade_measurement.json": 1,
+    "runs/line_density_design/experiments.json": 1,
+    "runs/project_upgrade/known_conflicts.json": 4,
+    "runs/project_upgrade/upgrade.json": 9,
+    "runs/proportion/proportion_unity.json": 1,
+    "runs/proportion/比例統一審核解讀.html": 3,
+    "runs/two_body_experiments/experiments.json": 1,
+    "runs/vector_sop/state.json": 3,
+    "runs/vector_sop/z1_3d_cognition_state.json": 1,
+    "runs/vector_sop/z1_ellipse_state.json": 1,
+    "runs/vector_sop/z1_position_state.json": 1,
+    "runs/vector_sop/z2_state.json": 3,
+    "runs/vector_sop/z3_body_measurement.json": 1,
+    "runs/vector_sop/z3_structure_state.json": 1,
+    "runs/vector_sop/z3_zone_state.json": 1,
+    "runs/vector_sop/z4_lid_measurement.json": 1,
+    "runs/vector_sop/z4_zone_state.json": 2,
+    "runs/vector_sop/z5_plaque_measurement.json": 1,
+    "runs/vector_sop/z5_zone_state.json": 2,
+    "runs/vector_sop/z6_layout_measurement.json": 1,
+    "runs/vector_sop/z6_zone_state.json": 1,
+    "runs/washer_form_truth/measurements.json": 9,
+    "runs/washer_form_truth/rebuild.json": 3,
+    "runs/washer_ratio_truth/measurements.json": 11,
+    "runs/washer_ratio_upgrade/upgrade.json": 14,
+    "runs/washer_upgrade/upgrade.json": 5,
+    "runs/wireframe/prajna_fit_100.json": 1,
+    "runs/wireframe/prajna_step02.json": 1,
+    "runs/wireframe/prajna_step02_gate.json": 1,
+    "skills/expert-panel/SKILL.md": 17,
+    "skills/projection-visibility/SKILL.md": 22,
+    "skills/vector-sop/SKILL.md": 4
+  },
+  "excluded": [
+    {
+      "file": "agent/metacognition/audit.md",
+      "locator": "L350",
+      "text": "按 R49 指定有效正投影真源；軸測/產品視角圖只作形制旁證、不出複刻數值，",
+      "reason": "否定/無關語境（非落實聲明）"
+    }
+  ],
+  "excluded_count": 1,
+  "honesty": "處置為機制輪：不改幾何 / 閾值 / 真源 / 舊檔；只新增掃描與門，並把一條仍活著的文字層↔產物層斷裂修到實測口徑；UNSET 未填；概念級非工程圖紙",
+  "evaluation": {
+    "unbound": [],
+    "bad_active": [],
+    "backflow": [],
+    "nodes": 95,
+    "echo_hits": 1408,
+    "active_evidence_checked": 14,
+    "all_pass": true
+  }
+}

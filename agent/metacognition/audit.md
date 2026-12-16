@@ -361,3 +361,20 @@ UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態
 `scripts/build_washer_3d_v2.py`、`scripts/washer_3d_v2_runtime.js`、
 `design/16_水洗長高比升級_對照板.svg/.png`。
 UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。
+
+
+## 落實鏈抽檢（第三十五步 · G-69 · 每輪全門清單固定帶）
+進入「只登記 / 只作旁證 / 不取平均 / 衝突 / 降歷史旁證 / UNSET 未填 / 名義標註」
+或任何「聲明與產物是否落實」語義時：
+先跑 `scripts/claim_chain.py` 出 `runs/claim_chain/registry.json`，
+再跑 `scripts/claim_chain_gate.py` **20/20**（含 3 組反事實）。
+**鐵律**：每條懸置聲明須帶 `disposition`（生效層 + 明確不生效層）並綁定產物欄位與門項；
+權威位點與敘述回響分離，回響只計數不綁定；
+生效層證據逐條實讀一致、不生效層做反噬檢查、文本層讀數與產物層實測一致。
+**只登記的衝突須聲明在哪層產物生效或明確不生效**；
+「按實測建模」類聲明須由產物層逐項核對，不能只看文字。
+反事實 V1 未綁定 / V2 名義值回流 / V3 R68 塹重放必須全部判紅，實際版判綠；
+僅記憶體注入、不寫盤。
+可跑證據：`scripts/claim_chain.py`、`scripts/claim_chain_gate.py`、
+`scripts/build_claim_chain_board.py`、`design/17_落實鏈_吃一塹長一智.svg/.png`。
+UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。

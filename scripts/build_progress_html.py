@@ -24,6 +24,8 @@ IMGS=[
   "暖白瓷 / 白模线框 / 黑陶铁釉"),
  ("穹顶/全球视角复刻创造对照板","runs/dome_global/穹頂全球_復刻創造對照板.png",
   "9 复刻锚点 / 8 创造自由度，平衡系数 0.5294、镜像版仅 0.324"),
+ ("落实链对照板（step-35 吃一堑长一智 / 学即行）","design/17_落實鏈_吃一塹長一智.png",
+  "一堑→一智→即行 / 87 权威节点 / 反事实 3 红 1 绿 / 挂进复跑链"),
  ("长高比升级对照板（step-34 改前/改后正投影叠加）","design/16_水洗長高比升級_對照板.png",
   "旧版 0.7143 偏高 18.09% → v2 0.6049；三份读数并列 / 认知根因链 / 冻结清单"),
  ("水洗升级对照板（step-33 审核结论落地）","design/15_水洗升級_審核結論落地.png",
@@ -96,6 +98,7 @@ GATES=[
  ("专家组队审核门","18/18","step-32：7 路径、融合互证、机检同名异物"),
  ("水洗升级门","18/18","step-33：量纲标签推广、派单关闭、几何冻结"),
  ("长高比升级门","20/20","step-34：有效真源 0.6049 校正、v2 几何与门"),
+ ("落实链门","20/20","step-35：悬置声明 disposition、反事实 3 红 1 绿"),
  ("概念级产品门","10/10","画册 + 主视觉 + 名义规格表"),
  ("复刻创作平衡门","11/11","9 复刻锚点 / 8 创造自由度"),
  ("严谨性全仓扫描","11/11","AST 声明即须用 / Nyquist"),
@@ -124,7 +127,7 @@ for title,p,desc in IMGS:
 HTML=f"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>萬有靈助 · 般若自在燒壺｜進度與結果展示（step-34）</title>
+<title>萬有靈助 · 般若自在燒壺｜進度與結果展示（step-35）</title>
 <style>
 :root{{--ink:#1d2b2a;--cyan:#1f7a86;--gold:#a8792c;--paper:#f7f4ec;--line:#d9d2c2}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);
@@ -158,7 +161,7 @@ footer{{background:#0d1b1c;color:#8fc6cd;padding:22px 18px;font-size:12px;text-a
 a.ext{{color:var(--cyan)}}
 </style></head><body>
 <header><div class="wrap"><h1>萬有靈助 · 般若自在燒壺｜進度總覽</h1>
-<div class="sub">進度 + 結果展示｜最新 step-34 水洗長高比升級 · 有效真源 0.6049 校正 · 舊版偏高 18.09% · v2 幾何重建 · 內容口徑截至提交 <code>7496254</code>（662 檔案，工作區乾淨；本頁為其後的展示提交）</div>
+<div class="sub">進度 + 結果展示｜最新 step-35 吃一塹長一智 · 學即行 · 懸置聲明落實鏈 · 反事實 3 紅 1 綠 · 內容口徑截至提交 <code>__HASH11__</code>（__N11__ 檔案，工作區乾淨；本頁為其後的展示提交）</div>
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
@@ -169,27 +172,25 @@ a.ext{{color:var(--cyan)}}
 <h2 id="now">一、當前狀態</h2>
 <div class="cards">
 <div class="card"><b>INTEGRATION</b><span>階段：六區全閉環，換擋整合審核</span></div>
-<div class="card"><b>step-34</b><span>幾何修正輪，20/20 門</span></div>
-<div class="card"><b>40 門全綠</b><span>含 3 Rhino 門 + 13 設計門，既有門未破壞</span></div>
+<div class="card"><b>step-35</b><span>機制輪，20/20 門</span></div>
+<div class="card"><b>41 門全綠</b><span>含 3 Rhino 門 + 14 設計門，既有門未破壞</span></div>
 <div class="card"><b>7 引擎</b><span>1D/2D/3D/4D + 融合/升維/360 認知環</span></div>
 <div class="card"><b>503+ 檔案</b><span>本地/遠端一致，已同步 GitHub</span></div>
 <div class="card"><b>98 / 100</b><span>按當前判據置信度，不宣稱完美</span></div>
 </div>
 
-<h3>最近一輪（step-34）做了什麼 · 長高比升級</h3>
+<h3>最近一輪（step-35）做了什麼 · 吃一塹長一智 · 學即行</h3>
 <ul>
-<li><b>真量三份讀數</b>：A 軸測線框 0.5664、B 陶瓷渲染實物 0.6494、
-C 有效正投影真源 <b>0.6049</b>；舊幾何 <b>0.7143</b>（名義標註 250/350）
-<b>偏高 18.09%</b>。A/B 含俯角與陰影只作形制旁證，不取平均。</li>
-<li><b>深入思考的根因</b>：step-31 說「按實測建模」只做了一半——三個形制比由像素導出，
-<b>整體 H 卻沿用名義標註</b>；衝突只登記在 <code>label_vs_pixel_conflicts</code>，
-step-31/32/33 的門無一條驗整體 H/D。屬 R19 家族在「標註口徑↔像素口徑」整體尺度的漏網。</li>
-<li><b>幾何修正輪（不是表現層）</b>：H 250 → <b>211.715</b>（=0.6049×350），
-z×0.84686、<b>r 一項未動</b>；D=350 與三個形制比 / 赤道位置 / 8 斷面 / 32 段凍結。
-v2 spec 顯式分層 <code>nominal_scale</code> 與 <code>geometry_scale</code>；
-新 1024 面網格、<code>washer_3d_v2.html</code>（長高比對照 + 舊版顯示層切換）、8 節點四類口徑台賬。</li>
-<li><b>20/20 門</b>；無頭真跑幾何 + 兩面板 + 對照切換全綠；既有門全綠。
-審核自查 4 類判據/檢測定義修正（簡繁口徑、grabCut 檢測對象、x>200 下界），無一放寬閾值。</li>
+<li><b>一塹 → 一智</b>：把 R68「聲明與幾何斷鏈」抽象成可機檢規則。
+「只登記 / 只作旁證 / 不取平均 / 衝突 / 降歷史旁證 / UNSET 未填 / 名義標註」
+統一為<b>懸置聲明</b>，每條須帶 <code>disposition</code>（生效層 + 明確不生效層）並綁定產物欄位與門項。</li>
+<li><b>判據對象定義</b>：全庫 1336 次措辭多是 CHANGELOG/retro/progress 的<b>敘述回響</b>，
+只收 <b>87 個權威聲明位點</b>；回響只計數不綁定。全掃即 R63 同族的檢測對象錯。</li>
+<li><b>即行抓到活斷裂</b>：<code>measurements.json</code> 的 honesty 仍寫舊讀數 0.567/0.780，
+與實測 0.5664 / 0.6494 脫開 → 改綁 <code>A_axon_wire</code> / <code>B_render_product</code>
+欄位名（不硬編碼數值以免再過期），複跑整條鏈，未改幾何 / 閾值 / 真源 / 舊檔。</li>
+<li><b>反事實 3 紅 1 綠</b>：V1 未綁定 / V2 名義值回流 / V3 R68 塹重放全部判紅，實際版判綠；
+僅記憶體注入不寫盤。<b>20/20 門</b>；gate 列入每輪全門清單、audit.md 新增抽檢條目。</li>
 </ul>
 <div class="note">本頁由 <code>scripts/build_progress_html.py</code> 可復跑生成；{len(IMGS)} 張圖全部 base64 內嵌（約 {round(total_kb)} KB），
 雙擊即完整顯示、不依賴任何外部檔案。生成腳本末尾做外鏈資源斷言，結果 <code>external_resource_refs: 0</code>。</div>
@@ -258,6 +259,7 @@ v2 spec 顯式分層 <code>nominal_scale</code> 與 <code>geometry_scale</code>�
  ("專家組隊審核","18/18","step-32：7 路徑、融合互證、機檢新發現"),
  ("水洗升級","18/18","step-33：量綱標籤推廣、派單關閉、幾何凍結"),
  ("長高比升級","20/20","step-34：0.6049 校正、v2 幾何、20 項門"),
+ ("落實鏈","20/20","step-35：disposition、反事實 3 紅 1 綠"),
 ],3)}</tbody></table>
 
 <h2 id="gates">三、全門狀態（可復跑證據）</h2>
@@ -281,19 +283,20 @@ v2 spec 顯式分層 <code>nominal_scale</code> 與 <code>geometry_scale</code>�
 <li><b>v3.0.0</b> 判據自審 922/1000 → <b>v3.1.0</b> 四令導 933 → <b>v3.2.0</b> 七引擎相位互證 9360/10000 → <b>v3.3.0</b> 穹頂/全球視角 → <b>v3.4.0</b> 概念級產品</li>
 <li><b>v3.5.0</b> 三視圖線框 100% 適配；其後 step-08 ~ step-20 為 <code>main</code> 增量（tag 未重打，指向各自版本快照）</li>
 <li><b>step-18</b> Rhino P0→P9 手冊 → <b>step-19</b> P2/P3 逐命令 → <b>step-20</b> P4/P5 逐命令（模板第 5 條落地）
-→ <b>step-21</b> 回到設計本身 → <b>step-22</b> 突破 → <b>step-23</b> 優秀同步、差項迭代 → <b>step-24</b> 只管回轉體 → <b>step-25</b> 雙實驗深化技能 → <b>step-26</b> 已知案例雙分析 → <b>step-27</b> 認知歸一 → <b>step-28</b> 用起來 → <b>step-29</b> 已有項目升級 → <b>step-30</b> 水洗 3D 可旋轉 → <b>step-31</b> 形制真源仲裁 → <b>step-32</b> 專家組隊全倉審核 → <b>step-33</b> 升級水洗 → <b>step-34</b> 長高比升級</li>
+→ <b>step-21</b> 回到設計本身 → <b>step-22</b> 突破 → <b>step-23</b> 優秀同步、差項迭代 → <b>step-24</b> 只管回轉體 → <b>step-25</b> 雙實驗深化技能 → <b>step-26</b> 已知案例雙分析 → <b>step-27</b> 認知歸一 → <b>step-28</b> 用起來 → <b>step-29</b> 已有項目升級 → <b>step-30</b> 水洗 3D 可旋轉 → <b>step-31</b> 形制真源仲裁 → <b>step-32</b> 專家組隊全倉審核 → <b>step-33</b> 升級水洗 → <b>step-34</b> 長高比升級 → <b>step-35</b> 學即行</li>
 <li>引擎第十至十六種增長：判據自審 / 指令驅動設計 / 相位對齊 / 產品收斂 / 真源回歸 / 區級 SOP / 跨區整合 / 複合量反噬檢測</li>
 </ul>
 
 <h2 id="links">七、線上連結</h2>
 <ul>
-<li>倉庫：<a class="ext" href="https://github.com/q1z2q3-debug/wanyou-lingzhu">github.com/q1z2q3-debug/wanyou-lingzhu</a>（最新提交見倉庫；內容口徑 step-34）</li>
+<li>倉庫：<a class="ext" href="https://github.com/q1z2q3-debug/wanyou-lingzhu">github.com/q1z2q3-debug/wanyou-lingzhu</a>（最新提交見倉庫；內容口徑 step-35）</li>
 <li>四案例畫廊：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/gallery/">…/gallery/</a></li>
 <li>融合互證解讀：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/runs/fusion/融合互證引擎解讀.html">…/runs/fusion/</a></li>
 <li>概念級產品畫冊：<code>runs/concept_product/般若自在燒壺_概念級產品畫冊.html</code></li>
 <li>本頁：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/progress.html">…/progress.html</a></li>
 <li>Rhino 工业级建模指导（P0→P9）：<a class="ext" href="rhino_guide.html">rhino_guide.html</a></li>
 <li>P2 开孔 + P3 壶嘴逐命令实操：<a class="ext" href="rhino_p2p3.html">rhino_p2p3.html</a></li>
+<li>落實鏈結果（step-35 · 吃一塹長一智）：<a class="ext" href="claim_chain_result.html">claim_chain_result.html</a></li>
 <li>長高比升級結果（step-34 · 有效真源 0.6049）：<a class="ext" href="washer_ratio_result.html">washer_ratio_result.html</a>
 　|　v2 3D：<a class="ext" href="washer_3d_v2.html">washer_3d_v2.html</a></li>
 <li>水洗升級結果（step-33 · 審核結論落地）：<a class="ext" href="washer_upgrade_result.html">washer_upgrade_result.html</a>
@@ -302,6 +305,9 @@ v2 spec 顯式分層 <code>nominal_scale</code> 與 <code>geometry_scale</code>�
 <li>水洗形制真源結果（step-31 · 雙錐菱形對照板）：<a class="ext" href="washer_form_result.html">washer_form_result.html</a></li>
 <li>水洗 3D 可旋轉（step-30 · 拖拽旋轉 / n 滑塊 6~48）：<a class="ext" href="washer_3d.html">washer_3d.html</a></li>
 <li>P4 壶把 + P5 壶盖/钮/气孔实操：<a class="ext" href="rhino_p4p5.html">rhino_p4p5.html</a></li>
+<li>step-35 落实链：<code>claim_chain_result.html</code>、
+<code>design/17_落實鏈_吃一塹長一智.svg / .png</code>、<code>runs/claim_chain/registry.json</code>、
+<code>runs/claim_chain_gate.json</code></li>
 <li>step-34 长高比升级：<code>washer_ratio_result.html</code>、<code>washer_3d_v2.html</code>、
 <code>design/16_水洗長高比升級_對照板.svg / .png</code>、<code>specs/washer_biconical_v2_truth.json</code>、
 <code>runs/washer_biconical_v2/</code>、<code>runs/washer_ratio_gate.json</code></li>
@@ -348,6 +354,7 @@ v2 spec 顯式分層 <code>nominal_scale</code> 與 <code>geometry_scale</code>�
 <li>新真源與歷史真源覆蓋差 0.0814 / 0.2771，均為 AI 生成圖；仲裁是<b>複刻紀律</b>，非圖像真實性判斷。</li>
 <li>俯視 408/419 的 2.7% 差異按用戶點名歸一，屬概念口徑；環數為列能量峰估計、非逐圈計數。</li>
 <li>側視 U 環 / 葉形 / 圓口與俯視直帶為<b>視圖專屬表現層</b>，非三維本體投影；三欄縮放不自洽按各自歸一。</li>
+<li>step-35 为机制轮：未改几何/阈值/真源/旧档；87 节点为权威位点收敛非穷尽全库字面；反事实仅内存注入。</li>
 <li>step-34 为几何修正轮：H/D 由 0.7143 校正到 0.6049，旧档降历史旁证不删不改名；
 轴测/产品视角读数含俯角与阴影、彼此不自洽仍只登记；v2 概念级网格非工程壳体。</li>
 <li>step-33 升级只在认知/表现层，几何 hash 逐字节一致；25 节点为水洗关键声明登记非穷尽全库字面；

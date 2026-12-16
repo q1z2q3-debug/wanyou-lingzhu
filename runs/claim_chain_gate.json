@@ -1,0 +1,113 @@
+{
+  "version": "step-35",
+  "name": "落实链门（吃一堑长一智 / 学即行）",
+  "checks": {
+    "C-01 unbound_zero": {
+      "pass": true,
+      "value": true
+    },
+    "C-02 active_evidence_ok": {
+      "pass": true,
+      "value": true
+    },
+    "C-03 no_backflow": {
+      "pass": true,
+      "value": true
+    },
+    "C-04 honesty_bound_to_measured": {
+      "pass": true,
+      "value": true
+    },
+    "C-05 echo_separated": {
+      "pass": true,
+      "value": true
+    },
+    "C-06 authoritative_only": {
+      "pass": true,
+      "value": true
+    },
+    "C-07 nodes_nontrivial": {
+      "pass": true,
+      "value": true
+    },
+    "C-08 excluded_explicit": {
+      "pass": true,
+      "value": true
+    },
+    "X-09 反事实·未绑定必判红": {
+      "pass": true,
+      "failed": [
+        "unbound_zero",
+        "nodes_nontrivial"
+      ]
+    },
+    "X-10 反事实·名义值回流必判红": {
+      "pass": true,
+      "backflow": [
+        "0.7143 回流到 geometry_scale.H_over_D",
+        "250 回流到 geometry_scale.H"
+      ]
+    },
+    "X-11 反事实·R68 堑重放必判红": {
+      "pass": true,
+      "note": "把 step-34 交付前那句过期 honesty 原样放回，新检查器立刻报警"
+    },
+    "X-12 实际版必判绿": {
+      "pass": true
+    },
+    "X-13 权威位点清单完整": {
+      "pass": true
+    },
+    "X-14 规则六类机检齐备": {
+      "pass": true
+    },
+    "X-15 回响与节点分离且显式计数": {
+      "pass": true,
+      "echo_hits": 1408,
+      "echo_files": 263,
+      "nodes": 95,
+      "excluded": 1
+    },
+    "X-16 生效层证据逐条三元组": {
+      "pass": true,
+      "evidence": 14
+    },
+    "X-17 不生效层逐条声明对象": {
+      "pass": true,
+      "inert": 81
+    },
+    "X-18 本轮修的 honesty 绑定字段实存": {
+      "pass": true
+    },
+    "X-19 既有门全绿": {
+      "pass": true,
+      "gates": 16,
+      "all_pass": 16
+    },
+    "X-20 体系不膨胀 + 诚实边界": {
+      "pass": true
+    }
+  },
+  "passed": 20,
+  "total": 20,
+  "all_pass": true,
+  "counterfactual": {
+    "V1_unbound": "判红",
+    "V2_backflow": "判红",
+    "V3_R68_replay": "判红",
+    "V0_actual": "判绿"
+  },
+  "key_numbers": {
+    "nodes": 95,
+    "echo_hits": 1408,
+    "excluded": 1,
+    "active_evidence": 14,
+    "inert": 81,
+    "unbound": 0,
+    "bad_active": 0,
+    "honesty_fix": "过期 0.567/0.780 → 绑定实测字段",
+    "engines": 7,
+    "growth_forms": 15
+  },
+  "honesty": "机制轮：不改几何/阈值/真源/旧档；只新增扫描与门，并把一条仍活着的文字层↔产物层断裂修到实测口径；反事实仅内存注入不写盘；UNSET 未填；概念级非工程图纸"
+}

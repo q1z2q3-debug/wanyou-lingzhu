@@ -133,8 +133,9 @@ R = {
                     "整体尺度类比值须进几何门的验收项",
     },
     "honesty": "A/B 的视高/视宽为轴测与产品视角读数，含俯角、口面展开与投影阴影，"
-               "彼此不自洽（0.567 / 0.780），不与正投影读数取平均；"
-               "像素检测有阈值与窗口设定；UNSET 未填；概念级非工程图纸",
+               "彼此不自洽，实测口径绑定 measurements.A_axon_wire.view_height_over_width 与 "
+               "measurements.B_render_product.view_height_over_width（逐字段实读，不硬编码数值以免过期）；"
+               "不与正投影读数取平均；像素检测有阈值与窗口设定；UNSET 未填；概念级非工程图纸",
 }
 (OUT / "measurements.json").write_text(json.dumps(R, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps({"A_view_H_over_W": A_res["view_height_over_width"],

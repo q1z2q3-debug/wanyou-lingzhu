@@ -73,6 +73,9 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `runs/vector_sop/z1_aspects_measurement.json` —— 三审核面真源测量值
 - `docs/自在燒壺_第十一步_蓋座珠鈕核心區.md` —— **Z4**：四环盖板、整球珠钮、侧视双孔，12/12 门
 - `runs/vector_sop/z4_zone_state.json` —— Z4 区门
+- `claim_chain_result.html`、`design/17_落實鏈_吃一塹長一智.svg/.png`、
+  `runs/claim_chain/registry.json` —— **step-35**：吃一堑长一智·学即行，
+  悬置声明落实链、87 权威节点、反事实 3 红 1 绿、20/20 门
 - `washer_ratio_result.html`、`washer_3d_v2.html`、
   `design/16_水洗長高比升級_對照板.svg/.png`、`specs/washer_biconical_v2_truth.json`、
   `runs/washer_biconical_v2/` —— **step-34**：长高比升级（有效真源 0.6049 校正，

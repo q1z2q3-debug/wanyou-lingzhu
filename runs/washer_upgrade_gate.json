@@ -98,8 +98,8 @@
     },
     "U-16 既有门全绿": {
       "pass": true,
-      "gates": 15,
-      "all_pass": 15
+      "gates": 16,
+      "all_pass": 16
     },
     "U-17 体系不膨胀": {
       "pass": true,
