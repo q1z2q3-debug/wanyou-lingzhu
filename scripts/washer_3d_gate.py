@@ -98,8 +98,11 @@ add("W-12 预览图与 HTML 同投影口径",
     note="静态预览与 JS 用同一旋转矩阵 / 同一跨 z 层半径链配对")
 BASE = "367bc4e"   # step-29 最终提交；固定基准使核验与工作区是否已提交无关
 diff = set(git("diff", "--name-only", BASE, "HEAD").splitlines())
-forbidden = [f for f in diff if f.startswith("projects/") or f.startswith("specs/")
-             or f.startswith("runs/washer_rotational/") or f.endswith("dna.json")]
+base_tree = set(git("ls-tree", "-r", "--name-only", BASE).splitlines())
+# 「旧档未改」只对基准树里已存在的文件生效；step-31 新增的 spec/form_truth 是允许的新资产
+forbidden = [f for f in diff if f in base_tree and
+             (f.startswith("projects/") or f.startswith("specs/")
+              or f.startswith("runs/washer_rotational/") or f.endswith("dna.json"))]
 tracked = set(git("ls-tree", "-r", "--name-only", "HEAD", "skills/").splitlines())
 head_files = set(git("ls-tree", "-r", "--name-only", "HEAD").splitlines())
 now = {q.relative_to(ROOT).as_posix() for q in (ROOT / "skills").glob("*/SKILL.md")}
