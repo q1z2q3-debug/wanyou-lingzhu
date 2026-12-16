@@ -1,0 +1,81 @@
+{
+  "version": "step-34",
+  "name": "水洗長高比量綱台賬 v2（幾何修正後）",
+  "upgrade_of": "projects/bodhi-water-washer/ratio_profile/washer_ratio_profile.json（step-33，舊台賬一字未改）",
+  "kind": "長高比口徑顯式分層：名義標註 / 有效正投影真源 / 軸測旁證 / 幾何尺度",
+  "nodes": [
+    {
+      "id": "V01",
+      "value": 0.5664,
+      "kind": "axonometric_view_ratio",
+      "source": "runs/washer_ratio_truth/measurements.json",
+      "field": "measurements.A_axon_wire.view_height_over_width",
+      "measure": "圖34 軸測線框 550/971 px（含俯角與口面展開），形制旁證"
+    },
+    {
+      "id": "V02",
+      "value": 0.6494,
+      "kind": "product_view_ratio",
+      "source": "runs/washer_ratio_truth/measurements.json",
+      "field": "measurements.B_render_product.view_height_over_width",
+      "measure": "圖35 渲染實物 850/1309 px（含俯角、口面橢圓與接地陰影），形制旁證"
+    },
+    {
+      "id": "V03",
+      "value": 0.6049,
+      "kind": "orthographic_h_over_d",
+      "source": "runs/washer_form_truth/measurements.json",
+      "field": "front_view.height_over_equator",
+      "measure": "369/610 px，有效真源正投影讀數，出複刻數值"
+    },
+    {
+      "id": "V04",
+      "value": 0.7143,
+      "kind": "nominal_ratio",
+      "source": "runs/washer_form_truth/measurements.json",
+      "field": "label_vs_pixel_conflicts[0].label",
+      "measure": "名義標註 250/350；舊幾何誤用此值，已校正"
+    },
+    {
+      "id": "V05",
+      "value": 211.715,
+      "kind": "length_mm",
+      "source": "specs/washer_biconical_v2_truth.json",
+      "field": "geometry_scale.H",
+      "measure": "0.6049×350，v2 幾何總高（概念 mm）"
+    },
+    {
+      "id": "V06",
+      "value": 350.0,
+      "kind": "length_mm",
+      "source": "specs/washer_biconical_v2_truth.json",
+      "field": "geometry_scale.D",
+      "measure": "最大外徑 350，俯視口徑基準，凍結不變"
+    },
+    {
+      "id": "V07",
+      "value": 0.1094,
+      "kind": "dimensionless",
+      "source": "runs/washer_ratio_truth/measurements.json",
+      "field": "gap.current_minus_truth",
+      "measure": "舊幾何偏高量 0.1094（相對 18.09%）"
+    },
+    {
+      "id": "V08",
+      "value": 0.84686,
+      "kind": "dimensionless",
+      "source": "runs/washer_ratio_truth/measurements.json",
+      "field": "solution.z_scale",
+      "measure": "z 斷面豎向縮放係數，r 全部不動"
+    }
+  ],
+  "rules": [
+    "四類長高比口徑不可互判：名義標註 / 有效正投影 / 軸測旁證 / 幾何尺度（R55 量綱紀律）",
+    "只登記的標註↔像素衝突必須聲明在哪層產物生效：本輪 V04 明確不生效於 v2 幾何，V03 生效",
+    "軸測與產品視角圖只作形制旁證，不出正投影複刻數值（step-14 紀律）",
+    "不取平均、不靜默混用：三份讀數 0.5664 / 0.6494 / 0.6049 並列登記",
+    "整體尺度類比值須進幾何門驗收項（本輪新門）"
+  ],
+  "dispatch_closed": "G-68 長高比校正",
+  "honesty": "H_new 為概念口徑設計值，非工程尺寸；軸測/產品視角讀數彼此不自洽仍只登記；舊 spec 與舊網格降歷史旁證、不刪不改名；UNSET 未填；概念級非工程圖紙"
+}

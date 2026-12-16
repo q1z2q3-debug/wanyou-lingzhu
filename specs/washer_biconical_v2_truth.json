@@ -1,0 +1,75 @@
+{
+  "name": "舍利子空相水洗（双锥菱形 · 长高比真源校正 · step-34 v2）",
+  "symmetry": "rotational",
+  "sections": [
+    [
+      0.0,
+      94.377,
+      94.377
+    ],
+    [
+      10.1623,
+      94.377,
+      94.377
+    ],
+    [
+      46.5773,
+      123.571,
+      123.571
+    ],
+    [
+      84.686,
+      154.1229,
+      154.1229
+    ],
+    [
+      110.7269,
+      175.0,
+      175.0
+    ],
+    [
+      139.7319,
+      156.2976,
+      156.2976
+    ],
+    [
+      173.6063,
+      134.4555,
+      134.4555
+    ],
+    [
+      211.715,
+      109.883,
+      109.883
+    ]
+  ],
+  "chamfer": 0.0,
+  "corner_round": 0.01,
+  "edge_steps": 1,
+  "corner_steps": 3,
+  "wall": 4.0,
+  "wall_bottom": 5.0,
+  "rotational_segments": 32,
+  "form_truth": "step-34：双锥菱形回转体；整体 H/D 由有效正投影真源 0.6049 校正（旧版 0.7143 沿用名义标注，偏高 18.09%）",
+  "nominal_scale": {
+    "max_outer_diameter": 350.0,
+    "height": 250.0,
+    "foot_diameter": 188.754,
+    "mouth_diameter": 219.766,
+    "equator_z": 130.75,
+    "label_foot_diameter": 200,
+    "status": "名義標註聲明，非工程尺寸、非 v2 幾何 H；標註 250/350=0.7143 與有效真源 0.6049 衝突，本輪已按像素校正 H 到 211.715；足徑 188.754 與標註 200 不自洽仍只登記；UNSET 未填"
+  },
+  "derived_from": "runs/washer_ratio_truth/measurements.json（A/B 形制旁证 + C 有效正投影读数）",
+  "inherited": "沿用 step-31 spec 的全部 r 值、wall/wall_bottom/edge_steps/corner_steps/rotational_segments=32、8 断面、symmetry=rotational；只把 z 按 0.84686 竖向缩放，保持口/腰 0.6279、足/腰 0.5393、赤道 0.523·H 与 D=350 不变。旧 spec 降历史旁证，不删不改名。",
+  "geometry_scale": {
+    "H": 211.715,
+    "D": 350.0,
+    "H_over_D": 0.6049,
+    "equator_z": 110.7269,
+    "equator_frac_from_bottom": 0.523,
+    "source": "runs/washer_form_truth/measurements.json · front_view.height_over_equator（有效正投影真源）",
+    "status": "概念级几何尺度；H 由像素比导出，不是名義標註 250"
+  },
+  "supersedes": "specs/washer_biconical_truth.json（step-31，降历史旁证）"
+}

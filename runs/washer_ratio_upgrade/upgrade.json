@@ -1,0 +1,135 @@
+{
+  "version": "step-34",
+  "name": "水洗長高比升級（幾何修正輪）",
+  "user_directive": "長高比也不對，深入思考後升級",
+  "mode": "幾何修正輪：舊檔降歷史旁證不刪不改名，新建 v2 幾何/展示/台賬/門",
+  "three_questions": {
+    "ledger": "G-68 / 本輪長高比糾正；R19 家族（文字↔幾何）整體尺度漏網；R55 量綱錯配近親",
+    "base": "step-31 四真源組的渲染三視正視圖（0.6049）；用戶本輪重申 A、新增 B 皆作形制旁證",
+    "invariants": [
+      "真源圖",
+      "舊 spec / 舊網格 / 舊 3D 頁（降旁證不刪不改名）",
+      "D=350",
+      "口/腰 0.6279",
+      "足/腰 0.5393",
+      "赤道 0.523·H",
+      "8 斷面",
+      "32 段",
+      "wall/wall_bottom",
+      "線密度譜系",
+      "既有閾值",
+      "引擎 7",
+      "技能不增",
+      "增長形態 15",
+      "UNSET 未填"
+    ]
+  },
+  "readings": {
+    "A_axon_wire": 0.5664,
+    "B_render_product": 0.6494,
+    "C_orthographic": 0.6049,
+    "nominal_label": 0.7143,
+    "old_geometry": 0.7143,
+    "v2_geometry": 0.6049
+  },
+  "gap": {
+    "absolute": 0.1094,
+    "relative_pct": 18.09,
+    "direction": "舊幾何偏高"
+  },
+  "solution": {
+    "keep": "D=350 + 三個形制比 + 赤道位置比 + 8 斷面 + 32 段 + 壁參數",
+    "change": "H 250 → 211.7150；z 全部 × 0.846860；r 一項未動",
+    "H_new": 211.715,
+    "z_scale": 0.84686
+  },
+  "cognition": {
+    "finding": "step-31 声明『形制按实测比例建模、不取标注平均』，三个形制比确实由像素导出，但整体 H 沿用了名义标注 250 —— 冲突只登记在 label_vs_pixel_conflicts，没有落实到几何层。属 R19 家族（文字↔几何）在『标注口径↔像素口径』整体尺度上的漏网，也是 R55 量纲错配的近亲。",
+    "why_missed": "step-31 的门只查单峰性、口/腰、足/腰、赤道位置与旋转不变性，没有一条判据查整体 H/D；审核轮 step-32 把 0.6049 登记为 W09、0.7143 登记为 W10，但只标『冲突只登记』，未把它们绑定到几何产物。",
+    "new_rule": "任何『只登记』的标注↔像素冲突，必须同时声明它在哪一层的产物里生效或明确不生效；整体尺度类比值须进几何门的验收项"
+  },
+  "self_audit": {
+    "name": "审核脚本自身的判据定义修正（R63 经验第五次）",
+    "items": [
+      {
+        "where": "washer_ratio_gate R-3",
+        "type": "简繁字符串口径",
+        "detail": "查繁体「不出正投影復刻數值」而 measurements.role 写简体「复刻数值」",
+        "fix": "简繁兼容检查，未改任何被审产物"
+      },
+      {
+        "where": "washer_ratio_gate R-14",
+        "type": "简繁字符串口径",
+        "detail": "查简体「不删不改名」而 upgrade.mode 写繁体「不刪不改名」",
+        "fix": "简繁兼容检查；固定基准 diff 本身 forbidden=[]"
+      },
+      {
+        "where": "washer_ratio_gate R-19",
+        "type": "简繁字符串口径",
+        "detail": "查繁体「整體 H」而 cognition.finding 写简体「整体 H」",
+        "fix": "简繁兼容检查，并改查 self_audit 结构化字段"
+      },
+      {
+        "where": "washer_ratio_measure B 检测",
+        "type": "检测对象定义",
+        "detail": "初版用 gy 行和取上下界，把口沿下缘当上缘（top=352）；且左右梯度搜索窗口把铭牌带算入，宽度偏小",
+        "fix": "改 grabCut 主连通域 bbox，铭牌自然分离为次连通域；A 图加 x>200 下界排除左缘噪声（equator 645→734）"
+      }
+    ],
+    "conclusion": "4 处均为判据/检测对象定义修正，与 P5/R63/R67 同族；产物几何、读数、阈值、判据数一项未动；没有一次靠放宽过关"
+  },
+  "new_assets": [
+    "specs/washer_biconical_v2_truth.json",
+    "runs/washer_biconical_v2/",
+    "runs/washer_3d_v2_data.json",
+    "projects/bodhi-water-washer/ratio_profile/washer_ratio_v2.json"
+  ],
+  "mesh": {
+    "spec": "舍利子空相水洗（双锥菱形 · 长高比真源校正 · step-34 v2）",
+    "parts": 4,
+    "triangles": 1024,
+    "formats": [
+      "glb",
+      "obj",
+      "mtl",
+      "stl"
+    ],
+    "visibility": {
+      "symmetry": "rotational",
+      "front": [
+        "外轮廓",
+        "口沿两条水平线"
+      ],
+      "side": [
+        "与正视等宽且同形"
+      ],
+      "top": [
+        "同心外圆",
+        "口沿厚度",
+        "内腔/中心结构"
+      ],
+      "width_rule": "正视宽 = 侧视宽 = 2·max(radius)（回转体等宽）",
+      "handedness": "N/A（回转体无左右手性；须显式标注 N/A，不可留空）"
+    },
+    "honesty": "概念级网格；工艺常数 UNSET 不填；非经工艺确认的生产模型",
+    "rotational_invariance": {
+      "width_min": 348.388672002354,
+      "width_max": 350.0000093121839,
+      "azimuth_ripple": 0.004603820762738026,
+      "max_section_spread": 8.117268667864367e-08,
+      "symmetry_error": 8.117268667864367e-08,
+      "max_angular_gap_ratio": 1.0000003250445633,
+      "angular_gap_limit": 1.2,
+      "tolerance": 0.05,
+      "applicable": true,
+      "azimuth_samples": 360,
+      "sections_measured": 9,
+      "radius_clusters": 16,
+      "cluster_gap_ratio": 0.02,
+      "method": "网格顶点 → 360 方位投影宽度 + 同 z 断面按半径分簇后的簇内极差（不读中间数据结构）",
+      "note": "azimuth_ripple 为回转性主判据（绕轴旋转不变性）；symmetry_error 是簇内半径极差，max_angular_gap_ratio 区分「整圈等角圆」与「仅对角成簇的削角方柱」——后者簇内圆度也近 0，单靠半径极差抓不到。同心层按 2%·max(r) 间隙分簇，避免把空心壁厚误判为不圆"
+    },
+    "profile_type": "circle_profile（真圆断面绕 Z 轴回转；step-24）"
+  },
+  "honesty": "舊版 H=250 沿用名義標註，本輪按有效正投影真源校正；軸測/產品視角讀數含俯角與陰影、彼此不自洽，只作形制旁證；v2 仍為概念級網格、非 NURBS/工程殼體；UNSET 未填；引擎 7、技能不增、增長形態 15"
+}

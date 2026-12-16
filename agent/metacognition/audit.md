@@ -342,3 +342,22 @@ W14/W15 = 0.004604/0.004815（實測 vs 解析上界，4.38%）；別名 250、3
 可跑證據：`scripts/washer_upgrade.py`、`scripts/build_washer_upgraded_3d.py`、
 `scripts/build_washer_upgrade_board.py`、`scripts/washer_upgrade_gate.py`。
 UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。
+
+
+## 長高比升級抽檢（第三十四步 · G-68）
+進入「長高比 / 整體尺度 / 標註與像素衝突」語義時：
+先跑 `scripts/washer_ratio_measure.py` 出三份並列讀數，
+按 R49 指定有效正投影真源；軸測/產品視角圖只作形制旁證、不出複刻數值，
+**不取平均、不靜默混用**。
+`specs/washer_biconical_v2_truth.json` 須顯式分層 `nominal_scale`（名義標註）
+與 `geometry_scale`（幾何尺度）；整體 H/D 須進幾何門驗收項
+（`scripts/washer_ratio_gate.py` **20/20**）。
+**只登記的標註↔像素衝突須聲明在哪層產物生效或明確不生效**；
+「按實測建模」類聲明須由產物層逐項核對，不能只看文字。
+校正只改 z 時，r / D / 三個形制比 / 赤道位置 / 8 斷面 / 32 段 / 壁參數須逐鍵凍結；
+舊檔降歷史旁證、不刪不改名；v2 網格 1024 面與旋轉不變性 True；
+新 3D 頁無頭真跑須與兩面板、長高比對照切換一起綠。
+可跑證據：`scripts/washer_ratio_measure.py`、`scripts/washer_ratio_upgrade.py`、
+`scripts/build_washer_3d_v2.py`、`scripts/washer_3d_v2_runtime.js`、
+`design/16_水洗長高比升級_對照板.svg/.png`。
+UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。
