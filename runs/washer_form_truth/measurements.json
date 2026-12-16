@@ -1,0 +1,138 @@
+{
+  "version": "step-31",
+  "name": "水洗形制真源测量（4 图，全部图像实算）",
+  "arbitration": {
+    "rule": "R49 真源仲裁：以用户最近一次点名的图为当前有效真源，其余降历史旁证；不取平均、不静默混用",
+    "effective_truth": [
+      "/data/inputs/CMP_20261212002108201_e3e9e8c9.png",
+      "/data/inputs/CMP_20261212002108696_659d0b76.png",
+      "/data/inputs/CMP_20261212002109057_e858f3b9.png",
+      "/data/inputs/CMP_20261211213414403_51616b91.png"
+    ],
+    "effective_truth_desc": "两张轴测线框（含/不含网格纸）+ 一张俯视同心圆网 + 一张三视渲染带名義尺寸",
+    "demoted": [
+      "specs/washer_rotational.json（旧直壁筒母线，降历史旁证，不删不改名）",
+      "projects/bodhi-water-washer/wire6/（step-26 已登记造型挂名存疑，仍不擅修）"
+    ],
+    "user_intent": "水洗应该是这样的形制 —— 点名形制，授权几何层修正；不授权填 UNSET / 改元素表 / 翻 wire6"
+  },
+  "top_view": {
+    "center_px": [
+      664,
+      901
+    ],
+    "ring_radii_px": [
+      229.29,
+      308.12,
+      337.75,
+      481.18
+    ],
+    "ring_ratio_to_outer": [
+      0.4765,
+      0.6403,
+      0.7019,
+      1.0
+    ],
+    "radial_line_peaks": 29,
+    "radial_mean_gap_deg": 11.04,
+    "ellipse_axis_variation_pct": 7.0,
+    "center_dashes": true,
+    "note": "AI 俯视图为微椭圆，环半径随方向有 ~7% 起伏；取 14 方向均值"
+  },
+  "front_view": {
+    "equator_row_px": 565,
+    "equator_width_px": 610,
+    "mouth_width_px": 383,
+    "foot_width_px": 329,
+    "top_y_px": 389,
+    "bottom_y_px": 758,
+    "height_px": 369,
+    "equator_frac_from_top": 0.477,
+    "equator_frac_from_bottom": 0.523,
+    "mouth_over_equator": 0.6279,
+    "foot_over_equator": 0.5393,
+    "height_over_equator": 0.6049,
+    "upper_cone_slope_px": 0.7828,
+    "lower_cone_slope_px": 0.8567
+  },
+  "nominal_dimensions": {
+    "declared": {
+      "max_outer_diameter": 350,
+      "height": 250,
+      "inner_or_base_width": 200
+    },
+    "source": "render29 名義尺寸标注（350 竖长标注 / 250 竖短标注 / 200 横标注）",
+    "element_sheet_pair": "宽 200 / 高 250（step-26 登记为元素表内部基准）",
+    "status": "名義口徑聲明，非工程尺寸；UNSET 未填"
+  },
+  "label_vs_pixel_conflicts": [
+    {
+      "quantity": "height / max diameter",
+      "label": 0.7143,
+      "measured": 0.6049,
+      "note": "只登记，不取平均、不改文字迁就"
+    },
+    {
+      "quantity": "foot / max diameter",
+      "label": 0.5714,
+      "measured": 0.5393,
+      "note": "差 0.032，属 AI 图标注/像素不自洽"
+    },
+    {
+      "quantity": "350 标注方位",
+      "label": "竖直长标注",
+      "measured": "赤道最大径为水平方向",
+      "note": "AI 尺寸线方位与几何不自洽，按形制测量值建模，不按标注线方向"
+    }
+  ],
+  "form_conclusion": {
+    "type": "biconical rotational body（双锥菱形回转体）",
+    "silhouette": "小圆口 → 上锥外扩 → 赤道腰线（最大径，约 0.52H 自底起）→ 下锥内收 → 矮圈足",
+    "mouth_over_equator": 0.6279,
+    "foot_over_equator": 0.5393,
+    "equator_frac_from_bottom": 0.523,
+    "radial_grid": "约 29 条放射线、平均 11.04° 间隔",
+    "n32_consistency": "项目线密度 n=32 为 11.25° 等角，与真源放射网 11.04° 同族（AI 估计噪声内）",
+    "wireframe": "经线放射 + 纬线水平环 + 中心虚线（竖直/水平）",
+    "wall": "口沿双环 = 壁厚；俯视 4 组同心环（内腔底 / 口沿内 / 口沿外 / 赤道外双线）"
+  },
+  "deviations_from_old_spec": [
+    {
+      "aspect": "母线形制",
+      "old": "近直壁长筒（r 54→60 持续 60mm 不变）",
+      "truth": "双锥菱形（口小→赤道大→足小）",
+      "measure": "真源 upper/lower cone slope = 0.7828/0.8567 px；旧 spec 母线斜率近 0"
+    },
+    {
+      "aspect": "赤道位置",
+      "old": "最大 r=60 自 z=10 持续到 z=70（66% 高度平台）",
+      "truth": "赤道为单一腰线，位于 0.523·H（自底起）",
+      "measure": "真源宽度序列 383→610→329 单峰；旧 spec r 序列 60,60 平台"
+    },
+    {
+      "aspect": "口/腰比",
+      "old": 0.7333333333333333,
+      "truth": 0.6279,
+      "measure": "383/610 vs 88/120"
+    },
+    {
+      "aspect": "足/腰比",
+      "old": 0.9,
+      "truth": 0.5393,
+      "measure": "329/610 vs 108/120"
+    },
+    {
+      "aspect": "高/径比",
+      "old": 0.9,
+      "truth_labeled": 0.7143,
+      "truth_measured": 0.6049,
+      "measure": "真源像 0.605 / 标注 0.714，均非旧 spec 0.9"
+    },
+    {
+      "aspect": "俯视同心环",
+      "old": "manifest 只声明『同心外圆/口沿厚度/内腔』",
+      "truth": "实测 4 组环 比 [0.4765, 0.6403, 0.7019, 1.0]",
+      "measure": "14 方向暗环均值"
+    }
+  ]
+}

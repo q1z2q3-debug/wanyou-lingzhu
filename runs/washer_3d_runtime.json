@@ -50,10 +50,10 @@
   "canvas_ops": {
     "stroke": 4447,
     "fillRect": 38,
-    "moveTo": 4957,
-    "lineTo": 5467,
-    "fill": 510,
-    "beginPath": 4957,
+    "moveTo": 4937,
+    "lineTo": 5427,
+    "fill": 490,
+    "beginPath": 4937,
     "setLineDash": 12
   },
   "canvas_drawn": true,

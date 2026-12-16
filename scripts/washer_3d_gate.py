@@ -15,7 +15,7 @@ def git(*a): return subprocess.check_output(["git", "-c", "safe.directory=*", *a
 H = (ROOT / "washer_3d.html").read_text(encoding="utf-8")
 D = jl("runs/washer_3d_data.json")
 PROF = jl("projects/bodhi-water-washer/line_profile/line_density.json")
-SPEC = jl("specs/washer_rotational.json")
+SPEC = jl("specs/washer_biconical_truth.json")
 PREV = ROOT / "design/12_水洗3D可旋轉_靜態預覽.png"
 
 add("W-1 单文件交付物齐全", len(H) > 40000 and "<!DOCTYPE html>" in H
@@ -32,11 +32,14 @@ add("W-2 零外链 / 零 3D 库", not ext
     note="判据定义修正：检查真实外部引用语句，而非『说明文字里是否出现 CDN 字样』；"
          "同时禁 fetch / XHR / script src，比原判据更严")
 add("W-3 内嵌数据同源 mesh.obj",
-    D["mesh"] == {"vertices": 512, "faces": 1024, "rings": 16,
-                  "segments_per_ring": 32, "z_levels": 9, "angles_deg": 11.25}
+    all(D["mesh"].get(k) == v for k, v in
+        {"vertices": 512, "faces": 1024, "rings": 16,
+         "segments_per_ring": 32, "z_levels": 9, "angles_deg": 11.25}.items())
     and len(D["vertices"]) == 512 and len(D["faces"]) == 1024 and len(D["rings"]) == 16
     and all(len(r["pts"]) == 32 for r in D["rings"])
-    and D["source"].startswith("runs/washer_rotational/mesh.obj"),
+    and D["source"].startswith("runs/washer_biconical/mesh.obj")
+    and D["mesh"]["form"] == "biconical_rotational"
+    and D["mesh"]["max_radius"] == SPEC["sections"][4][1],
     vertices=len(D["vertices"]), faces=len(D["faces"]), rings=len(D["rings"]))
 objv = [l for l in (ROOT / "runs/washer_rotational/mesh.obj").read_text(encoding="utf-8").splitlines()
         if l.startswith("v ")]
@@ -56,7 +59,9 @@ add("W-5 step-29 升级口径逐项一致",
     n=32, ripple=p["azimuth_ripple"], analytic=p["analytic_upper_bound"])
 add("W-6 spec 断面同源",
     D["spec"]["sections"] == SPEC["sections"] and D["spec"]["symmetry"] == "rotational"
-    and len(SPEC["sections"]) == 8)
+    and len(SPEC["sections"]) == 8
+    and SPEC["nominal_scale"]["max_outer_diameter"] == 350
+    and SPEC["nominal_scale"]["height"] == 250)
 events = ["mousedown", "mousemove", "mouseup", "wheel", "touchstart", "touchmove", "touchend"]
 RT = jl("runs/washer_3d_runtime.json")
 add("W-7 真可旋转（7 类事件 + 无头真跑）", all(e in H for e in events)
@@ -71,8 +76,8 @@ add("W-7 真可旋转（7 类事件 + 无头真跑）", all(e in H for e in even
 add("W-8 手写旋转矩阵 + 正交投影",
     "function rot(p)" in H and "Math.cos(yaw)" in H and "Math.cos(pitch)" in H
     and "x*cY-y*sY" in H and "z*cP-y1*sP" in H
-    and "function project(p)" in H and "2.05*zoom" in H,
-    note="z 为竖直高度轴、yaw 绕 z；此前把 z 卷进 yaw 导致预览断成两截，已修几何层")
+    and "function project(p)" in H and "1.05*zoom" in H,
+    note="z 为竖直高度轴、yaw 绕 z；step-31 形制尺度 r=175/H=250，投影系数 2.05→1.05 属口径适配，不是放宽")
 add("W-9 三种模式 + 自动旋转 + 重置",
     all(x in H for x in ["bWire", "bSpec", "bSolid", "bSpin", "bReset", "setMode"])
     and "mode==='spec'" in H and "mode==='solid'" in H)

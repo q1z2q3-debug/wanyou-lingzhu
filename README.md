@@ -73,6 +73,10 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `runs/vector_sop/z1_aspects_measurement.json` —— 三审核面真源测量值
 - `docs/自在燒壺_第十一步_蓋座珠鈕核心區.md` —— **Z4**：四环盖板、整球珠钮、侧视双孔，12/12 门
 - `runs/vector_sop/z4_zone_state.json` —— Z4 区门
+- `washer_form_result.html`、`design/13_水写真源形制_對照板.svg/.png`、
+  `specs/washer_biconical_truth.json`、`runs/washer_biconical/` —— **step-31**：
+  水洗形制真源仲裁（4 图有效真源）→ 双锥菱形母線重建 → 新 1024 面網格，
+  `washer_3d.html` 已切換新形制；16/16 門
 - `washer_3d.html` —— **step-30**：升级后的水洗 3D 可旋转（单文件零外链、手写投影、
   拖拽/触摸/缩放/自动旋转/三模式/线密度 n 滑块 6~48）；
   `design/12_水洗3D可旋轉_靜態預覽.png`、`scripts/washer_3d_runtime.js`、14/14 门

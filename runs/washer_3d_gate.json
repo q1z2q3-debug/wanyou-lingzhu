@@ -4,7 +4,7 @@
   "checks": {
     "W-1 单文件交付物齐全": {
       "pass": true,
-      "html_bytes": 48899,
+      "html_bytes": 52896,
       "preview": true
     },
     "W-2 零外链 / 零 3D 库": {
@@ -21,7 +21,7 @@
     "W-4 顶点与 obj 逐项可溯": {
       "pass": true,
       "obj_v_lines": 3072,
-      "embedded_first_vertex": "[-60.0,0.0,10.0]",
+      "embedded_first_vertex": "[-175.0,0.0,130.75]",
       "note": "判据定义修正：内嵌 JSON 为紧凑格式，原用 Python repr（带空格）比对必然失败；改紧凑串"
     },
     "W-5 step-29 升级口径逐项一致": {
@@ -54,7 +54,7 @@
     },
     "W-8 手写旋转矩阵 + 正交投影": {
       "pass": true,
-      "note": "z 为竖直高度轴、yaw 绕 z；此前把 z 卷进 yaw 导致预览断成两截，已修几何层"
+      "note": "z 为竖直高度轴、yaw 绕 z；step-31 形制尺度 r=175/H=250，投影系数 2.05→1.05 属口径适配，不是放宽"
     },
     "W-9 三种模式 + 自动旋转 + 重置": {
       "pass": true
@@ -93,7 +93,7 @@
   "total": 14,
   "all_pass": true,
   "key_numbers": {
-    "html_bytes": 48899,
+    "html_bytes": 52896,
     "vertices": 512,
     "faces": 1024,
     "rings": 16,

@@ -1,0 +1,65 @@
+{
+  "name": "舍利子空相水洗（双锥菱形真源形制 · step-31）",
+  "symmetry": "rotational",
+  "sections": [
+    [
+      0.0,
+      94.377,
+      94.377
+    ],
+    [
+      12.0,
+      94.377,
+      94.377
+    ],
+    [
+      55.0,
+      123.571,
+      123.571
+    ],
+    [
+      100.0,
+      154.1229,
+      154.1229
+    ],
+    [
+      130.75,
+      175.0,
+      175.0
+    ],
+    [
+      165.0,
+      156.2976,
+      156.2976
+    ],
+    [
+      205.0,
+      134.4555,
+      134.4555
+    ],
+    [
+      250.0,
+      109.883,
+      109.883
+    ]
+  ],
+  "chamfer": 0.0,
+  "corner_round": 0.01,
+  "edge_steps": 1,
+  "corner_steps": 3,
+  "wall": 4.0,
+  "wall_bottom": 5.0,
+  "rotational_segments": 32,
+  "form_truth": "step-31 有效真源：双锥菱形回转体（口小→赤道腰线→下锥→矮圈足）",
+  "nominal_scale": {
+    "max_outer_diameter": 350.0,
+    "height": 250.0,
+    "foot_diameter": 188.754,
+    "mouth_diameter": 219.766,
+    "equator_z": 130.75,
+    "label_foot_diameter": 200,
+    "status": "名義尺度声明，非工程尺寸；足径按真源像素实测 0.5393 导出，与标注 200 不自洽（已登记，不取平均）；UNSET 未填"
+  },
+  "derived_from": "runs/washer_form_truth/measurements.json（图像实算，不取标注平均）",
+  "inherited": "沿用旧 spec 的 wall/wall_bottom/edge_steps/corner_steps/rotational_segments=32，只把 8 个 [z,a,b] 母线断面换成真源形制；面数/分件/线密度谱系坐标不变"
+}

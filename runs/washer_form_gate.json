@@ -1,0 +1,136 @@
+{
+  "version": "step-31",
+  "name": "水洗形制真源仲裁与重建门",
+  "checks": {
+    "F-1 交付物齐全": {
+      "pass": true,
+      "board_lines": 192
+    },
+    "F-2 R49 真源仲裁成立": {
+      "pass": true,
+      "truth_count": 4,
+      "demoted": 2
+    },
+    "F-3 旧档一字未改（固定基准 diff + 工作区状态）": {
+      "pass": true,
+      "base": "8c0265c",
+      "forbidden": [],
+      "note": "判据定义修正：原查 HEAD 文件树，未提交的新资产不在树内必然失败；改为固定基准 diff + 工作区状态并集，同时仍禁止旧档路径出现在变更集"
+    },
+    "F-4 偏差清单每条带 measure": {
+      "pass": true
+    },
+    "F-5 真源测量键值自洽（可复跑）": {
+      "pass": true,
+      "mouth": 383,
+      "equator": 610,
+      "foot": 329,
+      "rings": [
+        229.29,
+        308.12,
+        337.75,
+        481.18
+      ],
+      "radial_gap": 11.04
+    },
+    "F-6 新 spec 结构/继承口径": {
+      "pass": true,
+      "sections": 8,
+      "segments": 32
+    },
+    "F-7 母线单峰双锥（旧 spec 为平台）": {
+      "pass": true,
+      "peak_index": 4,
+      "radii": [
+        94.377,
+        94.377,
+        123.571,
+        154.123,
+        175.0,
+        156.298,
+        134.456,
+        109.883
+      ],
+      "note": "旧 spec 最大半径在 z=10..70 形成 60mm 平台；新 spec 为单峰腰线"
+    },
+    "F-8 三项形制比例命中真源实测": {
+      "pass": true,
+      "mouth_over_eq": 0.6279,
+      "foot_over_eq": 0.5393,
+      "equator_frac": 0.523,
+      "truth": [
+        0.6279,
+        0.5393,
+        0.523
+      ]
+    },
+    "F-9 上下锥线性（无折鼓/无平台）": {
+      "pass": true
+    },
+    "F-10 新网格同源且旋转不变": {
+      "pass": true,
+      "triangles": 1024,
+      "ripple": 0.004603820762738026
+    },
+    "F-11 可旋转 HTML 已切换真源形制": {
+      "pass": true,
+      "source": "runs/washer_biconical/mesh.obj（只讀導出）",
+      "vertices": 512,
+      "faces": 1024
+    },
+    "F-12 交互产物仍真跑通过": {
+      "pass": true,
+      "yaw": [
+        28,
+        83
+      ],
+      "segments_n32": 808
+    },
+    "F-13 零圆/椭圆原语（对照板 + 3D 页）": {
+      "pass": true,
+      "board_lines": 192
+    },
+    "F-14 谱系坐标与体系不膨胀": {
+      "pass": true,
+      "n": 32,
+      "truth_radial_gap": 11.04,
+      "engines": 7,
+      "skills": 23,
+      "growth_forms": 15
+    },
+    "F-15 名義口径冲突只登记 / UNSET 未填": {
+      "pass": true,
+      "note": "足径按实测 0.5393 导出为 188.756，不迁就标注 200"
+    },
+    "F-16 既有门全绿且诚实边界完整": {
+      "pass": true
+    }
+  },
+  "passed": 16,
+  "total": 16,
+  "all_pass": true,
+  "key_numbers": {
+    "truth_images": 4,
+    "form": "biconical_rotational",
+    "mouth_over_equator": 0.6279,
+    "foot_over_equator": 0.5393,
+    "equator_frac_from_bottom": 0.523,
+    "top_rings_px": [
+      229.29,
+      308.12,
+      337.75,
+      481.18
+    ],
+    "radial_gap_deg": 11.04,
+    "sections": 8,
+    "triangles": 1024,
+    "n": 32,
+    "nominal": {
+      "max_outer_diameter": 350,
+      "height": 250,
+      "inner_or_base_width": 200
+    },
+    "fit_foot_diameter": 188.754
+  },
+  "honesty": "AI 真源为微椭圆、环半径方向起伏 ~7%，标注与像素不自洽已逐条登记；形制按像素实测比例建模、不取标注平均；新网格为概念级回转网格非 NURBS；旧 spec 降历史旁证不删不改名；wire6 等既有矛盾只登记；UNSET 未填；引擎 7、技能不增、增长形态 15"
+}

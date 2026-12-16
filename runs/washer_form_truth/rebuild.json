@@ -1,0 +1,117 @@
+{
+  "version": "step-31",
+  "spec": {
+    "name": "舍利子空相水洗（双锥菱形真源形制 · step-31）",
+    "symmetry": "rotational",
+    "sections": [
+      [
+        0.0,
+        94.377,
+        94.377
+      ],
+      [
+        12.0,
+        94.377,
+        94.377
+      ],
+      [
+        55.0,
+        123.571,
+        123.571
+      ],
+      [
+        100.0,
+        154.1229,
+        154.1229
+      ],
+      [
+        130.75,
+        175.0,
+        175.0
+      ],
+      [
+        165.0,
+        156.2976,
+        156.2976
+      ],
+      [
+        205.0,
+        134.4555,
+        134.4555
+      ],
+      [
+        250.0,
+        109.883,
+        109.883
+      ]
+    ],
+    "chamfer": 0.0,
+    "corner_round": 0.01,
+    "edge_steps": 1,
+    "corner_steps": 3,
+    "wall": 4.0,
+    "wall_bottom": 5.0,
+    "rotational_segments": 32,
+    "form_truth": "step-31 有效真源：双锥菱形回转体（口小→赤道腰线→下锥→矮圈足）",
+    "nominal_scale": {
+      "max_outer_diameter": 350.0,
+      "height": 250.0,
+      "foot_diameter": 188.754,
+      "mouth_diameter": 219.766,
+      "equator_z": 130.75,
+      "label_foot_diameter": 200,
+      "status": "名義尺度声明，非工程尺寸；足径按真源像素实测 0.5393 导出，与标注 200 不自洽（已登记，不取平均）；UNSET 未填"
+    },
+    "derived_from": "runs/washer_form_truth/measurements.json（图像实算，不取标注平均）",
+    "inherited": "沿用旧 spec 的 wall/wall_bottom/edge_steps/corner_steps/rotational_segments=32，只把 8 个 [z,a,b] 母线断面换成真源形制；面数/分件/线密度谱系坐标不变"
+  },
+  "manifest": {
+    "spec": "舍利子空相水洗（双锥菱形真源形制 · step-31）",
+    "parts": 4,
+    "triangles": 1024,
+    "formats": [
+      "glb",
+      "obj",
+      "mtl",
+      "stl"
+    ],
+    "visibility": {
+      "symmetry": "rotational",
+      "front": [
+        "外轮廓",
+        "口沿两条水平线"
+      ],
+      "side": [
+        "与正视等宽且同形"
+      ],
+      "top": [
+        "同心外圆",
+        "口沿厚度",
+        "内腔/中心结构"
+      ],
+      "width_rule": "正视宽 = 侧视宽 = 2·max(radius)（回转体等宽）",
+      "handedness": "N/A（回转体无左右手性；须显式标注 N/A，不可留空）"
+    },
+    "honesty": "概念级网格；工艺常数 UNSET 不填；非经工艺确认的生产模型",
+    "rotational_invariance": {
+      "width_min": 348.388672002354,
+      "width_max": 350.0000093121839,
+      "azimuth_ripple": 0.004603820762738026,
+      "max_section_spread": 8.117268667864367e-08,
+      "symmetry_error": 8.117268667864367e-08,
+      "max_angular_gap_ratio": 1.0000003250445633,
+      "angular_gap_limit": 1.2,
+      "tolerance": 0.05,
+      "applicable": true,
+      "azimuth_samples": 360,
+      "sections_measured": 9,
+      "radius_clusters": 16,
+      "cluster_gap_ratio": 0.02,
+      "method": "网格顶点 → 360 方位投影宽度 + 同 z 断面按半径分簇后的簇内极差（不读中间数据结构）",
+      "note": "azimuth_ripple 为回转性主判据（绕轴旋转不变性）；symmetry_error 是簇内半径极差，max_angular_gap_ratio 区分「整圈等角圆」与「仅对角成簇的削角方柱」——后者簇内圆度也近 0，单靠半径极差抓不到。同心层按 2%·max(r) 间隙分簇，避免把空心壁厚误判为不圆"
+    },
+    "profile_type": "circle_profile（真圆断面绕 Z 轴回转；step-24）"
+  },
+  "form_archive": "projects/bodhi-water-washer/form_truth/form_truth.json",
+  "pipeline_stdout": "{\"spec\": \"舍利子空相水洗（双锥菱形真源形制 · step-31）\", \"parts\": 4, \"triangles\": 1024, \"width_rule\": \"正视宽 = 侧视宽 = 2·max(radius)（回转体等宽）\", \"handedness\": \"N/A（回转体无左右手性；须显式标注 N/A，不可留空）\"}"
+}
