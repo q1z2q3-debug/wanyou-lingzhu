@@ -1,0 +1,148 @@
+{
+  "version": "step-33",
+  "name": "升級水洗：專家審核結論落地（長寬比量綱標籤推廣）",
+  "mode": "升級輪（step-29 / step-17 定義）：舊檔一字未改、只新增資產、幾何與閾值零改動",
+  "three_questions": {
+    "ledger": "G-66 / R66-F1 量綱標籤推廣派單",
+    "base": "step-31 的 4 張有效真源（R49 不換真源）",
+    "invariants": [
+      "specs/washer_biconical_truth.json",
+      "runs/washer_biconical/mesh.obj",
+      "runs/washer_biconical/mesh.glb",
+      "washer_3d.html",
+      "projects/bodhi-water-washer/form_truth/form_truth.json",
+      "runs/washer_3d_data.json",
+      "design/13_水写真源形制_對照板.svg",
+      "引擎 7",
+      "技能不增",
+      "增長形態 15",
+      "UNSET 未填"
+    ]
+  },
+  "before_after": [
+    {
+      "aspect": "形制",
+      "before": "雙錐菱形（step-31 已重建）",
+      "after": "不變（幾何凍結）",
+      "kind": "frozen"
+    },
+    {
+      "aspect": "長寬比數值聲明",
+      "before": "散在 measurements.json / spec / HTML，無量綱標籤",
+      "after": "25 節點 × 四元組（kind+source+field+measure）",
+      "kind": "added"
+    },
+    {
+      "aspect": "同名異物機檢",
+      "before": "全倉 0.221 一組（step-23）",
+      "after": "水洗專屬 collision/alias/near_alias 機檢 + 3 類量綱規則",
+      "kind": "added"
+    },
+    {
+      "aspect": "值近 ≠ 同一量",
+      "before": "未在水洗內顯式標註",
+      "after": "W12/W13 11.04° vs 11.25°（1.87%）、W14/W15 起伏 vs 解析上界",
+      "kind": "added"
+    },
+    {
+      "aspect": "審核結論",
+      "before": "外部報告 runs/expert_audit/report.json",
+      "after": "7 專家 / 18-18 門 / 融合互證 4 條內嵌進水洗展示",
+      "kind": "added"
+    },
+    {
+      "aspect": "元認知狀態",
+      "before": "無",
+      "after": "97/100 + 掛起 6 項（本派單已關閉 → 剩 5 項）",
+      "kind": "added"
+    },
+    {
+      "aspect": "3D 可旋轉",
+      "before": "washer_3d.html（原頁一字未改）",
+      "after": "新增升級版 3D 頁，附可查量綱面板",
+      "kind": "added"
+    },
+    {
+      "aspect": "spec / 網格 / 閾值",
+      "before": "8 斷面 / 1024 面 / 32 段",
+      "after": "逐位元組 hash 一致",
+      "kind": "frozen"
+    }
+  ],
+  "frozen_hashes": {
+    "specs/washer_biconical_truth.json": "123dab7f614df0cf",
+    "runs/washer_biconical/mesh.obj": "387da1e41b404afc",
+    "runs/washer_biconical/mesh.glb": "a7dd57d96667550a",
+    "washer_3d.html": "496d4a50efa00ac8",
+    "projects/bodhi-water-washer/form_truth/form_truth.json": "f0c7bdf11b5fc7b1",
+    "runs/washer_3d_data.json": "7c261cf0aef90b87",
+    "design/13_水写真源形制_對照板.svg": "bd43ece68e022132"
+  },
+  "profile": "projects/bodhi-water-washer/ratio_profile/washer_ratio_profile.json",
+  "nodes": 25,
+  "collisions": [],
+  "aliases": [
+    {
+      "value": 250.0,
+      "kind": "length_mm",
+      "ids": [
+        "W02",
+        "W20"
+      ]
+    },
+    {
+      "value": 32,
+      "kind": "count",
+      "ids": [
+        "W24",
+        "W25"
+      ]
+    }
+  ],
+  "near_alias": [
+    {
+      "ids": [
+        "W12",
+        "W13"
+      ],
+      "kind": "angle_deg",
+      "values": [
+        11.04,
+        11.25
+      ],
+      "rel_diff": 0.01867,
+      "meaning": "解析 vs 實測 / 真源 vs 譜系 / 真源 vs 名義"
+    },
+    {
+      "ids": [
+        "W14",
+        "W15"
+      ],
+      "kind": "dimensionless",
+      "values": [
+        0.004604,
+        0.004815
+      ],
+      "rel_diff": 0.04382,
+      "meaning": "解析 vs 實測 / 真源 vs 譜系 / 真源 vs 名義"
+    }
+  ],
+  "missing_triplet": [],
+  "audit_inherited": {
+    "experts": "7/7",
+    "gate": "18/18",
+    "cross_checks": 4,
+    "confidence": 97
+  },
+  "dispatch": {
+    "closed": "R66-F1 量綱標籤推廣",
+    "remaining_pending": [
+      "工艺 UNSET / 收缩率",
+      "实测数据",
+      "真人评审签署",
+      "TASK-093 形制冲突裁决",
+      "跨器物泛化验证"
+    ]
+  },
+  "honesty": "升級只發生在認知/表現層，不改變器物形制或任何數值；25 節點為水洗關鍵聲明登記、非窮盡全庫字面；AI 真源為微橢圓、名義標註與像素不自洽仍只登記；概念級非工程圖紙、UNSET 未填；引擎 7、技能不增、增長形態 15"
+}

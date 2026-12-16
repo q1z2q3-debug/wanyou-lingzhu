@@ -1,5 +1,43 @@
 # CHANGELOG
 
+## step-33 — 升级水洗：专家审核结论落地（长宽比量纲标签推广）
+- 用户「现在升级你做的水洗了吧」——step-32 审核轮结束，把 G-66 派单
+  `R66-F1（0.0495 同名异物，待量纲标签推广）` 落到 step-31 我做的水洗产物上。
+  升级沿用项目既有定义（step-29 已有项目升级 / step-17 只在安装层·表现层升级）：
+  **旧档一字未改、只新增资产、几何数值/阈值零改动**。
+- **三问自检**（`agent/metacognition/loop.md`）：ledger = G-66/R66-F1；
+  基准 = step-31 的 4 张有效真源（R49 不换真源）；
+  不变清单 = 真源/spec/dna/元素表/1024 面网格/原 3D 页/阈值/引擎 7/技能/增长形态 15/UNSET。
+- **落地 1**：把 `kind + source + field + measure` 四元组推广到水洗自己的
+  **25 个长宽比数值**（W01..W25，10 类量纲定义 / 7 类命中），
+  写入 `projects/bodhi-water-washer/ratio_profile/washer_ratio_profile.json`。
+- **落地 2**：机检 `collision=0`、`alias=2`（250 名义高↔spec H；32 段数↔rotational_segments）、
+  `near_alias=2`（**W12/W13 = 11.04°/11.25° 差 1.87%**：真源放射网 vs n=32 谱系坐标；
+  **W14/W15 = 0.004604/0.004815 差 4.38%**：实测起伏 vs 解析上界）、三元组缺失 0。
+  明确「**值近 ≠ 同一量**」，禁止拿真源测量直接改 n。
+- **落地 3**：新增 `washer_3d_upgraded.html`——在原页基底上**只追加**可查量纲面板
+  （按 kind 过滤、显示 measure/source.field、标出近值对与别名），
+  原页全部交互逻辑保留；`washer_3d.html` 一字未改。
+- **几何冻结**：7 份旧档 sha256[:16] 升级前后逐字节一致；
+  `scripts/washer_upgraded_runtime.js` 无头真跑全绿（几何 + 面板一起跑）。
+- **派单关闭**：step-32 挂起 6 项 → 关闭 1 项 → 剩 5 项；
+  专家门 18/18、融合互证 4 条、元认知 97/100 全部继承。
+- **交付**：`scripts/washer_upgrade.py`、`runs/washer_upgrade/upgrade.json`、
+  `projects/bodhi-water-washer/ratio_profile/`、
+  `scripts/build_washer_upgraded_3d.py` + `washer_3d_upgraded.html`、
+  `scripts/washer_upgraded_runtime.js`、`scripts/build_washer_upgrade_board.py` +
+  `design/15_水洗升級_審核結論落地.svg/.png`、
+  `scripts/build_washer_upgrade_html.py` + `washer_upgrade_result.html`、
+  `scripts/washer_upgrade_gate.py` **18/18**。
+- **审核自查**：门 U-12 初版用「原页整串包含」判定新页（标题已替换必然失败）、
+  U-17 查中文「不變清單」字面而键名是 `invariants`、runtime 用 `S.RNODES`
+  而 vm 里 const 不挂 sandbox、面板计数 `W\d\d` 把 measure 文本里的引用也算进去 ——
+  共 4 处判据/实现层修正，**没有一次放宽阈值或改产物数值**（R63 经验第四次生效）。
+- **诚实**：升级只发生在认知/表现层，不改变器物形制或任何数值；
+  25 节点为水洗关键声明登记、非穷尽全库字面；AI 真源为微椭圆、名义标注与像素不自洽仍只登记；
+  UNSET 未填、概念级非工程图纸；引擎仍 **7**、技能不增、增长形态 **15**。
+
+
 ## step-32 — 元认知 × 专家组队全仓审核（重点：长宽比）
 - 用户「根据元认知能力。专家组队去审核所有内容特别是长宽比问题」。
   组队纪律沿用 PP-011 四重归约 + PP-012 四令导 + 7 引擎相位：

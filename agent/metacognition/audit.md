@@ -325,3 +325,20 @@ watertight 与 `analysis.json`、`glb extras` 三方一致；文字层常量（h
 可跑證據：`scripts/expert_panel_audit.py`、`scripts/expert_panel_gate.py`、
 `scripts/build_expert_audit_board.py`、`design/14_專家組隊全倉審核_長寬比專題.svg/.png`。
 全綠 ≠ 元認知滿意；專家為方法學錨點非真人署名；UNSET 未填；引擎 7、技能不增、增長形態 15。
+
+
+## 水洗升級抽檢（第三十三步 · G-67）
+進入「升級 / 派單落地 / 量綱標籤推廣」語義時：
+先跑三問自檢（ledger / 基準 / 不變清單）並落盤 `runs/washer_upgrade/upgrade.json`；
+`projects/bodhi-water-washer/ratio_profile/washer_ratio_profile.json` 的 25 節點
+逐條帶 `kind + source + field + measure`，`scripts/washer_upgrade_gate.py` **18/18**。
+**升級鐵律**：只在認知/表現層升級，7 份舊檔 sha256[:16] 前後一致、
+原頁核心函數一字未丟、閾值與判據數不放寬；用升級前後對照表逐項標 `frozen / added`。
+**值近 ≠ 同一量**須成為產物內建防呆：W12/W13 = 11.04°/11.25°（真源放射網 vs 譜系座標，1.87%）、
+W14/W15 = 0.004604/0.004815（實測 vs 解析上界，4.38%）；別名 250、32 逐條登記；
+名義 350/250/200 衝突 3 條仍只登記、不取平均、不回填幾何。
+派單關閉須寫明方式（推廣標籤而非改數值）與剩餘掛起項（6 → 5）；
+新頁無頭真跑須與幾何邏輯一起跑（`washer_upgraded_runtime.js`）。
+可跑證據：`scripts/washer_upgrade.py`、`scripts/build_washer_upgraded_3d.py`、
+`scripts/build_washer_upgrade_board.py`、`scripts/washer_upgrade_gate.py`。
+UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。

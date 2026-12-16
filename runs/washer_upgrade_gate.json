@@ -1,0 +1,128 @@
+{
+  "version": "step-33",
+  "name": "水洗升级门（专家审核结论落地）",
+  "checks": {
+    "U-1 升级产物齐全": {
+      "pass": true
+    },
+    "U-2 三问自检落盘": {
+      "pass": true
+    },
+    "U-3 升级模式为只新增、旧档不改": {
+      "pass": true
+    },
+    "U-4 7 份旧档逐字节冻结": {
+      "pass": true,
+      "hashes": {
+        "specs/washer_biconical_truth.json": "123dab7f614df0cf",
+        "runs/washer_biconical/mesh.obj": "387da1e41b404afc",
+        "runs/washer_biconical/mesh.glb": "a7dd57d96667550a",
+        "washer_3d.html": "496d4a50efa00ac8",
+        "projects/bodhi-water-washer/form_truth/form_truth.json": "f0c7bdf11b5fc7b1",
+        "runs/washer_3d_data.json": "7c261cf0aef90b87",
+        "design/13_水写真源形制_對照板.svg": "bd43ece68e022132"
+      }
+    },
+    "U-5 基准 diff 内旧档零变更": {
+      "pass": true,
+      "base": "6a307dc",
+      "forbidden": []
+    },
+    "U-6 25 节点四元组齐全": {
+      "pass": true,
+      "nodes": 25,
+      "kinds": 7
+    },
+    "U-7 派单关闭且挂起由 6 降 5": {
+      "pass": true,
+      "closed": "R66-F1",
+      "remaining": 5
+    },
+    "U-8 值近 ≠ 同一量两组命中": {
+      "pass": true,
+      "near": [
+        [
+          [
+            "W12",
+            "W13"
+          ],
+          0.01867
+        ],
+        [
+          [
+            "W14",
+            "W15"
+          ],
+          0.04382
+        ]
+      ]
+    },
+    "U-9 别名与冲突口径": {
+      "pass": true,
+      "aliases": [
+        [
+          "W02",
+          "W20"
+        ],
+        [
+          "W24",
+          "W25"
+        ]
+      ],
+      "collisions": 0
+    },
+    "U-10 升级前后对照 8 项且冻结项明确": {
+      "pass": true
+    },
+    "U-11 审核结论继承": {
+      "pass": true
+    },
+    "U-12 升级版 3D 页为新增资产、原页冻结": {
+      "pass": true,
+      "note": "判据定义修正：原页标题/文案在新页被替换，不能用『原页整串包含』判定；改查新页面板 + 原页 hash 冻结（U-4）+ 核心逻辑保留（U-13）"
+    },
+    "U-13 原页核心逻辑一字未丢": {
+      "pass": true,
+      "core": 8,
+      "added_bytes": 8150
+    },
+    "U-14 升级版无头真跑全绿": {
+      "pass": true,
+      "ratio_nodes": 25,
+      "filter_angle_rows": 2
+    },
+    "U-15 单文件零外链 / 零圆椭圆原语": {
+      "pass": true,
+      "board_lines": 62,
+      "external": 0
+    },
+    "U-16 既有门全绿": {
+      "pass": true,
+      "gates": 14,
+      "all_pass": 14
+    },
+    "U-17 体系不膨胀": {
+      "pass": true,
+      "engines": 7,
+      "growth_forms": 15,
+      "note": "判据定义修正：键名为 invariants，原查中文『不變清單』字面必然失败"
+    },
+    "U-18 诚实边界完整": {
+      "pass": true
+    }
+  },
+  "passed": 18,
+  "total": 18,
+  "all_pass": true,
+  "key_numbers": {
+    "nodes": 25,
+    "frozen_files": 7,
+    "near_alias": 2,
+    "aliases": 2,
+    "pending": "6→5",
+    "dispatch": "R66-F1 關閉",
+    "confidence": 97,
+    "expert_gate": "18/18"
+  },
+  "honesty": "升级只发生在认知/表现层；几何 hash 逐字节一致；25 节点为关键声明登记非穷尽全库字面；AI 真源微椭圆、名義标注与像素不自洽仍只登记；UNSET 未填；概念级非工程图纸；引擎 7、技能不增、增长形态 15"
+}

@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1120" viewBox="0 0 1400 1120" font-family="WenQuanYi Micro Hei, sans-serif">
+<rect width="1400" height="1120" fill="#f6f1e7"/>
+<rect x="24" y="24" width="1352" height="1072" fill="none" stroke="#ded3bf"/>
+<text x="50" y="64" font-size="23" fill="#2a2622">舍利子空相水洗 · 升級：專家審核結論落地（長寬比量綱標籤推廣）</text>
+<text x="50" y="92" font-size="13" fill="#4b7c88">STEP 33 / 06　|　G-66 派單 R66-F1 關閉　|　25 節點 × 四元組　|　幾何/網格/原頁逐位元組凍結　|　全圖零圓/橢圓原語</text>
+<line x1="50" y1="108" x2="1350" y2="108" stroke="#ded3bf"/>
+<rect x="40" y="136" width="660" height="430" fill="#fffdf8" stroke="#ded3bf"/>
+<defs><clipPath id="up1"><rect x="40" y="136" width="660" height="430"/></clipPath></defs>
+<g clip-path="url(#up1)">
+<text x="54" y="162" font-size="14" fill="#4b7c88">一 · 升級前 → 升級後（8 項逐項可測）</text>
+<text x="58" y="186" font-size="10" fill="#a8802f">審核面</text>
+<text x="250" y="186" font-size="10" fill="#a8802f">升級前（step-31）</text>
+<text x="470" y="186" font-size="10" fill="#a8802f">升級後（step-33）</text>
+<line x1="54.00" y1="194.00" x2="684.00" y2="194.00" stroke="#ded3bf" stroke-width="1.2"/>
+<text x="58" y="212" font-size="11" fill="#4b7c88">形制</text>
+<text x="250" y="212" font-size="9" fill="#b9a98a">雙錐菱形（step-31 已重建）</text>
+<text x="470" y="212" font-size="9" fill="#b03a2e">不變（幾何凍結）</text>
+<line x1="54.00" y1="221.00" x2="684.00" y2="221.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="58" y="254" font-size="11" fill="#4b7c88">長寬比數值聲明</text>
+<text x="250" y="254" font-size="9" fill="#b9a98a">散在 measurements.json / spec / </text>
+<text x="470" y="254" font-size="9" fill="#2a2622">25 節點 × 四元組（kind+source+field+me</text>
+<line x1="54.00" y1="263.00" x2="684.00" y2="263.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="58" y="296" font-size="11" fill="#4b7c88">同名異物機檢</text>
+<text x="250" y="296" font-size="9" fill="#b9a98a">全倉 0.221 一組（step-23）</text>
+<text x="470" y="296" font-size="9" fill="#2a2622">水洗專屬 collision/alias/near_alias </text>
+<line x1="54.00" y1="305.00" x2="684.00" y2="305.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="58" y="338" font-size="11" fill="#4b7c88">值近 ≠ 同一量</text>
+<text x="250" y="338" font-size="9" fill="#b9a98a">未在水洗內顯式標註</text>
+<text x="470" y="338" font-size="9" fill="#2a2622">W12/W13 11.04° vs 11.25°（1.87%）、</text>
+<line x1="54.00" y1="347.00" x2="684.00" y2="347.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="58" y="380" font-size="11" fill="#4b7c88">審核結論</text>
+<text x="250" y="380" font-size="9" fill="#b9a98a">外部報告 runs/expert_audit/report.</text>
+<text x="470" y="380" font-size="9" fill="#2a2622">7 專家 / 18-18 門 / 融合互證 4 條內嵌進水洗展示</text>
+<line x1="54.00" y1="389.00" x2="684.00" y2="389.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="58" y="422" font-size="11" fill="#4b7c88">元認知狀態</text>
+<text x="250" y="422" font-size="9" fill="#b9a98a">無</text>
+<text x="470" y="422" font-size="9" fill="#2a2622">97/100 + 掛起 6 項（本派單已關閉 → 剩 5 項）</text>
+<line x1="54.00" y1="431.00" x2="684.00" y2="431.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="58" y="464" font-size="11" fill="#4b7c88">3D 可旋轉</text>
+<text x="250" y="464" font-size="9" fill="#b9a98a">washer_3d.html（原頁一字未改）</text>
+<text x="470" y="464" font-size="9" fill="#2a2622">新增升級版 3D 頁，附可查量綱面板</text>
+<line x1="54.00" y1="473.00" x2="684.00" y2="473.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="58" y="506" font-size="11" fill="#4b7c88">spec / 網格 / 閾值</text>
+<text x="250" y="506" font-size="9" fill="#b9a98a">8 斷面 / 1024 面 / 32 段</text>
+<text x="470" y="506" font-size="9" fill="#b03a2e">逐位元組 hash 一致</text>
+<line x1="54.00" y1="515.00" x2="684.00" y2="515.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="58" y="540" font-size="10" fill="#b03a2e">紅字 = 凍結項（未改）；黑字 = 新增認知/表現層</text>
+</g>
+<rect x="720" y="136" width="640" height="430" fill="#fffdf8" stroke="#ded3bf"/>
+<defs><clipPath id="up2"><rect x="720" y="136" width="640" height="430"/></clipPath></defs>
+<g clip-path="url(#up2)">
+<text x="734" y="162" font-size="14" fill="#4b7c88">二 · 水洗 25 節點量綱譜系（10 類定義 / 7 類命中）</text>
+<line x1="780.00" y1="190.00" x2="780.00" y2="490.00" stroke="#ded3bf" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="780.0" y="508" font-size="9" fill="#a8802f" text-anchor="middle">10^-3</text>
+<line x1="870.00" y1="190.00" x2="870.00" y2="490.00" stroke="#ded3bf" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="870.0" y="508" font-size="9" fill="#a8802f" text-anchor="middle">10^-2</text>
+<line x1="960.00" y1="190.00" x2="960.00" y2="490.00" stroke="#ded3bf" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="960.0" y="508" font-size="9" fill="#a8802f" text-anchor="middle">10^-1</text>
+<line x1="1050.00" y1="190.00" x2="1050.00" y2="490.00" stroke="#ded3bf" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="1050.0" y="508" font-size="9" fill="#a8802f" text-anchor="middle">10^0</text>
+<line x1="1140.00" y1="190.00" x2="1140.00" y2="490.00" stroke="#ded3bf" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="1140.0" y="508" font-size="9" fill="#a8802f" text-anchor="middle">10^1</text>
+<line x1="1230.00" y1="190.00" x2="1230.00" y2="490.00" stroke="#ded3bf" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="1230.0" y="508" font-size="9" fill="#a8802f" text-anchor="middle">10^2</text>
+<line x1="1320.00" y1="190.00" x2="1320.00" y2="490.00" stroke="#ded3bf" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="1320.0" y="508" font-size="9" fill="#a8802f" text-anchor="middle">10^3</text>
+<line x1="746.00" y1="200.00" x2="1330.00" y2="200.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="742" y="204" font-size="9" fill="#2a2622">length_mm</text>
+<line x1="746.00" y1="230.00" x2="1330.00" y2="230.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="742" y="234" font-size="9" fill="#4b7c88">body_half_axis_ratio</text>
+<line x1="746.00" y1="260.00" x2="1330.00" y2="260.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="742" y="264" font-size="9" fill="#b03a2e">dimensionless</text>
+<line x1="746.00" y1="290.00" x2="1330.00" y2="290.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="742" y="294" font-size="9" fill="#a8802f">projection_px_ratio</text>
+<line x1="746.00" y1="320.00" x2="1330.00" y2="320.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="742" y="324" font-size="9" fill="#b9a98a">nominal_ratio</text>
+<line x1="746.00" y1="350.00" x2="1330.00" y2="350.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="742" y="354" font-size="9" fill="#8d8578">angle_deg</text>
+<line x1="746.00" y1="380.00" x2="1330.00" y2="380.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="742" y="384" font-size="9" fill="#6a8f7a">count</text>
+<line x1="1251.87" y1="194.00" x2="1251.87" y2="206.00" stroke="#2a2622" stroke-width="2.0"/>
+<line x1="1265.81" y1="194.00" x2="1265.81" y2="206.00" stroke="#b03a2e" stroke-width="2.0"/>
+<line x1="1240.48" y1="194.00" x2="1240.48" y2="206.00" stroke="#2a2622" stroke-width="2.0"/>
+<line x1="1233.68" y1="194.00" x2="1233.68" y2="206.00" stroke="#2a2622" stroke-width="2.0"/>
+<line x1="1227.74" y1="194.00" x2="1227.74" y2="206.00" stroke="#2a2622" stroke-width="2.0"/>
+<line x1="1031.81" y1="224.00" x2="1031.81" y2="236.00" stroke="#4b7c88" stroke-width="2.0"/>
+<line x1="1025.86" y1="224.00" x2="1025.86" y2="236.00" stroke="#4b7c88" stroke-width="2.0"/>
+<line x1="1024.67" y1="254.00" x2="1024.67" y2="266.00" stroke="#b03a2e" stroke-width="2.0"/>
+<line x1="1030.35" y1="284.00" x2="1030.35" y2="296.00" stroke="#a8802f" stroke-width="2.0"/>
+<line x1="1036.85" y1="314.00" x2="1036.85" y2="326.00" stroke="#b9a98a" stroke-width="2.0"/>
+<line x1="1028.12" y1="314.00" x2="1028.12" y2="326.00" stroke="#b9a98a" stroke-width="2.0"/>
+<line x1="1143.87" y1="344.00" x2="1143.87" y2="356.00" stroke="#b03a2e" stroke-width="2.0"/>
+<line x1="1144.60" y1="344.00" x2="1144.60" y2="356.00" stroke="#b03a2e" stroke-width="2.0"/>
+<line x1="839.68" y1="254.00" x2="839.68" y2="266.00" stroke="#b03a2e" stroke-width="2.0"/>
+<line x1="841.43" y1="254.00" x2="841.43" y2="266.00" stroke="#b03a2e" stroke-width="2.0"/>
+<line x1="1021.03" y1="254.00" x2="1021.03" y2="266.00" stroke="#b03a2e" stroke-width="2.0"/>
+<line x1="1032.57" y1="254.00" x2="1032.57" y2="266.00" stroke="#b03a2e" stroke-width="2.0"/>
+<line x1="1036.16" y1="254.00" x2="1036.16" y2="266.00" stroke="#b03a2e" stroke-width="2.0"/>
+<line x1="1278.97" y1="194.00" x2="1278.97" y2="206.00" stroke="#2a2622" stroke-width="2.0"/>
+<line x1="1265.81" y1="194.00" x2="1265.81" y2="206.00" stroke="#b03a2e" stroke-width="2.0"/>
+<line x1="1257.09" y1="194.00" x2="1257.09" y2="206.00" stroke="#2a2622" stroke-width="2.0"/>
+<line x1="1293.83" y1="374.00" x2="1293.83" y2="386.00" stroke="#6a8f7a" stroke-width="2.0"/>
+<line x1="1320.00" y1="374.00" x2="1320.00" y2="386.00" stroke="#6a8f7a" stroke-width="2.0"/>
+<line x1="1185.46" y1="374.00" x2="1185.46" y2="386.00" stroke="#b03a2e" stroke-width="2.0"/>
+<line x1="1185.46" y1="374.00" x2="1185.46" y2="386.00" stroke="#b03a2e" stroke-width="2.0"/>
+<line x1="1143.87" y1="190.00" x2="1143.87" y2="490.00" stroke="#b03a2e" stroke-width="0.8" stroke-dasharray="5 4"/>
+<line x1="1144.60" y1="190.00" x2="1144.60" y2="490.00" stroke="#b03a2e" stroke-width="0.8" stroke-dasharray="5 4"/>
+<line x1="839.68" y1="190.00" x2="839.68" y2="490.00" stroke="#b03a2e" stroke-width="0.8" stroke-dasharray="5 4"/>
+<line x1="841.43" y1="190.00" x2="841.43" y2="490.00" stroke="#b03a2e" stroke-width="0.8" stroke-dasharray="5 4"/>
+<text x="760" y="532" font-size="10" fill="#b03a2e">紅虛線 = 兩組「值近 ≠ 同一量」：11.04/11.25°、0.004604/0.004815</text>
+</g>
+<rect x="40" y="590" width="660" height="350" fill="#fffdf8" stroke="#ded3bf"/>
+<defs><clipPath id="up3"><rect x="40" y="590" width="660" height="350"/></clipPath></defs>
+<g clip-path="url(#up3)">
+<text x="54" y="616" font-size="14" fill="#4b7c88">三 · G-66 派單關閉：0.0495 量綱標籤推廣</text>
+<text x="58" y="646" font-size="13" fill="#a8802f">step-32 掛起 6 項　→　step-33 關閉 1 項　→　剩 5 項</text>
+<line x1="54.00" y1="658.00" x2="684.00" y2="658.00" stroke="#ded3bf" stroke-width="1.2"/>
+<text x="58" y="684" font-size="11" fill="#2a2622">· 工艺 UNSET / 收缩率</text>
+<text x="58" y="712" font-size="11" fill="#2a2622">· 实测数据</text>
+<text x="58" y="740" font-size="11" fill="#2a2622">· 真人评审签署</text>
+<text x="58" y="768" font-size="11" fill="#2a2622">· TASK-093 形制冲突裁决</text>
+<text x="58" y="796" font-size="11" fill="#2a2622">· 跨器物泛化验证</text>
+<text x="58" y="824" font-size="11" fill="#b03a2e">✓ 0.0495 同名异物（本轮新登记，待量纲标签推广）</text>
+<line x1="74.00" y1="831.00" x2="360.00" y2="831.00" stroke="#b03a2e" stroke-width="0.9"/>
+<text x="58" y="866" font-size="10" fill="#4b7c88">關閉方式：把 kind + source + field + measure 推廣到水洗 25 個長寬比數值；不改任何數值 / 幾何 / 閾值</text>
+<text x="58" y="888" font-size="10" fill="#a8802f">專家門 18/18 → 升級門 18/18；融合互證 4 條結論繼承</text>
+</g>
+<rect x="720" y="590" width="640" height="350" fill="#fffdf8" stroke="#ded3bf"/>
+<defs><clipPath id="up4"><rect x="720" y="590" width="640" height="350"/></clipPath></defs>
+<g clip-path="url(#up4)">
+<text x="734" y="616" font-size="14" fill="#4b7c88">四 · 幾何凍結：7 份舊檔 hash 逐位元組一致</text>
+<text x="740" y="646" font-size="10" fill="#2a2622">specs/washer_biconical_truth.json</text>
+<text x="1180" y="646" font-size="10" fill="#4b7c88">123dab7f614df0cf</text>
+<line x1="735.00" y1="654.00" x2="1345.00" y2="654.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="740" y="676" font-size="10" fill="#2a2622">runs/washer_biconical/mesh.obj</text>
+<text x="1180" y="676" font-size="10" fill="#4b7c88">387da1e41b404afc</text>
+<line x1="735.00" y1="684.00" x2="1345.00" y2="684.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="740" y="706" font-size="10" fill="#2a2622">runs/washer_biconical/mesh.glb</text>
+<text x="1180" y="706" font-size="10" fill="#4b7c88">a7dd57d96667550a</text>
+<line x1="735.00" y1="714.00" x2="1345.00" y2="714.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="740" y="736" font-size="10" fill="#2a2622">washer_3d.html</text>
+<text x="1180" y="736" font-size="10" fill="#4b7c88">496d4a50efa00ac8</text>
+<line x1="735.00" y1="744.00" x2="1345.00" y2="744.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="740" y="766" font-size="10" fill="#2a2622">projects/bodhi-water-washer/form_truth/form_truth.js</text>
+<text x="1180" y="766" font-size="10" fill="#4b7c88">f0c7bdf11b5fc7b1</text>
+<line x1="735.00" y1="774.00" x2="1345.00" y2="774.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="740" y="796" font-size="10" fill="#2a2622">runs/washer_3d_data.json</text>
+<text x="1180" y="796" font-size="10" fill="#4b7c88">7c261cf0aef90b87</text>
+<line x1="735.00" y1="804.00" x2="1345.00" y2="804.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="740" y="826" font-size="10" fill="#2a2622">design/13_水写真源形制_對照板.svg</text>
+<text x="1180" y="826" font-size="10" fill="#4b7c88">bd43ece68e022132</text>
+<line x1="735.00" y1="834.00" x2="1345.00" y2="834.00" stroke="#efe8d8" stroke-width="0.7"/>
+<text x="740" y="860" font-size="10" fill="#a8802f">升級前後 spec 8 斷面 / 1024 面網格 / washer_3d.html 全未改</text>
+<text x="740" y="882" font-size="10" fill="#b03a2e">新頁 washer_3d_upgraded.html 只在原頁基底上新增量綱面板</text>
+</g>
+<text x="50" y="980" font-size="12" fill="#a8802f">三問自檢：ledger = G-66/R66-F1　|　基準 = step-31 的 4 張有效真源（R49 不換真源）　|　不變清單 = 真源/spec/dna/元素表/網格/原頁/閾值/引擎 7/技能/增長形態 15/UNSET</text>
+<text x="50" y="1006" font-size="11" fill="#b03a2e">升級只發生在認知/表現層；值近 ≠ 同一量（11.04° 真源放射網 vs 11.25° 譜系座標，差 1.87%）；名義 350/250/200 衝突 3 條仍只登記</text>
+<text x="50" y="1032" font-size="11" fill="#4b7c88">誠實：AI 真源為微橢圓、標註與像素不自洽；概念級非工程圖紙；UNSET 未填；元認知 97/100，全綠 ≠ 元認知滿意</text>
+<text x="50" y="1058" font-size="11" fill="#2a2622">可跑證據：scripts/washer_upgrade.py、build_washer_upgraded_3d.py、washer_upgraded_runtime.js、washer_upgrade_gate.py</text>
+</svg>

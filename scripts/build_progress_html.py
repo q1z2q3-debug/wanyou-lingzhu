@@ -24,6 +24,8 @@ IMGS=[
   "暖白瓷 / 白模线框 / 黑陶铁釉"),
  ("穹顶/全球视角复刻创造对照板","runs/dome_global/穹頂全球_復刻創造對照板.png",
   "9 复刻锚点 / 8 创造自由度，平衡系数 0.5294、镜像版仅 0.324"),
+ ("水洗升级对照板（step-33 审核结论落地）","design/15_水洗升級_審核結論落地.png",
+  "25 节点四元组 / 7 份旧档 hash 冻结 / R66-F1 派单关闭 / 值近≠同一量"),
  ("专家组队全仓审核对照板（step-32 长宽比专题）","design/14_專家組隊全倉審核_長寬比專題.png",
   "7 位专家 7 独立路径；1440 比值声明 / 25 节点；0.0495 同名异物机检新发现"),
  ("水洗形制真源仲裁与重建对照板（step-31 真出图）","design/13_水写真源形制_對照板.png",
@@ -90,6 +92,7 @@ GATES=[
  ("水洗3D可旋转门","14/14","step-30：零外链、手写投影、n 滑块、无头真跑"),
  ("水洗形制真源门","16/16","step-31：R49 仲裁、双锥菱形、像素实测、只换母线"),
  ("专家组队审核门","18/18","step-32：7 路径、融合互证、机检同名异物"),
+ ("水洗升级门","18/18","step-33：量纲标签推广、派单关闭、几何冻结"),
  ("概念级产品门","10/10","画册 + 主视觉 + 名义规格表"),
  ("复刻创作平衡门","11/11","9 复刻锚点 / 8 创造自由度"),
  ("严谨性全仓扫描","11/11","AST 声明即须用 / Nyquist"),
@@ -118,7 +121,7 @@ for title,p,desc in IMGS:
 HTML=f"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>萬有靈助 · 般若自在燒壺｜進度與結果展示（step-32）</title>
+<title>萬有靈助 · 般若自在燒壺｜進度與結果展示（step-33）</title>
 <style>
 :root{{--ink:#1d2b2a;--cyan:#1f7a86;--gold:#a8792c;--paper:#f7f4ec;--line:#d9d2c2}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);
@@ -152,7 +155,7 @@ footer{{background:#0d1b1c;color:#8fc6cd;padding:22px 18px;font-size:12px;text-a
 a.ext{{color:var(--cyan)}}
 </style></head><body>
 <header><div class="wrap"><h1>萬有靈助 · 般若自在燒壺｜進度總覽</h1>
-<div class="sub">進度 + 結果展示｜最新 step-32 元認知 × 專家組隊全倉審核 · 長寬比專題 · 機檢先發現 0.0495 同名異物 · 內容口徑截至提交 <code>4bb460e</code>（625 檔案，工作區乾淨；本頁為其後的展示提交）</div>
+<div class="sub">進度 + 結果展示｜最新 step-33 水洗升級 · 專家審核結論落地 · R66-F1 派單關閉 · 幾何逐位元組凍結 · 內容口徑截至提交 <code>__HASH9__</code>（__N9__ 檔案，工作區乾淨；本頁為其後的展示提交）</div>
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
@@ -163,28 +166,25 @@ a.ext{{color:var(--cyan)}}
 <h2 id="now">一、當前狀態</h2>
 <div class="cards">
 <div class="card"><b>INTEGRATION</b><span>階段：六區全閉環，換擋整合審核</span></div>
-<div class="card"><b>step-32</b><span>全倉審核輪，18/18 門</span></div>
-<div class="card"><b>38 門全綠</b><span>含 3 Rhino 門 + 11 設計門，既有門未破壞</span></div>
+<div class="card"><b>step-33</b><span>派單落地輪，18/18 門</span></div>
+<div class="card"><b>39 門全綠</b><span>含 3 Rhino 門 + 12 設計門，既有門未破壞</span></div>
 <div class="card"><b>7 引擎</b><span>1D/2D/3D/4D + 融合/升維/360 認知環</span></div>
 <div class="card"><b>503+ 檔案</b><span>本地/遠端一致，已同步 GitHub</span></div>
 <div class="card"><b>98 / 100</b><span>按當前判據置信度，不宣稱完美</span></div>
 </div>
 
-<h3>最近一輪（step-32）做了什麼 · 專家組隊全倉審核</h3>
+<h3>最近一輪（step-33）做了什麼 · 升級水洗</h3>
 <ul>
-<li><b>7 位專家 = 7 條獨立審核路徑</b>，對齊 E1..E7 相位，每位一條祈使令而非提問；
-<b>不新增引擎/技能/增長形態</b>。全倉 <b>624 檔 / 385 文本 / 1440 條比值聲明</b>
-收成 <b>25 個長寬比口徑節點</b>（10 類量綱，逐條帶 kind + source + measure）。</li>
-<li><b>機檢先發現（無人點名）</b>：<b>0.0495 同名異物</b>——
-<code>S_over_V=0.0495146</code>（1D 表面積/體積比）與
-<code>arc_sag_over_B_px=0.0495</code>（2D 弧垂/身寬）4 位小數重合、量綱不同；
-step-23 量綱登記只覆蓋 0.221 一組。<b>只登記派單，不改任何數值/幾何/閾值</b>。</li>
-<li><b>長寬比專題</b>：兩組同名異物 + 兩組近值 alias（N02/N03 = 61.6176/60.0 是兩個不同軸，
-值近不可互判；N21/N22 = √3/1.6862 解析 ↔ 網格實測 2.65%）；
-R49 鏈、單峰雙錐、三視等寬、三欄縮放各自歸一、五介質不換尺子全部復核。</li>
-<li><b>審核台查出自己 3 類判據錯</b>（簡繁口徑 / 寫死對象假設 / 目錄級 status），
-寫進 <code>report.json.self_audit</code> 可證偽；融合互證 4 條結論各被另一專家復現；
-<b>18/18 門</b>、元認知自評 <b>97/100</b>、掛起 6 項照舊。全綠 ≠ 元認知滿意。</li>
+<li><b>審核派單落地</b>：G-66 / R66-F1「0.0495 量綱標籤推廣」關閉，
+掛起 6 → 5 項；三問自檢先於動手（ledger / 基準 = step-31 的 4 張有效真源 / 不變清單 11 項）。</li>
+<li><b>25 個長寬比數值各帶四元組</b> <code>kind + source + field + measure</code>
+（10 類定義 / 7 類命中）；機檢 collision 0、alias 2、near_alias 2。
+<b>值近 ≠ 同一量</b>成為產物內建防呆：W12/W13 = 11.04°/11.25°（差 1.87%）、
+W14/W15 = 0.004604/0.004815（差 4.38%）。</li>
+<li><b>升級版 3D 可旋轉</b> <code>washer_3d_upgraded.html</code>：原頁基底上新增可查量綱面板，
+原交互一字未丟；<b>7 份舊檔 sha256[:16] 逐位元組凍結</b>，用 hash 證明「沒升級幾何」。</li>
+<li><b>18/18 門</b>；無頭真跑幾何 + 面板一起綠；專家門 18/18、融合互證 4 條、元認知 97/100 繼承。
+審核自查 4 處判據修正（U-12 原頁整串判定 / U-17 鍵名 / vm const / 面板計數），無一放寬閾值。</li>
 </ul>
 <div class="note">本頁由 <code>scripts/build_progress_html.py</code> 可復跑生成；{len(IMGS)} 張圖全部 base64 內嵌（約 {round(total_kb)} KB），
 雙擊即完整顯示、不依賴任何外部檔案。生成腳本末尾做外鏈資源斷言，結果 <code>external_resource_refs: 0</code>。</div>
@@ -251,6 +251,7 @@ R49 鏈、單峰雙錐、三視等寬、三欄縮放各自歸一、五介質不�
  ("水洗3D可旋轉","14/14","step-30：零外鏈、手寫投影、無頭真跑"),
  ("水洗形制真源","16/16","step-31：R49 仲裁、雙錐菱形、只換母線"),
  ("專家組隊審核","18/18","step-32：7 路徑、融合互證、機檢新發現"),
+ ("水洗升級","18/18","step-33：量綱標籤推廣、派單關閉、幾何凍結"),
 ],3)}</tbody></table>
 
 <h2 id="gates">三、全門狀態（可復跑證據）</h2>
@@ -274,23 +275,29 @@ R49 鏈、單峰雙錐、三視等寬、三欄縮放各自歸一、五介質不�
 <li><b>v3.0.0</b> 判據自審 922/1000 → <b>v3.1.0</b> 四令導 933 → <b>v3.2.0</b> 七引擎相位互證 9360/10000 → <b>v3.3.0</b> 穹頂/全球視角 → <b>v3.4.0</b> 概念級產品</li>
 <li><b>v3.5.0</b> 三視圖線框 100% 適配；其後 step-08 ~ step-20 為 <code>main</code> 增量（tag 未重打，指向各自版本快照）</li>
 <li><b>step-18</b> Rhino P0→P9 手冊 → <b>step-19</b> P2/P3 逐命令 → <b>step-20</b> P4/P5 逐命令（模板第 5 條落地）
-→ <b>step-21</b> 回到設計本身 → <b>step-22</b> 突破 → <b>step-23</b> 優秀同步、差項迭代 → <b>step-24</b> 只管回轉體 → <b>step-25</b> 雙實驗深化技能 → <b>step-26</b> 已知案例雙分析 → <b>step-27</b> 認知歸一 → <b>step-28</b> 用起來 → <b>step-29</b> 已有項目升級 → <b>step-30</b> 水洗 3D 可旋轉 → <b>step-31</b> 形制真源仲裁 → <b>step-32</b> 專家組隊全倉審核</li>
+→ <b>step-21</b> 回到設計本身 → <b>step-22</b> 突破 → <b>step-23</b> 優秀同步、差項迭代 → <b>step-24</b> 只管回轉體 → <b>step-25</b> 雙實驗深化技能 → <b>step-26</b> 已知案例雙分析 → <b>step-27</b> 認知歸一 → <b>step-28</b> 用起來 → <b>step-29</b> 已有項目升級 → <b>step-30</b> 水洗 3D 可旋轉 → <b>step-31</b> 形制真源仲裁 → <b>step-32</b> 專家組隊全倉審核 → <b>step-33</b> 升級水洗</li>
 <li>引擎第十至十六種增長：判據自審 / 指令驅動設計 / 相位對齊 / 產品收斂 / 真源回歸 / 區級 SOP / 跨區整合 / 複合量反噬檢測</li>
 </ul>
 
 <h2 id="links">七、線上連結</h2>
 <ul>
-<li>倉庫：<a class="ext" href="https://github.com/q1z2q3-debug/wanyou-lingzhu">github.com/q1z2q3-debug/wanyou-lingzhu</a>（最新提交見倉庫；內容口徑 step-32）</li>
+<li>倉庫：<a class="ext" href="https://github.com/q1z2q3-debug/wanyou-lingzhu">github.com/q1z2q3-debug/wanyou-lingzhu</a>（最新提交見倉庫；內容口徑 step-33）</li>
 <li>四案例畫廊：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/gallery/">…/gallery/</a></li>
 <li>融合互證解讀：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/runs/fusion/融合互證引擎解讀.html">…/runs/fusion/</a></li>
 <li>概念級產品畫冊：<code>runs/concept_product/般若自在燒壺_概念級產品畫冊.html</code></li>
 <li>本頁：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/progress.html">…/progress.html</a></li>
 <li>Rhino 工业级建模指导（P0→P9）：<a class="ext" href="rhino_guide.html">rhino_guide.html</a></li>
 <li>P2 开孔 + P3 壶嘴逐命令实操：<a class="ext" href="rhino_p2p3.html">rhino_p2p3.html</a></li>
+<li>水洗升級結果（step-33 · 審核結論落地）：<a class="ext" href="washer_upgrade_result.html">washer_upgrade_result.html</a>
+　|　升級版 3D：<a class="ext" href="washer_3d_upgraded.html">washer_3d_upgraded.html</a></li>
 <li>專家組隊全倉審核結果（step-32 · 長寬比專題）：<a class="ext" href="expert_audit_result.html">expert_audit_result.html</a></li>
 <li>水洗形制真源結果（step-31 · 雙錐菱形對照板）：<a class="ext" href="washer_form_result.html">washer_form_result.html</a></li>
 <li>水洗 3D 可旋轉（step-30 · 拖拽旋轉 / n 滑塊 6~48）：<a class="ext" href="washer_3d.html">washer_3d.html</a></li>
 <li>P4 壶把 + P5 壶盖/钮/气孔实操：<a class="ext" href="rhino_p4p5.html">rhino_p4p5.html</a></li>
+<li>step-33 水洗升级：<code>washer_upgrade_result.html</code>、
+<code>washer_3d_upgraded.html</code>、<code>design/15_水洗升級_審核結論落地.svg / .png</code>、
+<code>projects/bodhi-water-washer/ratio_profile/</code>、<code>runs/washer_upgrade/</code>、
+<code>runs/washer_upgrade_gate.json</code></li>
 <li>step-32 专家组队审核：<code>expert_audit_result.html</code>、
 <code>design/14_專家組隊全倉審核_長寬比專題.svg / .png</code>、<code>runs/expert_audit/</code>、
 <code>runs/expert_audit_gate.json</code></li>
@@ -330,6 +337,8 @@ R49 鏈、單峰雙錐、三視等寬、三欄縮放各自歸一、五介質不�
 <li>新真源與歷史真源覆蓋差 0.0814 / 0.2771，均為 AI 生成圖；仲裁是<b>複刻紀律</b>，非圖像真實性判斷。</li>
 <li>俯視 408/419 的 2.7% 差異按用戶點名歸一，屬概念口徑；環數為列能量峰估計、非逐圈計數。</li>
 <li>側視 U 環 / 葉形 / 圓口與俯視直帶為<b>視圖專屬表現層</b>，非三維本體投影；三欄縮放不自洽按各自歸一。</li>
+<li>step-33 升级只在认知/表现层，几何 hash 逐字节一致；25 节点为水洗关键声明登记非穷尽全库字面；
+名义 350/250/200 冲突 3 条仍只登记；R66-F1 派单关闭后挂起剩 5 项。</li>
 <li>step-32 审核台为只读轮、未改真源/spec/dna/阈值；台账 25 节点为关键声明登记非穷尽全库字面；
 全仓数字随新增证据自指递增；元认知自评 97/100 但真值侧仍须人类接入。</li>
 <li>step-31 AI 真源為微橢圓（環半徑方向起伏 ~7%）、名義標註與像素不自洽已逐條登記；

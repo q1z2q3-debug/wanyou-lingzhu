@@ -217,11 +217,11 @@
     }
   ],
   "scan": {
-    "text_files": 389,
-    "all_files": 629,
-    "non_text_assets": 240,
-    "ratio_like_declarations": 1440,
-    "files_scanned": 82
+    "text_files": 402,
+    "all_files": 643,
+    "non_text_assets": 241,
+    "ratio_like_declarations": 1459,
+    "files_scanned": 87
   },
   "checks": {
     "collisions": [

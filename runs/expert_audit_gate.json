@@ -14,13 +14,13 @@
     "A-3 全仓扫描覆盖": {
       "pass": true,
       "scan": {
-        "text_files": 389,
-        "all_files": 629,
-        "non_text_assets": 240,
-        "ratio_like_declarations": 1440,
-        "files_scanned": 82
+        "text_files": 402,
+        "all_files": 643,
+        "non_text_assets": 241,
+        "ratio_like_declarations": 1459,
+        "files_scanned": 87
       },
-      "declarations": 1440
+      "declarations": 1459
     },
     "A-4 长宽比节点三元组齐全": {
       "pass": true,
@@ -105,8 +105,8 @@
     },
     "A-13 既有门全绿": {
       "pass": true,
-      "gates": 13,
-      "all_pass": 13
+      "gates": 14,
+      "all_pass": 14
     },
     "A-14 rigor_scan 11/11": {
       "pass": true
@@ -133,9 +133,9 @@
   "all_pass": true,
   "key_numbers": {
     "experts": "7/7",
-    "all_files": 629,
-    "text_files": 389,
-    "ratio_declarations": 1440,
+    "all_files": 643,
+    "text_files": 402,
+    "ratio_declarations": 1459,
     "nodes": 25,
     "collisions": 2,
     "near_alias": 2,

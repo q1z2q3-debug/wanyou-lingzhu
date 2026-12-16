@@ -1,0 +1,66 @@
+{
+  "script_ran": true,
+  "draw_exists": true,
+  "segments_exists": true,
+  "rot_orthonormal": true,
+  "z_is_vertical": true,
+  "segment_counts": [
+    [
+      6,
+      155
+    ],
+    [
+      8,
+      202
+    ],
+    [
+      16,
+      404
+    ],
+    [
+      32,
+      808
+    ],
+    [
+      48,
+      1212
+    ]
+  ],
+  "segments_monotonic": true,
+  "segments_n32": 808,
+  "handlers": [
+    "cv:mousedown",
+    "cv:touchend",
+    "cv:touchmove",
+    "cv:touchstart",
+    "cv:wheel",
+    "win:mousemove",
+    "win:mouseup"
+  ],
+  "event_handlers_ok": true,
+  "drag_changed_yaw": true,
+  "badge_spec": "譜系高亮 · n=32",
+  "badge_solid": "實體模式 · n=32",
+  "nval_after_slider": "n=6 · 0.133975",
+  "raf_called": true,
+  "canvas_ops": {
+    "stroke": 4447,
+    "fillRect": 38,
+    "moveTo": 4937,
+    "lineTo": 5427,
+    "fill": 490,
+    "beginPath": 4937,
+    "setLineDash": 12
+  },
+  "canvas_drawn": true,
+  "ratio_nodes": 25,
+  "panel_rows": 25,
+  "renderRP_exists": true,
+  "panel_rendered": true,
+  "panel_count_text": "顯示 25 / 25 節點",
+  "panel_warn": true,
+  "filter_angle_rows": 2,
+  "filter_angle_only": true,
+  "panel_restored": true,
+  "all_pass": true
+}

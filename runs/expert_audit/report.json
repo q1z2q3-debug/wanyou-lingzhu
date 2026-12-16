@@ -31,13 +31,13 @@
         }
       ],
       "key_numbers": {
-        "declarations": 1440,
+        "declarations": 1459,
         "nodes": 25,
         "collisions": 2,
         "aliases": 0,
         "near_alias": 2,
         "missing_triplet": 0,
-        "text_files": 389
+        "text_files": 402
       },
       "evidence": [
         "runs/expert_audit/ratio_registry.json",
@@ -145,7 +145,7 @@
           "level": "OK",
           "title": "门判据自审（R63 经验复核）",
           "detail": "近几轮修的 6 类门错全是「判据里写死的对象假设」：字典等值、固定线段数、说明文字当外链、未提交状态依赖、固定基准 diff 未含 untracked、旧档核验误伤新增资产",
-          "measure": "检查 13 个 gate 文件，全绿 13 个"
+          "measure": "检查 14 个 gate 文件，全绿 14 个"
         },
         {
           "level": "OK",
@@ -155,8 +155,8 @@
         }
       ],
       "key_numbers": {
-        "gate_files": 13,
-        "all_pass": 13,
+        "gate_files": 14,
+        "all_pass": 14,
         "hardcoded_patterns": {
           "dict_equality": 0,
           "fixed_line_threshold": true,
@@ -297,7 +297,7 @@
   "registry": {
     "file": "runs/expert_audit/ratio_registry.json",
     "nodes": 25,
-    "declarations": 1440,
+    "declarations": 1459,
     "collisions": [
       {
         "value": 0.0495,
@@ -414,9 +414,9 @@
   },
   "honesty": "审核基于本地 618 文件（其中 379 文本文件）与既有证据 JSON，AI 真源图未重读像素之外的信息；长宽比台账 25 节点为关键声明登记、非穷尽全库字面；专家为方法学锚点非真人署名；UNSET 未填；概念级非工程图纸；引擎 7、技能不增、增长形态 15",
   "key_numbers": {
-    "all_files": 629,
-    "text_files": 389,
-    "ratio_declarations": 1440,
+    "all_files": 643,
+    "text_files": 402,
+    "ratio_declarations": 1459,
     "nodes": 25,
     "collisions": 2,
     "aliases": 0,

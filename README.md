@@ -73,6 +73,10 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `runs/vector_sop/z1_aspects_measurement.json` —— 三审核面真源测量值
 - `docs/自在燒壺_第十一步_蓋座珠鈕核心區.md` —— **Z4**：四环盖板、整球珠钮、侧视双孔，12/12 门
 - `runs/vector_sop/z4_zone_state.json` —— Z4 区门
+- `washer_upgrade_result.html`、`washer_3d_upgraded.html`、
+  `design/15_水洗升級_審核結論落地.svg/.png`、`projects/bodhi-water-washer/ratio_profile/`
+  —— **step-33**：升级水洗（专家审核结论落地），25 长宽比节点四元组、
+  升级版 3D 量纲面板、R66-F1 派单关闭、7 份旧档 hash 冻结、18/18 门
 - `expert_audit_result.html`、`design/14_專家組隊全倉審核_長寬比專題.svg/.png`、
   `runs/expert_audit/` —— **step-32**：元认知 × 专家组队全仓审核（长宽比专题），
   7 位专家 7 独立路径、1440 声明 / 25 节点、0.0495 同名异物机检新发现、18/18 门
