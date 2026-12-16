@@ -1,0 +1,294 @@
+{
+  "version": "step-32",
+  "name": "全仓长宽比口径节点登记（专家组队 P1）",
+  "kinds": {
+    "projection_px_ratio": "二维投影像素跨度/宽度比（含画法、笔触、斜切口）",
+    "body_half_axis_ratio": "三维本体半轴比 / 形制比（口腰、足腰、椭圆长短轴）",
+    "protrude_ratio": "正视凸出/身宽（归一 B）",
+    "area_field_ratio": "360 球面投影面积场极差比",
+    "S_over_V": "1D 表面积/体积比（单位 1/mm）",
+    "arc_sag_ratio": "弧垂/身宽（2D 表现层）",
+    "angle_deg": "角度 °",
+    "length_mm": "三维长度（概念 mm）",
+    "scale_px_per_mm": "像素/毫米缩放系数",
+    "dimensionless": "纯无量纲系数（覆盖率 / t 参数 / 等周商）",
+    "count": "计数"
+  },
+  "nodes": [
+    {
+      "id": "N01",
+      "value": 1.0716,
+      "kind": "projection_px_ratio",
+      "source": "runs/integration/step17_new_truth_measurement.json",
+      "field": "aspects.T1_俯視長寬口徑.width_over_depth",
+      "measure": "俯视 bbox 449/419 px；用户点名「长宽以俯视图为准」"
+    },
+    {
+      "id": "N02",
+      "value": 61.6176,
+      "kind": "length_mm",
+      "source": "projects/prajna-handle-teapot/model/dna.json",
+      "field": "body_half_d",
+      "measure": "俯视八棱直边 408×419px → 60→61.6176，高口径冻结"
+    },
+    {
+      "id": "N03",
+      "value": 60.0,
+      "kind": "length_mm",
+      "source": "projects/prajna-handle-teapot/model/dna.json",
+      "field": "body_half_w",
+      "measure": "B=120 概念半宽（与 N02 非同一轴，勿互判）"
+    },
+    {
+      "id": "N04",
+      "value": 108.0,
+      "kind": "length_mm",
+      "source": "projects/prajna-handle-teapot/model/dna.json",
+      "field": "body_height",
+      "measure": "H0=108，「高没问题」冻结键"
+    },
+    {
+      "id": "N05",
+      "value": 0.6279,
+      "kind": "body_half_axis_ratio",
+      "source": "runs/washer_form_truth/measurements.json",
+      "field": "front_view.mouth_over_equator",
+      "measure": "水洗真源 383/610 px 口/腰"
+    },
+    {
+      "id": "N06",
+      "value": 0.5393,
+      "kind": "body_half_axis_ratio",
+      "source": "runs/washer_form_truth/measurements.json",
+      "field": "front_view.foot_over_equator",
+      "measure": "水洗真源 329/610 px 足/腰"
+    },
+    {
+      "id": "N07",
+      "value": 0.523,
+      "kind": "dimensionless",
+      "source": "runs/washer_form_truth/measurements.json",
+      "field": "front_view.equator_frac_from_bottom",
+      "measure": "赤道腰线位置 0.523·H"
+    },
+    {
+      "id": "N08",
+      "value": 0.7427,
+      "kind": "body_half_axis_ratio",
+      "source": "runs/vector_sop/z1_ellipse_measurement.json",
+      "field": "aspects.E2_俯視定寬.root_ratio",
+      "measure": "椭圆接触面 13.333/17.953 长短轴比"
+    },
+    {
+      "id": "N09",
+      "value": 0.3325,
+      "kind": "projection_px_ratio",
+      "source": "runs/vector_sop/z1_ellipse_measurement.json",
+      "field": "aspects.E1_正視定長.long_over_H",
+      "measure": "127/382 px 根部弧长/身高"
+    },
+    {
+      "id": "N10",
+      "value": 1.2705,
+      "kind": "projection_px_ratio",
+      "source": "runs/case_dual_analysis/experiments.json",
+      "field": "truth2d.front_over_side_width",
+      "measure": "无碍壶母版正/侧墨线比 651/513"
+    },
+    {
+      "id": "N11",
+      "value": 0.0495146,
+      "kind": "S_over_V",
+      "source": "runs/case_dual_analysis/experiments.json",
+      "field": "S_over_V",
+      "measure": "球 3/R=0.05 与正方体 6/a=0.05 的 1D 巧合（网格实测）"
+    },
+    {
+      "id": "N12",
+      "value": 0.0495,
+      "kind": "arc_sag_ratio",
+      "source": "runs/integration/z2_handle_review_measurement.json",
+      "field": "arc_sag_over_B_px",
+      "measure": "手把俯视弧高 23px / B=465 → 0.0495·B"
+    },
+    {
+      "id": "N13",
+      "value": 0.221,
+      "kind": "projection_px_ratio",
+      "source": "runs/vector_sop/z1_aspects_measurement.json",
+      "field": "aspects.A3_整體拓樸走向.converge_ratio",
+      "measure": "95→21 px 俯视墨线跨度（已登记 collision）"
+    },
+    {
+      "id": "N14",
+      "value": 0.221,
+      "kind": "protrude_ratio",
+      "source": "runs/integration/step17_new_truth_measurement.json",
+      "field": "aspects.T5_精修升級輸入.spout_protrude_over_body",
+      "measure": "103/466 px 正视凸出（数值巧合）"
+    },
+    {
+      "id": "N15",
+      "value": 0.221,
+      "kind": "body_half_axis_ratio",
+      "source": "design/perfect_design.json",
+      "field": "forms.B.top_view_converge",
+      "measure": "B 楔形分支 ry1=0.221·ry0"
+    },
+    {
+      "id": "N16",
+      "value": 0.6049,
+      "kind": "projection_px_ratio",
+      "source": "runs/washer_form_truth/measurements.json",
+      "field": "front_view.height_over_equator",
+      "measure": "水洗真源高/腰 369/610 px vs 名義 250/350=0.7143"
+    },
+    {
+      "id": "N17",
+      "value": 0.7143,
+      "kind": "projection_px_ratio",
+      "source": "runs/washer_form_truth/measurements.json",
+      "field": "label_vs_pixel_conflicts[0].label",
+      "measure": "名義标注 250/350，与 N16 同名异物候选（已登记）"
+    },
+    {
+      "id": "N18",
+      "value": 3.54,
+      "kind": "scale_px_per_mm",
+      "source": "runs/vector_sop/z1_ellipse_measurement.json",
+      "field": "aspects.E3_兩視合定.front_px_per_mm",
+      "measure": "正视缩放；俯视 4.05 px/mm 不自洽"
+    },
+    {
+      "id": "N19",
+      "value": 4.05,
+      "kind": "scale_px_per_mm",
+      "source": "runs/vector_sop/z1_ellipse_measurement.json",
+      "field": "aspects.E3_兩視合定.top_px_per_mm",
+      "measure": "俯视缩放，与 N18 差 0.51 px/mm（各自归一）"
+    },
+    {
+      "id": "N20",
+      "value": 0.9013,
+      "kind": "dimensionless",
+      "source": "runs/vector_sop/z4_lid_measurement.json",
+      "field": "coarse_over_rim",
+      "measure": "盖顶粗径/口沿 137/152，Z4 同量 alias"
+    },
+    {
+      "id": "N21",
+      "value": 1.7321,
+      "kind": "area_field_ratio",
+      "source": "runs/two_body_experiments/experiments.json",
+      "field": "cube.analytic_field_range_ratio",
+      "measure": "正方体面积场极差比 = √3（解析）"
+    },
+    {
+      "id": "N22",
+      "value": 1.6862,
+      "kind": "area_field_ratio",
+      "source": "runs/two_body_experiments/experiments.json",
+      "field": "cube.field_range_ratio",
+      "measure": "Fibonacci 360 方向网格实测，与 N21 差 2.65% 采样误差"
+    },
+    {
+      "id": "N23",
+      "value": 0.5175,
+      "kind": "projection_px_ratio",
+      "source": "runs/vector_sop/z3_body_measurement.json",
+      "field": "cap_over_body_width",
+      "measure": "盖沿宽/身宽（Z3 真源实测反哺）"
+    },
+    {
+      "id": "N24",
+      "value": 0.1643,
+      "kind": "protrude_ratio",
+      "source": "runs/integration/z1_residual_measurement.json",
+      "field": "solved_protrude_over_B",
+      "measure": "step-07 真源凸出/身宽（R49 仲裁有效真源）"
+    },
+    {
+      "id": "N25",
+      "value": 0.1957,
+      "kind": "protrude_ratio",
+      "source": "runs/integration/z1_residual_measurement.json",
+      "field": "truth_ratio",
+      "measure": "最早线框真源凸出/身宽（历史旁证，降旁证不取平均）"
+    }
+  ],
+  "scan": {
+    "text_files": 389,
+    "all_files": 629,
+    "non_text_assets": 240,
+    "ratio_like_declarations": 1440,
+    "files_scanned": 82
+  },
+  "checks": {
+    "collisions": [
+      {
+        "value": 0.0495,
+        "kinds": [
+          "S_over_V",
+          "arc_sag_ratio"
+        ],
+        "count": 2,
+        "ids": [
+          "N11",
+          "N12"
+        ]
+      },
+      {
+        "value": 0.221,
+        "kinds": [
+          "body_half_axis_ratio",
+          "projection_px_ratio",
+          "protrude_ratio"
+        ],
+        "count": 3,
+        "ids": [
+          "N13",
+          "N14",
+          "N15"
+        ]
+      }
+    ],
+    "aliases": [],
+    "near_alias": [
+      {
+        "ids": [
+          "N02",
+          "N03"
+        ],
+        "kind": "length_mm",
+        "values": [
+          61.6176,
+          60.0
+        ],
+        "rel_diff": 0.02625,
+        "sources": [
+          "projects/prajna-handle-teapot/model/dna.json",
+          "projects/prajna-handle-teapot/model/dna.json"
+        ],
+        "same_source": true
+      },
+      {
+        "ids": [
+          "N21",
+          "N22"
+        ],
+        "kind": "area_field_ratio",
+        "values": [
+          1.7321,
+          1.6862
+        ],
+        "rel_diff": 0.0265,
+        "sources": [
+          "runs/two_body_experiments/experiments.json",
+          "runs/two_body_experiments/experiments.json"
+        ],
+        "same_source": true
+      }
+    ],
+    "missing_triplet": []
+  }
+}

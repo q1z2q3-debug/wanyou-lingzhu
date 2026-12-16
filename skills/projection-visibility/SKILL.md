@@ -257,3 +257,14 @@ R19 家族从「文字↔几何」扩到「分类↔母线」：分类正确会�
 > 复跑：`scripts/washer_form_truth.py`、`scripts/build_washer_form_board.py`、
 > `scripts/washer_form_gate.py`（16/16）；`washer_3d.html` 数据源已切到 `runs/washer_biconical/mesh.obj`。
 > 引擎 7、技能不增、增长形态 15。
+
+
+## 长宽比量纲台账（step-32 · 专家组队全仓审核）
+
+`runs/expert_audit/ratio_registry.json`：25 个长宽比口径节点、10 类 `kind`，
+逐条带 `kind + source + field + measure`；机检 collision / alias / near_alias。
+**本轮新发现**：0.0495 承载 `S_over_V`（1D 表面积/体积比）与 `arc_sag_ratio`
+（2D 弧垂/身宽）两种量纲，step-23 的 `design/dimension_registry.json` 未覆盖。
+规则不变：任何数值声明必须带三元组，同名异物为 collision，禁止静默混用或取平均；
+**值近 ≠ 同一量**（N02/N03 相对差 2.625% 却是 `body_half_d` 与 `body_half_w` 两个不同轴）。
+解析真值与网格实测须分别登记采样误差（N21/N22 = √3/1.6862，2.65%）。

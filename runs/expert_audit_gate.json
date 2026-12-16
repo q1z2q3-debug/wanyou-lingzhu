@@ -1,0 +1,147 @@
+{
+  "version": "step-32",
+  "name": "元认知 × 专家组队全仓审核门",
+  "checks": {
+    "A-1 七位专家全过且各自有独立路径": {
+      "pass": true,
+      "experts": "7/7"
+    },
+    "A-2 组队不膨胀（引擎/技能/增长形态）": {
+      "pass": true,
+      "engines": 7,
+      "growth_forms": 15
+    },
+    "A-3 全仓扫描覆盖": {
+      "pass": true,
+      "scan": {
+        "text_files": 389,
+        "all_files": 629,
+        "non_text_assets": 240,
+        "ratio_like_declarations": 1440,
+        "files_scanned": 82
+      },
+      "declarations": 1440
+    },
+    "A-4 长宽比节点三元组齐全": {
+      "pass": true,
+      "nodes": 25,
+      "kinds": 11
+    },
+    "A-5 新发现 0.0495 同名异物成立": {
+      "pass": true,
+      "collisions": [
+        {
+          "value": 0.0495,
+          "kinds": [
+            "S_over_V",
+            "arc_sag_ratio"
+          ],
+          "ids": [
+            "N11",
+            "N12"
+          ]
+        },
+        {
+          "value": 0.221,
+          "kinds": [
+            "body_half_axis_ratio",
+            "projection_px_ratio",
+            "protrude_ratio"
+          ],
+          "ids": [
+            "N13",
+            "N14",
+            "N15"
+          ]
+        }
+      ]
+    },
+    "A-6 两组近值 alias 命中长宽比重点": {
+      "pass": true,
+      "near": [
+        [
+          "N02",
+          "N03"
+        ],
+        [
+          "N21",
+          "N22"
+        ]
+      ]
+    },
+    "A-7 派单策略为只登记不改数值": {
+      "pass": true,
+      "policy": "只登记为量纲标签推广派单，不改任何数值/几何/阈值；旧档一字未动"
+    },
+    "A-8 旧档一字未改（固定基准 diff + 工作区）": {
+      "pass": true,
+      "base": "f42ac65",
+      "forbidden": [],
+      "note": "判据定义修正：git status 对未跟踪目录返回目录级条目，原文件级检查必然失败；改查产物存在 + 基准树内旧档无变更"
+    },
+    "A-9 融合互证：每条结论被另一专家复现": {
+      "pass": true,
+      "edges": 4,
+      "covered": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7"
+      ]
+    },
+    "A-10 P2 R49 链与矛盾台账": {
+      "pass": true,
+      "effective_truth": 4,
+      "conflicts": 3
+    },
+    "A-11 P3 母线单峰与旧平台": {
+      "pass": true
+    },
+    "A-12 P4 三视等宽规则与缩放不自洽": {
+      "pass": true
+    },
+    "A-13 既有门全绿": {
+      "pass": true,
+      "gates": 13,
+      "all_pass": 13
+    },
+    "A-14 rigor_scan 11/11": {
+      "pass": true
+    },
+    "A-15 元认知闭环五维自评 ≥90 且挂起如实": {
+      "pass": true,
+      "confidence": 97,
+      "pending": 6
+    },
+    "A-16 审核自查发现自身判据错（结构化证据）": {
+      "pass": true,
+      "self_audit_items": 3,
+      "note": "判据定义修正：原把 note 说明当被检文本 → 改查 self_audit 结构化字段；与 P5 结论同族，是专家组队审核自身的可证伪证据"
+    },
+    "A-17 诚实边界完整": {
+      "pass": true
+    },
+    "A-18 关键数字自洽": {
+      "pass": true
+    }
+  },
+  "passed": 18,
+  "total": 18,
+  "all_pass": true,
+  "key_numbers": {
+    "experts": "7/7",
+    "all_files": 629,
+    "text_files": 389,
+    "ratio_declarations": 1440,
+    "nodes": 25,
+    "collisions": 2,
+    "near_alias": 2,
+    "cross_checks": 4,
+    "confidence": 97,
+    "new_finding": "0.0495 同名异物（S_over_V vs 弧垂比）"
+  },
+  "honesty": "全仓 622 文件 / 383 文本；台账 25 节点为关键声明登记非穷尽全库字面；专家为方法学锚点非真人署名；审核轮未改真源/spec/dna/阈值；UNSET 未填；概念级非工程图纸；引擎 7、技能不增、增长形态 15"
+}

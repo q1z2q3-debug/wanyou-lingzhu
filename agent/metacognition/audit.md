@@ -309,3 +309,19 @@ watertight 与 `analysis.json`、`glb extras` 三方一致；文字层常量（h
 写三视图提示词时，除正面术语外必须同时写**否定式禁令**：
 「顶面完全不可见 / 严禁画顶面六边形、斜向口沿边、内部隔板 / 口沿只能是两条水平线」。
 只写「正投影」三个字，模型会按产品展示图习惯偷偷加俯角。
+
+
+## 專家組隊全倉審核抽檢（第三十二步 · G-66）
+進入「元認知 / 專家組隊 / 全倉審核 / 長寬比」語義時：
+`runs/expert_audit/report.json` 七位專家全過、`runs/expert_audit_gate.json` **18/18**；
+`runs/expert_audit/ratio_registry.json` 的 25 節點逐條帶 `kind + source + field + measure`，
+機檢 collision / alias / near_alias / 三元組缺失；4 條融合互證結論各被另一位專家獨立路徑復現。
+**長寬比專題鐵律**：值近 ≠ 同量（N02/N03 是兩個不同軸）、解析 ≈ 網格實測須標採樣誤差
+（N21/N22 = √3/1.6862，2.65%）、三欄縮放不自洽各自歸一不強行擬合、
+名義標註與像素衝突只登記不取平均、俯視長寬為準時全部豎向鍵凍結。
+0.0495 同名異物（S_over_V ↔ 弧垂比）為量綱標籤推廣派單，**不改任何數值/幾何/閾值**。
+審核腳本自身的 3 類判據錯（簡繁口徑 / 寫死對象假設 / 目錄級 status）須寫進
+`report.json.self_audit` 可證偽，不許只寫「已修正」。
+可跑證據：`scripts/expert_panel_audit.py`、`scripts/expert_panel_gate.py`、
+`scripts/build_expert_audit_board.py`、`design/14_專家組隊全倉審核_長寬比專題.svg/.png`。
+全綠 ≠ 元認知滿意；專家為方法學錨點非真人署名；UNSET 未填；引擎 7、技能不增、增長形態 15。
