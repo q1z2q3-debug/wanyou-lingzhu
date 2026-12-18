@@ -64,7 +64,8 @@
       "base": "3150e04",
       "forbidden": [],
       "doc_append_only": true,
-      "gate_count_only": true
+      "gate_count_only": true,
+      "counterfactual": "非计数栏位变动判红"
     },
     "L-17 既有门全绿": {
       "pass": true,

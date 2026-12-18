@@ -119,6 +119,18 @@
       "type": "判据对象定义",
       "detail": "初版遍歷所有 len==3 的 form_parameters 列表，把 mode=[solid,wire,xray] 誤當成參數滑塊三元組，L-3 判紅",
       "fix": "改顯式 param_slider_keys 八鍵（含升級項 n）；palette/mode 由 L-4 單獨驗；閾值與讀數未動"
+    },
+    {
+      "where": "lotus_3d_gate L-16",
+      "type": "判据对象定义",
+      "detail": "提交后 claim_chain_gate 的 echo_hits/echo_files/nodes/inert 随全仓证据递增，被只允许 gates/all_pass 的计数例外误判为禁改",
+      "fix": "扩为显式 COUNT_KEYS 七键（全仓自指计数）；其余字段变化仍判红，并加反事实验证；阈值与读数未动"
+    },
+    {
+      "where": "lotus_3d_gate L-16",
+      "type": "判据收紧",
+      "detail": "计数例外扩为七键后，补反事实：注入非计数栏位 segments=9999 必判红，防止例外放宽成万能放行",
+      "fix": "count_only_check 纯函数正式判据与反事实共用；阈值与读数未动"
     }
   ],
   "honesty": "用戶離線版為 AI 生成 HTML、含內聯引擎，只作形制與交互參考，非工程圖紙；本頁色值取自參考的色系預設（只讀登記），幾何與渲染獨立實現；花瓣輪廓為貝塞爾近似、蓮子為等角線段環，非 NURBS/布林精確求交；n 線密度為顯示層等角重採樣示意；UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15"

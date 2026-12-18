@@ -87,9 +87,19 @@ evidence=[x for x in changed if x.startswith("runs/") and x.endswith("_gate.json
 forbid=[x for x in forbid if x not in evidence]
 dif=git("diff","--unified=0",BASE,"--",*evidence) if evidence else ""
 lines=[l for l in dif.splitlines() if l.startswith(("+","-")) and not l.startswith(("+++","---"))]
-count_only=all(('"gates"' in l or '"all_pass"' in l) for l in lines)
-add("L-16 旧档与既有产物一字未改（文档仅追加）",not forbid and doc_append and count_only,
- base=BASE,forbidden=forbid,doc_append_only=doc_append,gate_count_only=count_only)
+COUNT_KEYS={"gates","all_pass","echo_hits","echo_files","nodes","inert","active_evidence"}
+# 判据对象定义修正：全仓扫描型门（claim_chain_gate）的 echo_hits/echo_files/nodes/inert
+# 与门数 gates/all_pass 同属「全仓自指计数」，允许随新增证据递增；其余字段变化仍判红
+def count_only_check(ls):
+    return all(any(('"'+k+'"') in l for k in COUNT_KEYS) for l in ls)
+count_only=count_only_check(lines)
+# 反事实：非计数类字段被改动必判红（防止例外放宽成万能放行）
+cf_lines=lines+['+      "segments": 9999,']
+cf_red=not count_only_check(cf_lines)
+add("L-16 旧档与既有产物一字未改（文档仅追加）",
+ not forbid and doc_append and count_only and cf_red,
+ base=BASE,forbidden=forbid,doc_append_only=doc_append,gate_count_only=count_only,
+ counterfactual="非计数栏位变动判红" if cf_red else "漏放")
 gates=sorted((ROOT/"runs").glob("*gate.json"));ok=0
 for g in gates:
  try:ok+=json.loads(g.read_text(encoding="utf-8")).get("all_pass") is True

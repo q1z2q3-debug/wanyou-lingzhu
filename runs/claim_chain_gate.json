@@ -82,7 +82,7 @@
     "X-19 既有门全绿": {
       "pass": true,
       "gates": 18,
-      "all_pass": 18
+      "all_pass": 17
     },
     "X-20 体系不膨胀 + 诚实边界": {
       "pass": true

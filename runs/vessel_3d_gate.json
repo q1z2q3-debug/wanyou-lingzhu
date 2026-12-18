@@ -56,7 +56,7 @@
     "V-16 既有门全绿": {
       "pass": true,
       "gates": 18,
-      "all_pass": 18
+      "all_pass": 17
     },
     "V-17 体系不膨胀": {
       "pass": true
