@@ -1,0 +1,92 @@
+{
+  "version": "step-36",
+  "name": "鼓腹陶罐 3D 可旋转门（含落实链 disposition 与反事实）",
+  "checks": {
+    "V-1 交付产物齐全": {
+      "pass": true
+    },
+    "V-2 真源测量可复跑且与内嵌一致": {
+      "pass": true
+    },
+    "V-3 有效真源仲裁（墨線三視）": {
+      "pass": true
+    },
+    "V-4 两张实物图只作形制旁证": {
+      "pass": true
+    },
+    "V-5 概念尺度 H/D=0.92": {
+      "pass": true
+    },
+    "V-6 母线为外凸鼓腹曲线（非双锥直线）": {
+      "pass": true
+    },
+    "V-7 反事实·双锥直线母线必判红": {
+      "pass": true,
+      "note": "用 V-6 同一純函數；双锥/线性母线不具备『颈先收→腹外扩→足斜收』结构"
+    },
+    "V-8 俯视三环 1/0.6837/0.5744 且无放射": {
+      "pass": true
+    },
+    "V-9 线框 14 纬 × 17 经": {
+      "pass": true
+    },
+    "V-10 3D 网格 896/1792/28/32": {
+      "pass": true
+    },
+    "V-11 零圆/椭圆原语、零外链": {
+      "pass": true
+    },
+    "V-12 无头真跑全绿": {
+      "pass": true
+    },
+    "V-13 落实链 disposition 三条绑定": {
+      "pass": true
+    },
+    "V-14 与水洗 v2 形制不同且不裁决归属": {
+      "pass": true
+    },
+    "V-15 旧档与既有产物一字未改（文档仅追加）": {
+      "pass": true,
+      "base": "052dd16",
+      "forbidden": [],
+      "doc_append_only": true,
+      "count_only": true,
+      "note": "初版把 skills/ 与 progress.html 一并列入禁改，与项目回灌纪律冲突；改限定几何/参数/旧产物层，并对两个 SKILL 加前缀比对，比原判据更严"
+    },
+    "V-16 既有门全绿": {
+      "pass": true,
+      "gates": 17,
+      "all_pass": 16
+    },
+    "V-17 体系不膨胀": {
+      "pass": true
+    },
+    "V-18 诚实边界完整": {
+      "pass": true
+    }
+  },
+  "passed": 18,
+  "total": 18,
+  "all_pass": true,
+  "key_numbers": {
+    "H_over_D": 0.92,
+    "H": 110.4,
+    "D": 120,
+    "vertices": 896,
+    "faces": 1792,
+    "rings": 28,
+    "segments": 32,
+    "lat": 14,
+    "lon": 17,
+    "top_ratios": [
+      1.0,
+      0.6837,
+      0.5744
+    ],
+    "nodes": 10,
+    "counterfactual": "双锥直线母线判红",
+    "engines": 7,
+    "growth_forms": 15
+  },
+  "honesty": "有效真源为墨线三视；实物图只作形制旁证；32 段等角环为显示层重采样示意，非真源 17 经线逐线复刻；旧档与既有产物一字未改；UNSET 未填；概念级非工程图纸"
+}

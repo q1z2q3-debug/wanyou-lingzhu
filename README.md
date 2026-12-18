@@ -73,6 +73,9 @@ L0 记忆层  agent/guidance/          用户指导日志 ledger + 复盘 retro
 - `runs/vector_sop/z1_aspects_measurement.json` —— 三审核面真源测量值
 - `docs/自在燒壺_第十一步_蓋座珠鈕核心區.md` —— **Z4**：四环盖板、整球珠钮、侧视双孔，12/12 门
 - `runs/vector_sop/z4_zone_state.json` —— Z4 区门
+- `vessel_3d.html`、`runs/vessel_truth/measurements.json`、
+  `runs/vessel_3d_data.json`、`design/18_鼓腹陶罐_3D四相位.png` —— **step-36**：
+  新真源组鼓腹陶罐 3D 可旋转（H/D 0.92、896 顶点 / 1792 面、零圆原语、18/18 门）
 - `claim_chain_result.html`、`design/17_落實鏈_吃一塹長一智.svg/.png`、
   `runs/claim_chain/registry.json` —— **step-35**：吃一堑长一智·学即行，
   悬置声明落实链、87 权威节点、反事实 3 红 1 绿、20/20 门

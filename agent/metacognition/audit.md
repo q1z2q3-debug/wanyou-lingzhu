@@ -378,3 +378,20 @@ UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態
 可跑證據：`scripts/claim_chain.py`、`scripts/claim_chain_gate.py`、
 `scripts/build_claim_chain_board.py`、`design/17_落實鏈_吃一塹長一智.svg/.png`。
 UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。
+
+
+## 新真源 3D 產物抽檢（第三十六步 · G-70 · 每輪全門清單固定帶）
+進入「新真源 / 鼓腹罐 / 做成 3D」語義時：
+先跑 `scripts/build_vessel_3d.py` 出 `runs/vessel_truth/measurements.json`
+與 `runs/vessel_3d_data.json`，再跑 `scripts/vessel_3d_runtime.js`（無頭真跑）
+與 `scripts/vessel_3d_gate.py` **18/18**。
+**鐵律**：墨線三視為有效正投影可出複刻數值；兩張實物圖只作形制旁證、
+不出數值、不取平均；線框三視供經緯分布律；
+`disposition` 三條須寫明生效層與明確不生效層並綁定門項；
+既有 spec / dna / 網格 / 閾值 / 門、既有案例歸屬**明確不生效**（不裁決、不改名、不新建案例目錄）。
+半輪廓須用逐行左右極值（非 contour 點集）、跳過 y354 不完整首行、末端由 y805 延至 y814；
+母線須由 `convex_belly()` 判為外凸鼓腹曲線，雙錐直線反事實必判紅；
+3D 幾何 896 頂點 / 1792 面 / 28 環 / 32 段，零圓/橢圓原語、零外鏈、零 3D 庫。
+可跑證據：`scripts/build_vessel_3d.py`、`scripts/vessel_3d_runtime.js`、
+`scripts/vessel_3d_gate.py`、`design/18_鼓腹陶罐_3D四相位.png`。
+UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。

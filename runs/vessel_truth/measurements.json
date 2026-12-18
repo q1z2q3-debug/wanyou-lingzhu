@@ -1,0 +1,238 @@
+{
+  "version": "step-36",
+  "name": "新真源組（鼓腹陶罐）真源測量",
+  "arbitration": {
+    "rule": "R49：墨線三視為有效正投影真源可出複刻數值；兩張實物圖含側光/俯角/接地陰影，只作形制旁證不出數值；線框三視供經緯分布律；不取平均、不靜默混用",
+    "effective": "CMP_20261218083522852_dc1210d7.png",
+    "form_evidence": [
+      "CMP_20261218083522076_7f3e8243.png",
+      "CMP_20261218083525756_dd26f601.png"
+    ],
+    "topology": "CMP_20261218083523297_5d68ec65.png"
+  },
+  "front_view": {
+    "bbox": [
+      203,
+      354,
+      500,
+      460
+    ],
+    "H_over_D": 0.92,
+    "mouth_over_belly": 0.5812,
+    "foot_over_belly": 0.491,
+    "neck_over_belly": 0.5671,
+    "equator_y": 580,
+    "equator_frac_from_top": 0.4913,
+    "equator_frac_from_bottom": 0.5087,
+    "profile": "外翻口沿→頸內收→肩外擴→最大腹→下腹斜收→矮圈足；外凸鼓腹曲線，非雙錐直線",
+    "half_profile_px": [
+      [
+        355,
+        145.0,
+        452.0
+      ],
+      [
+        380,
+        141.5,
+        453.5
+      ],
+      [
+        405,
+        142.5,
+        453.5
+      ],
+      [
+        430,
+        155.5,
+        453.5
+      ],
+      [
+        455,
+        181.0,
+        453.0
+      ],
+      [
+        480,
+        209.0,
+        453.0
+      ],
+      [
+        505,
+        229.0,
+        453.0
+      ],
+      [
+        530,
+        241.5,
+        452.5
+      ],
+      [
+        555,
+        247.5,
+        452.5
+      ],
+      [
+        580,
+        249.5,
+        452.5
+      ],
+      [
+        605,
+        246.5,
+        452.5
+      ],
+      [
+        630,
+        239.5,
+        452.5
+      ],
+      [
+        655,
+        228.5,
+        452.5
+      ],
+      [
+        680,
+        214.5,
+        452.5
+      ],
+      [
+        705,
+        196.5,
+        452.5
+      ],
+      [
+        730,
+        175.5,
+        452.5
+      ],
+      [
+        755,
+        151.5,
+        452.5
+      ],
+      [
+        780,
+        129.5,
+        452.5
+      ],
+      [
+        805,
+        122.5,
+        452.5
+      ],
+      [
+        814,
+        122.5,
+        452.5
+      ]
+    ]
+  },
+  "side_view": {
+    "bbox": [
+      824,
+      355,
+      492,
+      460
+    ],
+    "H_over_D": 0.935,
+    "note": "與正視同形等寬（回轉體 O(2) 軸對稱）；口沿 270 vs 290 屬 AI 圖欄間差異，按各自歸一"
+  },
+  "top_view": {
+    "ring_diameters_px": [
+      430.0,
+      294.0,
+      247.0
+    ],
+    "ratios": [
+      1.0,
+      0.6837,
+      0.5744
+    ],
+    "radial_fan": false,
+    "center_cross": true,
+    "note": "三同心圓由等角線段構成（零圓原語）；無放射經線；與水洗 v2 的 16 放射 / 11.04° 不同族"
+  },
+  "wireframe": {
+    "latitude_lines": 14,
+    "longitude_lines": 17,
+    "radial_in_top": false,
+    "note": "經線畫在正/側視，俯視只留三同心環 + 十字"
+  },
+  "comparison_with_washer_v2": {
+    "H_over_D": [
+      0.92,
+      0.6049
+    ],
+    "mouth_ratio": [
+      0.5812,
+      0.6279
+    ],
+    "foot_ratio": [
+      0.491,
+      0.5393
+    ],
+    "equator_from_bottom": [
+      0.5087,
+      0.523
+    ],
+    "profile": [
+      "外凸鼓腹曲線",
+      "雙錐直線"
+    ],
+    "top_view": [
+      "3 環無放射",
+      "4 環+16 放射"
+    ]
+  },
+  "disposition": [
+    {
+      "claim": "墨線三視為有效真源",
+      "kind": "active",
+      "active_layer": "本輪 3D 幾何 / 內嵌讀數",
+      "inert_layer": "既有 spec / dna / 網格 / 閾值 / 門（明確不生效，未動）",
+      "evidence": "runs/vessel_truth/measurements.json · front_view.half_profile_px",
+      "gate_item": "vessel_3d_gate V-3"
+    },
+    {
+      "claim": "實物圖只作形制旁證",
+      "kind": "inert",
+      "active_layer": "",
+      "inert_layer": "正投影複刻數值層（不出數值、不取平均）",
+      "evidence": "arbitration.form_evidence",
+      "gate_item": "step-14 紀律 / vessel_3d_gate V-4"
+    },
+    {
+      "claim": "與既有水洗形制不同",
+      "kind": "inert",
+      "active_layer": "",
+      "inert_layer": "既有案例歸屬（不自行假設、不替換、不改名、不新建案例目錄）",
+      "evidence": "comparison_with_washer_v2",
+      "gate_item": "TASK-112 待裁決"
+    }
+  ],
+  "self_audit": {
+    "items": [
+      {
+        "where": "half_profile",
+        "type": "检测对象定义",
+        "detail": "初版用 cv2 轮廓点集逐行 min/max，底线 y813 因足边与底线接头断开，半宽误取 43.5（真实足半宽 122.5）",
+        "fix": "改逐行左右极值 (g<200, x190..730)，采样到 y805 稳定读数后延至 y814；bbox 由极值算出"
+      },
+      {
+        "where": "vessel_3d_gate V-13",
+        "type": "判据语义",
+        "detail": "用字符串排除『明確不生效』来判断 active 节点，而 active 节点本就允许 inert_layer 含该措辞",
+        "fix": "改结构化检查：active 须有 active_layer、inert 须有 inert_layer，不做字符串排除"
+      },
+      {
+        "where": "vessel_3d_gate V-18",
+        "type": "恒真占位",
+        "detail": "初版尾部 or True 使诚实边界判据恒真",
+        "fix": "收紧为台账 6 项措辞 + HTML 层『誠實』『不取平均』双载体检查"
+      }
+    ],
+    "conclusion": "均为判据/检测对象定义修正（R63 同族）；几何、读数、阈值、判据数未动"
+  },
+  "honesty": "正/側欄口寬 290/270、俯視外圓 430 與正視腹寬 500 縮放不自洽，按各自歸一；實物圖含側光、投影與接地陰影，只作形制旁證；像素檢測有閾值與視窗設定；3D 頁 32 段等角環為顯示層等角重採樣示意，非真源 17 經線逐線複刻；UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15"
+}

@@ -1,0 +1,47 @@
+{
+  "script_ran": true,
+  "draw_exists": true,
+  "segments_exists": true,
+  "rot_orthonormal": true,
+  "z_is_vertical": true,
+  "segment_counts": [
+    [
+      6,
+      274
+    ],
+    [
+      8,
+      356
+    ],
+    [
+      16,
+      712
+    ],
+    [
+      32,
+      1424
+    ],
+    [
+      48,
+      2136
+    ]
+  ],
+  "segments_monotonic": true,
+  "event_handlers_ok": true,
+  "drag_changed_yaw": true,
+  "badge_spec": "譜系高亮 · n=32",
+  "badge_solid": "實體模式 · n=32",
+  "badge_wire": "線框模式 · n=32",
+  "nval_after_slider": "n=6 · 0.133975",
+  "raf_called": true,
+  "canvas_drawn": true,
+  "H_over_D": null,
+  "data_in_html": true,
+  "rnodes_10": true,
+  "table_rows": true,
+  "zero_primitives": true,
+  "no_external": true,
+  "disposition_in_html": true,
+  "claim": true,
+  "all_pass": true
+}

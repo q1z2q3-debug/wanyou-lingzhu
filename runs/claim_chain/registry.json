@@ -465,6 +465,63 @@
     },
     {
       "id": "C024",
+      "file": "runs/vessel_3d_gate.json",
+      "locator": "honesty",
+      "text": "有效真源为墨线三视；实物图只作形制旁证；32 段等角环为显示层重采样示意，非真源 17 经线逐线复刻；旧档与既有产物一字未改；UNSET 未填；概念级非工程图纸",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "正投影復刻數值層（不取平均、不回填幾何）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "measurements.C_orthographic.height_over_equator",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-3"
+      }
+    },
+    {
+      "id": "C025",
+      "file": "runs/vessel_truth/measurements.json",
+      "locator": "arbitration.rule",
+      "text": "R49：墨線三視為有效正投影真源可出複刻數值；兩張實物圖含側光/俯角/接地陰影，只作形制旁證不出數值；線框三視供經緯分布律；不取平均、不靜默混用",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "正投影復刻數值層（不取平均、不回填幾何）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "measurements.C_orthographic.height_over_equator",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-3"
+      }
+    },
+    {
+      "id": "C026",
+      "file": "runs/vessel_truth/measurements.json",
+      "locator": "honesty",
+      "text": "正/側欄口寬 290/270、俯視外圓 430 與正視腹寬 500 縮放不自洽，按各自歸一；實物圖含側光、投影與接地陰影，只作形制旁證；像素檢測有閾值與視窗設定；3D 頁 32 段等角環為顯示層等角重採樣示意，非真源 17 經線逐線複刻；UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "正投影復刻數值層（不取平均、不回填幾何）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "measurements.C_orthographic.height_over_equator",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-3"
+      }
+    },
+    {
+      "id": "C027",
       "file": "runs/washer_3d_gate.json",
       "locator": "honesty",
       "text": "几何只读导出自 mesh.obj；n 滑块为显示层等角重采样示意、不改网格；Canvas 手写投影、正交、深度排序，非透视渲染；预览为静态投影图证；UNSET 未填；概念级非工程图纸；引擎 7、技能不增、增长形态 15",
@@ -483,7 +540,7 @@
       }
     },
     {
-      "id": "C025",
+      "id": "C028",
       "file": "runs/washer_form_gate.json",
       "locator": "honesty",
       "text": "AI 真源为微椭圆、环半径方向起伏 ~7%，标注与像素不自洽已逐条登记；形制按像素实测比例建模、不取标注平均；新网格为概念级回转网格非 NURBS；旧 spec 降历史旁证不删不改名；wire6 等既有矛盾只登记；UNSET 未填；引擎 7、技能不增、增长形态 15",
@@ -502,7 +559,7 @@
       }
     },
     {
-      "id": "C026",
+      "id": "C029",
       "file": "runs/washer_form_truth/measurements.json",
       "locator": "arbitration.rule",
       "text": "R49 真源仲裁：以用户最近一次点名的图为当前有效真源，其余降历史旁证；不取平均、不静默混用",
@@ -521,7 +578,7 @@
       }
     },
     {
-      "id": "C027",
+      "id": "C030",
       "file": "runs/washer_form_truth/measurements.json",
       "locator": "nominal_dimensions.status",
       "text": "名義口徑聲明，非工程尺寸；UNSET 未填",
@@ -540,7 +597,7 @@
       }
     },
     {
-      "id": "C028",
+      "id": "C031",
       "file": "runs/washer_ratio_gate.json",
       "locator": "checks.R-14 旧档降旁证且一字未改.note",
       "text": "判据定义修正：mode 写繁体「不刪不改名」，原查简体字面必然失败",
@@ -559,7 +616,7 @@
       }
     },
     {
-      "id": "C029",
+      "id": "C032",
       "file": "runs/washer_ratio_gate.json",
       "locator": "honesty",
       "text": "旧版 H 沿用名义标注；轴测/产品视角读数含俯角与阴影、彼此不自洽只作旁证；v2 为概念级网格非工程壳体；UNSET 未填；引擎 7、技能不增、增长形态 15",
@@ -578,7 +635,7 @@
       }
     },
     {
-      "id": "C030",
+      "id": "C033",
       "file": "runs/washer_ratio_truth/measurements.json",
       "locator": "arbitration.rule",
       "text": "R49：有效真源的正投影读数出复刻数值；轴测/产品视角图只作形制旁证，不出复刻数值；三份读数并列登记，不取平均、不静默混用",
@@ -597,7 +654,7 @@
       }
     },
     {
-      "id": "C031",
+      "id": "C034",
       "file": "runs/washer_ratio_truth/measurements.json",
       "locator": "measurements.A_axon_wire.role",
       "text": "形制旁证（轴测，含俯角与口面展开），不出正投影复刻数值",
@@ -616,7 +673,7 @@
       }
     },
     {
-      "id": "C032",
+      "id": "C035",
       "file": "runs/washer_ratio_truth/measurements.json",
       "locator": "measurements.B_render_product.role",
       "text": "形制旁证（产品展示视角，含俯角、口面椭圆与接地阴影），不出正投影复刻数值",
@@ -635,7 +692,7 @@
       }
     },
     {
-      "id": "C033",
+      "id": "C036",
       "file": "runs/washer_ratio_truth/measurements.json",
       "locator": "honesty",
       "text": "A/B 的视高/视宽为轴测与产品视角读数，含俯角、口面展开与投影阴影，彼此不自洽，实测口径绑定 measurements.A_axon_wire.view_height_over_width 与 measurements.B_render_product.view_height_over_width（逐字段实读，不硬编码数值以免过期）；不与正投影读数取平均；像素检测有阈值与窗口设定；UNSET 未填；概念级非工程图纸",
@@ -654,7 +711,7 @@
       }
     },
     {
-      "id": "C034",
+      "id": "C037",
       "file": "runs/washer_ratio_upgrade/upgrade.json",
       "locator": "mode",
       "text": "幾何修正輪：舊檔降歷史旁證不刪不改名，新建 v2 幾何/展示/台賬/門",
@@ -673,7 +730,7 @@
       }
     },
     {
-      "id": "C035",
+      "id": "C038",
       "file": "runs/washer_ratio_upgrade/upgrade.json",
       "locator": "three_questions.invariants[]",
       "text": "舊 spec / 舊網格 / 舊 3D 頁（降旁證不刪不改名）",
@@ -692,7 +749,7 @@
       }
     },
     {
-      "id": "C036",
+      "id": "C039",
       "file": "runs/washer_ratio_upgrade/upgrade.json",
       "locator": "honesty",
       "text": "舊版 H=250 沿用名義標註，本輪按有效正投影真源校正；軸測/產品視角讀數含俯角與陰影、彼此不自洽，只作形制旁證；v2 仍為概念級網格、非 NURBS/工程殼體；UNSET 未填；引擎 7、技能不增、增長形態 15",
@@ -711,7 +768,7 @@
       }
     },
     {
-      "id": "C037",
+      "id": "C040",
       "file": "runs/washer_upgrade/upgrade.json",
       "locator": "honesty",
       "text": "升級只發生在認知/表現層，不改變器物形制或任何數值；25 節點為水洗關鍵聲明登記、非窮盡全庫字面；AI 真源為微橢圓、名義標註與像素不自洽仍只登記；概念級非工程圖紙、UNSET 未填；引擎 7、技能不增、增長形態 15",
@@ -730,7 +787,7 @@
       }
     },
     {
-      "id": "C038",
+      "id": "C041",
       "file": "runs/washer_upgrade_gate.json",
       "locator": "honesty",
       "text": "升级只发生在认知/表现层；几何 hash 逐字节一致；25 节点为关键声明登记非穷尽全库字面；AI 真源微椭圆、名義标注与像素不自洽仍只登记；UNSET 未填；概念级非工程图纸；引擎 7、技能不增、增长形态 15",
@@ -749,7 +806,7 @@
       }
     },
     {
-      "id": "C039",
+      "id": "C042",
       "file": "runs/wireframe/prajna_step02_gate.json",
       "locator": "honesty",
       "text": "概念级线框非工程图纸；3 张为适量不铺开；数值全部同源未新增；UNSET 未填；不宣称与任一网格逐面相同",
@@ -768,7 +825,7 @@
       }
     },
     {
-      "id": "C040",
+      "id": "C043",
       "file": "specs/washer_biconical_truth.json",
       "locator": "nominal_scale.status",
       "text": "名義尺度声明，非工程尺寸；足径按真源像素实测 0.5393 导出，与标注 200 不自洽（已登记，不取平均）；UNSET 未填",
@@ -787,7 +844,7 @@
       }
     },
     {
-      "id": "C041",
+      "id": "C044",
       "file": "specs/washer_biconical_v2_truth.json",
       "locator": "form_truth",
       "text": "step-34：双锥菱形回转体；整体 H/D 由有效正投影真源 0.6049 校正（旧版 0.7143 沿用名义标注，偏高 18.09%）",
@@ -811,7 +868,7 @@
       }
     },
     {
-      "id": "C042",
+      "id": "C045",
       "file": "specs/washer_biconical_v2_truth.json",
       "locator": "nominal_scale.status",
       "text": "名義標註聲明，非工程尺寸、非 v2 幾何 H；標註 250/350=0.7143 與有效真源 0.6049 衝突，本輪已按像素校正 H 到 211.715；足徑 188.754 與標註 200 不自洽仍只登記；UNSET 未填",
@@ -830,7 +887,7 @@
       }
     },
     {
-      "id": "C043",
+      "id": "C046",
       "file": "specs/washer_biconical_v2_truth.json",
       "locator": "inherited",
       "text": "沿用 step-31 spec 的全部 r 值、wall/wall_bottom/edge_steps/corner_steps/rotational_segments=32、8 断面、symmetry=rotational；只把 z 按 0.84686 竖向缩放，保持口/腰 0.6279、足/腰 0.5393、赤道 0.523·H 与 D=350 不变。旧 spec 降历史旁证，不删不改名。",
@@ -849,7 +906,7 @@
       }
     },
     {
-      "id": "C044",
+      "id": "C047",
       "file": "specs/washer_biconical_v2_truth.json",
       "locator": "geometry_scale.status",
       "text": "概念级几何尺度；H 由像素比导出，不是名義標註 250",
@@ -873,7 +930,7 @@
       }
     },
     {
-      "id": "C045",
+      "id": "C048",
       "file": "agent/metacognition/audit.md",
       "locator": "L86",
       "text": "以用户最近一次点名的图为当前有效真源，其余降历史旁证，**不取平均、不静默混用**。",
@@ -892,7 +949,7 @@
       }
     },
     {
-      "id": "C046",
+      "id": "C049",
       "file": "agent/metacognition/audit.md",
       "locator": "L227",
       "text": "九锚点由几何真源图承担、八自由度由 Prompt 承担；AI 图不进工程验收、form-lock 九项与手性未动、UNSET 未填；",
@@ -911,7 +968,7 @@
       }
     },
     {
-      "id": "C047",
+      "id": "C050",
       "file": "agent/metacognition/audit.md",
       "locator": "L235",
       "text": "form-lock 九项与手性未动、UNSET 未填。",
@@ -930,7 +987,7 @@
       }
     },
     {
-      "id": "C048",
+      "id": "C051",
       "file": "agent/metacognition/audit.md",
       "locator": "L248",
       "text": "UNSET 未填、无凭证落盘、HTML 零外链资源；findings 如实列出而非清空。",
@@ -949,7 +1006,7 @@
       }
     },
     {
-      "id": "C049",
+      "id": "C052",
       "file": "agent/metacognition/audit.md",
       "locator": "L321",
       "text": "名義標註與像素衝突只登記不取平均、俯視長寬為準時全部豎向鍵凍結。",
@@ -968,7 +1025,7 @@
       }
     },
     {
-      "id": "C050",
+      "id": "C053",
       "file": "agent/metacognition/audit.md",
       "locator": "L322",
       "text": "0.0495 同名異物（S_over_V ↔ 弧垂比）為量綱標籤推廣派單，**不改任何數值/幾何/閾值**。",
@@ -987,7 +1044,7 @@
       }
     },
     {
-      "id": "C051",
+      "id": "C054",
       "file": "agent/metacognition/audit.md",
       "locator": "L327",
       "text": "全綠 ≠ 元認知滿意；專家為方法學錨點非真人署名；UNSET 未填；引擎 7、技能不增、增長形態 15。",
@@ -1006,7 +1063,7 @@
       }
     },
     {
-      "id": "C052",
+      "id": "C055",
       "file": "agent/metacognition/audit.md",
       "locator": "L331",
       "text": "進入「升級 / 派單落地 / 量綱標籤推廣」語義時：",
@@ -1025,7 +1082,7 @@
       }
     },
     {
-      "id": "C053",
+      "id": "C056",
       "file": "agent/metacognition/audit.md",
       "locator": "L339",
       "text": "名義 350/250/200 衝突 3 條仍只登記、不取平均、不回填幾何。",
@@ -1044,7 +1101,7 @@
       }
     },
     {
-      "id": "C054",
+      "id": "C057",
       "file": "agent/metacognition/audit.md",
       "locator": "L344",
       "text": "UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。",
@@ -1063,7 +1120,7 @@
       }
     },
     {
-      "id": "C055",
+      "id": "C058",
       "file": "agent/metacognition/audit.md",
       "locator": "L351",
       "text": "**不取平均、不靜默混用**。",
@@ -1082,7 +1139,7 @@
       }
     },
     {
-      "id": "C056",
+      "id": "C059",
       "file": "agent/metacognition/audit.md",
       "locator": "L352",
       "text": "`specs/washer_biconical_v2_truth.json` 須顯式分層 `nominal_scale`（名義標註）",
@@ -1106,7 +1163,7 @@
       }
     },
     {
-      "id": "C057",
+      "id": "C060",
       "file": "agent/metacognition/audit.md",
       "locator": "L353",
       "text": "與 `geometry_scale`（幾何尺度）；整體 H/D 須進幾何門驗收項",
@@ -1125,7 +1182,7 @@
       }
     },
     {
-      "id": "C058",
+      "id": "C061",
       "file": "agent/metacognition/audit.md",
       "locator": "L355",
       "text": "**只登記的標註↔像素衝突須聲明在哪層產物生效或明確不生效**；",
@@ -1144,7 +1201,7 @@
       }
     },
     {
-      "id": "C059",
+      "id": "C062",
       "file": "agent/metacognition/audit.md",
       "locator": "L358",
       "text": "舊檔降歷史旁證、不刪不改名；v2 網格 1024 面與旋轉不變性 True；",
@@ -1163,7 +1220,7 @@
       }
     },
     {
-      "id": "C060",
+      "id": "C063",
       "file": "agent/metacognition/audit.md",
       "locator": "L363",
       "text": "UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。",
@@ -1182,7 +1239,7 @@
       }
     },
     {
-      "id": "C061",
+      "id": "C064",
       "file": "agent/metacognition/audit.md",
       "locator": "L367",
       "text": "進入「只登記 / 只作旁證 / 不取平均 / 衝突 / 降歷史旁證 / UNSET 未填 / 名義標註」",
@@ -1201,7 +1258,7 @@
       }
     },
     {
-      "id": "C062",
+      "id": "C065",
       "file": "agent/metacognition/audit.md",
       "locator": "L374",
       "text": "**只登記的衝突須聲明在哪層產物生效或明確不生效**；",
@@ -1220,7 +1277,7 @@
       }
     },
     {
-      "id": "C063",
+      "id": "C066",
       "file": "agent/metacognition/audit.md",
       "locator": "L380",
       "text": "UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。",
@@ -1239,7 +1296,45 @@
       }
     },
     {
-      "id": "C064",
+      "id": "C067",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L389",
+      "text": "不出數值、不取平均；線框三視供經緯分布律；",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "平均/混用層（三份讀數並列登記）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "arbitration.effective",
+            "expect": "step-31 四真源组的渲染三视正视图（0.6049）"
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-4"
+      }
+    },
+    {
+      "id": "C068",
+      "file": "agent/metacognition/audit.md",
+      "locator": "L397",
+      "text": "UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C069",
       "file": "skills/expert-panel/SKILL.md",
       "locator": "L75",
       "text": "4 位小数重合、量纲不同；step-23 量纲登记只覆盖 0.221 一组。**只登记派单，不改数值**。",
@@ -1258,7 +1353,7 @@
       }
     },
     {
-      "id": "C065",
+      "id": "C070",
       "file": "skills/expert-panel/SKILL.md",
       "locator": "L86",
       "text": "> 全绿 ≠ 元认知满意；UNSET 未填；引擎 7、技能不增、增长形态 15。",
@@ -1277,7 +1372,7 @@
       }
     },
     {
-      "id": "C066",
+      "id": "C071",
       "file": "skills/expert-panel/SKILL.md",
       "locator": "L89",
       "text": "## 派单落地：升级水洗（step-33 · G-67）",
@@ -1296,7 +1391,7 @@
       }
     },
     {
-      "id": "C067",
+      "id": "C072",
       "file": "skills/expert-panel/SKILL.md",
       "locator": "L102",
       "text": "> UNSET 未填、阈值/判据数不放宽、引擎 7、技能不增、增长形态 15。",
@@ -1315,7 +1410,7 @@
       }
     },
     {
-      "id": "C068",
+      "id": "C073",
       "file": "skills/expert-panel/SKILL.md",
       "locator": "L109",
       "text": "并列登记、不取平均，A/B 只作形制旁证。旧几何 0.7143 沿用名义标注、偏高 18.09%。",
@@ -1334,7 +1429,7 @@
       }
     },
     {
-      "id": "C069",
+      "id": "C074",
       "file": "skills/expert-panel/SKILL.md",
       "locator": "L111",
       "text": "冲突只登记未落几何层；step-32/33 的审核与量纲面板也未让它生效。",
@@ -1353,7 +1448,7 @@
       }
     },
     {
-      "id": "C070",
+      "id": "C075",
       "file": "skills/expert-panel/SKILL.md",
       "locator": "L113",
       "text": "旧档降历史旁证不删不改名；`washer_ratio_gate.py` 20/20。",
@@ -1372,7 +1467,7 @@
       }
     },
     {
-      "id": "C071",
+      "id": "C076",
       "file": "skills/expert-panel/SKILL.md",
       "locator": "L114",
       "text": "**新规则**：只登记的冲突须声明在哪层产物生效；整体尺度比值进几何门。",
@@ -1391,7 +1486,7 @@
       }
     },
     {
-      "id": "C072",
+      "id": "C077",
       "file": "skills/expert-panel/SKILL.md",
       "locator": "L120",
       "text": "`scripts/claim_chain.py` 把「只登记 / 只作旁证 / 不取平均 / 冲突 / 降历史旁证 /",
@@ -1410,7 +1505,7 @@
       }
     },
     {
-      "id": "C073",
+      "id": "C078",
       "file": "skills/expert-panel/SKILL.md",
       "locator": "L121",
       "text": "UNSET 未填 / 名义标注」统一为悬置声明，每条必须带",
@@ -1429,7 +1524,7 @@
       }
     },
     {
-      "id": "C074",
+      "id": "C079",
       "file": "skills/expert-panel/SKILL.md",
       "locator": "L127",
       "text": "每轮全门清单固定带此 gate；引擎 7、技能不增、增长形态 15、UNSET 未填。",
@@ -1448,7 +1543,26 @@
       }
     },
     {
-      "id": "C075",
+      "id": "C080",
+      "file": "skills/expert-panel/SKILL.md",
+      "locator": "L138",
+      "text": "`vessel_3d_gate.py` 18/18；引擎 7、技能不增、增长形态 15、UNSET 未填。",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "工藝常數層（不填、不臆造）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_gate.json",
+            "field": "checks.R-18 体系不膨胀.pass",
+            "expect": true
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-18"
+      }
+    },
+    {
+      "id": "C081",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L124",
       "text": "口径不同，只登记不互判；用代理网格的「等宽」去证明真源回转性就是 R58 再犯。",
@@ -1467,7 +1581,7 @@
       }
     },
     {
-      "id": "C076",
+      "id": "C082",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L125",
       "text": "2. **真源同名异物登记，不静默混用**：题头 `A=120.0mm`（图纸基准，配 U=10mm 网格）",
@@ -1486,7 +1600,7 @@
       }
     },
     {
-      "id": "C077",
+      "id": "C083",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L128",
       "text": "3. **历史资产矛盾只登记、不擅自修**：`wire6` 六相确为同版式（两两相关 0.833~0.949），",
@@ -1505,7 +1619,7 @@
       }
     },
     {
-      "id": "C078",
+      "id": "C084",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L135",
       "text": "> UNSET 未填；引擎仍 7、技能不增、增长形态仍 15。",
@@ -1524,7 +1638,7 @@
       }
     },
     {
-      "id": "C079",
+      "id": "C085",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L198",
       "text": "> 不改 `dna.json` / spec / 2D 真源 / wire6 / 既有网格 / 阈值；UNSET 未填，概念级非工程图纸。",
@@ -1543,7 +1657,7 @@
       }
     },
     {
-      "id": "C080",
+      "id": "C086",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L220",
       "text": "wire6 造型挂错名）**只登记不擅修**；清单原全文逐字为现文件前缀，由门机检。",
@@ -1562,7 +1676,7 @@
       }
     },
     {
-      "id": "C081",
+      "id": "C087",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L224",
       "text": "> UNSET 未填，概念级非工程图纸。",
@@ -1581,7 +1695,7 @@
       }
     },
     {
-      "id": "C082",
+      "id": "C088",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L236",
       "text": "三处案例矛盾只登记不擅修；UNSET 未填。",
@@ -1600,7 +1714,7 @@
       }
     },
     {
-      "id": "C083",
+      "id": "C089",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L244",
       "text": "用户点名 4 张水洗真源图 → 按 **R49** 成为当前有效真源，旧 `specs/washer_rotational.json` 降历史旁证。",
@@ -1619,7 +1733,7 @@
       }
     },
     {
-      "id": "C084",
+      "id": "C090",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L254",
       "text": "350 标为竖直线），按 R49 不取平均、不改文字迁就，形制比例全由实测导出（足径 188.754 而非 200）。",
@@ -1638,7 +1752,7 @@
       }
     },
     {
-      "id": "C085",
+      "id": "C091",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L255",
       "text": "旧档不删不改名、wire6 等既有矛盾只登记；名義尺寸不构成工程尺寸、UNSET 未填。",
@@ -1657,7 +1771,7 @@
       }
     },
     {
-      "id": "C086",
+      "id": "C092",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L273",
       "text": "## 水洗长宽比量纲标签（step-33 · 派单落地）",
@@ -1676,7 +1790,7 @@
       }
     },
     {
-      "id": "C087",
+      "id": "C093",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L281",
       "text": "名义 350/250/200 与像素冲突 3 条仍只登记、不取平均、不回填几何。",
@@ -1695,7 +1809,7 @@
       }
     },
     {
-      "id": "C088",
+      "id": "C094",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L287",
       "text": "A 轴测线框 0.5664、B 渲染实物 0.6494（皆含俯角/口面展开/接地阴影，**只作形制旁证**）、",
@@ -1714,7 +1828,7 @@
       }
     },
     {
-      "id": "C089",
+      "id": "C095",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L288",
       "text": "C 有效正投影 0.6049（唯一可出复刻数值）；名义标注 0.7143 不生效于 v2 几何。",
@@ -1738,7 +1852,7 @@
       }
     },
     {
-      "id": "C090",
+      "id": "C096",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L290",
       "text": "整体 H 却沿用标注，冲突只登记在 `label_vs_pixel_conflicts` 未落几何层。",
@@ -1757,7 +1871,7 @@
       }
     },
     {
-      "id": "C091",
+      "id": "C097",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L291",
       "text": "**规则**：只登记的标注↔像素冲突须声明在哪层产物生效；整体尺度比值须进几何门；",
@@ -1776,7 +1890,7 @@
       }
     },
     {
-      "id": "C092",
+      "id": "C098",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L292",
       "text": "`nominal_scale` 与 `geometry_scale` 在 spec 层显式分开；轴测/产品视角不取平均。",
@@ -1795,7 +1909,7 @@
       }
     },
     {
-      "id": "C093",
+      "id": "C099",
       "file": "skills/projection-visibility/SKILL.md",
       "locator": "L298",
       "text": "只登记的冲突必须声明在哪层产物生效或明确不生效；整体尺度类比值须进几何门；",
@@ -1814,7 +1928,26 @@
       }
     },
     {
-      "id": "C094",
+      "id": "C100",
+      "file": "skills/projection-visibility/SKILL.md",
+      "locator": "L308",
+      "text": "只作形制旁证）、线框三视（经纬分布律）。实测 H/D 0.92、口/腹 0.5812、足/腹 0.4910、",
+      "disposition": {
+        "kind": "inert",
+        "active_layer": "",
+        "inert_layer": "正投影復刻數值層（不取平均、不回填幾何）",
+        "evidence": [
+          {
+            "file": "runs/washer_ratio_truth/measurements.json",
+            "field": "measurements.C_orthographic.height_over_equator",
+            "expect": 0.6049
+          }
+        ],
+        "gate_item": "washer_ratio_gate R-3"
+      }
+    },
+    {
+      "id": "C101",
       "file": "skills/vector-sop/SKILL.md",
       "locator": "L53",
       "text": "另一份真源，冲突不得沿用；实物/渲染图只作形制旁证不出复刻数值。",
@@ -1833,7 +1966,7 @@
       }
     },
     {
-      "id": "C095",
+      "id": "C102",
       "file": "skills/vector-sop/SKILL.md",
       "locator": "L64",
       "text": "其余降历史旁证，不取平均、不静默混用、不改文字迁就。",
@@ -1853,17 +1986,18 @@
     }
   ],
   "echoes": {
-    "CHANGELOG.md": 76,
+    "CHANGELOG.md": 79,
     "case_dual_result.html": 4,
-    "claim_chain_result.html": 12,
+    "claim_chain_result.html": 11,
     "expert_audit_result.html": 6,
     "line_density_result.html": 2,
-    "progress.html": 22,
+    "progress.html": 19,
     "project_upgrade_result.html": 6,
     "rhino_guide.html": 1,
     "rhino_p2p3.html": 1,
     "rhino_p4p5.html": 3,
     "two_body_result.html": 1,
+    "vessel_3d.html": 13,
     "washer_3d.html": 8,
     "washer_3d_upgraded.html": 17,
     "washer_3d_v2.html": 44,
@@ -1931,6 +2065,8 @@
     "runs/sdf_reverse_check.json": 1,
     "runs/step23_gate.json": 2,
     "runs/two_body_gate.json": 2,
+    "runs/vessel_3d_data.json": 9,
+    "runs/vessel_3d_gate.json": 3,
     "runs/washer_3d_data.json": 3,
     "runs/washer_3d_gate.json": 1,
     "runs/washer_3d_v2_data.json": 20,
@@ -1947,7 +2083,7 @@
     "scripts/build_gallery.py": 1,
     "scripts/build_line_density_board.py": 1,
     "scripts/build_line_density_html.py": 2,
-    "scripts/build_progress_html.py": 22,
+    "scripts/build_progress_html.py": 19,
     "scripts/build_project_upgrade_html.py": 4,
     "scripts/build_proportion_html.py": 2,
     "scripts/build_rhino_guide.py": 2,
@@ -1957,6 +2093,7 @@
     "scripts/build_step23_board.py": 3,
     "scripts/build_two_body_board.py": 1,
     "scripts/build_two_body_html.py": 1,
+    "scripts/build_vessel_3d.py": 16,
     "scripts/build_washer_3d.py": 8,
     "scripts/build_washer_3d_v2.py": 3,
     "scripts/build_washer_form_board.py": 5,
@@ -2008,6 +2145,7 @@
     "scripts/two_body_gate.py": 2,
     "scripts/vector_drafting.py": 1,
     "scripts/vector_sop_gate.py": 3,
+    "scripts/vessel_3d_gate.py": 8,
     "scripts/washer_3d_gate.py": 2,
     "scripts/washer_form_gate.py": 11,
     "scripts/washer_form_truth.py": 15,
@@ -2035,8 +2173,8 @@
     "specs/washer_biconical_truth.json": 3,
     "specs/washer_biconical_v2_truth.json": 9,
     "agent/guidance/ledger.md": 9,
-    "agent/guidance/retro.md": 51,
-    "agent/metacognition/audit.md": 31,
+    "agent/guidance/retro.md": 55,
+    "agent/metacognition/audit.md": 35,
     "agent/self-improvement/engine.md": 3,
     "design/B_mesh/B_mesh_report.json": 1,
     "projects/bodhi-teapot-reference/案例清單.md": 3,
@@ -2070,7 +2208,7 @@
     "projects/prajna-handle-teapot/model/step02/02_三維_拓撲線框.svg": 2,
     "projects/prajna-handle-teapot/model/step02/03_三視與三維互證板.svg": 2,
     "runs/case_dual_analysis/experiments.json": 4,
-    "runs/claim_chain/registry.json": 158,
+    "runs/claim_chain/registry.json": 175,
     "runs/concept_product/concept_product_gate.json": 1,
     "runs/dome_global/balance_gate.json": 1,
     "runs/dome_global/geometry_truth.json": 1,
@@ -2105,6 +2243,7 @@
     "runs/vector_sop/z5_zone_state.json": 2,
     "runs/vector_sop/z6_layout_measurement.json": 1,
     "runs/vector_sop/z6_zone_state.json": 1,
+    "runs/vessel_truth/measurements.json": 9,
     "runs/washer_form_truth/measurements.json": 9,
     "runs/washer_form_truth/rebuild.json": 3,
     "runs/washer_ratio_truth/measurements.json": 11,
@@ -2113,8 +2252,8 @@
     "runs/wireframe/prajna_fit_100.json": 1,
     "runs/wireframe/prajna_step02.json": 1,
     "runs/wireframe/prajna_step02_gate.json": 1,
-    "skills/expert-panel/SKILL.md": 17,
-    "skills/projection-visibility/SKILL.md": 22,
+    "skills/expert-panel/SKILL.md": 18,
+    "skills/projection-visibility/SKILL.md": 23,
     "skills/vector-sop/SKILL.md": 4
   },
   "excluded": [
@@ -2123,16 +2262,22 @@
       "locator": "L350",
       "text": "按 R49 指定有效正投影真源；軸測/產品視角圖只作形制旁證、不出複刻數值，",
       "reason": "否定/無關語境（非落實聲明）"
+    },
+    {
+      "file": "agent/metacognition/audit.md",
+      "locator": "L388",
+      "text": "**鐵律**：墨線三視為有效正投影可出複刻數值；兩張實物圖只作形制旁證、",
+      "reason": "否定/無關語境（非落實聲明）"
     }
   ],
-  "excluded_count": 1,
+  "excluded_count": 2,
   "honesty": "處置為機制輪：不改幾何 / 閾值 / 真源 / 舊檔；只新增掃描與門，並把一條仍活著的文字層↔產物層斷裂修到實測口徑；UNSET 未填；概念級非工程圖紙",
   "evaluation": {
     "unbound": [],
     "bad_active": [],
     "backflow": [],
-    "nodes": 95,
-    "echo_hits": 1408,
+    "nodes": 102,
+    "echo_hits": 1489,
     "active_evidence_checked": 14,
     "all_pass": true
   }
