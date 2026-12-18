@@ -1,0 +1,125 @@
+{
+  "version": "step-37",
+  "name": "盛開蓮花 · 九蓮子 · 形制參考台賬（只讀）",
+  "user_doc": {
+    "file": "盛开莲花_九莲子_3D可旋转_离线版 (1).html",
+    "bytes": 718120,
+    "kind": "離線版 HTML，內聯 3D 引擎 UMD；8 參數滑塊 / 5 配色 / 3 模式 / 自動轉 / 復位 / 折疊面板"
+  },
+  "arbitration": {
+    "rule": "R49：用戶點名的離線版 HTML 為本輪形制與交互的有效參考；其內聯引擎源碼只作技術背景、不引入本頁；既有 spec/dna/網格/閾值/門與既有案例歸屬明確不生效",
+    "effective": "用戶離線版 HTML 的參數範圍、色系、九宮格形制",
+    "inert": [
+      "內聯 3D 引擎 UMD 源碼",
+      "既有 spec/dna/網格/閾值/門",
+      "既有案例歸屬"
+    ]
+  },
+  "form_parameters": {
+    "layers": [
+      2,
+      6,
+      4
+    ],
+    "count": [
+      6,
+      20,
+      12
+    ],
+    "open": [
+      0.15,
+      1,
+      0.55
+    ],
+    "curl": [
+      0,
+      1,
+      0.4
+    ],
+    "pod": [
+      0.7,
+      1.4,
+      1.0
+    ],
+    "seed": [
+      0.6,
+      1.4,
+      1.0
+    ],
+    "grad": [
+      0,
+      1.5,
+      1.0
+    ],
+    "n": [
+      6,
+      48,
+      32
+    ],
+    "palette": [
+      "pink",
+      "white",
+      "gold",
+      "sunset",
+      "lotus"
+    ],
+    "mode": [
+      "solid",
+      "wire",
+      "xray"
+    ],
+    "note": "三元組為 [min,max,default]；n 為復刻之外的升級項（線密度譜系）；每層瓣數 round(count·(0.6+0.4·frac))，層相位 L·0.3",
+    "param_slider_keys": [
+      "layers",
+      "count",
+      "open",
+      "curl",
+      "pod",
+      "seed",
+      "grad",
+      "n"
+    ]
+  },
+  "form_truth": {
+    "petal": "貝塞爾花瓣輪廓 → 擠出面 + 脊線隆起；len=1.5+0.9·frac、wid=0.5+0.28·frac、ringR=0.35+0.55·frac",
+    "pod": "Cylinder(0.15·pod, 0.62·pod, 0.7·pod, 32) + 頂面圓盤",
+    "seeds": "九宮格 3×3，spacing=0.26·pod，sr=0.11·seed，孔環 sr·0.9 / sr·1.15",
+    "stem": "Cylinder(0.07,0.09,1.6,12)",
+    "gradient": "瓣根深 → 瓣尖淺，尖端 glow 提亮，grad 控制強度"
+  },
+  "disposition": [
+    {
+      "claim": "用戶離線版為形制與交互有效參考",
+      "kind": "active",
+      "active_layer": "本頁 8 參數範圍 / 5 配色 / 九宮格形制 / 三模式 / 折疊面板",
+      "inert_layer": "既有 spec / dna / 網格 / 閾值 / 門、既有案例歸屬（明確不生效，未動）",
+      "evidence": "runs/lotus_truth/form_reference.json · form_parameters / form_truth",
+      "gate_item": "lotus_3d_gate L-3 / L-4"
+    },
+    {
+      "claim": "內聯 3D 引擎源碼不引入",
+      "kind": "inert",
+      "active_layer": "",
+      "inert_layer": "本頁技術層（零 3D 庫、零外鏈、手寫旋轉矩陣與深度排序）",
+      "evidence": "lotus_3d.html 無 <script src> / 無 UMD 引擎內聯",
+      "gate_item": "lotus_3d_gate L-9"
+    },
+    {
+      "claim": "不裁決既有案例歸屬",
+      "kind": "inert",
+      "active_layer": "",
+      "inert_layer": "既有案例歸屬（不新建案例目錄、不改名、不改舊檔）",
+      "evidence": "disposition[0].inert_layer",
+      "gate_item": "TASK-114 待點名"
+    }
+  ],
+  "self_audit": [
+    {
+      "where": "lotus_3d_gate L-3",
+      "type": "判据对象定义",
+      "detail": "初版遍歷所有 len==3 的 form_parameters 列表，把 mode=[solid,wire,xray] 誤當成參數滑塊三元組，L-3 判紅",
+      "fix": "改顯式 param_slider_keys 八鍵（含升級項 n）；palette/mode 由 L-4 單獨驗；閾值與讀數未動"
+    }
+  ],
+  "honesty": "用戶離線版為 AI 生成 HTML、含內聯引擎，只作形制與交互參考，非工程圖紙；本頁色值取自參考的色系預設（只讀登記），幾何與渲染獨立實現；花瓣輪廓為貝塞爾近似、蓮子為等角線段環，非 NURBS/布林精確求交；n 線密度為顯示層等角重採樣示意；UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15"
+}

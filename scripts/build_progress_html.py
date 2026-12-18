@@ -24,7 +24,9 @@ IMGS=[
   "暖白瓷 / 白模线框 / 黑陶铁釉"),
  ("穹顶/全球视角复刻创造对照板","runs/dome_global/穹頂全球_復刻創造對照板.png",
   "9 复刻锚点 / 8 创造自由度，平衡系数 0.5294、镜像版仅 0.324"),
- ("鼓腹陶罐 3D 四相位预览（step-36）","design/18_鼓腹陶罐_3D四相位.png",
+ ("莲花 3D 四相位预览（step-37 复刻升级）","design/19_蓮花_四相位.png",
+  "同一 buildGeometry 线段的四相位；pitch 64° 见九宫格 9 粒莲子"),
+ ("鼓腹陶罐 3D 四相位预览（step-37）","design/18_鼓腹陶罐_3D四相位.png",
   "同一 896 顶点 / 1792 面几何的四相位旋转预览；外凸鼓腹曲线，pitch 58° 见三同心环"),
  ("落实链对照板（step-35 吃一堑长一智 / 学即行）","design/17_落實鏈_吃一塹長一智.png",
   "一堑→一智→即行 / 87 权威节点 / 反事实 3 红 1 绿 / 挂进复跑链"),
@@ -102,6 +104,7 @@ GATES=[
  ("长高比升级门","20/20","step-34：有效真源 0.6049 校正、v2 几何与门"),
  ("落实链门","20/20","step-35：悬置声明 disposition、反事实 3 红 1 绿"),
  ("新真源 3D 门","18/18","step-36：鼓腹陶罐 3D 可旋转、双锥反事实判红"),
+ ("莲花 3D 门","20/20","step-37：复刻升级、零 3D 库、两组反事实判红"),
  ("概念级产品门","10/10","画册 + 主视觉 + 名义规格表"),
  ("复刻创作平衡门","11/11","9 复刻锚点 / 8 创造自由度"),
  ("严谨性全仓扫描","11/11","AST 声明即须用 / Nyquist"),
@@ -164,7 +167,7 @@ footer{{background:#0d1b1c;color:#8fc6cd;padding:22px 18px;font-size:12px;text-a
 a.ext{{color:var(--cyan)}}
 </style></head><body>
 <header><div class="wrap"><h1>萬有靈助 · 般若自在燒壺｜進度總覽</h1>
-<div class="sub">進度 + 結果展示｜最新 step-36 新真源組鼓腹陶罐 3D 可旋轉 · H/D 0.92 · 896 頂點 / 1792 面 · 零圓原語 · 內容口徑截至提交 <code>fce3b25</code>（680 檔案，工作區乾淨；本頁為其後的展示提交）</div>
+<div class="sub">進度 + 結果展示｜最新 step-37 盛開蓮花九蓮子 3D 可旋轉 · 復刻升級 · 3156 線段 / 2688 面 · 零 3D 庫 · 內容口徑截至提交 <code>__HASH13__</code>（__N13__ 檔案，工作區乾淨；本頁為其後的展示提交）</div>
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
@@ -175,25 +178,26 @@ a.ext{{color:var(--cyan)}}
 <h2 id="now">一、當前狀態</h2>
 <div class="cards">
 <div class="card"><b>INTEGRATION</b><span>階段：六區全閉環，換擋整合審核</span></div>
-<div class="card"><b>step-36</b><span>3D 產物輪，18/18 門</span></div>
-<div class="card"><b>42 門全綠</b><span>含 3 Rhino 門 + 15 設計門，既有門未破壞</span></div>
+<div class="card"><b>step-37</b><span>復刻升級輪，20/20 門</span></div>
+<div class="card"><b>43 門全綠</b><span>含 3 Rhino 門 + 16 設計門，既有門未破壞</span></div>
 <div class="card"><b>7 引擎</b><span>1D/2D/3D/4D + 融合/升維/360 認知環</span></div>
 <div class="card"><b>503+ 檔案</b><span>本地/遠端一致，已同步 GitHub</span></div>
 <div class="card"><b>98 / 100</b><span>按當前判據置信度，不宣稱完美</span></div>
 </div>
 
-<h3>最近一輪（step-36）做了什麼 · 新真源組 3D 可旋轉</h3>
+<h3>最近一輪（step-37）做了什麼 · 蓮花 3D 復刻並升級</h3>
 <ul>
-<li><b>4 張真源分工</b>：墨線三視（有效正投影，可出複刻數值）、兩張實物圖
-（含側光/俯角/接地陰影，只作形制旁證、不出數值、不取平均）、線框三視（經緯分布律）。</li>
-<li><b>實測形制</b>：H/D <b>0.9200</b>、口/腹 0.5812、足/腹 0.4910、赤道自底 0.5087·H、
-俯視三環 1/0.6837/0.5744 無放射、線框 14 緯 × 17 經；母線是<b>外凸鼓腹曲線</b>，
-不是水洗 v2 的雙錐直線。</li>
-<li><b>真出 3D</b>：D=120 / H=110.4 概念口徑，<b>896 頂點 / 1792 面 / 28 環 / 每環 32 等角線段</b>；
-拖拽 yaw/pitch、縮放、自動旋轉、n 滑塊、三模式；<b>零圓/橢圓原語、零外鏈、零 3D 庫</b>。</li>
-<li><b>落實鏈學即行</b>：disposition 三條寫明生效層（本頁幾何與 10 節點台賬）與明確不生效層
-（既有 spec/dna/網格/閾值/門、既有案例歸屬）；<b>不裁決、不改名、舊檔一字未改</b>。
-18/18 門、無頭真跑全綠、雙錐直線反事實判紅；自查 4 處檢測對象/判據定義修正。</li>
+<li><b>復刻</b>：用戶 718KB 離線版 HTML 的 8 參數範圍與預設、5 配色、實體/線稿/透視三模式、
+自動轉、復位、折疊面板、HUD、加載層、中央蓮蓬、九宮格 3×3 蓮子、孔環、花莖、瓣根→瓣尖漸變。</li>
+<li><b>更好</b>：零 3D 庫 / 零外鏈 / <b>零圓橢圓原語</b>，單文件 <b>21KB</b>；
+新增線密度 n 譜系 6–48、九蓮子點選編號高亮、實時 360° 相位與線段/面讀數、落實鏈面板、
+無頭真跑與反事實門。</li>
+<li><b>幾何單一真源</b>：<code>scripts/lotus_geometry.js</code> 的 <code>buildGeometry(P,n)</code>，
+HTML 內嵌同一份、Node 匯出、Python 獨立投影出四相位圖（第二路徑互證）；
+<b>3156 線段 / 2688 面 / 38 瓣 / 9 蓮子 / 32 段等角環</b>。</li>
+<li><b>落實鏈學即行</b>：用戶 HTML 為形制與交互有效參考（只讀），其內聯引擎源碼、
+既有 spec/dna/網格/閾值/門與案例歸屬<b>明確不生效</b>；20/20 門，
+八/十蓮子與引入外部引擎兩組反事實判紅；不裁決歸屬、舊檔一字未改。</li>
 </ul>
 <div class="note">本頁由 <code>scripts/build_progress_html.py</code> 可復跑生成；{len(IMGS)} 張圖全部 base64 內嵌（約 {round(total_kb)} KB），
 雙擊即完整顯示、不依賴任何外部檔案。生成腳本末尾做外鏈資源斷言，結果 <code>external_resource_refs: 0</code>。</div>
@@ -264,6 +268,7 @@ a.ext{{color:var(--cyan)}}
  ("長高比升級","20/20","step-34：0.6049 校正、v2 幾何、20 項門"),
  ("落實鏈","20/20","step-35：disposition、反事實 3 紅 1 綠"),
  ("新真源 3D","18/18","step-36：鼓腹陶罐、896/1792、18 項門"),
+ ("蓮花 3D","20/20","step-37：復刻升級、3156/2688、20 項門"),
 ],3)}</tbody></table>
 
 <h2 id="gates">三、全門狀態（可復跑證據）</h2>
@@ -287,19 +292,21 @@ a.ext{{color:var(--cyan)}}
 <li><b>v3.0.0</b> 判據自審 922/1000 → <b>v3.1.0</b> 四令導 933 → <b>v3.2.0</b> 七引擎相位互證 9360/10000 → <b>v3.3.0</b> 穹頂/全球視角 → <b>v3.4.0</b> 概念級產品</li>
 <li><b>v3.5.0</b> 三視圖線框 100% 適配；其後 step-08 ~ step-20 為 <code>main</code> 增量（tag 未重打，指向各自版本快照）</li>
 <li><b>step-18</b> Rhino P0→P9 手冊 → <b>step-19</b> P2/P3 逐命令 → <b>step-20</b> P4/P5 逐命令（模板第 5 條落地）
-→ <b>step-21</b> 回到設計本身 → <b>step-22</b> 突破 → <b>step-23</b> 優秀同步、差項迭代 → <b>step-24</b> 只管回轉體 → <b>step-25</b> 雙實驗深化技能 → <b>step-26</b> 已知案例雙分析 → <b>step-27</b> 認知歸一 → <b>step-28</b> 用起來 → <b>step-29</b> 已有項目升級 → <b>step-30</b> 水洗 3D 可旋轉 → <b>step-31</b> 形制真源仲裁 → <b>step-32</b> 專家組隊全倉審核 → <b>step-33</b> 升級水洗 → <b>step-34</b> 長高比升級 → <b>step-35</b> 學即行 → <b>step-36</b> 鼓腹陶罐 3D</li>
+→ <b>step-21</b> 回到設計本身 → <b>step-22</b> 突破 → <b>step-23</b> 優秀同步、差項迭代 → <b>step-24</b> 只管回轉體 → <b>step-25</b> 雙實驗深化技能 → <b>step-26</b> 已知案例雙分析 → <b>step-27</b> 認知歸一 → <b>step-28</b> 用起來 → <b>step-29</b> 已有項目升級 → <b>step-30</b> 水洗 3D 可旋轉 → <b>step-31</b> 形制真源仲裁 → <b>step-32</b> 專家組隊全倉審核 → <b>step-33</b> 升級水洗 → <b>step-34</b> 長高比升級 → <b>step-35</b> 學即行 → <b>step-36</b> 鼓腹陶罐 3D → <b>step-37</b> 蓮花 3D 復刻</li>
 <li>引擎第十至十六種增長：判據自審 / 指令驅動設計 / 相位對齊 / 產品收斂 / 真源回歸 / 區級 SOP / 跨區整合 / 複合量反噬檢測</li>
 </ul>
 
 <h2 id="links">七、線上連結</h2>
 <ul>
-<li>倉庫：<a class="ext" href="https://github.com/q1z2q3-debug/wanyou-lingzhu">github.com/q1z2q3-debug/wanyou-lingzhu</a>（最新提交見倉庫；內容口徑 step-36）</li>
+<li>倉庫：<a class="ext" href="https://github.com/q1z2q3-debug/wanyou-lingzhu">github.com/q1z2q3-debug/wanyou-lingzhu</a>（最新提交見倉庫；內容口徑 step-37）</li>
 <li>四案例畫廊：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/gallery/">…/gallery/</a></li>
 <li>融合互證解讀：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/runs/fusion/融合互證引擎解讀.html">…/runs/fusion/</a></li>
 <li>概念級產品畫冊：<code>runs/concept_product/般若自在燒壺_概念級產品畫冊.html</code></li>
 <li>本頁：<a class="ext" href="https://q1z2q3-debug.github.io/wanyou-lingzhu/progress.html">…/progress.html</a></li>
 <li>Rhino 工业级建模指导（P0→P9）：<a class="ext" href="rhino_guide.html">rhino_guide.html</a></li>
 <li>P2 开孔 + P3 壶嘴逐命令实操：<a class="ext" href="rhino_p2p3.html">rhino_p2p3.html</a></li>
+<li>蓮花 3D（step-37 · 可直接拖著轉）：<a class="ext" href="lotus_3d.html">lotus_3d.html</a>、
+<a class="ext" href="lotus_result.html">lotus_result.html</a></li>
 <li>新真源 3D（step-36 · 可直接拖著轉）：<a class="ext" href="vessel_3d.html">vessel_3d.html</a></li>
 <li>落實鏈結果（step-35 · 吃一塹長一智）：<a class="ext" href="claim_chain_result.html">claim_chain_result.html</a></li>
 <li>長高比升級結果（step-34 · 有效真源 0.6049）：<a class="ext" href="washer_ratio_result.html">washer_ratio_result.html</a>
@@ -310,6 +317,9 @@ a.ext{{color:var(--cyan)}}
 <li>水洗形制真源結果（step-31 · 雙錐菱形對照板）：<a class="ext" href="washer_form_result.html">washer_form_result.html</a></li>
 <li>水洗 3D 可旋轉（step-30 · 拖拽旋轉 / n 滑塊 6~48）：<a class="ext" href="washer_3d.html">washer_3d.html</a></li>
 <li>P4 壶把 + P5 壶盖/钮/气孔实操：<a class="ext" href="rhino_p4p5.html">rhino_p4p5.html</a></li>
+<li>step-37 莲花 3D 复刻：<code>lotus_3d.html</code>、<code>lotus_result.html</code>、
+<code>scripts/lotus_geometry.js</code>、<code>runs/lotus_geometry_segments.json</code>、
+<code>design/19_蓮花_四相位.png</code>、<code>runs/lotus_3d_gate.json</code></li>
 <li>step-36 鼓腹陶罐 3D：<code>vessel_3d.html</code>、
 <code>runs/vessel_truth/measurements.json</code>、<code>runs/vessel_3d_data.json</code>、
 <code>design/18_鼓腹陶罐_3D四相位.png</code>、<code>runs/vessel_3d_gate.json</code></li>
@@ -362,6 +372,7 @@ a.ext{{color:var(--cyan)}}
 <li>新真源與歷史真源覆蓋差 0.0814 / 0.2771，均為 AI 生成圖；仲裁是<b>複刻紀律</b>，非圖像真實性判斷。</li>
 <li>俯視 408/419 的 2.7% 差異按用戶點名歸一，屬概念口徑；環數為列能量峰估計、非逐圈計數。</li>
 <li>側視 U 環 / 葉形 / 圓口與俯視直帶為<b>視圖專屬表現層</b>，非三維本體投影；三欄縮放不自洽按各自歸一。</li>
+<li>step-37 复刻类任务：用户离线版只作形制与交互参考，其内联引擎源码明确不生效；TASK-114 归属仍待点名；n 为显示层等角重采样示意。</li>
 <li>step-36 真出 3D 产物但不裁决归属：TASK-112 仍待点名；32 段等角环为显示层重采样示意，非真源 17 经线逐线复刻。</li>
 <li>step-35 为机制轮：未改几何/阈值/真源/旧档；87 节点为权威位点收敛非穷尽全库字面；反事实仅内存注入。</li>
 <li>step-34 为几何修正轮：H/D 由 0.7143 校正到 0.6049，旧档降历史旁证不删不改名；

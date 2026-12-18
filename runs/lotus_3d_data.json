@@ -1,0 +1,206 @@
+{
+  "version": "step-37",
+  "name": "盛開蓮花 · 九蓮子 · 3D 可旋轉",
+  "claim": "圓是線排到極致的視覺效果；本頁所有環與瓣皆由等角線段 / 三角面構成，零圓橢圓原語",
+  "defaults": {
+    "layers": 4,
+    "count": 12,
+    "open": 0.55,
+    "curl": 0.4,
+    "pod": 1,
+    "seed": 1,
+    "grad": 1,
+    "palette": "pink",
+    "n": 32
+  },
+  "palettes": {
+    "pink": {
+      "root": "#c2185b",
+      "tip": "#f8bbd0",
+      "glow": "#fff2f6",
+      "pod": "#7fae5a",
+      "podTop": "#8dbd64",
+      "seed": "#e9d8a6",
+      "stem": "#6f9a4a"
+    },
+    "white": {
+      "root": "#9fb98a",
+      "tip": "#ffffff",
+      "glow": "#f2fff0",
+      "pod": "#7fae5a",
+      "podTop": "#93c46a",
+      "seed": "#e4e0b0",
+      "stem": "#6f9a4a"
+    },
+    "gold": {
+      "root": "#b8860b",
+      "tip": "#ffe9a8",
+      "glow": "#fff8e0",
+      "pod": "#8a9a3f",
+      "podTop": "#a6b455",
+      "seed": "#f0d98a",
+      "stem": "#7a8a3f"
+    },
+    "sunset": {
+      "root": "#e53935",
+      "tip": "#ffcc80",
+      "glow": "#fff0d8",
+      "pod": "#6f9a4a",
+      "podTop": "#8dbd64",
+      "seed": "#e9d8a6",
+      "stem": "#6f9a4a"
+    },
+    "lotus": {
+      "root": "#8e24aa",
+      "tip": "#f48fb1",
+      "glow": "#fce4ec",
+      "pod": "#7fae5a",
+      "podTop": "#8dbd64",
+      "seed": "#e9d8a6",
+      "stem": "#6f9a4a"
+    }
+  },
+  "spectrum": {
+    "4": {
+      "ripple": 0.292893,
+      "analytic": 0.292893,
+      "turn": 90.0
+    },
+    "6": {
+      "ripple": 0.133975,
+      "analytic": 0.133975,
+      "turn": 60.0
+    },
+    "8": {
+      "ripple": 0.072816,
+      "analytic": 0.07612,
+      "turn": 45.0
+    },
+    "12": {
+      "ripple": 0.034074,
+      "analytic": 0.034074,
+      "turn": 30.0
+    },
+    "16": {
+      "ripple": 0.018373,
+      "analytic": 0.019215,
+      "turn": 22.5
+    },
+    "24": {
+      "ripple": 0.007454,
+      "analytic": 0.008555,
+      "turn": 15.0
+    },
+    "32": {
+      "ripple": 0.004604,
+      "analytic": 0.004815,
+      "turn": 11.25
+    },
+    "48": {
+      "ripple": 0.001865,
+      "analytic": 0.002141,
+      "turn": 7.5
+    }
+  },
+  "geometry": {
+    "segments": 3156,
+    "faces": 2688,
+    "seeds": 9,
+    "petals": 38,
+    "ring_segments": 32,
+    "lateral_samples": 4,
+    "longitudinal_steps": 8,
+    "levels": 5
+  },
+  "petalCount": [
+    7,
+    9,
+    10,
+    12
+  ],
+  "seeds": [
+    {
+      "id": 1,
+      "row": 0,
+      "col": 0,
+      "x": -0.26,
+      "y": -0.26,
+      "z": 1.9949999999999999,
+      "sr": 0.11
+    },
+    {
+      "id": 2,
+      "row": 0,
+      "col": 1,
+      "x": 0,
+      "y": -0.26,
+      "z": 1.9949999999999999,
+      "sr": 0.11
+    },
+    {
+      "id": 3,
+      "row": 0,
+      "col": 2,
+      "x": 0.26,
+      "y": -0.26,
+      "z": 1.9949999999999999,
+      "sr": 0.11
+    },
+    {
+      "id": 4,
+      "row": 1,
+      "col": 0,
+      "x": -0.26,
+      "y": 0,
+      "z": 1.9949999999999999,
+      "sr": 0.11
+    },
+    {
+      "id": 5,
+      "row": 1,
+      "col": 1,
+      "x": 0,
+      "y": 0,
+      "z": 1.9949999999999999,
+      "sr": 0.11
+    },
+    {
+      "id": 6,
+      "row": 1,
+      "col": 2,
+      "x": 0.26,
+      "y": 0,
+      "z": 1.9949999999999999,
+      "sr": 0.11
+    },
+    {
+      "id": 7,
+      "row": 2,
+      "col": 0,
+      "x": -0.26,
+      "y": 0.26,
+      "z": 1.9949999999999999,
+      "sr": 0.11
+    },
+    {
+      "id": 8,
+      "row": 2,
+      "col": 1,
+      "x": 0,
+      "y": 0.26,
+      "z": 1.9949999999999999,
+      "sr": 0.11
+    },
+    {
+      "id": 9,
+      "row": 2,
+      "col": 2,
+      "x": 0.26,
+      "y": 0.26,
+      "z": 1.9949999999999999,
+      "sr": 0.11
+    }
+  ],
+  "form_reference": "runs/lotus_truth/form_reference.json",
+  "geometry_source": "scripts/lotus_geometry.js（HTML 內嵌同一份 buildGeometry）"
+}

@@ -1,0 +1,110 @@
+{
+  "version": "step-37",
+  "name": "盛開蓮花 3D 可旋轉門（復刻升級 + 落實鏈 + 反事實）",
+  "checks": {
+    "L-1 交付产物齐全": {
+      "pass": true
+    },
+    "L-2 形制参考台账完整": {
+      "pass": true
+    },
+    "L-3 八参数范围与预设逐项一致": {
+      "pass": true,
+      "detail": {
+        "layers": true,
+        "count": true,
+        "open": true,
+        "curl": true,
+        "pod": true,
+        "seed": true,
+        "grad": true,
+        "n": true
+      }
+    },
+    "L-4 交互与形制复刻": {
+      "pass": true
+    },
+    "L-5 九宫格 3×3 = 9": {
+      "pass": true
+    },
+    "L-6 反事实·八/十莲子必判红": {
+      "pass": true,
+      "note": "與 L-5 同一純函數；蓮子數偏離 9 或編號重複即攔下"
+    },
+    "L-7 几何统计与导出/内嵌一致": {
+      "pass": true
+    },
+    "L-8 单一几何真源": {
+      "pass": true
+    },
+    "L-9 零 3D 库 / 零外链 / 零 UMD 引擎": {
+      "pass": true
+    },
+    "L-10 反事实·引入外部引擎必判红": {
+      "pass": true,
+      "note": "與 L-9 同一純函數"
+    },
+    "L-11 零圆/椭圆原语": {
+      "pass": true
+    },
+    "L-12 无头真跑全绿": {
+      "pass": true
+    },
+    "L-13 升级项（甚至更好）": {
+      "pass": true
+    },
+    "L-14 单文件远小于内联引擎版": {
+      "pass": true
+    },
+    "L-15 落实链 disposition 三条绑定": {
+      "pass": true
+    },
+    "L-16 旧档与既有产物一字未改（文档仅追加）": {
+      "pass": true,
+      "base": "3150e04",
+      "forbidden": [],
+      "doc_append_only": true,
+      "gate_count_only": true
+    },
+    "L-17 既有门全绿": {
+      "pass": true,
+      "gates": 18,
+      "all_pass": 18
+    },
+    "L-18 体系不膨胀": {
+      "pass": true
+    },
+    "L-19 线密度谱系与项目同源": {
+      "pass": true
+    },
+    "L-20 诚实边界完整": {
+      "pass": true
+    }
+  },
+  "passed": 20,
+  "total": 20,
+  "all_pass": true,
+  "counterfactual": {
+    "eight_or_ten_seeds": "判紅",
+    "external_engine": "判紅"
+  },
+  "key_numbers": {
+    "segments": 3156,
+    "faces": 2688,
+    "petals": 38,
+    "seeds": 9,
+    "ring_segments": 32,
+    "html_bytes": 21005,
+    "ref_bytes": 718120,
+    "params": 8,
+    "palettes": 5,
+    "modes": 4,
+    "spectrum": [
+      6,
+      48
+    ],
+    "engines": 7,
+    "growth_forms": 15
+  },
+  "honesty": "用戶離線版為只讀形制與交互參考；其內聯引擎源碼、既有 spec/dna/網格/閾值/門與案例歸屬明確不生效；零 3D 庫/零外鏈/零圓橢圓原語；線密度 n 為顯示層等角重採樣示意；UNSET 未填；概念級非工程圖紙"
+}

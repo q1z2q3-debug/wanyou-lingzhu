@@ -105,8 +105,8 @@
     },
     "A-13 既有门全绿": {
       "pass": true,
-      "gates": 17,
-      "all_pass": 16
+      "gates": 18,
+      "all_pass": 18
     },
     "A-14 rigor_scan 11/11": {
       "pass": true

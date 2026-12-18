@@ -63,9 +63,9 @@
     },
     "X-15 回响与节点分离且显式计数": {
       "pass": true,
-      "echo_hits": 1489,
-      "echo_files": 269,
-      "nodes": 102,
+      "echo_hits": 1534,
+      "echo_files": 275,
+      "nodes": 106,
       "excluded": 2
     },
     "X-16 生效层证据逐条三元组": {
@@ -74,15 +74,15 @@
     },
     "X-17 不生效层逐条声明对象": {
       "pass": true,
-      "inert": 88
+      "inert": 92
     },
     "X-18 本轮修的 honesty 绑定字段实存": {
       "pass": true
     },
     "X-19 既有门全绿": {
       "pass": true,
-      "gates": 17,
-      "all_pass": 16
+      "gates": 18,
+      "all_pass": 18
     },
     "X-20 体系不膨胀 + 诚实边界": {
       "pass": true
@@ -98,11 +98,11 @@
     "V0_actual": "判绿"
   },
   "key_numbers": {
-    "nodes": 102,
-    "echo_hits": 1489,
+    "nodes": 106,
+    "echo_hits": 1534,
     "excluded": 2,
     "active_evidence": 14,
-    "inert": 88,
+    "inert": 92,
     "unbound": 0,
     "bad_active": 0,
     "honesty_fix": "过期 0.567/0.780 → 绑定实测字段",

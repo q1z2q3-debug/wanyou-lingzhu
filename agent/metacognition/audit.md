@@ -395,3 +395,22 @@ UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態
 可跑證據：`scripts/build_vessel_3d.py`、`scripts/vessel_3d_runtime.js`、
 `scripts/vessel_3d_gate.py`、`design/18_鼓腹陶罐_3D四相位.png`。
 UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。
+
+
+## 蓮花 3D 復刻抽檢（第三十七步 · G-71 · 每輪全門清單固定帶）
+進入「復刻 / 外部 HTML 參考 / 蓮花九蓮子」語義時：
+先跑 `scripts/lotus_segments_export.js` 出 `runs/lotus_geometry_segments.json`，
+再跑 `scripts/build_lotus_3d.py`、`scripts/lotus_3d_runtime.js`（無頭真跑）
+與 `scripts/lotus_3d_gate.py` **20/20**。
+**鐵律**：用戶 HTML 為形制與交互有效參考（只讀）；其內聯 3D 引擎源碼、
+既有 spec / dna / 網格 / 閾值 / 門、既有案例歸屬**明確不生效**（不裁決、不改名、不新建案例目錄）。
+幾何只有一份 `scripts/lotus_geometry.js` 的 `buildGeometry(P,n)`，HTML 內嵌同一份；
+八參數範圍與預設須逐項與 `form_reference.json` 一致（用 `param_slider_keys` 顯式八鍵，
+不得遍歷所有 len==3 列表）；九宮格須由 `nine_grid_check()` 判 3×3=9，
+八/十蓮子反事實必判紅；引入外部引擎反事實必判紅。
+零 3D 庫 / 零外鏈 / 零 `<script src>` / 零 UMD 引擎 / 零圓橢圓原語；
+3156 線段 / 2688 面 / 38 瓣 / 9 蓮子 / 32 段等角環；
+單文件 < 718120/4 位元組；四相位預覽由 Python 獨立投影讀同一份匯出。
+可跑證據：`scripts/lotus_geometry.js`、`scripts/build_lotus_3d.py`、
+`scripts/lotus_3d_runtime.js`、`scripts/lotus_3d_gate.py`、`design/19_蓮花_四相位.png`。
+UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。

@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>盛開蓮花 · 九蓮子 · 3D可旋轉｜step-37</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:#eef3f5;
+ font-family:-apple-system,"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif}
+canvas{display:block;touch-action:none}
+.hud{position:fixed;top:14px;left:14px;z-index:10;background:rgba(255,255,255,.82);
+ border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:9px 14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.hud h1{font-size:14px;color:#2b3a2f;letter-spacing:1px}
+.hud p{font-size:11px;color:#7a8a7e;margin-top:2px}
+.hud .live{font-size:10px;color:#4b7c88;margin-top:4px;line-height:1.5}
+.panel{position:fixed;top:14px;right:14px;z-index:10;width:214px;background:rgba(255,255,255,.88);
+ border:1px solid rgba(0,0,0,.08);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.panel .hd{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;cursor:pointer;
+ font-size:12px;color:#2b3a2f;font-weight:600;border-bottom:1px solid rgba(0,0,0,.06)}
+.panel .bd{padding:10px 12px 12px;max-height:76vh;overflow:auto}
+.panel.collapsed .bd{display:none}
+.row{margin:9px 0}.row label{font-size:11px;color:#5a6a5e;display:flex;justify-content:space-between;margin-bottom:3px}
+.row input[type=range]{width:100%;accent-color:#e07aa0}
+.row select{width:100%;padding:5px;border-radius:6px;border:1px solid #e0c8d0;font-size:11px;color:#3a4a3e}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.btn{flex:1;min-width:52px;font-size:11px;padding:6px 4px;border:1px solid rgba(0,0,0,.12);border-radius:8px;
+ background:#fff;color:#3a4a3e;cursor:pointer;text-align:center}
+.btn.on{background:#e07aa0;color:#fff;border-color:#e07aa0}
+.minibtn{width:22px;height:22px;border:none;background:transparent;font-size:16px;color:#8a9a8e;cursor:pointer;line-height:1}
+.fab{position:fixed;top:14px;right:14px;z-index:9;width:40px;height:40px;border-radius:50%;
+ background:#e07aa0;color:#fff;border:none;font-size:18px;cursor:pointer;display:none}
+.hint{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:8;font-size:11px;color:#8a9a8e;
+ background:rgba(255,255,255,.65);padding:4px 12px;border-radius:20px;white-space:nowrap}
+.chain{position:fixed;bottom:44px;left:14px;z-index:9;max-width:330px;background:rgba(255,255,255,.82);
+ border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:8px 11px;font-size:10px;color:#5a6a5e;line-height:1.6}
+.chain b{color:#a8802f}.chain .off{color:#b03a2e}
+#msg{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+ background:#eef3f5;color:#5a6a5e;font-size:13px}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="msg">正在裝載線段幾何…</div>
+<div class="hud"><h1>🪷 盛開的蓮花</h1>
+ <p>中央蓮蓬 · 九粒蓮子（九宮格）· 可旋轉 · 零 3D 庫</p>
+ <div class="live" id="live"></div></div>
+<div class="panel" id="panel"><div class="hd"><span>⚙ 參數</span><button class="minibtn" id="fold">–</button></div>
+<div class="bd">
+ <div class="row"><label>花瓣層數 <span id="vLayers">4</span></label><input type="range" id="layers" min="2" max="6" step="1" value="4"></div>
+ <div class="row"><label>每層瓣數 <span id="vCount">12</span></label><input type="range" id="count" min="6" max="20" step="1" value="12"></div>
+ <div class="row"><label>開放程度 <span id="vOpen">0.55</span></label><input type="range" id="open" min="0.15" max="1" step="0.01" value="0.55"></div>
+ <div class="row"><label>花瓣上揚 <span id="vCurl">0.4</span></label><input type="range" id="curl" min="0" max="1" step="0.01" value="0.4"></div>
+ <div class="row"><label>蓮蓬大小 <span id="vPod">1.0</span></label><input type="range" id="pod" min="0.7" max="1.4" step="0.01" value="1.0"></div>
+ <div class="row"><label>蓮子飽滿 <span id="vSeed">1.0</span></label><input type="range" id="seed" min="0.6" max="1.4" step="0.01" value="1.0"></div>
+ <div class="row"><label>漸變強度 <span id="vGrad">1.0</span></label><input type="range" id="grad" min="0" max="1.5" step="0.01" value="1.0"></div>
+ <div class="row"><label>線密度 n <span id="vN">32</span></label><input type="range" id="n" min="6" max="48" step="2" value="32"></div>
+ <div class="row"><label>配色色系</label><select id="palette">
+  <option value="pink">🌸 粉荷（經典）</option><option value="white">🤍 白蓮（素雅）</option>
+  <option value="gold">🌕 金蓮（佛光）</option><option value="sunset">🔥 晚霞（暖橙）</option>
+  <option value="lotus">💜 紫蓮（夢幻）</option></select></div>
+ <div class="row"><label>蓮子高亮</label><select id="hl"><option value="0">全部</option><option value="1">蓮子 1</option><option value="2">蓮子 2</option><option value="3">蓮子 3</option><option value="4">蓮子 4</option><option value="5">蓮子 5</option><option value="6">蓮子 6</option><option value="7">蓮子 7</option><option value="8">蓮子 8</option><option value="9">蓮子 9</option></select></div>
+ <div class="btns"><div class="btn on" id="mSolid">實體</div><div class="btn" id="mWire">線稿</div>
+  <div class="btn" id="mXray">透視</div><div class="btn" id="mSpec">譜系</div></div>
+ <div class="btns"><div class="btn on" id="rot">▶ 自動轉</div><div class="btn" id="reset">↺ 復位</div></div>
+</div></div>
+<button class="fab" id="fab">⚙</button>
+<div class="hint">拖拽旋轉 · 滾輪/雙指縮放 · 點選蓮子</div>
+<div class="chain"><b>落實鏈 disposition</b>　生效層：本頁參數與幾何（形制參考 = 用戶離線版 HTML，只讀）。
+<span class="off">明確不生效：其內聯 3D 引擎源碼、既有 spec/dna/網格/閾值/門、既有案例歸屬（不裁決、不改名）。</span>
+零圓橢圓原語 · 零外鏈 · n 為顯示層等角重採樣示意 · UNSET 未填 · 概念級非工程圖紙</div>
+<script>
+const D = {"defaults":{"layers":4,"count":12,"open":0.55,"curl":0.4,"pod":1,"seed":1,"grad":1,"palette":"pink","n":32},"palettes":{"pink":{"root":"#c2185b","tip":"#f8bbd0","glow":"#fff2f6","pod":"#7fae5a","podTop":"#8dbd64","seed":"#e9d8a6","stem":"#6f9a4a"},"white":{"root":"#9fb98a","tip":"#ffffff","glow":"#f2fff0","pod":"#7fae5a","podTop":"#93c46a","seed":"#e4e0b0","stem":"#6f9a4a"},"gold":{"root":"#b8860b","tip":"#ffe9a8","glow":"#fff8e0","pod":"#8a9a3f","podTop":"#a6b455","seed":"#f0d98a","stem":"#7a8a3f"},"sunset":{"root":"#e53935","tip":"#ffcc80","glow":"#fff0d8","pod":"#6f9a4a","podTop":"#8dbd64","seed":"#e9d8a6","stem":"#6f9a4a"},"lotus":{"root":"#8e24aa","tip":"#f48fb1","glow":"#fce4ec","pod":"#7fae5a","podTop":"#8dbd64","seed":"#e9d8a6","stem":"#6f9a4a"}},"spectrum":{"4":{"ripple":0.292893,"analytic":0.292893,"turn":90.0},"6":{"ripple":0.133975,"analytic":0.133975,"turn":60.0},"8":{"ripple":0.072816,"analytic":0.07612,"turn":45.0},"12":{"ripple":0.034074,"analytic":0.034074,"turn":30.0},"16":{"ripple":0.018373,"analytic":0.019215,"turn":22.5},"24":{"ripple":0.007454,"analytic":0.008555,"turn":15.0},"32":{"ripple":0.004604,"analytic":0.004815,"turn":11.25},"48":{"ripple":0.001865,"analytic":0.002141,"turn":7.5}},"stats":{"segments":3156,"faces":2688,"seeds":9,"petals":38,"ring_segments":32,"lateral_samples":4,"longitudinal_steps":8,"levels":5},"seeds":[{"id":1,"row":0,"col":0,"x":-0.26,"y":-0.26,"z":1.9949999999999999,"sr":0.11},{"id":2,"row":0,"col":1,"x":0,"y":-0.26,"z":1.9949999999999999,"sr":0.11},{"id":3,"row":0,"col":2,"x":0.26,"y":-0.26,"z":1.9949999999999999,"sr":0.11},{"id":4,"row":1,"col":0,"x":-0.26,"y":0,"z":1.9949999999999999,"sr":0.11},{"id":5,"row":1,"col":1,"x":0,"y":0,"z":1.9949999999999999,"sr":0.11},{"id":6,"row":1,"col":2,"x":0.26,"y":0,"z":1.9949999999999999,"sr":0.11},{"id":7,"row":2,"col":0,"x":-0.26,"y":0.26,"z":1.9949999999999999,"sr":0.11},{"id":8,"row":2,"col":1,"x":0,"y":0.26,"z":1.9949999999999999,"sr":0.11},{"id":9,"row":2,"col":2,"x":0.26,"y":0.26,"z":1.9949999999999999,"sr":0.11}]};
+/* step-37 · 盛開蓮花 · 九蓮子 · 幾何單一真源
+   HTML 頁內嵌本檔同一份 buildGeometry()；Node 匯出給 SVG 對照板與門復用。
+   純線段 / 三角面，零圓橢圓原語、零 3D 庫。 */
+const LOTUS_DEFAULT = {layers:4,count:12,open:0.55,curl:0.4,pod:1.0,seed:1.0,grad:1.0,palette:'pink',n:32};
+const LOTUS_PALETTES = {
+  pink  :{root:'#c2185b',tip:'#f8bbd0',glow:'#fff2f6',pod:'#7fae5a',podTop:'#8dbd64',seed:'#e9d8a6',stem:'#6f9a4a'},
+  white :{root:'#9fb98a',tip:'#ffffff',glow:'#f2fff0',pod:'#7fae5a',podTop:'#93c46a',seed:'#e4e0b0',stem:'#6f9a4a'},
+  gold  :{root:'#b8860b',tip:'#ffe9a8',glow:'#fff8e0',pod:'#8a9a3f',podTop:'#a6b455',seed:'#f0d98a',stem:'#7a8a3f'},
+  sunset:{root:'#e53935',tip:'#ffcc80',glow:'#fff0d8',pod:'#6f9a4a',podTop:'#8dbd64',seed:'#e9d8a6',stem:'#6f9a4a'},
+  lotus :{root:'#8e24aa',tip:'#f48fb1',glow:'#fce4ec',pod:'#7fae5a',podTop:'#8dbd64',seed:'#e9d8a6',stem:'#6f9a4a'}
+};
+function nineGrid(pod,seed){
+  const spacing=0.26*pod, sr=0.11*seed, out=[];
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++)
+    out.push({id:r*3+c+1,row:r,col:c,x:(c-1)*spacing,y:(r-1)*spacing,
+             z:1.94+sr*0.5,sr:sr,holeR:[sr*0.9,sr*1.15]});
+  return out;
+}
+function buildGeometry(P,n){
+  const segs=[],faces=[],TAU=Math.PI*2;
+  const push=(a,b,k,g,sh)=>segs.push([a,b,k,g,sh]);
+  const tri=(a,b,c,k,sh)=>faces.push([a,b,c,k,sh]);
+  const nRing=Math.max(6,Math.round(n));
+  const m=Math.max(2,Math.floor(n/8)), T=8;
+  const L=P.layers;
+  // ---- 花瓣（貝塞爾輪廓近似 → 線段網格 + 三角面）----
+  const petalCount=[];
+  for(let Li=0;Li<L;Li++){
+    const frac=L===1?1:Li/(L-1);
+    const cnt=Math.round(P.count*(0.6+0.4*frac));
+    petalCount.push(cnt);
+    const len=1.5+0.9*frac, wid=0.5+0.28*frac, ringR=0.35+0.55*frac;
+    const tilt=(0.20+1.05*frac)+(1-frac)*(1-P.open)*0.5-P.curl*0.35*(1-frac);
+    const baseZ=0.9+(1-frac)*0.35, st=Math.sin(tilt), ct=Math.cos(tilt);
+    for(let i=0;i<cnt;i++){
+      const a=i/cnt*TAU+Li*0.3, ca=Math.cos(a), sa=Math.sin(a), G=[];
+      for(let ti=0;ti<=T;ti++){
+        const t=ti/T;
+        const hw=wid*0.9*Math.pow(Math.sin(Math.PI*t),0.62)*(1-0.25*t);
+        const rad=ringR+len*st*t, cz=baseZ+len*ct*t+P.curl*len*0.18*t*t, row=[];
+        for(let si=0;si<m;si++){
+          const s=m===1?0:(-1+2*si/(m-1));
+          const ridge=Math.cos(s*Math.PI/2)*0.06*Math.sin(Math.PI*t);
+          row.push([ca*rad-sa*s*hw, sa*rad+ca*s*hw, cz+ridge]);
+        }
+        G.push(row);
+      }
+      for(let si=0;si<m;si++)for(let ti=0;ti<T;ti++)push(G[ti][si],G[ti+1][si],'petal',Li,ti/T);
+      for(let ti=0;ti<=T;ti++)for(let si=0;si<m-1;si++)push(G[ti][si],G[ti][si+1],'petalRib',Li,ti/T);
+      for(let ti=0;ti<T;ti++)for(let si=0;si<m-1;si++){
+        tri(G[ti][si],G[ti+1][si],G[ti+1][si+1],'petal',Li,ti/T);
+        tri(G[ti][si],G[ti+1][si+1],G[ti][si+1],'petal',Li,ti/T);
+      }
+    }
+  }
+  // ---- 蓮蓬 ----
+  const pod=P.pod, zBot=1.20, zTop=1.90, rBot=0.15*pod, rTop=0.62*pod, levels=5;
+  let prev=[];
+  for(let li=0;li<levels;li++){
+    const z=zBot+(zTop-zBot)*li/(levels-1), r=rBot+(rTop-rBot)*li/(levels-1);
+    const rg=[];for(let k=0;k<nRing;k++){const q=k/nRing*TAU;rg.push([r*Math.cos(q),r*Math.sin(q),z]);}
+    for(let k=0;k<nRing;k++)push(rg[k],rg[(k+1)%nRing],'pod',0,li/(levels-1));
+    const step=Math.max(1,Math.floor(nRing/8));
+    if(prev.length)for(let k=0;k<nRing;k+=step)push(prev[k],rg[k],'podMer',0,li/(levels-1));
+    if(li>0)for(let k=0;k<nRing;k++)tri(prev[k],prev[(k+1)%nRing],rg[(k+1)%nRing],'pod',0,li/(levels-1)),
+                                        tri(prev[k],rg[(k+1)%nRing],rg[k],'pod',0,li/(levels-1));
+    prev=rg;
+  }
+  for(let k=0;k<nRing;k+=Math.max(1,Math.floor(nRing/8)))push([0,0,zTop],prev[k],'podTop',0,1);
+  for(let k=0;k<nRing;k++)tri([0,0,zTop],prev[k],prev[(k+1)%nRing],'podTop',0,1);
+  // ---- 九宮格蓮子（3×3 = 9）----
+  const seeds=nineGrid(pod,P.seed), srN=Math.max(6,Math.round(nRing/4));
+  for(const sd of seeds){
+    for(const rr of sd.holeR){
+      const rg=[];for(let k=0;k<srN;k++){const q=k/srN*TAU;rg.push([sd.x+rr*Math.cos(q),sd.y+rr*Math.sin(q),1.905]);}
+      for(let k=0;k<srN;k++)push(rg[k],rg[(k+1)%srN],'hole',sd.id,0.5);
+    }
+    const lat=[];
+    for(let li=0;li<5;li++){
+      const ph=Math.PI*(li+0.5)/5, rr=sd.sr*Math.sin(ph), zz=sd.z+sd.sr*0.82*Math.cos(ph);
+      const rg=[];for(let k=0;k<srN;k++){const q=k/srN*TAU;rg.push([sd.x+rr*Math.cos(q),sd.y+rr*Math.sin(q),zz]);}
+      lat.push(rg);
+      for(let k=0;k<srN;k++)push(rg[k],rg[(k+1)%srN],'seed',sd.id,li/4);
+      if(li>0){
+        for(let k=0;k<srN;k+=2)push(lat[li-1][k],rg[k],'seedMer',sd.id,li/4);
+        for(let k=0;k<srN;k++)tri(lat[li-1][k],lat[li-1][(k+1)%srN],rg[(k+1)%srN],'seed',sd.id,li/4),
+                                 tri(lat[li-1][k],rg[(k+1)%srN],rg[k],'seed',sd.id,li/4);
+      }
+    }
+  }
+  // ---- 莖 ----
+  const stemN=12, stemL=4;let stPrev=[];
+  for(let li=0;li<stemL;li++){
+    const z=-0.3+1.6*li/(stemL-1), r=0.09-(0.09-0.07)*li/(stemL-1), rg=[];
+    for(let k=0;k<stemN;k++){const q=k/stemN*TAU;rg.push([r*Math.cos(q),r*Math.sin(q),z]);}
+    for(let k=0;k<stemN;k++)push(rg[k],rg[(k+1)%stemN],'stem',0,li/(stemL-1));
+    if(stPrev.length)for(let k=0;k<stemN;k+=2)push(stPrev[k],rg[k],'stemMer',0,li/(stemL-1));
+    stPrev=rg;
+  }
+  return {segs:segs,faces:faces,seeds:seeds,petalCount:petalCount,
+          stats:{segments:segs.length,faces:faces.length,seeds:seeds.length,
+                 petals:petalCount.reduce((a,b)=>a+b,0),ring_segments:nRing,
+                 lateral_samples:m,longitudinal_steps:T,levels:levels}};
+}
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const PAL=D.palettes,P=Object.assign({},D.defaults),DEF=Object.assign({},D.defaults);
+let W=1000,H=620,DPR=1,yaw=28*Math.PI/180,pitch=20*Math.PI/180,zoom=1,mode='solid',
+ spin=true,n=32,drag=null,lastPinch=0,hlSeed=0,GEO=null,frame=0;
+function resize(){W=window.innerWidth||1000;H=window.innerHeight||620;DPR=window.devicePixelRatio||1;
+ cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';
+ ctx.setTransform(DPR,0,0,DPR,0,0);draw();}
+function rot(p){const x=p[0],y=p[1],z=p[2],cY=Math.cos(yaw),sY=Math.sin(yaw),cP=Math.cos(pitch),sP=Math.sin(pitch);
+ const x1=x*cY-y*sY,y1=x*sY+y*cY;return [x1,z*cP-y1*sP,y1*cP+z*sP];}
+function project(p){const q=rot(p),s=Math.min(W,H)/4.0*zoom;return [W/2+q[0]*s,H*0.60-q[1]*s,q[2]];}
+function hex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+function mix(a,b,t){const A=hex(a),B=hex(b),t2=Math.max(0,Math.min(1,t));
+ return 'rgb('+Math.round(A[0]+(B[0]-A[0])*t2)+','+Math.round(A[1]+(B[1]-A[1])*t2)+','+Math.round(A[2]+(B[2]-A[2])*t2)+')';}
+function alpha(c,a){return c.replace('rgb(','rgba(').replace(')',','+a+')');}
+function rebuild(){GEO=buildGeometry(P,P.n);}
+function colorOf(k,sh,g){
+ const p=PAL[P.palette]||PAL.pink, L=Math.max(1,P.layers), frac=g/L;
+ let c;
+ if(k==='petal'||k==='petalRib'){c=mix(p.root,p.tip,0.15+0.55*frac+0.30*sh);
+   if(sh>0.82)c=mix(p.root,p.glow,0.45+0.55*(sh-0.82)/0.18*(0.4+0.6*P.grad));}
+ else if(k==='pod'||k==='podMer')c=mix(p.pod,p.podTop,sh);
+ else if(k==='podTop')c=p.podTop;
+ else if(k==='seed'||k==='seedMer')c=mix(p.seed,p.glow,0.10+0.25*sh);
+ else if(k==='hole')c=p.pod;
+ else c=p.stem;
+ return c;}
+function draw(){
+ if(!GEO)rebuild();
+ ctx.fillStyle='#f3f7f8';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#e3ecee';ctx.lineWidth=1;
+ for(let x=0;x<W;x+=44){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+ for(let y=0;y<H;y+=44){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+ const ax=project([0,0,-0.3]),az=project([0,0,2.2]);
+ ctx.strokeStyle='#cfdde0';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(ax[0],ax[1]);ctx.lineTo(az[0],az[1]);ctx.stroke();ctx.setLineDash([]);
+ if(mode!=='wire'){
+  const F=[];for(const f of GEO.faces){const P3=[project(f[0]),project(f[1]),project(f[2])];
+   F.push([P3,f[3],f[4],f[4],(P3[0][2]+P3[1][2]+P3[2][2])/3]);}
+  F.sort((a,b)=>a[4]-b[4]);
+  const a=mode==='xray'?0.16:0.80;
+  for(const [Q,k,sh,g,dep] of F){
+   ctx.fillStyle=alpha(colorOf(k,sh,g),a);
+   ctx.beginPath();ctx.moveTo(Q[0][0],Q[0][1]);ctx.lineTo(Q[1][0],Q[1][1]);ctx.lineTo(Q[2][0],Q[2][1]);ctx.closePath();ctx.fill();}
+ }
+ const S=[];for(const s of GEO.segs){const A=project(s[0]),B=project(s[1]);S.push([A,B,s[2],s[3],s[4],(A[2]+B[2])/2]);}
+ S.sort((x,y)=>x[5]-y[5]);
+ for(const [A,B,k,g,sh,dep] of S){
+  let c=colorOf(k,sh,g),w=1.1,a=1;
+  if(mode==='wire'){w=k==='petal'?1.2:0.8;a=dep<0?0.55:1;}
+  else if(mode==='xray'){w=0.8;a=0.55;}
+  else if(mode==='spec'){const on=k==='pod'&&g===0;c=on?'#a8802f':'#c9d4d6';w=on?2.0:0.6;a=on?1:0.45;}
+  else {w=dep<0?0.6:1.0;a=dep<0?0.35:0.92;}
+  if(hlSeed&&g===hlSeed&&(k==='seed'||k==='seedMer'||k==='hole')){c='#a8802f';w=2.2;a=1;}
+  ctx.strokeStyle=alpha(c,a);ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();}
+ if(mode==='spec'){const pts=[];for(let k=0;k<P.n;k++){const q=k/P.n*Math.PI*2;
+   pts.push(project([0.62*P.pod*Math.cos(q),0.62*P.pod*Math.sin(q),1.90]));}
+  for(const Q of pts){ctx.fillStyle='#b03a2e';ctx.fillRect(Q[0]-2,Q[1]-2,4,4);}}
+ const sp=D.spectrum[String(P.n)]||{ripple:(1-Math.cos(Math.PI/P.n)),turn:360/P.n};
+ document.getElementById('live').textContent='yaw '+(yaw*180/Math.PI).toFixed(1)+'° · pitch '+(pitch*180/Math.PI).toFixed(1)+'°'
+  +' · zoom '+zoom.toFixed(2)+' · n='+P.n+' · '+sp.ripple.toFixed(6)+'\n'
+  +'線段 '+GEO.stats.segments+' / 面 '+GEO.stats.faces+' / 瓣 '+GEO.stats.petals
+  +' / 蓮子 '+GEO.stats.seeds+(hlSeed?' · 高亮 #'+hlSeed:'')+' · '+(mode==='solid'?'實體':mode==='wire'?'線稿':mode==='xray'?'透視':'譜系');
+}
+function setMode(m){mode=m;for(const [id,mm] of [['mSolid','solid'],['mWire','wire'],['mXray','xray'],['mSpec','spec']])
+ document.getElementById(id).className=(mm===m?'btn on':'btn');draw();}
+['mSolid','mWire','mXray','mSpec'].forEach((id,i)=>document.getElementById(id).onclick=()=>
+ setMode(['solid','wire','xray','spec'][i]));
+const binds=[['layers','vLayers',0],['count','vCount',0],['open','vOpen',1],['curl','vCurl',1],
+ ['pod','vPod',1],['seed','vSeed',1],['grad','vGrad',1],['n','vN',0]];
+for(const [id,lb,dec] of binds)document.getElementById(id).oninput=function(){
+ P[id]=parseFloat(this.value);document.getElementById(lb).textContent=dec?this.value:(+this.value);
+ rebuild();draw();};
+document.getElementById('palette').onchange=function(){P.palette=this.value;draw();};
+document.getElementById('hl').onchange=function(){hlSeed=+this.value;draw();};
+document.getElementById('rot').onclick=function(){spin=!spin;this.className=spin?'btn on':'btn';};
+document.getElementById('reset').onclick=()=>{Object.assign(P,DEF);yaw=28*Math.PI/180;pitch=20*Math.PI/180;zoom=1;
+ hlSeed=0;for(const [id,lb,dec] of binds){document.getElementById(id).value=P[id];
+  document.getElementById(lb).textContent=dec?String(P[id]):P[id];}
+ document.getElementById('palette').value='pink';document.getElementById('hl').value='0';
+ rebuild();draw();};
+const panel=document.getElementById('panel'),fab=document.getElementById('fab');
+document.getElementById('fold').onclick=()=>{panel.classList.add('collapsed');fab.style.display='block';};
+fab.onclick=()=>{panel.classList.remove('collapsed');fab.style.display='none';};
+function down(x,y){drag=[x,y];}
+function move(x,y){if(!drag)return;yaw+=(x-drag[0])*0.008;pitch+=(y-drag[1])*0.006;
+ pitch=Math.max(-1.4,Math.min(1.4,pitch));drag=[x,y];draw();}
+cv.addEventListener('mousedown',e=>down(e.offsetX,e.offsetY));
+window.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
+window.addEventListener('mouseup',()=>{drag=null;});
+cv.addEventListener('click',e=>{if(!GEO)return;let best=0,bd=1e9;
+ for(const s of GEO.seeds){const Q=project([s.x,s.y,s.z]),d=Math.hypot(Q[0]-e.offsetX,Q[1]-e.offsetY);
+  if(d<bd){bd=d;best=s.id;}}
+ hlSeed=bd<46?(hlSeed===best?0:best):0;document.getElementById('hl').value=String(hlSeed);draw();});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.45,Math.min(2.8,zoom*(e.deltaY>0?.92:1.08)));draw();},{passive:false});
+cv.addEventListener('touchstart',e=>{e.preventDefault();const t=e.touches[0];down(t.clientX,t.clientY);},{passive:false});
+cv.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches[0];move(t.clientX,t.clientY);
+ if(e.touches.length===2){const a=e.touches[0],b=e.touches[1],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+  if(lastPinch){zoom=Math.max(.45,Math.min(2.8,zoom*d/lastPinch));draw();}lastPinch=d;}},{passive:false});
+cv.addEventListener('touchend',()=>{drag=null;lastPinch=0;},{passive:false});
+function loop(){frame++;if(spin&&frame%2===0){yaw+=0.006;draw();}requestAnimationFrame(loop);}
+rebuild();document.getElementById('msg').style.display='none';resize();loop();
+</script></body></html>
