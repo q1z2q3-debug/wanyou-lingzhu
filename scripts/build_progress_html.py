@@ -167,7 +167,7 @@ footer{{background:#0d1b1c;color:#8fc6cd;padding:22px 18px;font-size:12px;text-a
 a.ext{{color:var(--cyan)}}
 </style></head><body>
 <header><div class="wrap"><h1>萬有靈助 · 般若自在燒壺｜進度總覽</h1>
-<div class="sub">進度 + 結果展示｜最新 step-37 盛開蓮花九蓮子 3D 可旋轉 · 復刻升級 · 3156 線段 / 2688 面 · 零 3D 庫 · 內容口徑截至提交 <code>__HASH13__</code>（__N13__ 檔案，工作區乾淨；本頁為其後的展示提交）</div>
+<div class="sub">進度 + 結果展示｜最新 step-37 盛開蓮花九蓮子 3D 可旋轉 · 復刻升級 · 3156 線段 / 2688 面 · 零 3D 庫 · 內容口徑截至提交 <code>cc7a75b</code>（693 檔案，工作區乾淨；本頁為其後的展示提交）</div>
 </div></header>
 <nav class="wrap" style="max-width:none">
 <a href="#now">當前</a><a href="#chain">分區鏈</a><a href="#gates">全門</a>
