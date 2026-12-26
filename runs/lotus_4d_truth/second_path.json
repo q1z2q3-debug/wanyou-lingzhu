@@ -1,0 +1,19 @@
+{
+  "version": "step-38",
+  "name": "Python 獨立第二路徑（Andrew monotone chain + 360 方位譜）",
+  "d2_hull_area": {
+    "front": 11.553657714499515,
+    "side": 11.470632937669338,
+    "top": 30.290721505540564
+  },
+  "d2_rel_diff_vs_node": {
+    "front": 0.0,
+    "side": 1.548612747921458e-16,
+    "top": 2.3457438464452984e-16
+  },
+  "d3_ripple": 0.032114562650644884,
+  "d3_rel_diff_vs_node": 0.0,
+  "vertices": 6312,
+  "pass": true,
+  "note": "與 Node metrics4D 用同一份 buildGeometry 頂點，但凸包/方位譜演算法在 Python 獨立實作；非外部真值，只證兩條計算路徑不打架"
+}

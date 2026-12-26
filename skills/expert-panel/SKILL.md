@@ -149,3 +149,16 @@ palette/mode 由另一判据单独验——遍历所有 len==3 列表会把 mode
 九宫格用 `nine_grid_check()` 纯函数，八/十莲子反事实必判红；
 `no_engine_check()` 纯函数使引入外部引擎反事实必判红。
 `lotus_3d_gate.py` 20/20；引擎 7、技能不增、增长形态 15、UNSET 未填。
+
+
+## 创造性复刻的审核要点（step-38）
+
+判「复刻」是否真有创造性：查 `runs/lotus_4d_truth/propositions.json` 五条命题
+是否各有可机检测量与门项，而不是只看新增控件数。
+`scripts/lotus_4d_counterfactual.js` 与正式判据共用纯函数，
+8 组反事实（八/十/重复相位、外部引擎、圆原语、三视换源、量纲冒充、非计数栏位）
+必须全判红；`lotus_4d_gate.py` 22/22。
+三计算路径（Node metrics4D / Python 凸包方位谱 / Python 独立旋转投影）
+读同一份 `scripts/lotus_4d_geometry.js`，须逐位吻合，但**是同几何独立实现、非外部真值**。
+Q-19 计数例外须逐行检查实际 diff 并用非计数栏位反事实收紧。
+引擎 7、技能不增、增长形态 15、UNSET 未填、全绿 ≠ 元认知满意。

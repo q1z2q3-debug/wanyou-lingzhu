@@ -43,6 +43,7 @@
 | TASK-090 | G-48 第十四步 | 整合审核手把复门：侧视竖杆/圆盘/圆座、俯视弧带/38圈/涡卷，四张实物图交叉验证，12/12 门 | `integration_handle_state.json`、十张对照放大图、三张重出 SVG+PNG | P1 | ✅ 已閉環 |
 | TASK-091 | G-49 第十五步 | 引擎第十六种增长落地：真源仲裁规则 + 复合量反噬检测，推广到全部建模脚本（候选） | `engine.md` §4.2l、SOP §二补十二、`integration_z1_residual_gate.py` | P2 | ✅ 已登記（推廣全倉為下一輪候選） |
 | TASK-092 | G-50 第十六步 | 手把升级轮：R49 仲裁首次实战、藤编 0.44→0.7975 / 32→48 圈 / 分段管径、拱顶入格，12/12 门 | `integration_handle_upgrade_state.json`、改前改后对照图、三张重出 SVG+PNG | P1 | ✅ 已閉環 |
+| TASK-117 | G-72 第三十八步 | 九莲子四维认知莲花创造性复刻：三视同源 / 1234D 映射 / 九相位锚点 / 量纲台账 / 22 门 8 反事实 | `scripts/lotus_4d_geometry.js`、`scripts/build_lotus_4d.py`、`lotus_4d.html`、`lotus_4d_result.html`、`design/20_蓮花_四維認知_四相位.png`、`scripts/lotus_4d_gate.py` | P1 | ✅ 已交付（归属仍待 TASK-116 裁决） |
 | TASK-115 | G-71 第三十七步 | 盛开莲花九莲子 3D 可旋转复刻升级：零 3D 库、3156 线段/2688 面、n 谱系、九莲子点选、落实链、20/20 门 | `scripts/lotus_geometry.js`、`scripts/build_lotus_3d.py`、`lotus_3d.html`、`lotus_result.html`、`design/19_蓮花_四相位.png`、`scripts/lotus_3d_gate.py` | P1 | ✅ 已交付（归属仍待 TASK-114 裁决） |
 | TASK-113 | G-70 第三十六步 | 新真源组鼓腹陶罐 3D 可旋转 HTML：真源重测、896 顶点/1792 面、落实链 disposition、18/18 门 | `scripts/build_vessel_3d.py`、`runs/vessel_truth/measurements.json`、`runs/vessel_3d_data.json`、`vessel_3d.html`、`design/18_鼓腹陶罐_3D四相位.png`、`scripts/vessel_3d_gate.py` | P1 | ✅ 已交付（归属仍待 TASK-112 裁决） |
 | TASK-111 | G-69 第三十五步 | 吃一堑长一智·学即行：悬置声明落实链、87 权威节点、当场修 honesty 活断裂、反事实 3 红 1 绿、20/20 门 | `scripts/claim_chain.py`、`runs/claim_chain/registry.json`、`scripts/claim_chain_gate.py`、`design/17_落實鏈_吃一塹長一智.svg/.png`、`claim_chain_result.html` | P1 | ✅ 已交付（机制轮，几何/阈值/旧档未动） |

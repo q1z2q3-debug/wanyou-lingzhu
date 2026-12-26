@@ -1,0 +1,164 @@
+{
+  "version": "step-38",
+  "name": "九蓮子 · 四維認知蓮花門（創造性複刻 + 22 項 + 8 組反事實）",
+  "checks": {
+    "Q-1 交付产物齐全": {
+      "pass": true
+    },
+    "Q-2 五条认知命题登记完整": {
+      "pass": true
+    },
+    "Q-3 形制识别特征承自 step-37（未篡改）": {
+      "pass": true
+    },
+    "Q-4 八参数范围与预设逐项一致（有效参考只读）": {
+      "pass": true,
+      "detail": {
+        "layers": true,
+        "count": true,
+        "open": true,
+        "curl": true,
+        "pod": true,
+        "seed": true,
+        "grad": true,
+        "n": true
+      }
+    },
+    "Q-5 三维认知优先：三视同源投影窗": {
+      "pass": true,
+      "note": "正側差比 0.007186、top/front 2.6217 證三視是同一三維的投影面"
+    },
+    "Q-6 1234D 映射四层同几何且逐层带 kind": {
+      "pass": true
+    },
+    "Q-7 1D/4D 不变量可机检": {
+      "pass": true
+    },
+    "Q-8 2D/3D 与量纲分辨（本体离散 ≠ 段数极限）": {
+      "pass": true
+    },
+    "Q-9 九莲子 360° 九相位锚点 + yaw 联动": {
+      "pass": true
+    },
+    "Q-10 反事实·八/十/重复相位判红": {
+      "pass": true,
+      "detail": {
+        "eight_phases": {
+          "pass": true,
+          "name": "八相位"
+        },
+        "ten_phases": {
+          "pass": true,
+          "name": "十相位"
+        },
+        "dup_phase": {
+          "pass": true,
+          "name": "重複編號"
+        },
+        "external_engine": {
+          "pass": true,
+          "name": "外部引擎"
+        },
+        "circle_primitive": {
+          "pass": true,
+          "name": "圓原語"
+        },
+        "dim_collision": {
+          "pass": true,
+          "name": "本體起伏冒充譜系起伏"
+        },
+        "view_split_source": {
+          "pass": true,
+          "name": "三視換幾何源"
+        },
+        "non_count_field": {
+          "pass": true,
+          "name": "非計數欄位變動"
+        }
+      }
+    },
+    "Q-11 零 3D 库 / 零外链 / 零圆椭圆原語": {
+      "pass": true
+    },
+    "Q-12 反事实·外部引擎/圆原语/三视换源/量纲冒充判红": {
+      "pass": true
+    },
+    "Q-13 创造层为项目自有认知（参考版没有）": {
+      "pass": true
+    },
+    "Q-14 单一几何真源（HTML 内嵌同一份）": {
+      "pass": true
+    },
+    "Q-15 n 进入生成律而非显示层示意": {
+      "pass": true
+    },
+    "Q-16 无头真跑全绿": {
+      "pass": true
+    },
+    "Q-17 Python 第二路径逐位互证": {
+      "pass": true
+    },
+    "Q-18 落实链 disposition 三条绑定": {
+      "pass": true
+    },
+    "Q-19 旧档一字未改（文档仅追加 / 门证据计数例外）": {
+      "pass": true,
+      "forbidden": [],
+      "doc_append_only": true,
+      "gate_count_lines": 6,
+      "count_real": true
+    },
+    "Q-20 既有门全绿": {
+      "pass": true,
+      "gates": 19,
+      "all_pass": 19
+    },
+    "Q-21 体系不膨胀": {
+      "pass": true
+    },
+    "Q-22 诚实边界完整": {
+      "pass": true
+    }
+  },
+  "passed": 22,
+  "total": 22,
+  "all_pass": true,
+  "counterfactual": {
+    "real": {
+      "phases": true,
+      "engine": true,
+      "dims": true,
+      "views": true,
+      "count": true
+    },
+    "eight_negative": 8,
+    "total": 8,
+    "all_pass": true
+  },
+  "key_numbers": {
+    "segments": 3156,
+    "faces": 2688,
+    "petals": 38,
+    "seeds": 9,
+    "phases": [
+      0,
+      40,
+      80,
+      120,
+      160,
+      200,
+      240,
+      280,
+      320
+    ],
+    "front_eq_side": 0.007186016660852046,
+    "top_over_front": 2.6217430232095724,
+    "d1_S_over_Vd": 8.638507994608855,
+    "d3_ripple": 0.032114562650644884,
+    "d4_iq_drift": 0,
+    "html_bytes": 31228,
+    "engines": 7,
+    "growth_forms": 15
+  },
+  "honesty": "1234D 為概念口徑離散量；三視凸包為頂點集投影；Python 第二/三路徑是同幾何獨立實作、非外部真值；n 為生成律參數但花瓣仍貝塞爾近似；UNSET 未填；概念級非工程圖紙；全綠 ≠ 元認知滿意"
+}

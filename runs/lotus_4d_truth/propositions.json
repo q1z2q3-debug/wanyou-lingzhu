@@ -1,0 +1,115 @@
+{
+  "version": "step-38",
+  "name": "九蓮子 · 四維認知蓮花 · 創造性複刻命題台賬",
+  "user_intent": "根據你的智慧和能力去創造性複刻",
+  "reference": {
+    "file": "盛开莲花_九莲子_3D可旋转_离线版 (1).html",
+    "bytes": 718120,
+    "step37": "lotus_3d.html（step-37 復刻升級）",
+    "kind": "只讀形制與交互參考"
+  },
+  "propositions": [
+    {
+      "id": "P1",
+      "claim": "三維認知優先，二維只是三維的投影面",
+      "active_layer": "主窗可旋 + front/side/top 三視窗共用同一 buildGeometry 與 projView",
+      "measure": "front/side 凸包面積差比 0.007186；top/front=2.6217",
+      "kind": "orthogonal_projection_hull_area"
+    },
+    {
+      "id": "P2",
+      "claim": "1234D 是同一幾何的不同判據層，不是四個模型",
+      "active_layer": "1D S/Vd 與 IQ、2D 三視凸包、3D 360 方位起伏、4D λ 尺度擾動不變量",
+      "measure": "1D 8.638508 / 2D [11.5537, 11.4706, 30.2907] / 3D 0.03211456 / 4D IQ 漂移 0",
+      "kind": "multi_layer_same_geometry"
+    },
+    {
+      "id": "P3",
+      "claim": "九蓮子是 360° 的九個相位錨點",
+      "active_layer": "點選蓮子聯動 yaw=(id-1)·40°，相位反查 phaseToSeed",
+      "measure": "相位 [0, 40, 80, 120, 160, 200, 240, 280, 320]",
+      "kind": "phase_anchor_deg"
+    },
+    {
+      "id": "P4",
+      "claim": "圓 = 線取極限，n 進入生成律而非顯示層示意",
+      "active_layer": "ring_segments=n、lateral_samples=floor(n/8)、蓮子環分段 round(n/4)",
+      "measure": "n=32 → 11.25° 等角 / 解析上界 0.004815 / 譜系實測 0.004604",
+      "kind": "equal_angle_line_density"
+    },
+    {
+      "id": "P5",
+      "claim": "落實鏈 disposition：生效層與明確不生效層都寫死",
+      "active_layer": "本頁認知層與生成律；形制識別特徵承自 step-37",
+      "inert_layer": "用戶離線版內聯 3D 引擎源碼、既有 spec/dna/網格/閾值/門、既有案例歸屬",
+      "kind": "disposition"
+    }
+  ],
+  "dimension_ledger": [
+    {
+      "value": 8.638507994608855,
+      "kind": "surface_to_discrete_volume",
+      "source": "metrics4D.d1",
+      "measure": "離散三角面面積和 / 有向體積和；與 step-25 解析 S/V=0.05 非同一量"
+    },
+    {
+      "value": 2.6217430232095724,
+      "kind": "projection_area_ratio",
+      "source": "metrics4D.d2",
+      "measure": "俯視/正視凸包面積比（二維角度不同、三維同一）"
+    },
+    {
+      "value": 0.032114562650644884,
+      "kind": "azimuth_width_ripple",
+      "source": "metrics4D.d3",
+      "measure": "本體 360 方位寬度起伏；與 n=32 線密度起伏 0.004604 非同一量（本體離散 vs 段數極限）"
+    },
+    {
+      "value": 0.004604,
+      "kind": "equal_angle_line_density_ripple",
+      "source": "runs/line_density_design/experiments.json",
+      "measure": "n=32 等角線段譜系起伏（解析上界 0.004815）"
+    },
+    {
+      "value": 0,
+      "kind": "scale_invariance_drift",
+      "source": "metrics4D.d4",
+      "measure": "λ∈{0.8,1,1.25} 下 IQ 漂移；S/V ∝ 1/λ"
+    }
+  ],
+  "disposition": [
+    {
+      "claim": "用戶離線版為形制與交互有效參考（只讀）",
+      "kind": "active",
+      "active_layer": "九宮格 3×3 / 5 配色 / 8 參數範圍 / 三模式 / 折疊面板",
+      "inert_layer": "既有 spec / dna / 網格 / 閾值 / 門、既有案例歸屬",
+      "evidence": "runs/lotus_truth/form_reference.json",
+      "gate_item": "lotus_4d_gate Q-4"
+    },
+    {
+      "claim": "內聯 3D 引擎源碼不引入",
+      "kind": "inert",
+      "active_layer": "",
+      "inert_layer": "本頁技術層（零 3D 庫 / 零外鏈 / 手寫旋轉矩陣與深度排序）",
+      "evidence": "lotus_4d.html 無 <script src> / 無 UMD 引擎",
+      "gate_item": "lotus_4d_gate Q-9"
+    },
+    {
+      "claim": "創造層為項目自有認知，不是參考版功能",
+      "kind": "active",
+      "active_layer": "三視同源 / 1234D / 九相位錨點 / 量綱台賬 / 反事實門",
+      "inert_layer": "既有案例歸屬（不裁決、不新建案例目錄、不改名）",
+      "evidence": "runs/lotus_4d_truth/propositions.json",
+      "gate_item": "lotus_4d_gate Q-13 / TASK-116"
+    }
+  ],
+  "self_audit": [
+    {
+      "where": "second_path.hull2",
+      "type": "检测对象定义",
+      "detail": "Python 第二路径初版把投影坐标 round(x,6) 后去重，凸包极点被量化，2D 面积与 Node 差 ~1.3e-07 判红",
+      "fix": "去掉坐标量化，直接对原始 float 元组去重；3D 方位谱本就逐位吻合，阈值 1e-9 未放宽"
+    }
+  ],
+  "honesty": "1234D 讀數為概念口徑離散量，非工程級 B-Rep/體積；離散有向體積和不等於封閉殼體體積；三視凸包為頂點集投影、非渲染遮擋後的真實可見輪廓；360 整數度方位採樣有界誤差；Python 第二路徑是同幾何 Independent 實作、非外部真值；n 為生成律參數但花瓣輪廓仍為貝塞爾近似；UNSET 未填、概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意"
+}

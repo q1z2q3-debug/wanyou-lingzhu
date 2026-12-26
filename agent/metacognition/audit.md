@@ -414,3 +414,26 @@ UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態
 可跑證據：`scripts/lotus_geometry.js`、`scripts/build_lotus_3d.py`、
 `scripts/lotus_3d_runtime.js`、`scripts/lotus_3d_gate.py`、`design/19_蓮花_四相位.png`。
 UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。
+
+
+## 四維認知蓮花抽檢（第三十八步 · G-72 · 每輪全門清單固定帶）
+進入「創造性複刻 / 四維認知 / 1234D / 相位錨點」語義時：
+先跑 `scripts/lotus_4d_export.js` 出 `runs/lotus_4d_truth/geometry_metrics.json`，
+再跑 `scripts/build_lotus_4d.py`、`scripts/lotus_4d_runtime.js`（無頭真跑）、
+`scripts/lotus_4d_counterfactual.js`（8 組反事實）與 `scripts/lotus_4d_gate.py` **22/22**。
+**鐵律**：復刻的是形制識別特徵（3156 線段 / 2688 面 / 38 瓣 / 9 蓮子，承自 step-37），
+創造的是認知組織；用戶離線版為只讀形制與交互參考，其內聯引擎源碼、
+既有 spec / dna / 網格 / 閾值 / 門、既有案例歸屬**明確不生效**（不裁決、不改名、不新建案例目錄）。
+三視窗須由同一 `buildGeometry` 頂點集 + `projView` 導出；正側差比 <0.02、top/front >2；
+1234D 四層逐層帶 kind，4D 不變量零漂移；
+九蓮子相位須為 0/40/…/320° 且點選聯動 yaw；n 進入生成律（非顯示層示意）；
+3D 本體起伏 0.032115 與 n=32 譜系 0.004604 **不得互判**（量綱台賬逐項帶 kind）。
+三條計算路徑共用 `scripts/lotus_4d_geometry.js`：Node `metrics4D()`、
+Python Andrew monotone chain + 方位譜、Python 獨立旋轉投影預覽；
+第二/三路徑為同幾何獨立實作、非外部真值。
+零 3D 庫 / 零外鏈 / 零 `<script src>` / 零 UMD / 零圓橢圓原語；
+反事實八/十/重複相位、外部引擎、圓原語、三視換源、量綱冒充、非計數欄位必判紅。
+可跑證據：`scripts/lotus_4d_geometry.js`、`scripts/build_lotus_4d.py`、
+`scripts/lotus_4d_runtime.js`、`scripts/lotus_4d_counterfactual.js`、
+`scripts/lotus_4d_gate.py`、`design/20_蓮花_四維認知_四相位.png`。
+UNSET 未填；概念級非工程圖紙；引擎 7、技能不增、增長形態 15；全綠 ≠ 元認知滿意。
